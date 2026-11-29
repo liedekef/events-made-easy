@@ -4,7 +4,7 @@ Donate link: https://www.e-dynamics.be/wordpress
 Tags: events, memberships, bookings, maps, payment gateways
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 3.3.11
+Stable tag: 3.3.12
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -103,8 +103,9 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
-= 3.3.12  (2026//) =
+= 3.3.12  (2026/11/29) =
 * Added the possibility to schedule an event status change at a certain time
+* Better help-indications
 
 = 3.3.11  (2026/11/24) =
 * Location edit now uses the configured balloon format live (also frontend)

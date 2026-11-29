@@ -2155,7 +2155,9 @@ function eme_wordpress_search_events( $scope = 'future' ) {
 
 // Show events and/or locations in the WP search results (options eme_search_show_events/eme_search_show_locations).
 // Events and locations are not posts, so we add them as virtual posts to the main search query.
-// The virtual post ID is negative: events get -2*event_id, locations -(2*location_id+1), so they never collide.
+// WP_Post::get_instance() (so get_post(), get_the_title( $id ), ...) refuses IDs <= 0, so the virtual post IDs must be positive.
+// We use a very high offset (no real post will ever get there): events get offset+2*event_id, locations offset+2*location_id+1, so they never collide.
+define( 'EME_SEARCH_VIRTUAL_ID_OFFSET', 2000000000 );
 function eme_search_register_post_types() {
     // only needed so themes that call get_post_type_object() don't choke on the virtual posts
     if ( get_option( 'eme_search_show_events', 0 ) ) {
@@ -2166,11 +2168,11 @@ function eme_search_register_post_types() {
     }
 }
 
-function eme_search_virtual_post( $id, $type, $title, $content, $date, $url ) {
+function eme_search_virtual_post( $id, $type, $title, $author, $content, $date, $url ) {
     $post = new WP_Post(
         (object) [
             'ID'             => $id,
-            'post_author'    => 0,
+            'post_author'    => intval($author),
             'post_date'      => $date,
             'post_date_gmt'  => get_gmt_from_date( $date ),
             'post_content'   => $content,
@@ -2179,7 +2181,7 @@ function eme_search_virtual_post( $id, $type, $title, $content, $date, $url ) {
             'post_status'    => 'publish',
             'comment_status' => 'closed',
             'ping_status'    => 'closed',
-            'post_name'      => $type . '-' . abs( $id ),
+            'post_name'      => $type . '-' . $id,
             'post_type'      => $type,
             'guid'           => $url, // used as permalink, see eme_search_post_type_link
             'filter'         => 'raw',
@@ -2207,9 +2209,10 @@ function eme_search_the_posts( $posts, $query ) {
         $events = eme_wordpress_search_events( apply_filters( 'eme_search_events_scope', 'future' ) );
         foreach ( (array) $events as $event ) {
             $virtual[] = eme_search_virtual_post(
-                -2 * intval( $event['event_id'] ),
+                EME_SEARCH_VIRTUAL_ID_OFFSET + 2 * intval( $event['event_id'] ),
                 'eme_search_event',
                 eme_translate( $event['event_name'] ),
+                $event['event_author'],
                 eme_replace_event_placeholders( $format, $event ),
                 $event['event_start'],
                 eme_event_url( $event )
@@ -2225,9 +2228,10 @@ function eme_search_the_posts( $posts, $query ) {
         foreach ( (array) $locations as $location ) {
             $location = eme_get_extra_location_data( $location );
             $virtual[] = eme_search_virtual_post(
-                -( 2 * intval( $location['location_id'] ) + 1 ),
+                EME_SEARCH_VIRTUAL_ID_OFFSET + 2 * intval( $location['location_id'] ) + 1,
                 'eme_search_location',
                 eme_translate( $location['location_name'] ),
+                $location['location_author'],
                 eme_replace_locations_placeholders( $format, $location ),
                 current_time( 'mysql' ),
                 eme_location_url( $location )

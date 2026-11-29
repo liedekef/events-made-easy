@@ -2158,7 +2158,7 @@ function eme_wordpress_search_events( $scope = 'future' ) {
 // WP_Post::get_instance() (so get_post(), get_the_title( $id ), ...) refuses IDs <= 0, so the virtual post IDs must be positive.
 // We use an offset above the highest real post ID (and at least 2000000000, since some hosts like wp.com have very high IDs):
 // events get offset+2*event_id, locations offset+2*location_id+1, so they never collide with each other or with real posts.
-+function eme_search_virtual_id_offset() {
+function eme_search_virtual_id_offset() {
     static $offset = null;
     if ( null === $offset ) {
         global $wpdb;

@@ -103,6 +103,10 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
+= 3.3.13  (2026//) =
+* Searching events showed trashed/private events too, fixed
+* Added options to simplify event/location searches in WP search results
+
 = 3.3.12  (2026/11/29) =
 * Added the possibility to schedule an event status change at a certain time
 * Better help-indications

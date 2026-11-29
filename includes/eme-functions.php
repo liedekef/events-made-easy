@@ -2153,6 +2153,101 @@ function eme_wordpress_search_events( $scope = 'future' ) {
     return eme_search_events( eme_sanitize_request( $_REQUEST['s'] ), $scope, 0, $cond );
 }
 
+// Show events and/or locations in the WP search results (options eme_search_show_events/eme_search_show_locations).
+// Events and locations are not posts, so we add them as virtual posts to the main search query.
+// The virtual post ID is negative: events get -2*event_id, locations -(2*location_id+1), so they never collide.
+function eme_search_register_post_types() {
+    // only needed so themes that call get_post_type_object() don't choke on the virtual posts
+    if ( get_option( 'eme_search_show_events', 0 ) ) {
+        register_post_type( 'eme_search_event', [ 'label' => __( 'Events', 'events-made-easy' ), 'public' => false, 'exclude_from_search' => true, 'rewrite' => false, 'query_var' => false ] );
+    }
+    if ( get_option( 'eme_search_show_locations', 0 ) ) {
+        register_post_type( 'eme_search_location', [ 'label' => __( 'Locations', 'events-made-easy' ), 'public' => false, 'exclude_from_search' => true, 'rewrite' => false, 'query_var' => false ] );
+    }
+}
+
+function eme_search_virtual_post( $id, $type, $title, $content, $date, $url ) {
+    $post = new WP_Post(
+        (object) [
+            'ID'             => $id,
+            'post_author'    => 0,
+            'post_date'      => $date,
+            'post_date_gmt'  => get_gmt_from_date( $date ),
+            'post_content'   => $content,
+            'post_title'     => wp_strip_all_tags( $title ),
+            'post_excerpt'   => $content,
+            'post_status'    => 'publish',
+            'comment_status' => 'closed',
+            'ping_status'    => 'closed',
+            'post_name'      => $type . '-' . abs( $id ),
+            'post_type'      => $type,
+            'guid'           => $url, // used as permalink, see eme_search_post_type_link
+            'filter'         => 'raw',
+        ]
+    );
+    // block themes fetch the post again by ID (get_post( $id )), so make it known in the object cache
+    wp_cache_set( $id, $post, 'posts', MINUTE_IN_SECONDS );
+    return $post;
+}
+
+function eme_search_the_posts( $posts, $query ) {
+    if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() || (int) $query->get( 'paged' ) > 1 ) {
+        return $posts;
+    }
+    // an empty search term would match everything
+    if ( '' === trim( (string) $query->get( 's' ) ) ) {
+        return $posts;
+    }
+    $virtual = [];
+    if ( get_option( 'eme_search_show_events', 0 ) ) {
+        $format = get_option( 'eme_search_events_format' );
+        if ( empty( $format ) ) {
+            $format = '#_EXCERPT';
+        }
+        $events = eme_wordpress_search_events( apply_filters( 'eme_search_events_scope', 'future' ) );
+        foreach ( (array) $events as $event ) {
+            $virtual[] = eme_search_virtual_post(
+                -2 * intval( $event['event_id'] ),
+                'eme_search_event',
+                eme_translate( $event['event_name'] ),
+                eme_replace_event_placeholders( $format, $event ),
+                $event['event_start'],
+                eme_event_url( $event )
+            );
+        }
+    }
+    if ( get_option( 'eme_search_show_locations', 0 ) ) {
+        $format = get_option( 'eme_search_locations_format' );
+        if ( empty( $format ) ) {
+            $format = '#_LOCATIONEXCERPT';
+        }
+        $locations = eme_wordpress_search_locations();
+        foreach ( (array) $locations as $location ) {
+            $location = eme_get_extra_location_data( $location );
+            $virtual[] = eme_search_virtual_post(
+                -( 2 * intval( $location['location_id'] ) + 1 ),
+                'eme_search_location',
+                eme_translate( $location['location_name'] ),
+                eme_replace_locations_placeholders( $format, $location ),
+                current_time( 'mysql' ),
+                eme_location_url( $location )
+            );
+        }
+    }
+    if ( empty( $virtual ) ) {
+        return $posts;
+    }
+    $query->found_posts += count( $virtual );
+    return array_merge( $virtual, $posts );
+}
+
+function eme_search_post_type_link( $link, $post ) {
+    if ( 'eme_search_event' === $post->post_type || 'eme_search_location' === $post->post_type ) {
+        return $post->guid;
+    }
+    return $link;
+}
+
 function eme_fake_booking( $event ) {
     $booking = eme_booking_from_form( $event );
     // indicate a negative person ID, so we can check on that later on if needed

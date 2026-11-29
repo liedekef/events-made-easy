@@ -322,6 +322,11 @@ function eme_add_events_locations_link_search( $results, $query ) {
 }
 add_filter( 'wp_link_query', 'eme_add_events_locations_link_search', 10, 2 );
 
+// events and locations in the WP search results
+add_action( 'init', 'eme_search_register_post_types' );
+add_filter( 'the_posts', 'eme_search_the_posts', 10, 2 );
+add_filter( 'post_type_link', 'eme_search_post_type_link', 10, 2 );
+
 function eme_actions_widgets_init() {
     register_widget( 'WP_Widget_eme_list' );
     register_widget( 'WP_Widget_eme_calendar' );

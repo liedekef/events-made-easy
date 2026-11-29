@@ -2156,8 +2156,18 @@ function eme_wordpress_search_events( $scope = 'future' ) {
 // Show events and/or locations in the WP search results (options eme_search_show_events/eme_search_show_locations).
 // Events and locations are not posts, so we add them as virtual posts to the main search query.
 // WP_Post::get_instance() (so get_post(), get_the_title( $id ), ...) refuses IDs <= 0, so the virtual post IDs must be positive.
-// We use a very high offset (no real post will ever get there): events get offset+2*event_id, locations offset+2*location_id+1, so they never collide.
-define( 'EME_SEARCH_VIRTUAL_ID_OFFSET', 2000000000 );
+// We use an offset above the highest real post ID (and at least 2000000000, since some hosts like wp.com have very high IDs):
+// events get offset+2*event_id, locations offset+2*location_id+1, so they never collide with each other or with real posts.
++function eme_search_virtual_id_offset() {
+    static $offset = null;
+    if ( null === $offset ) {
+        global $wpdb;
+        $max_id = (int) $wpdb->get_var( "SELECT MAX(ID) FROM $wpdb->posts" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- core table name
+        $offset = (int) apply_filters( 'eme_search_virtual_id_offset', max( 2000000000, $max_id + 1000000 ) );
+    }
+    return $offset;
+}
+
 function eme_search_register_post_types() {
     // only needed so themes that call get_post_type_object() don't choke on the virtual posts
     if ( get_option( 'eme_search_show_events', 0 ) ) {
@@ -2209,7 +2219,7 @@ function eme_search_the_posts( $posts, $query ) {
         $events = eme_wordpress_search_events( apply_filters( 'eme_search_events_scope', 'future' ) );
         foreach ( (array) $events as $event ) {
             $virtual[] = eme_search_virtual_post(
-                EME_SEARCH_VIRTUAL_ID_OFFSET + 2 * intval( $event['event_id'] ),
+                eme_search_virtual_id_offset() + 2 * intval( $event['event_id'] ),
                 'eme_search_event',
                 eme_translate( $event['event_name'] ),
                 $event['event_author'],
@@ -2228,7 +2238,7 @@ function eme_search_the_posts( $posts, $query ) {
         foreach ( (array) $locations as $location ) {
             $location = eme_get_extra_location_data( $location );
             $virtual[] = eme_search_virtual_post(
-                EME_SEARCH_VIRTUAL_ID_OFFSET + 2 * intval( $location['location_id'] ) + 1,
+                eme_search_virtual_id_offset() + 2 * intval( $location['location_id'] ) + 1,
                 'eme_search_location',
                 eme_translate( $location['location_name'] ),
                 $location['location_author'],

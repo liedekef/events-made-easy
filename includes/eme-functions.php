@@ -2141,9 +2141,16 @@ function eme_wordpress_search( $scope = 'future' ) {
     return eme_wordpress_search_events( $scope );
 }
 function eme_wordpress_search_events( $scope = 'future' ) {
-    if ( isset( $_REQUEST['s'] ) ) {
-        return eme_search_events( eme_sanitize_request($_REQUEST['s']), $scope );
+    if ( ! isset( $_REQUEST['s'] ) ) {
+        return [];
     }
+    global $wpdb;
+    $statuses = is_user_logged_in()
+        ? [ EME_EVENT_STATUS_PUBLIC, EME_EVENT_STATUS_PRIVATE ]
+        : [ EME_EVENT_STATUS_PUBLIC ];
+    $ph   = implode( ', ', array_fill( 0, count( $statuses ), '%d' ) );
+    $cond = [ 'prepared' => [ $wpdb->prepare( "event_status IN ($ph)", ...$statuses ) ] ];
+    return eme_search_events( eme_sanitize_request( $_REQUEST['s'] ), $scope, 0, $cond );
 }
 
 function eme_fake_booking( $event ) {

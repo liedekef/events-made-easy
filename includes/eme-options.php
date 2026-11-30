@@ -1251,9 +1251,9 @@ function eme_options_register() {
         'general' => [ 'eme_use_select_for_locations', 'eme_rsvp_enabled', 'eme_tasks_enabled', 'eme_categories_enabled', 'eme_attributes_enabled', 'eme_members_enabled', 'eme_map_is_active', 'eme_load_js_in_header', 'eme_use_client_clock', 'eme_uninstall_drop_data', 'eme_uninstall_drop_settings', 'eme_enable_notes_placeholders', 'eme_autocomplete_sources', 'eme_captcha_for_forms', 'eme_recaptcha_for_forms', 'eme_recaptcha_site_key', 'eme_recaptcha_api_key', 'eme_recaptcha_project_id', 'eme_recaptcha_score', 'eme_hcaptcha_for_forms', 'eme_hcaptcha_site_key', 'eme_hcaptcha_secret_key', 'eme_cfcaptcha_for_forms', 'eme_cfcaptcha_site_key', 'eme_cfcaptcha_secret_key', 'eme_friendlycaptcha_for_forms', 'eme_friendlycaptcha_site_key', 'eme_friendlycaptcha_secret_key', 'eme_captcha_only_logged_out', 'eme_frontend_nocache' ],
         'permalink' => [ 'eme_permalink_events_prefix', 'eme_permalink_locations_prefix', 'eme_permalink_categories_prefix', 'eme_permalink_calendar_prefix', 'eme_permalink_payments_prefix' ],
         'access' => [ 'eme_cap_add_event', 'eme_cap_author_event', 'eme_cap_publish_event', 'eme_cap_list_events', 'eme_cap_edit_events', 'eme_cap_manage_task_signups', 'eme_cap_list_locations', 'eme_cap_add_locations', 'eme_cap_author_locations', 'eme_cap_edit_locations', 'eme_cap_categories', 'eme_cap_holidays', 'eme_cap_templates', 'eme_cap_access_people', 'eme_cap_list_people', 'eme_cap_edit_people', 'eme_cap_author_person', 'eme_cap_access_members', 'eme_cap_list_members', 'eme_cap_edit_members', 'eme_cap_author_member', 'eme_cap_discounts', 'eme_cap_list_approve', 'eme_cap_author_approve', 'eme_cap_approve', 'eme_cap_list_registrations', 'eme_cap_author_registrations', 'eme_cap_registrations', 'eme_cap_attendancecheck', 'eme_cap_membercheck', 'eme_cap_forms', 'eme_cap_cleanup', 'eme_cap_settings', 'eme_cap_send_mails', 'eme_cap_send_other_mails', 'eme_cap_send_generic_mails', 'eme_cap_list_attendances', 'eme_cap_manage_attendances', 'eme_limit_admin_event_listing' ],
-        'events' => [ 'eme_events_page', 'eme_display_events_in_events_page', 'eme_display_calendar_in_events_page', 'eme_event_list_number_items', 'eme_event_initial_state', 'eme_event_list_item_format_header', 'eme_cat_event_list_item_format_header', 'eme_event_list_item_format', 'eme_event_list_item_format_footer', 'eme_cat_event_list_item_format_footer', 'eme_event_page_title_format', 'eme_event_html_title_format', 'eme_single_event_format', 'eme_show_period_monthly_dateformat', 'eme_show_period_yearly_dateformat', 'eme_events_page_title', 'eme_no_events_message', 'eme_filter_form_format', 'eme_redir_priv_event_url', 'eme_search_show_events', 'eme_search_events_format', 'eme_search_show_locations', 'eme_search_locations_format' ],
+        'events' => [ 'eme_events_page', 'eme_display_events_in_events_page', 'eme_display_calendar_in_events_page', 'eme_event_list_number_items', 'eme_event_initial_state', 'eme_event_list_item_format_header', 'eme_cat_event_list_item_format_header', 'eme_event_list_item_format', 'eme_event_list_item_format_footer', 'eme_cat_event_list_item_format_footer', 'eme_event_page_title_format', 'eme_event_html_title_format', 'eme_single_event_format', 'eme_show_period_monthly_dateformat', 'eme_show_period_yearly_dateformat', 'eme_events_page_title', 'eme_no_events_message', 'eme_filter_form_format', 'eme_redir_priv_event_url', 'eme_search_show_events', 'eme_search_events_format' ],
         'calendar' => [ 'eme_small_calendar_event_title_format', 'eme_small_calendar_event_title_separator', 'eme_full_calendar_event_format', 'eme_cal_hide_past_events', 'eme_cal_show_single' ],
-        'locations' => [ 'eme_location_list_format_header', 'eme_location_list_format_item', 'eme_location_list_format_footer', 'eme_location_page_title_format', 'eme_location_html_title_format', 'eme_single_location_format', 'eme_location_event_list_item_format', 'eme_location_no_events_message' ],
+        'locations' => [ 'eme_location_list_format_header', 'eme_location_list_format_item', 'eme_location_list_format_footer', 'eme_location_page_title_format', 'eme_location_html_title_format', 'eme_single_location_format', 'eme_location_event_list_item_format', 'eme_location_no_events_message', 'eme_search_show_locations', 'eme_search_locations_format' ],
         'people' => [ 'eme_full_name_format', 'eme_bd_email', 'eme_bd_email_members_only', 'eme_members_show_people_info' ],
         'memberships' => [ 'eme_page_access_denied', 'eme_membership_login_required_string', 'eme_redir_protected_pages_url', 'eme_membership_attendance_msg', 'eme_membership_unauth_attendance_msg' ],
         'rss' => [ 'eme_rss', 'eme_ical' ],
@@ -1902,13 +1902,11 @@ function eme_options_page() {
             eme_options_textarea( __( 'Default event list filtering format', 'events-made-easy' ), 'eme_filter_form_format', __( 'This defines the layout of the event list filtering form when using the shortcode <code>[eme_filterform]</code>. Use <code>#_FILTER_CATS</code>, <code>#_FILTER_LOCS</code>, <code>#_FILTER_CITIES</code>, <code>#_FILTER_WEEKS</code>, <code>#_FILTER_MONTHS</code>.', 'events-made-easy' ) . '<br>' . esc_html__( 'For all possible placeholders, see ', 'events-made-easy' ) . "<a target='_blank' rel='noopener noreferrer' href='https://www.e-dynamics.be/wordpress/eme-docs/filter-form-formatting/'>" . esc_html__( 'the documentation', 'events-made-easy' ) . '</a>', 1 );
 ?>
 </table>
-<h2><?php esc_html_e( 'Events and locations in WordPress search results', 'events-made-easy' ); ?></h2>
+<h2><?php esc_html_e( 'Events in WordPress search results', 'events-made-easy' ); ?></h2>
 <table class="form-table">
 <?php
             eme_options_toggle( __( 'Show events in the WordPress search results?', 'events-made-easy' ), 'eme_search_show_events', __( 'Events are not WordPress posts, so they are not found by the WordPress search by default. When enabled, future events matching the search term are added to the first page of the search results (only public events, and private events for logged-in users). The event name and link are shown by your theme, like for any other result.', 'events-made-easy' ) );
             eme_options_textarea( __( 'Event format in search results', 'events-made-easy' ), 'eme_search_events_format', __( 'The format used as content/excerpt of an event in the search results. Keep it simple, most themes show this inside their own excerpt markup. Use <code>#_EXCERPT</code> for a short piece of the event notes.', 'events-made-easy' ) );
-            eme_options_toggle( __( 'Show locations in the WordPress search results?', 'events-made-easy' ), 'eme_search_show_locations', __( 'Same as for events, but for locations matching the search term (in the name or the description).', 'events-made-easy' ) );
-            eme_options_textarea( __( 'Location format in search results', 'events-made-easy' ), 'eme_search_locations_format', __( 'The format used as content/excerpt of a location in the search results. Use <code>#_LOCATIONEXCERPT</code> for a short piece of the location description.', 'events-made-easy' ) );
 ?>
 </table>
 
@@ -1954,6 +1952,14 @@ function eme_options_page() {
             eme_options_textarea( __( 'Default no events message', 'events-made-easy' ), 'eme_location_no_events_message', __( 'The message to be displayed in the list generated by <code>#_NEXTEVENTS</code>, <code>#_PASTEVENTS</code> and <code>#_ALLEVENTS</code> when no events are available.', 'events-made-easy' ) );
 ?>
 </table>
+<h2><?php esc_html_e( 'Locations in WordPress search results', 'events-made-easy' ); ?></h2>
+<table class="form-table">
+<?php
+            eme_options_toggle( __( 'Show locations in the WordPress search results?', 'events-made-easy' ), 'eme_search_show_locations', __( 'Same as for events, but for locations matching the search term (in the name or the description).', 'events-made-easy' ) );
+            eme_options_textarea( __( 'Location format in search results', 'events-made-easy' ), 'eme_search_locations_format', __( 'The format used as content/excerpt of a location in the search results. Use <code>#_LOCATIONEXCERPT</code> for a short piece of the location description.', 'events-made-easy' ) );
+?>
+</table>
+
 
 <?php
             break;

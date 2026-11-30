@@ -90,6 +90,9 @@ function eme_init_membership_props( $props = [], $new_membership = 0 ) {
     if ( ! isset( $props['one_free_period'] ) ) {
         $props['one_free_period'] = 0;
     }
+    if ( ! isset( $props['one_free_period_pct'] ) ) {
+        $props['one_free_period_pct'] = 0;
+    }
     if ( ! isset( $props['price'] ) ) {
         $props['price'] = 0;
     }
@@ -182,9 +185,14 @@ function eme_init_membership_props( $props = [], $new_membership = 0 ) {
     }
 
     // for sure integers
-    $numbers = [ 'max_usage_count', 'remove_pending_days', 'registration_wp_users_only', 'one_free_period', 'contact_id', 'member_template_id', 'dyndata_all_fields', 'captcha_only_logged_out', 'create_wp_user', 'renewal_cutoff_days', 'allow_renewal', 'attendancerecord', 'skippaymentoptions', 'family_membership', 'family_maxmembers', 'grace_period' ];
+    $numbers = [ 'max_usage_count', 'remove_pending_days', 'registration_wp_users_only', 'one_free_period', 'one_free_period_pct', 'contact_id', 'member_template_id', 'dyndata_all_fields', 'captcha_only_logged_out', 'create_wp_user', 'renewal_cutoff_days', 'allow_renewal', 'attendancerecord', 'skippaymentoptions', 'family_membership', 'family_maxmembers', 'grace_period' ];
     foreach ( $numbers as $opt ) {
         $props[$opt]=intval($props[$opt]);
+    }
+    if ( $props['one_free_period_pct'] < 0 ) {
+        $props['one_free_period_pct'] = 0;
+    } elseif ( $props['one_free_period_pct'] > 99 ) {
+        $props['one_free_period_pct'] = 99;
     }
 
     $payment_gateways = eme_get_configured_pgs();
@@ -2142,6 +2150,23 @@ function eme_meta_box_div_membershipdetails( $membership, $is_new_membership ) {
         [
             __( 'When someone becomes a member, the end date is the end date of the current period calculated for this membership.', 'events-made-easy' ),
             __( 'If you want new members to get one extra membership period for free, set this option.', 'events-made-easy' ),
+            __( 'This option is only available for memberships with a fixed start date.', 'events-made-easy' ),
+        ],
+        false
+    );
+?>
+    </td>
+    </tr>
+    <tr id='one_free_period_pct'>
+    <td><label for="properties[one_free_period_pct]"><?php esc_html_e( 'Extra free period: minimum passed percentage', 'events-made-easy' ); ?></label><?php echo eme_help_button( 'eme-help-members-one-free-period-pct', __( 'Extra free period: minimum passed percentage', 'events-made-easy' ) ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted HTML from eme_help_button() ?></td>
+    <td><input type="number" min="0" max="99" step="1" id="properties[one_free_period_pct]" name="properties[one_free_period_pct]" value="<?php echo esc_attr( $membership['properties']['one_free_period_pct'] ); ?>" size="4">%
+<?php
+    eme_help(
+        'eme-help-members-one-free-period-pct',
+        __( 'Extra free period: minimum passed percentage', 'events-made-easy' ),
+        [
+            __( 'The percentage of the current period that must have passed before the extra free period is granted.', 'events-made-easy' ),
+            __( 'Set to 0 to always grant the extra free period. Set to e.g. 92 for a 1-year membership to only grant the extra free period to people subscribing in the last month of the current period.', 'events-made-easy' ),
         ],
         false
     );
@@ -4420,15 +4445,31 @@ function eme_get_next_end_date( $membership, $start_date, $new_member = 0 ) {
     $eme_date_obj_now = new emeExpressiveDate( 'now', EME_TIMEZONE );
     // set at midnight from today
     $eme_date_obj_now->today();
-    $base_date_obj = emeExpressiveDate::createFromFormat( 'Y-m-d', $start_date, emeExpressiveDate::parseSuppliedTimezone( EME_TIMEZONE ) );
-    $interval      = DateInterval::createFromDateString( $membership['duration_count'] . ' ' . $membership['duration_period'] );
+    $base_date_obj    = emeExpressiveDate::createFromFormat( 'Y-m-d', $start_date, emeExpressiveDate::parseSuppliedTimezone( EME_TIMEZONE ) );
+    $period_start_obj = $base_date_obj->copy();
+    $interval         = DateInterval::createFromDateString( $membership['duration_count'] . ' ' . $membership['duration_period'] );
     $base_date_obj->add( $interval );
     while ( $base_date_obj < $eme_date_obj_now ) {
         $base_date_obj->add( $interval );
+        $period_start_obj->add( $interval );
     }
     // for new members, if they get 1 free period, then add another interval
-    if ( $new_member && $membership['properties']['one_free_period'] ) {
-        $base_date_obj->add( $interval );
+    // the extra free period is only available for memberships with a fixed start date
+    if ( $new_member && $membership['type'] == 'fixed' && $membership['properties']['one_free_period'] ) {
+        $one_free_period_pct = intval( $membership['properties']['one_free_period_pct'] ?? 0 );
+        $grant_free_period   = true;
+        if ( $one_free_period_pct > 0 ) {
+            // only grant the extra free period once enough of the current period has passed
+            $period_days  = intval( $period_start_obj->getDifferenceInDays( $base_date_obj ) );
+            $elapsed_days = intval( $period_start_obj->getDifferenceInDays( $eme_date_obj_now ) );
+            if ( $period_days > 0 ) {
+                $elapsed_pct       = $elapsed_days * 100 / $period_days;
+                $grant_free_period = $elapsed_pct >= $one_free_period_pct;
+            }
+        }
+        if ( $grant_free_period ) {
+            $base_date_obj->add( $interval );
+        }
     }
     return $base_date_obj->getDate();
 }

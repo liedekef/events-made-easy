@@ -343,27 +343,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // --- Conditional UI: Show/hide options ---
     const select_type = EME.$('select#type');
-    if (select_type) {
-        function updateShowHideFixedStartdate() {
-            const type_value = select_type.value || '';
-            eme_toggle(EME.$('tr#startdate'), type_value === 'fixed');
-        }
-        select_type.addEventListener('change', updateShowHideFixedStartdate);
-        updateShowHideFixedStartdate();
-    }
-
-    // --- Conditional UI: Show/hide options ---
     const select_duration_period = EME.$('select#duration_period');
-    if (select_duration_period) {
-        function updateShowHideReminder () {
+    const select_one_free_period = EME.$('select[name="properties[one_free_period]"]');
+    if (select_type || select_duration_period || select_one_free_period) {
+        function updateShowHideMembershipOptions () {
+            const type_value = select_type?.value || '';
             const duration_period_value = select_duration_period?.value || '';
-            eme_toggle(EME.$('tr#reminder'), duration_period_value !== 'forever');
-            eme_toggle(EME.$('#duration_count'), duration_period_value !== 'forever');
-            eme_toggle(EME.$('tr#freeperiod'), duration_period_value !== 'forever');
-            eme_toggle(EME.$('tr#graceperiod'), duration_period_value !== 'forever');
+            const one_free_period_value = select_one_free_period?.value || '0';
+            const is_fixed = type_value === 'fixed';
+            const has_duration_period = duration_period_value !== 'forever';
+            eme_toggle(EME.$('tr#startdate'), is_fixed);
+            eme_toggle(EME.$('tr#reminder'), has_duration_period);
+            eme_toggle(EME.$('#duration_count'), has_duration_period);
+            eme_toggle(EME.$('tr#freeperiod'), is_fixed && has_duration_period);
+            eme_toggle(EME.$('tr#one_free_period_pct'), is_fixed && has_duration_period && one_free_period_value === '1');
+            eme_toggle(EME.$('tr#graceperiod'), has_duration_period);
         }
-        select_duration_period.addEventListener('change', updateShowHideReminder);
-        updateShowHideReminder();
+        select_type?.addEventListener('change', updateShowHideMembershipOptions);
+        select_duration_period?.addEventListener('change', updateShowHideMembershipOptions);
+        select_one_free_period?.addEventListener('change', updateShowHideMembershipOptions);
+        updateShowHideMembershipOptions();
     }
 
     // --- Conditional UI: Show/hide options ---

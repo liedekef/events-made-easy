@@ -2212,6 +2212,7 @@ function eme_search_the_posts( $posts, $query ) {
     }
     $virtual = [];
     if ( get_option( 'eme_search_show_events', 0 ) ) {
+        $title_format = get_option( 'eme_search_events_title_format' );
         $format = get_option( 'eme_search_events_format' );
         if ( empty( $format ) ) {
             $format = '#_EXCERPT';
@@ -2221,7 +2222,7 @@ function eme_search_the_posts( $posts, $query ) {
             $virtual[] = eme_search_virtual_post(
                 eme_search_virtual_id_offset() + 2 * intval( $event['event_id'] ),
                 'eme_search_event',
-                eme_translate( $event['event_name'] ),
+                eme_replace_event_placeholders( $title_format, $event ),
                 $event['event_author'],
                 eme_replace_event_placeholders( $format, $event ),
                 $event['event_start'],
@@ -2230,6 +2231,7 @@ function eme_search_the_posts( $posts, $query ) {
         }
     }
     if ( get_option( 'eme_search_show_locations', 0 ) ) {
+        $title_format = get_option( 'eme_search_locations_title_format' );
         $format = get_option( 'eme_search_locations_format' );
         if ( empty( $format ) ) {
             $format = '#_LOCATIONEXCERPT';
@@ -2240,7 +2242,7 @@ function eme_search_the_posts( $posts, $query ) {
             $virtual[] = eme_search_virtual_post(
                 eme_search_virtual_id_offset() + 2 * intval( $location['location_id'] ) + 1,
                 'eme_search_location',
-                eme_translate( $location['location_name'] ),
+                eme_replace_locations_placeholders( $title_format, $location ),
                 $location['location_author'],
                 eme_replace_locations_placeholders( $format, $location ),
                 current_time( 'mysql' ),

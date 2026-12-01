@@ -7,11 +7,51 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T16:18:35+00:00\n"
-"PO-Revision-Date: 2026-11-29 15:56:52+0000\n"
+"POT-Creation-Date: 2026-12-01T16:23:12+00:00\n"
+"PO-Revision-Date: 2026-12-01 08:55:46+0000\n"
 "Language: fr\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: GlotPress/4.1.0\n"
+
+#: includes/eme-options.php:1959
+msgid "The format used as content/excerpt of a location in the search results. Use <code>#_LOCATIONEXCERPT</code> for a short piece of the location description."
+msgstr "Format utilisé pour le contenu ou l’extrait d’un emplacement dans les résultats de recherche. Utilisez <code>#_LOCATIONEXCERPT</code> pour afficher un court extrait de la description du lieu."
+
+#: includes/eme-options.php:1959
+msgid "Location format in search results"
+msgstr "Format d’affichage des emplacements dans les résultats de recherche"
+
+#: includes/eme-options.php:1958
+msgid "Same as for events, but for locations matching the search term (in the name or the description)."
+msgstr "Comme pour les évènements, mais pour les emplacements correspondant au terme de recherche (dans le nom ou la description)."
+
+#: includes/eme-options.php:1958
+msgid "Show locations in the WordPress search results?"
+msgstr "Afficher les emplacements dans les résultats de recherche WordPress ?"
+
+#: includes/eme-options.php:1955
+msgid "Locations in WordPress search results"
+msgstr "Emplacements dans les résultats de recherche WordPress"
+
+#: includes/eme-options.php:1909
+msgid "The format used as content/excerpt of an event in the search results. Keep it simple, most themes show this inside their own excerpt markup. Use <code>#_EXCERPT</code> for a short piece of the event notes."
+msgstr "Le format utilisé pour afficher le contenu ou l’extrait d'un évènement dans les résultats de recherche. Privilégiez la simplicité : la plupart des thèmes affichent ces informations dans leur propre balisage d’extrait. Utilisez <code>#_EXCERPT</code> pour afficher un court extrait de la description de l’évènement."
+
+#: includes/eme-options.php:1909
+msgid "Event format in search results"
+msgstr "Format de l’évènement dans les résultats de recherche"
+
+#: includes/eme-options.php:1908
+msgid "Events are not WordPress posts, so they are not found by the WordPress search by default. When enabled, future events matching the search term are added to the first page of the search results (only public events, and private events for logged-in users). The event name and link are shown by your theme, like for any other result."
+msgstr "Les évènements ne sont pas des articles WordPress, ils ne sont donc pas pris en compte par défaut par la fonction de recherche de WordPress. Lorsque cette fonctionnalité est activée, les évènements à venir correspondant au terme de recherche sont ajoutés à la première page des résultats de recherche (uniquement les évènements publics, ainsi que les évènements privés pour les utilisateurs connectés). Le nom et le lien vers l’évènement s'affichent selon votre thème, comme pour tout autre résultat."
+
+#: includes/eme-options.php:1908
+msgid "Show events in the WordPress search results?"
+msgstr "Afficher les évènements dans les résultats de recherche de WordPress ?"
+
+#: includes/eme-options.php:1905
+msgid "Events in WordPress search results"
+msgstr "Évènements dans les résultats de recherche de WordPress"
 
 #: includes/eme-ui-helpers.php:699
 msgid "Close"
@@ -62,7 +102,7 @@ msgstr "Les places faisant partie d’une réservation ne peuvent en aucun cas �
 msgid "Define a seat layout for this event and add #_SEATMAP to the booking form (it replaces #_SEATS)."
 msgstr "Définissez un plan des places pour cet évènement et ajoutez #_SEATMAP au formulaire de réservation (il remplace #_SEATS)."
 
-#: includes/eme-members.php:2291
+#: includes/eme-members.php:2316
 msgid "Discount precedence"
 msgstr "Ordre de priorité des remises"
 
@@ -407,32 +447,32 @@ msgstr "Ces informations concernent un utilisateur inscrit. Veuillez d'abord vou
 msgid "These details belong to another registered user."
 msgstr "Ces informations concernent un autre utilisateur inscrit."
 
-#: includes/eme-members.php:1305
-#: includes/eme-members.php:1331
+#: includes/eme-members.php:1313
+#: includes/eme-members.php:1339
 #: includes/eme-rsvp.php:1425
 #: includes/eme-tasks.php:2043
 msgid "The name and email address you entered do not match your account."
 msgstr "Le nom et l’adresse e-mail que vous avez saisis ne correspondent pas à votre compte."
 
 #: includes/eme-events.php:4439
-#: includes/eme-members.php:5265
+#: includes/eme-members.php:5306
 #: includes/eme-people.php:271
 msgid "The shortcode parameters are not correct."
 msgstr "Les paramètres du code court ne sont pas corrects."
 
-#: includes/eme-members.php:3747
+#: includes/eme-members.php:3772
 msgid "Show statistics"
 msgstr "Afficher les statistiques"
 
-#: includes/eme-members.php:3740
+#: includes/eme-members.php:3765
 msgid "There are no memberships yet."
 msgstr "Il n’y a encore aucune d’adhésions."
 
-#: includes/eme-members.php:3737
+#: includes/eme-members.php:3762
 msgid "Membership statistics"
 msgstr "Statistiques relatives aux adhésions"
 
-#: includes/eme-members.php:3675
+#: includes/eme-members.php:3700
 msgid "Statistics"
 msgstr "Statistiques"
 
@@ -448,7 +488,7 @@ msgstr "Importer des emplacements à partir d’un fichier CSV. Colonnes obligat
 msgid "Import events from a CSV file. Required column: event_name. If providing categories, use the column category_names (pipe-separated, e.g. \"Music||Concerts\"). Optional: the columns event_taskslist and event_todoslist contain tasks/todos as json (as generated by the events export), when present they fully replace the existing tasks/todos of the event; if not present they are left untouched."
 msgstr "Importer des évènements depuis un fichier CSV. Colonne obligatoire : event_name. Si vous fournissez des catégories, utilisez la colonne category_names (séparées par des barres verticales, par exemple \"Musique||Concerts\"). Facultatif : les colonnes event_taskslist et event_todoslist contiennent des tasks/todos au format JSON (telles que générées par l’exportation des évènements), lorsqu’elles sont présentes elles remplacent intégralement les tasks/todos de l’évènement ; si elles ne sont pas présentes, elles ne sont pas modifiées."
 
-#: includes/eme-members.php:3451
+#: includes/eme-members.php:3476
 #: includes/eme-people.php:2154
 msgid "Custom field filters"
 msgstr "Filtres de champs personnalisés"
@@ -553,7 +593,7 @@ msgid "Error: there is already a field with that name."
 msgstr "Erreur : un champ portant ce nom existe déjà."
 
 #: includes/eme-events.php:6353
-#: includes/eme-members.php:3298
+#: includes/eme-members.php:3323
 msgid "Hint: pick a custom field and enter a value to filter on. Click \"+ Add custom field filter\" to filter on multiple fields at once (all conditions must match); use the × to remove a filter."
 msgstr "Conseil : sélectionnez un champ personnalisé et saisissez une valeur pour affiner votre recherche. Cliquez sur « + Ajouter un filtre de champ personnalisé » pour filtrer sur plusieurs champs à la fois (toutes les conditions doivent être remplies) ; utilisez le symbole × pour retirer un filtre."
 
@@ -920,8 +960,8 @@ msgstr "Corbeille"
 #: includes/eme-import.php:478
 #: includes/eme-import.php:581
 #: includes/eme-locations.php:212
-#: includes/eme-members.php:6518
-#: includes/eme-members.php:6741
+#: includes/eme-members.php:6559
+#: includes/eme-members.php:6782
 #: includes/eme-people.php:834
 #: includes/eme-rsvp.php:5435
 msgid "Invalid file type. Please upload a CSV file."
@@ -1174,16 +1214,16 @@ msgstr "Sélectionner"
 msgid "Confirm delete"
 msgstr "Confirmer la suppression"
 
-#: includes/eme-members.php:7636
+#: includes/eme-members.php:7677
 msgid "Occurrence deleted and remaining occurrences renumbered."
 msgstr "L’occurrence a été supprimée et les occurrences restantes ont été renumérotées."
 
-#: includes/eme-members.php:7617
+#: includes/eme-members.php:7658
 msgid "Invalid parameters"
 msgstr "Paramètres invalides"
 
 #: includes/eme-locations.php:3674
-#: includes/eme-members.php:7606
+#: includes/eme-members.php:7647
 msgid "No permission"
 msgstr "Aucun droit"
 
@@ -1200,11 +1240,11 @@ msgstr "Confirmez-vous vouloir supprimer ce groupe ? Cette action ne peut pas ê
 msgid "RSVP and generic fields"
 msgstr "Champs « réservation » et champs génériques"
 
-#: includes/eme-members.php:3718
+#: includes/eme-members.php:3743
 msgid "Membership fields"
 msgstr "Champs relatifs à l’adhésion"
 
-#: includes/eme-members.php:3365
+#: includes/eme-members.php:3390
 msgid "Member fields"
 msgstr "Champs des membres"
 
@@ -1220,7 +1260,7 @@ msgstr "Cochez cette option si vous souhaitez utiliser le Turnstile de Cloudflar
 msgid "Check this option if you want to use hCaptcha on the booking/cancel/membership forms, to thwart spammers a bit. You can then either add #_CAPTCHA to your form layout yourself or it will automatically added just above the submit button if not present."
 msgstr "Cochez cette option si vous souhaitez utiliser hCaptcha sur les formulaires de réservation/annulation/adhésion, afin de déjouer un peu les spammeurs. Vous pouvez alors ajouter vous-même #_CAPTCHA à la mise en page de votre formulaire ou il sera automatiquement ajouté juste au-dessus du bouton d’envoi s’il n’est pas présent."
 
-#: includes/eme-members.php:3326
+#: includes/eme-members.php:3351
 msgid "Send emails to members upon changes being made?"
 msgstr "Envoyer des e-mails aux membres lors de modifications ?"
 
@@ -2060,29 +2100,29 @@ msgstr "Bonjour,<br><br>Cet e-mail confirme que vous avez été désabonné avec
 msgid "Unsubscription confirmation"
 msgstr "Confirmation de désinscription"
 
-#: includes/eme-members.php:7358
+#: includes/eme-members.php:7399
 #: includes/eme-people.php:5774
 msgid "There was a problem adding the group"
 msgstr "Il y a eu un problème pour ajouter le groupe"
 
-#: includes/eme-members.php:7253
+#: includes/eme-members.php:7294
 #: includes/eme-rsvp.php:6520
 msgid "Get IBAN"
 msgstr "Obtenir l’IBAN"
 
-#: includes/eme-members.php:7097
+#: includes/eme-members.php:7138
 msgid "No membership form has been defined for this membership, a simple default will be used."
 msgstr "Aucun formulaire d’adhésion n’a été défini pour cette adhésion, un simple modèle par défaut sera utilisé."
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6892
+#: includes/eme-members.php:6933
 msgid "Not imported (no matching person found): %s"
 msgstr "Non importé (aucune personne correspondante n’a été trouvée) : %s"
 
 #. translators: %s is the CSV row data
 #. translators: %s is the CSV row data that failed to import
-#: includes/eme-members.php:6585
-#: includes/eme-members.php:6808
+#: includes/eme-members.php:6626
+#: includes/eme-members.php:6849
 #: includes/eme-people.php:905
 msgid "Not imported (both email and lastname are empty): %s"
 msgstr "Non importé (l’email et le nom de famille sont vides) : %s"
@@ -2092,118 +2132,118 @@ msgstr "Non importé (l’email et le nom de famille sont vides) : %s"
 msgid "Exact"
 msgstr "Exact"
 
-#: includes/eme-members.php:3154
+#: includes/eme-members.php:3179
 msgid "The body of the mail sent to the contactperson just before a member is deleted."
 msgstr "Le corps de l’e-mail envoyé à la personne de contact juste avant la suppression d’un membre."
 
-#: includes/eme-members.php:3126
+#: includes/eme-members.php:3151
 msgid "Contactperson member deleted email body"
 msgstr "Corps de l’e-mail à la personne de contact d’un membre effacé"
 
-#: includes/eme-members.php:3153
+#: includes/eme-members.php:3178
 msgid "The subject of the mail sent to the contactperson just before a member is deleted."
 msgstr "Objet de l’e-mail envoyé à la personne de contact juste avant la suppression d’un membre."
 
-#: includes/eme-members.php:3121
+#: includes/eme-members.php:3146
 msgid "Contactperson member deleted email subject"
 msgstr "Objet de l’e-mail à la personne de contact d’un membre effacé"
 
-#: includes/eme-members.php:3117
-#: includes/eme-members.php:3151
+#: includes/eme-members.php:3142
+#: includes/eme-members.php:3176
 msgid "Member deleted email"
 msgstr "E-mail membre supprimé"
 
-#: includes/eme-members.php:2931
+#: includes/eme-members.php:2956
 msgid "Optionally add attachments to the mail when a member has paid for the membership."
 msgstr "Possibilité d’ajouter des pièces jointes aux e-mails lorsqu’un membre a payé son adhésion."
 
-#: includes/eme-members.php:2844
+#: includes/eme-members.php:2869
 msgid "Optionally add attachments to the mail when a member extends its membership."
 msgstr "Possibilité d’ajouter des pièces jointes aux e-mails lorsqu’un membre prolonge son adhésion."
 
-#: includes/eme-members.php:2822
-#: includes/eme-members.php:2909
+#: includes/eme-members.php:2847
+#: includes/eme-members.php:2934
 msgid "Mail attachments"
 msgstr "Pièces jointes à l’e-mail"
 
-#: includes/eme-members.php:2592
+#: includes/eme-members.php:2617
 msgid "If you want to skip the possibility to pay immediately after registration, select this option. This might be useful if you for example want to approve unpaid members internally and only then send them the payment link using #_PAYMENT_URL (for example via the Reminder template)."
 msgstr "Si vous voulez ignorer la possibilité de payer immédiatement après l’inscription, sélectionnez cette option. Cela peut être utile si vous souhaitez, par exemple, approuver les membres non payés en interne et leur envoyer ensuite le lien de paiement à l’aide de #_PAYMENT_URL (par exemple via le modèle de rappel)."
 
-#: includes/eme-members.php:2590
+#: includes/eme-members.php:2615
 msgid "Skip payment methods"
 msgstr "Sauter les méthodes de paiement"
 
-#: includes/eme-members.php:2589
+#: includes/eme-members.php:2614
 msgid "Skip payment methods after registration:"
 msgstr "Sauter les méthodes de paiement après l’inscription :"
 
-#: includes/eme-members.php:2378
+#: includes/eme-members.php:2403
 msgid "The maximum number of family members allowed to sign up."
 msgstr "Le nombre maximum de membres de la famille autorisés à s’inscrire."
 
-#: includes/eme-members.php:2376
+#: includes/eme-members.php:2401
 msgid "Maximum number of family members"
 msgstr "Nombre maximal de membres de la famille"
 
-#: includes/eme-members.php:2343
+#: includes/eme-members.php:2368
 msgid "The template should at least contain the placeholders #_LASTNAME, #_FIRSTNAME, #_EMAIL and #_SUBMIT. If not, the form will not be shown. If empty, a simple default will be used."
 msgstr "Le modèle doit au moins contenir les espaces réservés #_LASTNAME, #_FIRSTNAME, #_EMAIL et #_SUBMIT. Si ce n’est pas le cas, le formulaire ne sera pas affiché. S’il est vide, un simple modèle par défaut sera utilisé."
 
-#: includes/eme-members.php:2174
+#: includes/eme-members.php:2199
 msgid "If set to something bigger than 0, this will indicate the maximum times a member can RSVP to an event that requires this membership."
 msgstr "Si cette valeur est supérieure à 0, elle indique le nombre maximum de fois qu’un membre peut réserver à un évènement nécessitant son adhésion."
 
-#: includes/eme-members.php:2168
-#: includes/eme-members.php:2173
+#: includes/eme-members.php:2193
+#: includes/eme-members.php:2198
 msgid "Maximum usage"
 msgstr "Utilisation maximale"
 
-#: includes/eme-members.php:2114
+#: includes/eme-members.php:2122
 msgid "Inactive memberships will not be shown in membership selection lists."
 msgstr "Les adhésions inactives n’apparaîtront pas dans les listes de sélection des membres."
 
-#: includes/eme-members.php:1878
+#: includes/eme-members.php:1886
 msgid "Warning: usage count is at its maximum, the status will therefore always be set to Expired!"
 msgstr "Attention : le nombre d’utilisations est à son maximum, l’état sera donc toujours fixé à Expiré !"
 
-#: includes/eme-members.php:1875
+#: includes/eme-members.php:1883
 msgid "This indicates the amount of times this member has RSVP-ed to an event that requires this membership."
 msgstr "Ce chiffre indique le nombre de fois où ce membre a répondu à un évènement nécessitant cette adhésion."
 
-#: includes/eme-members.php:1834
+#: includes/eme-members.php:1842
 msgid "Select a member"
 msgstr "Sélectionner un membre"
 
-#: includes/eme-members.php:1759
+#: includes/eme-members.php:1767
 msgid "Send mail for changed member?"
 msgstr "Envoyer un courrier pour un membre modifié ?"
 
-#: includes/eme-members.php:1611
+#: includes/eme-members.php:1619
 msgid "The membership price is not a valid price and has been reset to 0"
 msgstr "Le prix d’adhésion n’est pas valide et a été remis à 0"
 
-#: includes/eme-members.php:743
+#: includes/eme-members.php:751
 msgid "Inactive"
 msgstr "Désactivé"
 
-#: includes/eme-members.php:725
+#: includes/eme-members.php:733
 msgid "Total"
 msgstr "Total"
 
-#: includes/eme-members.php:725
+#: includes/eme-members.php:733
 msgid "Renewed"
 msgstr "Renouvelé"
 
-#: includes/eme-members.php:725
+#: includes/eme-members.php:733
 msgid "New"
 msgstr "Nouveau"
 
-#: includes/eme-members.php:725
+#: includes/eme-members.php:733
 msgid "Period"
 msgstr "Période"
 
-#: includes/eme-members.php:231
+#: includes/eme-members.php:239
 msgid "Member deleted"
 msgstr "Membre supprimé"
 
@@ -2552,7 +2592,7 @@ msgid "Event ID"
 msgstr "ID de l’évènement"
 
 #: includes/eme-events.php:10200
-#: includes/eme-members.php:1873
+#: includes/eme-members.php:1881
 msgid "Usage count"
 msgstr "Nombre d’utilisation"
 
@@ -2614,19 +2654,19 @@ msgid "Select a payment method"
 msgstr "Sélectionnez un mode de paiement"
 
 #: includes/eme-events.php:8542
-#: includes/eme-members.php:2236
+#: includes/eme-members.php:2261
 #: includes/eme-options.php:1607
 msgid "If this option is checked, the captcha will only be used for logged out users."
 msgstr "Si cette option est cochée, le captcha ne sera utilisé que pour les utilisateurs déconnectés."
 
 #: includes/eme-events.php:8541
-#: includes/eme-members.php:2234
+#: includes/eme-members.php:2259
 #: includes/eme-options.php:1607
 msgid "Only use captcha for logged out users?"
 msgstr "Utiliser captcha uniquement pour les utilisateurs déconnectés ?"
 
 #: includes/eme-events.php:8537
-#: includes/eme-members.php:2231
+#: includes/eme-members.php:2256
 #: includes/eme-options.php:3472
 msgid "Select a captcha to use"
 msgstr "Sélectionner un captcha à utiliser"
@@ -2639,9 +2679,9 @@ msgstr "Lorsque ce courriel n’est pas encore envoyé (dans la file d’attente
 #: includes/eme-events.php:7847
 #: includes/eme-events.php:8036
 #: includes/eme-events.php:8400
-#: includes/eme-members.php:2699
-#: includes/eme-members.php:2859
-#: includes/eme-members.php:2946
+#: includes/eme-members.php:2724
+#: includes/eme-members.php:2884
+#: includes/eme-members.php:2971
 #: includes/eme-options.php:2406
 #: includes/eme-options.php:2466
 #: includes/eme-options.php:2586
@@ -2652,12 +2692,12 @@ msgstr "Aucun modèle PDF n’a encore été défini."
 #: includes/eme-events.php:7746
 #: includes/eme-events.php:7937
 #: includes/eme-events.php:8301
-#: includes/eme-members.php:2694
-#: includes/eme-members.php:2697
-#: includes/eme-members.php:2854
-#: includes/eme-members.php:2857
-#: includes/eme-members.php:2941
-#: includes/eme-members.php:2944
+#: includes/eme-members.php:2719
+#: includes/eme-members.php:2722
+#: includes/eme-members.php:2879
+#: includes/eme-members.php:2882
+#: includes/eme-members.php:2966
+#: includes/eme-members.php:2969
 #: includes/eme-options.php:2403
 #: includes/eme-options.php:2463
 #: includes/eme-options.php:2583
@@ -2668,9 +2708,9 @@ msgstr "Il est possible d’ajouter des modèles PDF en tant que pièces jointes
 #: includes/eme-events.php:7842
 #: includes/eme-events.php:8031
 #: includes/eme-events.php:8395
-#: includes/eme-members.php:2688
-#: includes/eme-members.php:2848
-#: includes/eme-members.php:2935
+#: includes/eme-members.php:2713
+#: includes/eme-members.php:2873
+#: includes/eme-members.php:2960
 #: includes/eme-options.php:2401
 #: includes/eme-options.php:2461
 #: includes/eme-options.php:2581
@@ -2738,7 +2778,7 @@ msgstr "Max (de l’emplacement) :"
 #: includes/eme-events.php:6966
 #: includes/eme-events.php:10584
 #: includes/eme-events.php:10587
-#: includes/eme-members.php:7222
+#: includes/eme-members.php:7263
 #: includes/eme-recurrence.php:773
 #: includes/eme-rsvp.php:6400
 #: includes/eme-rsvp.php:6403
@@ -2972,8 +3012,8 @@ msgstr "Entrée manuelle"
 #: includes/eme-events.php:10043
 #: includes/eme-mailer.php:3688
 #: includes/eme-mailer.php:3869
-#: includes/eme-members.php:1744
-#: includes/eme-members.php:1769
+#: includes/eme-members.php:1752
+#: includes/eme-members.php:1777
 #: includes/eme-people.php:2038
 #: includes/eme-people.php:2567
 #: includes/eme-rsvp.php:5190
@@ -3059,10 +3099,10 @@ msgstr[1] "%d inscriptions à une tâche en cours"
 #. translators: %1$s is the field name, %2$s is the CSV row data
 #: includes/eme-events.php:6123
 #: includes/eme-events.php:6127
-#: includes/eme-members.php:6604
-#: includes/eme-members.php:6610
-#: includes/eme-members.php:6616
-#: includes/eme-members.php:6622
+#: includes/eme-members.php:6645
+#: includes/eme-members.php:6651
+#: includes/eme-members.php:6657
+#: includes/eme-members.php:6663
 #: includes/eme-people.php:918
 msgid "Not imported (field %1$s not valid): %2$s"
 msgstr "Non importé (champ %1$s non valide) : %2$s"
@@ -3070,7 +3110,7 @@ msgstr "Non importé (champ %1$s non valide) : %2$s"
 #. translators: %1$d is the number of inserts, %2$d is the number of updates, %3$d is the number of errors
 #: includes/eme-events.php:6232
 #: includes/eme-locations.php:389
-#: includes/eme-members.php:6725
+#: includes/eme-members.php:6766
 #: includes/eme-people.php:980
 msgid "Import finished: %1$d inserts, %2$d updates, %3$d errors"
 msgstr "Importation terminée : %1$d insertion, %2$d mises à jour, %3$d erreurs"
@@ -3168,7 +3208,7 @@ msgstr "L’adresse e-mail par défaut avec laquelle seront envoyés les courrie
 msgid "The default name on emails when EME sends emails concerning GDPR, mailing subscribe/unsubscribe or birthdays. If left empty, the name of the default contact person for RSVP emails will be used (or the blog admin if empty)."
 msgstr "Le nom par défaut sur les e-mails lorsque EME envoie des e-mails concernant le RGPD, l’inscription/désinscription à un mailing ou les anniversaires. Si laissé vide, le nom de la personne de contact par défaut pour les e-mails de réservation sera utilisé (ou l’administrateur du blog si vide)."
 
-#: includes/eme-members.php:2057
+#: includes/eme-members.php:2065
 msgid "Mail format settings"
 msgstr "Réglages du format d’e-mail"
 
@@ -3230,11 +3270,11 @@ msgid "Click here to edit that person"
 msgstr "Cliquez ici pour modifier cette personne"
 
 #. translators: %d is the payment ID
-#: includes/eme-members.php:7237
+#: includes/eme-members.php:7278
 msgid "This is based on the payment ID of the member: %d"
 msgstr "Ceci est basé sur l’ID de paiement du membre : %d"
 
-#: includes/eme-members.php:1363
+#: includes/eme-members.php:1371
 msgid "Payment not possible for this member."
 msgstr "Le paiement impossible pour ce membre."
 
@@ -3447,7 +3487,7 @@ msgstr "C’est un champ caché, mais dans l’interface d’administration, il 
 msgid "Postal code"
 msgstr "Code postal"
 
-#: includes/eme-members.php:5454
+#: includes/eme-members.php:5495
 msgid "Limit access to EME people that are members of the following groups"
 msgstr "Limiter l’accès aux personnes du EME qui sont membres des groupes suivants"
 
@@ -3503,7 +3543,7 @@ msgid "Newsletter concerning new events"
 msgstr "Lettre d’information sur les évènements à venir"
 
 #. translators: %s is the membership name
-#: includes/eme-members.php:2036
+#: includes/eme-members.php:2044
 msgid "Edit membership '%s'"
 msgstr "Modifier l’adhésion '%s'."
 
@@ -3594,7 +3634,7 @@ msgid "Happy birthday #_PERSONFIRSTNAME"
 msgstr "Joyeux anniversaire #_PERSONFIRSTNAME"
 
 #. translators: %1$d is the number of head-of-family accounts, %2$d is the number of family members
-#: includes/eme-members.php:7111
+#: includes/eme-members.php:7152
 msgid "%1$d head of the family accounts + %2$d family members"
 msgstr "%1$d comptes du chef de famille + %2$d membres de la famille"
 
@@ -3799,7 +3839,7 @@ msgstr "Le groupe n’est pas public"
 msgid "People removed from group."
 msgstr "Personnes retirées du groupe."
 
-#: includes/eme-members.php:2543
+#: includes/eme-members.php:2568
 msgid "If no payment method is selected, the \"Member Added Message\" will be shown. Otherwise the \"Member Added Message\" will be shown and after some seconds the user gets redirected to the payment page (see the generic EME settings on the redirection timeout and more payment settings)."
 msgstr "Si aucun mode de paiement n’est sélectionné, le « Message de membre ajouté » s’affiche. Sinon, le « Message de membre ajouté » s’affiche et, après quelques secondes, l’utilisateur est redirigé vers la page de paiement (voir les réglages génériques d’EME sur le délai de redirection et d’autres réglages de paiement)."
 
@@ -3839,7 +3879,7 @@ msgid "If you leave this empty, the author will be used as contact person."
 msgstr "Si vous laissez ce champ vide, l’auteur/autrice sera utilisé comme personne de contact."
 
 #: includes/eme-events.php:8827
-#: includes/eme-members.php:2549
+#: includes/eme-members.php:2574
 msgid "No payment methods configured yet. Go in the EME payment settings and configure some."
 msgstr "Aucune méthode de paiement n’est encore configurée. Allez dans les réglages de paiement EME et configurez-en quelques-uns."
 
@@ -3925,11 +3965,11 @@ msgstr "Droit nécessaire pour accéder au menu des personnes ou des groupes. Va
 msgid "Access to people and groups"
 msgstr "Accès aux personnes et aux groupes"
 
-#: includes/eme-members.php:2259
+#: includes/eme-members.php:2284
 msgid "Extra charge for new members"
 msgstr "Supplément pour les nouveaux membres"
 
-#: includes/eme-members.php:1619
+#: includes/eme-members.php:1627
 msgid "The extra charge for the membership is not a valid price and has been reset to 0"
 msgstr "Le supplément pour l’adhésion n’est pas un prix valide, réinitialisé à 0"
 
@@ -3943,43 +3983,43 @@ msgstr "Date de fin de la tâche"
 msgid "Task start date"
 msgstr "Date de début de la tâche"
 
-#: includes/eme-members.php:2784
-#: includes/eme-members.php:2786
+#: includes/eme-members.php:2809
+#: includes/eme-members.php:2811
 msgid "Currently only used when a member is manually marked as unpaid."
 msgstr "Actuellement, c’est utilisé uniquement lorsqu’un membre est manuellement marqué comme impayé."
 
 #. translators: %s is the membership end date
-#: includes/eme-members.php:1530
+#: includes/eme-members.php:1538
 msgid "Your membership is currently active until %s. It is not allowed to extend the membership yet (too soon)."
 msgstr "Votre adhésion est actuellement active jusqu’à %s. Il n’est pas encore autorisé de prolonger l’adhésion (trop tôt)."
 
-#: includes/eme-members.php:3104
-#: includes/eme-members.php:3106
-#: includes/eme-members.php:3108
-#: includes/eme-members.php:3110
+#: includes/eme-members.php:3129
+#: includes/eme-members.php:3131
+#: includes/eme-members.php:3133
+#: includes/eme-members.php:3135
 msgid "If a grace period is defined for the membership, the expiry email is only sent at the end of the grace period."
 msgstr "Si une période de grâce est définie pour l’adhésion, l’e-mail d’expiration n’est envoyé qu’à la fin de la période de grâce."
 
-#: includes/eme-members.php:3032
-#: includes/eme-members.php:3034
+#: includes/eme-members.php:3057
+#: includes/eme-members.php:3059
 msgid "This reminder email does NOT take into account an optional grace period."
 msgstr "Cet e-mail de rappel ne tient PAS compte d’un délai de grâce facultatif."
 
-#: includes/eme-members.php:2222
+#: includes/eme-members.php:2247
 msgid "Allow active members to pay for a renewal only if the membership end date is less than the mentioned number of days away. This prevents people from payment many times in a row. Enter 0 or nothing to disable this (the default)."
 msgstr "Autoriser les membres actifs à payer pour un renouvellement uniquement si la date de fin d’adhésion est inférieure au nombre de jours mentionné. Cela empêche les personnes de payer plusieurs fois de suite. Saisissez 0 ou rien pour désactiver cette option (par défaut)."
 
-#: includes/eme-members.php:2216
-#: includes/eme-members.php:2221
+#: includes/eme-members.php:2241
+#: includes/eme-members.php:2246
 msgid "Renewal for active members based on end date"
 msgstr "Renouvellement pour les membres actifs basé sur la date de fin"
 
-#: includes/eme-members.php:2209
+#: includes/eme-members.php:2234
 msgid "Select this option if you want members to be able to renew/extend the membership after payment via the unique payment url generated by the member placeholder #_PAYMENT_URL or the generic placeholder #_MEMBERSHIP_PAYMENT_URL{xx} (with xx being the membership id, see the doc)."
 msgstr "Sélectionnez cette option si vous souhaitez que les membres puissent renouveler/prolonger leur adhésion après paiement via l’url de paiement unique générée par l’espace réservé aux membres #_PAYMENT_URL ou l’espace réservé générique #_MEMBERSHIP_PAYMENT_URL{xx}. (xx étant l’identifiant de l’adhésion, voir la doc)."
 
-#: includes/eme-members.php:2203
-#: includes/eme-members.php:2208
+#: includes/eme-members.php:2228
+#: includes/eme-members.php:2233
 msgid "Allow membership renewal"
 msgstr "Autoriser le renouvellement de l’adhésion"
 
@@ -4004,7 +4044,7 @@ msgstr "Si cette option est activée, vous pouvez planifier l’envoi d’e-mail
 msgid "Remove image"
 msgstr "Retirer l’image"
 
-#: includes/eme-members.php:2619
+#: includes/eme-members.php:2644
 msgid "If your membership uses a discount of type code and you want the dynamic price (using #_DYNAMICPRICE) to be updated taking that discount into account too, then also check this option."
 msgstr "Si votre adhésion utilise une remise de type code et que vous souhaitez que le prix dynamique (en utilisant #_DYNAMICPRICE) soit mis à jour en tenant compte de cette remise également, cochez aussi cette option."
 
@@ -4040,7 +4080,7 @@ msgstr "Retirer du groupe"
 msgid "Image"
 msgstr "Image"
 
-#: includes/eme-members.php:3317
+#: includes/eme-members.php:3342
 msgid "Resend the expiration reminder mail"
 msgstr "Renvoyer l’e-mail de rappel d’expiration"
 
@@ -4310,7 +4350,7 @@ msgstr "L’inscription a échoué."
 #: includes/eme-locations.php:857
 #: includes/eme-mailer.php:3633
 #: includes/eme-mailer.php:3817
-#: includes/eme-members.php:3221
+#: includes/eme-members.php:3246
 #: includes/eme-templates.php:256
 msgid "Your account has the ability to post unrestricted HTML content here, except javascript."
 msgstr "Votre compte a la possibilité de publier ici du contenu HTML sans restriction, à l’exception du javascript."
@@ -4353,7 +4393,7 @@ msgstr "Le texte affiché juste en dessous du bouton de paiement"
 msgid "The text shown just above the payment button"
 msgstr "Le texte affiché juste au-dessus du bouton de paiement"
 
-#: includes/eme-members.php:2502
+#: includes/eme-members.php:2527
 msgid "The message shown when the payment is succesfull for membership signup. Default: see global EME settings for payments, subsection \"General options\"."
 msgstr "Le message affiché lorsque le paiement est réussi pour l’inscription d’un membre. Par défaut : voir les paramètres EME globaux pour les paiements, sous-section \"Options générales\"."
 
@@ -4423,7 +4463,7 @@ msgstr "Temps (Javascript)"
 #: includes/eme-gdpr.php:188
 #: includes/eme-gdpr.php:304
 #: includes/eme-gdpr.php:425
-#: includes/eme-members.php:1971
+#: includes/eme-members.php:1979
 #: includes/eme-people.php:5069
 #: includes/eme-people.php:5154
 #: includes/eme-rsvp.php:160
@@ -4482,7 +4522,7 @@ msgid "Should contain at least the placeholder #_SUB_CONFIRM_URL (if this placeh
 msgstr "Doit contenir au moins l’espace réservé #_SUB_CONFIRM_URL (si cet espace réservé n’est pas présent, les personnes ne seront pas en mesure de confirmer leur abonnement). En outre, #_LASTNAME et #_FIRSTNAME peuvent également être utilisés. Vous devez également informer la personne que ce lien de confirmation d’abonnement n’est valable que pour une durée déterminée (généralement un jour)."
 
 #. translators: %d is the membership ID
-#: includes/eme-members.php:1942
+#: includes/eme-members.php:1950
 msgid "No membership with ID %d found"
 msgstr "Aucun membre avec ID %d trouvé"
 
@@ -4632,38 +4672,38 @@ msgstr "Définir Massmail à oui"
 msgid "Filter on group"
 msgstr "Filtrer sur le groupe"
 
-#: includes/eme-members.php:7188
+#: includes/eme-members.php:7229
 msgid "Head of the family: "
 msgstr "Chef de famille : "
 
-#: includes/eme-members.php:3417
+#: includes/eme-members.php:3442
 #: includes/eme-people.php:2141
 msgid "Select member status"
 msgstr "Sélectionnez le statut de membre"
 
-#: includes/eme-members.php:1902
+#: includes/eme-members.php:1910
 msgid "Has the member paid?"
 msgstr "Le membre a-t-il payé ?"
 
-#: includes/eme-members.php:1808
+#: includes/eme-members.php:1816
 msgid "This member is head of the family for other members."
 msgstr "Ce membre est le chef de famille pour les autres membres."
 
-#: includes/eme-members.php:1799
+#: includes/eme-members.php:1807
 msgid "'Head of the family' account"
 msgstr "Compte « chef de famille »"
 
-#: includes/eme-members.php:1786
+#: includes/eme-members.php:1794
 msgid "Warning: if you transfer a member from one membership to another, make sure both memberships have the same index values for dynamic fields, otherwise the answers to those fields will either get mixed up or become empty."
 msgstr "Attention : si vous transférez un membre d’une adhésion à une autre, assurez-vous que les deux adhésions ont les mêmes valeurs d’index pour les champs dynamiques, sinon les réponses à ces champs seront mélangées ou deviendront vides."
 
-#: includes/eme-members.php:1766
+#: includes/eme-members.php:1774
 msgid "If you want, select an existing person to transfer this member to"
 msgstr "Si vous le souhaitez, sélectionnez une personne existante à laquelle transférer ce membre"
 
 #: includes/eme-mailer.php:2319
-#: includes/eme-members.php:1312
-#: includes/eme-members.php:1315
+#: includes/eme-members.php:1320
+#: includes/eme-members.php:1323
 #: includes/eme-people.php:4258
 #: includes/eme-people.php:4406
 #: includes/eme-people.php:4519
@@ -4674,7 +4714,7 @@ msgstr "Si vous le souhaitez, sélectionnez une personne existante à laquelle t
 msgid "Please enter a valid email address"
 msgstr "Veuillez saisir une adresse e-mail valide"
 
-#: includes/eme-members.php:1777
+#: includes/eme-members.php:1785
 msgid "If you want, select a different membership to transfer this member to: "
 msgstr "Si vous le souhaitez, sélectionnez une autre adhésion pour transférer ce membre : "
 
@@ -4690,7 +4730,7 @@ msgstr "Échec du paiement"
 msgid "Payment success"
 msgstr "Paiement réussi"
 
-#: includes/eme-members.php:5178
+#: includes/eme-members.php:5219
 msgid "Members CSV"
 msgstr "CSV des membres"
 
@@ -4733,7 +4773,7 @@ msgstr "Cliquez ici pour modifier les informations relatives à cette personne"
 msgid "Hi,<br><br>Please find below the info needed to change the personal info for each matching person<br>#_CHANGE_PERSON_INFO<br><br>Yours faithfully,<br>#_CONTACTPERSON"
 msgstr "Bonjour,<br><br>Veuillez trouver ci-dessous les informations nécessaires pour modifier les informations personnelles de chaque personne correspondante<br> #_CHANGE_PERSON_INFO<br><br>Sincèrement vôtre,<br>#_CONTACTPERSON"
 
-#: includes/eme-members.php:7191
+#: includes/eme-members.php:7232
 msgid "(head of the family)"
 msgstr "(chef de famille)"
 
@@ -4741,7 +4781,7 @@ msgstr "(chef de famille)"
 msgid "Related family member"
 msgstr "Membre de la famille similaire"
 
-#: includes/eme-members.php:1208
+#: includes/eme-members.php:1216
 msgid "The related family member you're trying to set already belongs to another family account, so this is not allowed."
 msgstr "Le membre de la famille similaire que vous essayez de définir appartient déjà à un autre compte familial, ce qui n’est pas autorisé."
 
@@ -5223,86 +5263,86 @@ msgstr "Lieu de naissance"
 msgid "Date of birth"
 msgstr "Date de naissance"
 
-#: includes/eme-members.php:7420
-#: includes/eme-members.php:7490
+#: includes/eme-members.php:7461
+#: includes/eme-members.php:7531
 msgid "Content of subject or body was empty, no mail has been sent."
 msgstr "Le contenu du sujet ou du corps était vide, aucun courrier n’a été envoyé."
 
-#: includes/eme-members.php:7183
+#: includes/eme-members.php:7224
 #: includes/eme-people.php:5476
 msgid "(family member)"
 msgstr "(membre de la famille)"
 
-#: includes/eme-members.php:2996
+#: includes/eme-members.php:3021
 msgid "Warning: when the membership is configured to ask for family member info, this mail is NOT sent to each of the family members, just the head of the family."
 msgstr "Attention : lorsque l’adhésion est configurée pour demander des informations sur les membres de la famille, ce courrier n’est PAS envoyé à chacun des membres de la famille, mais uniquement au compte du membre principal."
 
-#: includes/eme-members.php:2795
-#: includes/eme-members.php:2882
-#: includes/eme-members.php:3043
+#: includes/eme-members.php:2820
+#: includes/eme-members.php:2907
+#: includes/eme-members.php:3068
 msgid "Warning: when the membership is configured to ask for family member info, this mail is ALSO sent to each of the family members."
 msgstr "Attention : lorsque l’adhésion est configurée pour demander des informations sur les membres de la famille, ce courrier est AUSSI envoyé à chacun des membres de la famille."
 
-#: includes/eme-members.php:2635
+#: includes/eme-members.php:2660
 msgid "Warning: when the membership is configured to ask for family member info, this mail is NOT sent to each of the family members, just the member that is signing up."
 msgstr "Attention : lorsque l’adhésion est configurée pour demander des informations sur les membres de la famille, ce courrier n’est PAS envoyé à chacun des membres de la famille, mais uniquement au membre qui s’inscrit."
 
-#: includes/eme-members.php:2391
+#: includes/eme-members.php:2416
 msgid "The template may contain the person placeholders #_LASTNAME, #_FIRSTNAME, #_EMAIL, #_OPT_IN (or #_OPT_OUT), #_BIRTHDATE, #_BIRTHPLACE, #_PHONE and placeholders referring to custom person fields, nothing else. #_LASTNAME, #_FIRSTNAME are required. If #_EMAIL, #_PHONE, #_OPT_IN (or #_OPT_OUT) is not set, it is copied over from the person signing up. The address info is always copied over from the person signing up."
 msgstr "Le modèle peut contenir les espaces réservés #_LASTNAME, #_FIRSTNAME, #_EMAIL, #_OPT_IN (ou #_OPT_OUT), #_BIRTHDATE, #_BIRTHPLACE, #_PHONE et des espaces réservés faisant référence à des champs personnalisés, mais rien d’autre. #_LASTNAME, #_FIRSTNAME sont obligatoires. Si #_EMAIL, #_PHONE, #_OPT_IN (ou #_OPT_OUT) ne sont pas définis, ils sont copiés à partir de la personne qui s’inscrit. L’adresse est toujours copiée à partir de la personne qui s’inscrit."
 
-#: includes/eme-members.php:2390
+#: includes/eme-members.php:2415
 msgid "The template should at least contain the placeholders #_LASTNAME, #_FIRSTNAME, #_EMAIL. If not, the form will not be shown. If empty, a simple default will be used."
 msgstr "Le modèle doit au moins contenir les espaces réservés #_LASTNAME, #_FIRSTNAME, #_EMAIL. Si ce n’est pas le cas, le formulaire ne sera pas affiché. S’il est vide, un simple par défaut sera utilisé."
 
-#: includes/eme-members.php:2389
+#: includes/eme-members.php:2414
 msgid "This is the form that will be shown/repeated for the family members when a new member wants to sign up for this membership."
 msgstr "Il s’agit du formulaire qui sera affiché/répété pour les membres de la famille lorsqu’un nouveau membre souhaite s’inscrire à cette adhésion."
 
-#: includes/eme-members.php:2382
-#: includes/eme-members.php:2387
+#: includes/eme-members.php:2407
+#: includes/eme-members.php:2412
 msgid "Family Member Form:"
 msgstr "Formulaire pour les membres de la famille :"
 
-#: includes/eme-members.php:2369
+#: includes/eme-members.php:2394
 msgid "Select this option if you want to ask for extra info for each family member of the person that signs up. These will also become a member but payment will only be handled by the initial member that signs up. The membership member form must include the placeholder \"#_FAMILYCOUNT\" to ask for the number of extra family members and \"#_FAMILYMEMBERS\" to ask for the extra family members info."
 msgstr "Sélectionnez cette option si vous souhaitez demander des informations supplémentaires pour chaque membre de la famille de la personne qui s’inscrit. Ces personnes deviendront également membres, mais le paiement ne sera effectué que par le membre initial qui s’est inscrit. Le formulaire d’adhésion doit inclure l’espace réservé « #_FAMILYCOUNT » pour demander le nombre de membres de la famille supplémentaires et \"#_FAMILYMEMBERS\" pour demander les informations sur les membres de la famille supplémentaires."
 
-#: includes/eme-members.php:2363
-#: includes/eme-members.php:2368
+#: includes/eme-members.php:2388
+#: includes/eme-members.php:2393
 msgid "Ask for family member info when someone signs up"
 msgstr "Demande les informations sur les membres de la famille lorsque quelqu’un s’inscrit"
 
 #: includes/eme-events.php:9067
-#: includes/eme-members.php:2255
-#: includes/eme-members.php:2261
+#: includes/eme-members.php:2280
+#: includes/eme-members.php:2286
 #: includes/eme-options.php:2855
 #: includes/eme-options.php:3452
 msgid "Use the point as decimal separator"
 msgstr "Utiliser le point comme séparateur décimal"
 
-#: includes/eme-members.php:1844
+#: includes/eme-members.php:1852
 msgid "Since this member relates to another family member, you can't edit the basic membership info. Please first remove the relationship (by emptying this field) and press save if you want to do that."
 msgstr "Comme ce membre est lié à un autre membre de la famille, vous ne pouvez pas modifier les informations de base de l’adhésion. Veuillez d’abord dissocier la relation (en vidant ce champ) et cliquer sur Enregistrer si vous souhaitez faire celà."
 
-#: includes/eme-members.php:1840
+#: includes/eme-members.php:1848
 msgid "You can link this member to a 'head of the family' account, after which this member's start/end date and status are linked to the values of the head of the family and the below values for those fields are then ignored. This person will then no longer be charged for his membership too."
 msgstr "Vous pouvez lier ce membre à un compte familial « principal », après quoi la date de début/fin et le statut de ce membre sont liés aux valeurs du compte familial principal et les valeurs ci-dessous pour ces champs sont alors ignorées. Cette personne ne sera alors plus facturée pour son adhésion également."
 
-#: includes/eme-members.php:1809
+#: includes/eme-members.php:1817
 #: includes/eme-people.php:2581
 msgid "Family members:"
 msgstr "Membres de la famille :"
 
-#: includes/eme-members.php:1308
+#: includes/eme-members.php:1316
 msgid "Please enter at least the last name for a new member"
 msgstr "Veuillez entrer au moins le nom de famille pour un nouveau membre"
 
-#: includes/eme-members.php:1303
+#: includes/eme-members.php:1311
 msgid "No such person found"
 msgstr "Aucune personne n’a été trouvée"
 
-#: includes/eme-members.php:1198
+#: includes/eme-members.php:1206
 msgid "Linking to yourself is not allowed."
 msgstr "Il n’est pas permis de créer un lien vers soi-même."
 
@@ -5333,7 +5373,7 @@ msgstr "Réorganiser"
 msgid "Index"
 msgstr "Index"
 
-#: includes/eme-members.php:2275
+#: includes/eme-members.php:2300
 msgid "The price you indicate for memberships is VAT included, special placeholders are foreseen to indicate the price without VAT."
 msgstr "Le prix que vous indiquez pour les adhésions est TVA comprise, des espaces réservés spéciaux sont prévus pour indiquer le prix sans TVA."
 
@@ -5344,8 +5384,8 @@ msgstr "Le prix que vous indiquez pour les évènements est TVA comprise, des es
 #: includes/eme-events.php:9079
 #: includes/eme-events.php:9080
 #: includes/eme-events.php:9196
-#: includes/eme-members.php:2269
-#: includes/eme-members.php:2274
+#: includes/eme-members.php:2294
+#: includes/eme-members.php:2299
 msgid "VAT percentage"
 msgstr "Pourcentage de TVA"
 
@@ -5438,28 +5478,28 @@ msgstr "Aucun nom de famille"
 #: includes/eme-formfields.php:3882
 #: includes/eme-holidays.php:426
 #: includes/eme-locations.php:3377
-#: includes/eme-members.php:7074
+#: includes/eme-members.php:7115
 #: includes/eme-people.php:5580
 #: includes/eme-templates.php:464
 msgid "No name"
 msgstr "Aucun nom"
 
-#: includes/eme-members.php:3338
+#: includes/eme-members.php:3363
 #: includes/eme-rsvp.php:5778
 msgid "Please select a body template"
 msgstr "Veuillez sélectionner un modèle de corps"
 
-#: includes/eme-members.php:3337
+#: includes/eme-members.php:3362
 #: includes/eme-rsvp.php:5777
 msgid "Select a subject template"
 msgstr "Sélectionnez un modèle d’objet"
 
-#: includes/eme-members.php:3319
+#: includes/eme-members.php:3344
 msgid "Send membership related email to selected members"
 msgstr "Envoyez des e-mails relatifs à l’adhésion à des membres sélectionnés"
 
 #: includes/eme-mailer.php:3970
-#: includes/eme-members.php:3318
+#: includes/eme-members.php:3343
 #: includes/eme-people.php:2012
 #: includes/eme-rsvp.php:5710
 #: includes/eme-rsvp.php:5723
@@ -5534,12 +5574,12 @@ msgstr "Google reCAPTCHA"
 msgid "Please check the Google reCAPTCHA box"
 msgstr "Veuillez cocher la case Google reCAPTCHA"
 
-#: includes/eme-members.php:2554
+#: includes/eme-members.php:2579
 msgid "If one or more payment methods are selected, the person signing up will be redirected to a payment page. In that case, make sure to check the different payment templates defined for this membership."
 msgstr "Si un ou plusieurs modes de paiement sont sélectionnés, la personne qui s’inscrit sera redirigée vers une page de paiement. Dans ce cas, veillez à vérifier les différents modèles de paiement définis pour cette adhésion."
 
 #. translators: %s is the payment URL
-#: includes/eme-members.php:1366
+#: includes/eme-members.php:1374
 msgid "This person is already a member, but the membership has expired. No updates have been done. Please click <a href=\"%s\">here</a> to complete the payment process and reactivate the membership."
 msgstr "Cette personne est déjà membre, mais son adhésion a expiré. Aucune mise à jour n’a été effectuée. Veuillez cliquer sur <a href=\"%s\">ici</a> pour terminer le processus de paiement et réactiver l’adhésion."
 
@@ -5589,23 +5629,23 @@ msgid "RSVP notifications are not activated, so these emails will not be sent. G
 msgstr "Les notifications de réservation ne sont pas activées, donc ces courriers ne seront pas envoyés. Allez dans les réglages de messagerie pour l’activer si vous le souhaitez."
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6887
+#: includes/eme-members.php:6928
 msgid "Not imported (member does not exist): %s"
 msgstr "Non importé (le membre n’existe pas) : %s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6834
+#: includes/eme-members.php:6875
 msgid "Not imported (person does not exist): %s"
 msgstr "Non importé (la personne n’existe pas) : %s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6717
+#: includes/eme-members.php:6758
 msgid "Not imported (problem inserting the member in the db): %s"
 msgstr "Non importé (problème d’insertion du membre dans la base de données) : %s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6662
-#: includes/eme-members.php:6840
+#: includes/eme-members.php:6703
+#: includes/eme-members.php:6881
 msgid "Not imported (membership does not exist): %s"
 msgstr "Non importé (l’adhésion n’existe pas) : %s"
 
@@ -5626,7 +5666,7 @@ msgstr "Non importé (problème d’insertion de la personne dans la base de don
 
 #. translators: %s is the CSV row data
 #. translators: %s is the CSV row data that failed to import
-#: includes/eme-members.php:6655
+#: includes/eme-members.php:6696
 #: includes/eme-people.php:946
 msgid "Not imported (problem updating the person in the db): %s"
 msgstr "Non importé (problème de mise à jour de la personne dans la base de données) : %s"
@@ -5642,8 +5682,8 @@ msgstr "Pour les types 'Date (JS)', 'Datetime (JS)' et ’Time (JS)’, vous pou
 #. translators: %s is the CSV row data
 #: includes/eme-events.php:6228
 #: includes/eme-locations.php:385
-#: includes/eme-members.php:6598
-#: includes/eme-members.php:6821
+#: includes/eme-members.php:6639
+#: includes/eme-members.php:6862
 msgid "Not imported (not all required fields are present): %s"
 msgstr "Non importé (tous les champs obligatoires ne sont pas présents) : %s"
 
@@ -5764,7 +5804,7 @@ msgstr "Ajoutez une image (1x1 pixel transparent) aux messages HTML afin de pouv
 msgid "Read tracking"
 msgstr "Suivi de la lecture"
 
-#: includes/eme-members.php:5853
+#: includes/eme-members.php:5894
 msgid "expired"
 msgstr "expiré"
 
@@ -5780,8 +5820,8 @@ msgstr "Préfixe des catégories permalien"
 msgid "The permalink prefix used for locations. You can mention multiple prefixes separated by \",\" (just make sure they do not conflict with something else)."
 msgstr "Le préfixe permalien utilisé pour des emplacements. Vous pouvez mentionner plusieurs préfixes séparés par « , » (assurez-vous simplement qu’ils n’entrent pas en conflit avec quelque chose d’autre)."
 
-#: includes/eme-members.php:5461
-#: includes/eme-members.php:5467
+#: includes/eme-members.php:5502
+#: includes/eme-members.php:5508
 msgid "Access denied message template"
 msgstr "Modèle de message « Accès refusé »"
 
@@ -5789,7 +5829,7 @@ msgstr "Modèle de message « Accès refusé »"
 msgid "Events Made Easy plugin page"
 msgstr "Page de l’extension Events Made Easy"
 
-#: includes/eme-members.php:1249
+#: includes/eme-members.php:1257
 msgid "Member updated, but there were some problems uploading files"
 msgstr "Le membre a été mis à jour, mais il y a eu quelques problèmes pour téléverser les fichiers"
 
@@ -5844,12 +5884,12 @@ msgstr "Le message affiché à la place du formulaire de paiement si le paiement
 msgid "Payment already done format"
 msgstr "Format de paiement déjà effectué"
 
-#: includes/eme-members.php:1918
+#: includes/eme-members.php:1926
 msgid "This indicates the last date a payment was received. Changing this will only change that date, no new payment will actually be processed and the membership state is not influenced by this."
 msgstr "Il s’agit de la dernière date de réception d’un paiement. La modification de cette date ne modifiera que celle-ci, aucun nouveau paiement ne sera effectivement traité et l’état de l’adhésion n’est pas influencé par cela."
 
-#: includes/eme-members.php:1905
-#: includes/eme-members.php:1917
+#: includes/eme-members.php:1913
+#: includes/eme-members.php:1925
 msgid "Last payment received date"
 msgstr "Date de réception du dernier paiement"
 
@@ -5882,10 +5922,10 @@ msgstr "Vérification de l’adhésion"
 msgid "The format of the text shown when the QR code of an active member is scanned by a person with sufficient rights. All member and membership placeholders can be used."
 msgstr "Le format du texte affiché lorsque le code QR d’un membre actif est scanné par une personne ayant des droits suffisants. Tous les membres et les espaces réservés peuvent être utilisés."
 
-#: includes/eme-members.php:5777
-#: includes/eme-members.php:5799
-#: includes/eme-members.php:5833
-#: includes/eme-members.php:5859
+#: includes/eme-members.php:5818
+#: includes/eme-members.php:5840
+#: includes/eme-members.php:5874
+#: includes/eme-members.php:5900
 msgid "no end date"
 msgstr "aucune date de fin"
 
@@ -6080,12 +6120,12 @@ msgstr "Rapports de présence"
 msgid "Automatically delete old attendance records"
 msgstr "Supprimer automatiquement les anciennes fiches de présence"
 
-#: includes/eme-members.php:2328
+#: includes/eme-members.php:2353
 msgid "Select this option if you want an attendance record to be kept every time the member QRCODE is scanned by an EME admin."
 msgstr "Sélectionnez cette option si vous souhaitez qu’une fiche de présence soit conservée chaque fois que le QRCODE du membre est scanné par un administrateur de EME."
 
-#: includes/eme-members.php:2322
-#: includes/eme-members.php:2327
+#: includes/eme-members.php:2347
+#: includes/eme-members.php:2352
 msgid "Keep attendance records?"
 msgstr "Tenir un registre des présences ?"
 
@@ -6121,50 +6161,50 @@ msgstr "Votre adhésion est actuellement active jusqu’au %1$s. Si vous payez �
 msgid "Payment failed for your membership for #_MEMBERSHIPNAME, please try again."
 msgstr "Le paiement de votre adhésion pour #_MEMBERSHIPNAME a échoué, veuillez réessayer."
 
-#: includes/eme-members.php:3170
+#: includes/eme-members.php:3195
 msgid "Contactperson payment notification email body"
 msgstr "Corps de l’e-mail de notification de paiement pour la personne de contact"
 
-#: includes/eme-members.php:3165
+#: includes/eme-members.php:3190
 msgid "Contactperson payment notification email subject"
 msgstr "Sujet de l’e-mail de notification de paiement pour la personne de contact"
 
-#: includes/eme-members.php:3161
-#: includes/eme-members.php:3195
+#: includes/eme-members.php:3186
+#: includes/eme-members.php:3220
 msgid "Contactperson payment notification email"
 msgstr "E-mail de notification de paiement à la personne de contact"
 
-#: includes/eme-members.php:3041
-#: includes/eme-members.php:3101
+#: includes/eme-members.php:3066
+#: includes/eme-members.php:3126
 msgid "Membership stopped email"
 msgstr "E-mail de fin de l’adhésion"
 
-#: includes/eme-members.php:2994
-#: includes/eme-members.php:3029
+#: includes/eme-members.php:3019
+#: includes/eme-members.php:3054
 msgid "Membership reminder email"
 msgstr "E-mail de rappel de l’adhésion"
 
-#: includes/eme-members.php:2880
-#: includes/eme-members.php:2982
+#: includes/eme-members.php:2905
+#: includes/eme-members.php:3007
 msgid "Membership paid email"
 msgstr "E-mail d’adhésion payée"
 
-#: includes/eme-members.php:2793
-#: includes/eme-members.php:2870
+#: includes/eme-members.php:2818
+#: includes/eme-members.php:2895
 msgid "Membership extended email"
 msgstr "E-mail d’adhésion prolongée"
 
-#: includes/eme-members.php:2747
-#: includes/eme-members.php:2781
+#: includes/eme-members.php:2772
+#: includes/eme-members.php:2806
 msgid "Member updated Email"
 msgstr "E-mail d’adhésion mise à jour"
 
-#: includes/eme-members.php:2633
-#: includes/eme-members.php:2735
+#: includes/eme-members.php:2658
+#: includes/eme-members.php:2760
 msgid "New member email"
 msgstr "E-mail de nouveau membre"
 
-#: includes/eme-members.php:3316
+#: includes/eme-members.php:3341
 msgid "Resend the mail for paid members"
 msgstr "Renvoie le mail pour les membres ayant payé"
 
@@ -6349,7 +6389,7 @@ msgstr "Events Made Easy Téléversement des fichiers liés à la personne"
 msgid "%1$d emails sent, %2$d emails failed"
 msgstr "%1$d e-mails envoyés, %2$d e-mails ont échoué"
 
-#: includes/eme-members.php:5451
+#: includes/eme-members.php:5492
 msgid "Allow access after the membership has been active for this many days (drip content):"
 msgstr "Autoriser l’accès après que l’adhésion ait été active pendant ce nombre de jours (diffusion progressive de contenu) :"
 
@@ -6383,7 +6423,7 @@ msgstr "Lier une personne EME avec un utilisateur WP ne sera pas autorisée s’
 msgid "Since this person is linked to a WP user, this field is read-only"
 msgstr "Comme cette personne est liée à un utilisateur de WP, ce champ est en lecture seule"
 
-#: includes/eme-members.php:5468
+#: includes/eme-members.php:5509
 msgid "The format of the text shown if access to the page is denied. If left empty, a default message will be shown."
 msgstr "Le format du texte affiché si l’accès à la page est refusé. Si laissé vide, un message par défaut sera affiché."
 
@@ -6399,7 +6439,7 @@ msgstr "Message d’accès refusé à la page"
 msgid "Membership options"
 msgstr "Options d’adhésion"
 
-#: includes/eme-members.php:5445
+#: includes/eme-members.php:5486
 msgid "Limit access to EME members of"
 msgstr "Limiter l’accès aux membres EME de"
 
@@ -6412,11 +6452,11 @@ msgid "Active memberships"
 msgstr "Adhésions actives"
 
 #. translators: %s is the contact person name
-#: includes/eme-members.php:1540
+#: includes/eme-members.php:1548
 msgid "Your membership has expired but renewal is not allowed, please contact %s."
 msgstr "Votre adhésion a expiré mais le renouvellement n’est pas autorisé, veuillez contacter %s."
 
-#: includes/eme-members.php:2618
+#: includes/eme-members.php:2643
 msgid "By default the dynamic data check only happens for the fields mentioned in your dynamic data condition if those are present in your membership form definition. Using this option, you can use all membership placeholders, even if not defined in your membership form. The small disadvantage is that more requests will be made to the backend, so use only when absolutely needed."
 msgstr "Par défaut, la vérification des données dynamiques se fait uniquement pour les champs mentionnés dans votre condition de données dynamiques si ceux-ci sont présents dans la définition de votre formulaire d’adhésion. Cette option vous permet d’utiliser tous les espaces réservés d’adhésion, même s’ils ne sont pas définis dans votre formulaire d’adhésion. Le petit inconvénient est que plus de demandes seront faites à l’interface d’administration, aussi utilisez-la uniquement lorsque c’est absolument nécessaire."
 
@@ -6428,8 +6468,8 @@ msgstr "Ajoutez une description facultative pour chaque catégorie de prix (une 
 msgid "The max available seats for this event. Enter 0 for no limit. For multiseat events, separate the values by '||'"
 msgstr "Le nombre maximum de places disponibles pour cet évènement. Saisissez 0 pour aucune limite. Pour les évènements à plusieurs places, séparez les valeurs par « || »."
 
-#: includes/eme-members.php:3343
-#: includes/eme-members.php:3348
+#: includes/eme-members.php:3368
+#: includes/eme-members.php:3373
 #: includes/eme-people.php:2051
 #: includes/eme-people.php:2056
 #: includes/eme-rsvp.php:5783
@@ -6437,8 +6477,8 @@ msgstr "Le nombre maximum de places disponibles pour cet évènement. Saisissez 
 msgid "Select an optional footer template"
 msgstr "Sélectionnez un modèle de pied de page facultatif"
 
-#: includes/eme-members.php:3341
-#: includes/eme-members.php:3346
+#: includes/eme-members.php:3366
+#: includes/eme-members.php:3371
 #: includes/eme-people.php:2049
 #: includes/eme-people.php:2054
 #: includes/eme-rsvp.php:5781
@@ -6491,7 +6531,7 @@ msgid "Member of"
 msgstr "Membre de"
 
 #. translators: %s is the payment URL
-#: includes/eme-members.php:1369
+#: includes/eme-members.php:1377
 msgid "This person is already a member, but has not paid yet. Please click <a href=\"%s\">here</a> to complete the payment process."
 msgstr "Cette personne est déjà membre, mais n’a pas encore payé. Veuillez cliquer <a href=\"%s\">ici</a> pour terminer le processus de paiement."
 
@@ -6504,12 +6544,12 @@ msgstr "Archiver les envois sélectionnés"
 msgid "Delete selected mailings"
 msgstr "Supprimer les envois sélectionnés"
 
-#: includes/eme-members.php:2246
+#: includes/eme-members.php:2271
 msgid "This will create a WP user after the membership signup is completed, as if the person registered in WP itself. This will only create a user if the person signing up was not logged in and the email is not yet taken by another WP user."
 msgstr "Cela créera un utilisateur WP une fois l’inscription terminée, comme si la personne s’était enregistrée dans WP. Cela ne créera un utilisateur que si la personne qui s’inscrit n’était pas connectée et que l’e-mail n’est pas encore pris par un autre utilisateur WP."
 
-#: includes/eme-members.php:2240
-#: includes/eme-members.php:2245
+#: includes/eme-members.php:2265
+#: includes/eme-members.php:2270
 msgid "Create WP user after signup"
 msgstr "Créer un utilisateur WP après l’inscription"
 
@@ -6530,12 +6570,12 @@ msgstr "Dates sélectionnées :"
 msgid "Payment failed for your booking for #_EVENTNAME, please try again."
 msgstr "Le paiement a échoué pour votre réservation #_EVENTNAME, veuillez réessayer."
 
-#: includes/eme-members.php:3446
+#: includes/eme-members.php:3471
 #: includes/eme-rsvp.php:5690
 msgid "Filter on payment GW id"
 msgstr "Filtre sur l’id de paiement GW"
 
-#: includes/eme-members.php:3445
+#: includes/eme-members.php:3470
 #: includes/eme-rsvp.php:5689
 msgid "Filter on payment id"
 msgstr "Filtre sur l’id de paiement"
@@ -6767,15 +6807,15 @@ msgstr "Modifier la récurrence"
 msgid "Manage categories"
 msgstr "Gérer les catégories"
 
-#: includes/eme-members.php:3692
+#: includes/eme-members.php:3717
 msgid "Manage memberships"
 msgstr "Gérer les adhésions"
 
-#: includes/eme-members.php:3651
+#: includes/eme-members.php:3676
 msgid "Manage members"
 msgstr "Gérer les membres"
 
-#: includes/eme-members.php:1018
+#: includes/eme-members.php:1026
 msgid "You have no right to edit this member!"
 msgstr "Vous n’avez aucun droit de modifier ce membre !"
 
@@ -6959,8 +6999,8 @@ msgstr "Par défaut, la vérification des données dynamiques n’est effectuée
 
 #: includes/eme-events.php:7663
 #: includes/eme-events.php:7668
-#: includes/eme-members.php:2611
-#: includes/eme-members.php:2616
+#: includes/eme-members.php:2636
+#: includes/eme-members.php:2641
 msgid "Dynamic data check on every field"
 msgstr "Vérification dynamique des données sur chaque champ"
 
@@ -7077,7 +7117,7 @@ msgstr "AVERTISSEMENT : le déclencheur n’a pas été créé. Les raisons %s
 msgid "since this is a site running on localhost, no webhook will be created"
 msgstr "puisqu’il s’agit d’un site fonctionnant sur localhost, aucun déclencheur ne sera créé"
 
-#: includes/eme-members.php:3217
+#: includes/eme-members.php:3242
 msgid "Here custom fields of type 'Membership' are shown."
 msgstr "Ici, les champs personnalisés de type 'Adhésion’ sont affichés."
 
@@ -7261,21 +7301,21 @@ msgstr "Vous devez être connecté pour pouvoir vous inscrire à cet évènement
 msgid "Require an invitation"
 msgstr "Nécessite une invitation"
 
-#: includes/eme-members.php:2646
-#: includes/eme-members.php:2713
-#: includes/eme-members.php:2759
-#: includes/eme-members.php:2806
-#: includes/eme-members.php:2893
-#: includes/eme-members.php:2960
-#: includes/eme-members.php:3007
-#: includes/eme-members.php:3054
+#: includes/eme-members.php:2671
+#: includes/eme-members.php:2738
+#: includes/eme-members.php:2784
+#: includes/eme-members.php:2831
+#: includes/eme-members.php:2918
+#: includes/eme-members.php:2985
+#: includes/eme-members.php:3032
 #: includes/eme-members.php:3079
-#: includes/eme-members.php:3129
-#: includes/eme-members.php:3173
+#: includes/eme-members.php:3104
+#: includes/eme-members.php:3154
+#: includes/eme-members.php:3198
 msgid "No template shown in the list? Then go in the section Templates and create a template of type \"Membership related mail\"."
 msgstr "Aucun modèle n’est montré dans la liste ? Alors, allez dans le menu Modèle et créer un modèle de type « Courrier relatif aux membres »."
 
-#: includes/eme-members.php:2318
+#: includes/eme-members.php:2343
 msgid "Require users to be logged-in before being able to sign up for this membership."
 msgstr "Nécessite que les utilisateurs soient connectés avant de pouvoir s’inscrire pour cet abonnement."
 
@@ -7314,7 +7354,7 @@ msgid "Require users to be logged-in for this discount to apply."
 msgstr "Nécessite que les utilisateurs soient connectés pour que cette réduction soit appliquée."
 
 #: includes/eme-discounts.php:687
-#: includes/eme-members.php:2316
+#: includes/eme-members.php:2341
 msgid "Logged-in users only"
 msgstr "Utilisateurs connectés uniquement"
 
@@ -7333,7 +7373,7 @@ msgstr "Balises HTML supplémentaire"
 msgid "URL to redirect private events to"
 msgstr "URL vers laquelle rediriger les évènements privés"
 
-#: includes/eme-members.php:1735
+#: includes/eme-members.php:1743
 msgid "Send mail to new member?"
 msgstr "Envoyer un e-mail au nouveau membre ?"
 
@@ -7366,11 +7406,11 @@ msgstr "Affichage après une réservation annulée"
 msgid "Optionally add attachments to your mailing"
 msgstr "Ajoutez éventuellement des pièces jointes à votre mailing"
 
-#: includes/eme-members.php:2684
+#: includes/eme-members.php:2709
 msgid "Optionally add attachments to the mail when a new member signs up."
 msgstr "Ajoutez éventuellement des fichiers joints à l’e-mail lorsqu’un nouveau membre s’inscrit."
 
-#: includes/eme-members.php:2662
+#: includes/eme-members.php:2687
 msgid "New member mail attachments"
 msgstr "Fichiers joints à l’e-mail d’un nouveau membre"
 
@@ -7417,9 +7457,9 @@ msgstr "Ajoutez éventuellement des fichiers joints à l’e-mail lors d’une n
 #: includes/eme-events.php:8394
 #: includes/eme-mailer.php:3659
 #: includes/eme-mailer.php:3840
-#: includes/eme-members.php:2683
-#: includes/eme-members.php:2843
-#: includes/eme-members.php:2930
+#: includes/eme-members.php:2708
+#: includes/eme-members.php:2868
+#: includes/eme-members.php:2955
 #: includes/eme-options.php:2395
 #: includes/eme-options.php:2455
 #: includes/eme-options.php:2575
@@ -7434,9 +7474,9 @@ msgstr "Retirer des fichiers joints"
 #: includes/eme-events.php:10046
 #: includes/eme-mailer.php:3658
 #: includes/eme-mailer.php:3839
-#: includes/eme-members.php:2682
-#: includes/eme-members.php:2842
-#: includes/eme-members.php:2929
+#: includes/eme-members.php:2707
+#: includes/eme-members.php:2867
+#: includes/eme-members.php:2954
 #: includes/eme-options.php:2394
 #: includes/eme-options.php:2454
 #: includes/eme-options.php:2574
@@ -7526,36 +7566,36 @@ msgstr "Ce modèle facultatif est utilisé pour envoyer un fichier joint au form
 
 #: includes/eme-events.php:8769
 #: includes/eme-locations.php:901
-#: includes/eme-members.php:3259
+#: includes/eme-members.php:3284
 msgid "Custom fields of type 'hidden' are useless here and of course won't be shown."
 msgstr "Les champs personnalisés de type 'caché' sont inutiles ici et ne seront bien sûr pas affichés."
 
-#: includes/eme-members.php:2495
-#: includes/eme-members.php:2500
+#: includes/eme-members.php:2520
+#: includes/eme-members.php:2525
 msgid "Payment Success Message:"
 msgstr "Message de succès du paiement:"
 
-#: includes/eme-members.php:2467
-#: includes/eme-members.php:2472
+#: includes/eme-members.php:2492
+#: includes/eme-members.php:2497
 msgid "Payment Form Footer:"
 msgstr "Pied de page du Formulaire de Paiement :"
 
-#: includes/eme-members.php:2439
-#: includes/eme-members.php:2444
+#: includes/eme-members.php:2464
+#: includes/eme-members.php:2469
 msgid "Payment Form Header:"
 msgstr "En - tête du formulaire de  paiement :"
 
-#: includes/eme-members.php:2411
-#: includes/eme-members.php:2416
+#: includes/eme-members.php:2436
+#: includes/eme-members.php:2441
 msgid "Member Added Message:"
 msgstr "Message ajouté après validation du nouvel adhérent :"
 
-#: includes/eme-members.php:2342
+#: includes/eme-members.php:2367
 msgid "This is the form that will be shown when a new member wants to sign up for this membership."
 msgstr "C’est le formulaire qui sera affiché lorsqu’un nouveau membre souhaite s’inscrire."
 
-#: includes/eme-members.php:2335
-#: includes/eme-members.php:2340
+#: includes/eme-members.php:2360
+#: includes/eme-members.php:2365
 msgid "Member Form:"
 msgstr "Formulaire de membre:"
 
@@ -7720,89 +7760,89 @@ msgstr "La réservation pour '#_EVENTNAME' est en attente"
 msgid "Booking for '#_EVENTNAME' confirmed"
 msgstr "Réservation pour '#_EVENTNAME' confirmée"
 
-#: includes/eme-members.php:3076
+#: includes/eme-members.php:3101
 msgid "Contactperson membership stopped email body"
 msgstr "Corps d’Email d’adhésion arrété au responsable"
 
-#: includes/eme-members.php:3071
+#: includes/eme-members.php:3096
 msgid "Contactperson membership stopped email subject"
 msgstr "Corps d’Email d’adhésion arrété au responsable"
 
-#: includes/eme-members.php:2957
+#: includes/eme-members.php:2982
 msgid "Contactperson membership paid email body"
 msgstr "Corps d’Email payé"
 
-#: includes/eme-members.php:2952
+#: includes/eme-members.php:2977
 msgid "Contactperson membership paid email subject"
 msgstr "Objet de l’e-mail de paiement de l’adhésion à la personne de contact"
 
-#: includes/eme-members.php:2710
+#: includes/eme-members.php:2735
 msgid "Contactperson new member email body"
 msgstr "Corps d’Email nouveau membre au responsable"
 
-#: includes/eme-members.php:2705
+#: includes/eme-members.php:2730
 msgid "Contactperson new member email subject"
 msgstr "Objet de l’e-mail nouveau membre à la personne de contact"
 
-#: includes/eme-members.php:3051
+#: includes/eme-members.php:3076
 msgid "Membership stopped email body"
 msgstr "Corps de l’e-mail lorsqu’une adhésion arrive à échéance"
 
-#: includes/eme-members.php:3046
+#: includes/eme-members.php:3071
 msgid "Membership stopped email subject"
 msgstr "Objet de l’e-mail  lorsque l’adhésion arrive à échéance"
 
-#: includes/eme-members.php:3004
+#: includes/eme-members.php:3029
 msgid "Membership reminder email body"
 msgstr "Corps de l’Email de rappel d’adhésion"
 
-#: includes/eme-members.php:2999
+#: includes/eme-members.php:3024
 msgid "Membership reminder email subject"
 msgstr "Objet de l’ Email de rappel d’adhésion"
 
-#: includes/eme-members.php:2890
+#: includes/eme-members.php:2915
 msgid "Membership paid email body"
 msgstr "Corps de l’ Email payé"
 
-#: includes/eme-members.php:2885
+#: includes/eme-members.php:2910
 msgid "Membership paid email subject"
 msgstr "Objet de l’e-mail lorsqu’une adhésion est payée"
 
-#: includes/eme-members.php:2756
+#: includes/eme-members.php:2781
 msgid "Updated member email body"
 msgstr "Corps d’Email de membre mis à jour"
 
-#: includes/eme-members.php:2751
+#: includes/eme-members.php:2776
 msgid "Updated member email subject"
 msgstr "Objet de l’Email du membre mis à jour"
 
-#: includes/eme-members.php:2803
+#: includes/eme-members.php:2828
 msgid "Membership extended email body"
 msgstr "Corps de l’e-mail pour l’adhésion étendue"
 
-#: includes/eme-members.php:2798
+#: includes/eme-members.php:2823
 msgid "Membership extended email subject"
 msgstr "Objet de l’e-mail lorsqu’une adhésion est prolongée"
 
-#: includes/eme-members.php:2643
+#: includes/eme-members.php:2668
 msgid "New member email body"
 msgstr "Corps d’Email nouveau membre"
 
-#: includes/eme-members.php:2638
+#: includes/eme-members.php:2663
 msgid "New member email subject"
 msgstr "Objet d’Email d’un nouveau membre"
 
-#: includes/eme-members.php:2561
-#: includes/eme-members.php:2566
+#: includes/eme-members.php:2586
+#: includes/eme-members.php:2591
 msgid "Offline Payment Format:"
 msgstr "Format de paiement hors ligne:"
 
-#: includes/eme-members.php:2533
+#: includes/eme-members.php:2558
 msgid "This optional template is used to send a PDF attachment in the mail when the membership is paid for."
 msgstr "Ce modèle facultatif  permet d’envoyer une pièce jointe au format PDF par courrier électronique lorsque l’abonnement est payé."
 
-#: includes/eme-members.php:2527
-#: includes/eme-members.php:2532
+#: includes/eme-members.php:2552
+#: includes/eme-members.php:2557
 msgid "Membership card PDF template"
 msgstr "Modèle  PDF de  carte de membre"
 
@@ -8053,14 +8093,14 @@ msgid "Booking Made Email Subject"
 msgstr "Sujet de l’e-mail de réservation effectué"
 
 #: includes/eme-events.php:7624
-#: includes/eme-members.php:3198
+#: includes/eme-members.php:3223
 #: includes/eme-options.php:2602
 #: includes/eme-options.php:2618
 msgid "The body of the email that will be sent to the contact person when a payment notification is received via a payment gateway."
 msgstr "Le corps de l’e-mail qui sera envoyé à la personne de contact lors de la réception d’une notification de paiement via une passerelle de paiement."
 
 #: includes/eme-events.php:7623
-#: includes/eme-members.php:3197
+#: includes/eme-members.php:3222
 #: includes/eme-options.php:2601
 #: includes/eme-options.php:2617
 msgid "The subject of the email that will be sent to the contact person when a payment notification is received via a payment gateway."
@@ -8182,8 +8222,8 @@ msgstr "Aucun problème trouvé"
 #: includes/eme-gdpr.php:308
 #: includes/eme-gdpr.php:459
 #: includes/eme-gdpr.php:591
-#: includes/eme-members.php:2003
-#: includes/eme-members.php:3898
+#: includes/eme-members.php:2011
+#: includes/eme-members.php:3923
 #: includes/eme-options.php:36
 #: includes/eme-options.php:46
 #: includes/eme-options.php:89
@@ -8208,8 +8248,8 @@ msgstr "E-mail"
 #: includes/eme-gdpr.php:237
 #: includes/eme-gdpr.php:457
 #: includes/eme-gdpr.php:583
-#: includes/eme-members.php:2001
-#: includes/eme-members.php:3896
+#: includes/eme-members.php:2009
+#: includes/eme-members.php:3921
 #: includes/eme-options.php:34
 #: includes/eme-options.php:44
 #: includes/eme-options.php:87
@@ -8240,11 +8280,11 @@ msgstr "Vérifier le lien entre les personnes et WP"
 msgid "If you leave the coupon code empty but set a discount expiration date, you can use this as an \"early bird\" discount"
 msgstr "Si vous laissez le code promo vide mais définissez une date d’expiration de la remise, vous pouvez l’utiliser comme une « remise anticipée »"
 
-#: includes/eme-members.php:2199
+#: includes/eme-members.php:2224
 msgid "Set the number of days after which pending members are automatically removed. Leave empty or 0 for no automatic removal."
 msgstr "Définissez le nombre de jours après lesquels les membres en attente sont automatiquement supprimés. Laissez vide ou 0 pour aucune suppression automatique."
 
-#: includes/eme-members.php:2197
+#: includes/eme-members.php:2222
 msgid "Automatically remove pending members"
 msgstr "Retirer automatiquement les membres en attente"
 
@@ -8611,7 +8651,7 @@ msgid "Problem detected: %s, please correct try again."
 msgstr "Problème détecté : %s. Veuillez le corriger, puis réessayer."
 
 #: includes/eme-discounts.php:713
-#: includes/eme-members.php:3646
+#: includes/eme-members.php:3671
 msgid "No memberships defined yet!"
 msgstr "Aucune adhésion définie pour le moment !"
 
@@ -8740,7 +8780,7 @@ msgstr "Enceinte :"
 msgid "Delimiter:"
 msgstr "Délimiteur :"
 
-#: includes/eme-members.php:3311
+#: includes/eme-members.php:3336
 msgid "Accept membership payment"
 msgstr "Accepter le paiement de l’adhésion"
 
@@ -8770,8 +8810,8 @@ msgstr "Champ évènements"
 #: includes/eme-events.php:8714
 #: includes/eme-locations.php:439
 #: includes/eme-locations.php:850
-#: includes/eme-members.php:2058
-#: includes/eme-members.php:3214
+#: includes/eme-members.php:2066
+#: includes/eme-members.php:3239
 #: includes/eme-options.php:1816
 msgid "Custom fields"
 msgstr "Champs personnalisés"
@@ -8801,7 +8841,7 @@ msgstr "Code de pays non valide"
 msgid "Custom Fields"
 msgstr "Champs personnalisés"
 
-#: includes/eme-members.php:5564
+#: includes/eme-members.php:5605
 #: includes/eme-rsvp.php:1583
 msgid "You did not enter a valid discount code"
 msgstr "Vous n’avez pas saisi un code de remise valide"
@@ -8819,7 +8859,7 @@ msgstr "Les réservations suivantes ont été annulées :"
 msgid "Password protected"
 msgstr "Mot de passe protégé"
 
-#: includes/eme-members.php:3424
+#: includes/eme-members.php:3449
 #: includes/eme-people.php:2148
 msgid "Filter on member status"
 msgstr "Filtrer sur le statut du membre"
@@ -8833,51 +8873,51 @@ msgstr "Astuce : pour une réservation sur liste d’attente, la seule action a
 msgid "Press the back-button in your browser to return to the previous screen and correct your errors"
 msgstr "Appuyez sur le bouton précédent de votre navigateur pour revenir à l’écran précédent et corriger vos erreurs"
 
-#: includes/eme-members.php:2189
+#: includes/eme-members.php:2214
 msgid "If you want to send out multiple reminders, seperate the days here by commas. This can contain negative numbers too, if you want to send out a reminder past the membership end date, e.g. during the grace period. Leave empty for no reminders."
 msgstr "Si vous souhaitez envoyer plusieurs rappels, séparez les nombres de jours par des virgules. Cela peut également contenir des nombres négatifs si vous souhaitez envoyer un rappel au-delà de la date de fin de l’adhésion, par exemple pendant la période de grâce. Laissez ce champ vide si vous ne souhaitez pas envoyer de rappel."
 
-#: includes/eme-members.php:2160
+#: includes/eme-members.php:2185
 msgid "After the mentioned number of days have passed, the membership will be set to expired."
 msgstr "Une fois le nombre de jours mentionné écoulé, le statut de membre expirera."
 
-#: includes/eme-members.php:2159
+#: includes/eme-members.php:2184
 msgid "After a membership has expired, people can still be considered as a member until this many days have passed."
 msgstr "Une fois l’adhésion expirée, les personnes peuvent toujours être considérées comme membres jusqu’à ce que ces jours soient écoulés."
 
-#: includes/eme-members.php:2144
+#: includes/eme-members.php:2152
 msgid "If you want new members to get one extra membership period for free, set this option."
 msgstr "Si vous souhaitez que les nouveaux membres obtiennent gratuitement une période d’adhésion supplémentaire, définissez cette option."
 
-#: includes/eme-members.php:2143
+#: includes/eme-members.php:2151
 msgid "When someone becomes a member, the end date is the end date of the current period calculated for this membership."
 msgstr "Lorsqu’une personne devient membre, la date de fin est la date de fin de la période en cours calculée pour cette adhésion."
 
-#: includes/eme-members.php:2136
-#: includes/eme-members.php:2141
+#: includes/eme-members.php:2144
+#: includes/eme-members.php:2149
 msgid "One extra free period"
 msgstr "Une période supplémentaire gratuite"
 
-#: includes/eme-members.php:2129
+#: includes/eme-members.php:2137
 msgid "Once this duration period has passed, the membership start date for new members will be increased by the passed period."
 msgstr "Une fois cette période écoulée, la date de début de l’adhésion des nouveaux membres sera augmentée de la période écoulée."
 
-#: includes/eme-members.php:2123
-#: includes/eme-members.php:2128
+#: includes/eme-members.php:2131
+#: includes/eme-members.php:2136
 msgid "Duration period"
 msgstr "Durée"
 
-#: includes/eme-members.php:1894
+#: includes/eme-members.php:1902
 msgid "If set to automatic and the membership is paid for, the status will be recalculated on a daily basis."
 msgstr "Si défini sur automatique et que l’adhésion est payée, le statut sera recalculé quotidiennement."
 
-#: includes/eme-members.php:1889
+#: includes/eme-members.php:1897
 msgid "Warning: membership is not paid for, so automatic status calculation will not happen!"
 msgstr "Avertissement : l’adhésion n’est pas encore payée, le calcul automatique du statut n’aura donc pas lieu !"
 
 #: includes/eme-functions.php:1525
-#: includes/eme-members.php:2152
-#: includes/eme-members.php:2157
+#: includes/eme-members.php:2177
+#: includes/eme-members.php:2182
 msgid "Grace period"
 msgstr "Période de grâce"
 
@@ -8889,7 +8929,7 @@ msgstr "Problème lors de la génération du CAPTCHA, veuillez contacter l’adm
 msgid "People recovered from trash bin."
 msgstr "Personnes récupérées de la corbeille."
 
-#: includes/eme-members.php:3332
+#: includes/eme-members.php:3357
 msgid "Move corresponding persons to the trash bin?"
 msgstr "Déplacer les personnes correspondantes dans la corbeille ?"
 
@@ -8923,11 +8963,11 @@ msgstr "Texte si la réservation n’est pas encore autorisée"
 msgid "Bookings not yet allowed on this date."
 msgstr "Réservations pas encore autorisées à cette date."
 
-#: includes/eme-members.php:1391
+#: includes/eme-members.php:1399
 msgid "There were some problems uploading files, please try again"
 msgstr "Il y a eu des problèmes lors du téléversement des fichiers, veuillez réessayer"
 
-#: includes/eme-members.php:1388
+#: includes/eme-members.php:1396
 msgid "Member added, but there were some problems uploading files"
 msgstr "Le membre a été ajouté, mais il y a eu des problèmes de téléversement de fichiers"
 
@@ -9036,8 +9076,8 @@ msgstr "Si vous sélectionnez le champ « Personnes » et que vous utilisez ce
 #: includes/eme-import.php:486
 #: includes/eme-import.php:589
 #: includes/eme-locations.php:224
-#: includes/eme-members.php:6530
-#: includes/eme-members.php:6752
+#: includes/eme-members.php:6571
+#: includes/eme-members.php:6793
 #: includes/eme-people.php:847
 #: includes/eme-rsvp.php:5448
 msgid "Problem accessing the uploaded the file, maybe some security issue?"
@@ -9190,7 +9230,7 @@ msgstr "Vous avez été abonné."
 #: includes/eme-gdpr.php:131
 #: includes/eme-gdpr.php:205
 #: includes/eme-gdpr.php:321
-#: includes/eme-members.php:5521
+#: includes/eme-members.php:5562
 #: includes/eme-payments.php:4431
 #: includes/eme-people.php:4996
 #: includes/eme-people.php:5082
@@ -9351,18 +9391,18 @@ msgstr "Aucun état"
 msgid "Country deleted!"
 msgstr "Pays supprimé !"
 
-#: includes/eme-members.php:7531
+#: includes/eme-members.php:7572
 msgid "No corresponding persons found."
 msgstr "Aucune personne correspondante trouvée."
 
 #: includes/eme-events.php:9140
-#: includes/eme-members.php:2524
+#: includes/eme-members.php:2549
 #: includes/eme-tasks.php:1149
 msgid "The group you want people to automatically become a member of when they subscribe."
 msgstr "Le groupe auquel vous voulez que les personnes deviennent automatiquement membres quand elles s’abonnent."
 
 #: includes/eme-events.php:9139
-#: includes/eme-members.php:2523
+#: includes/eme-members.php:2548
 #: includes/eme-tasks.php:1147
 msgid "Group to add people to"
 msgstr "Groupe pour ajouter des personnes à"
@@ -9449,7 +9489,7 @@ msgstr "Sélectionnez un groupe"
 msgid "Add to group"
 msgstr "Ajouter au groupe"
 
-#: includes/eme-members.php:3322
+#: includes/eme-members.php:3347
 #: includes/eme-people.php:2029
 #: includes/eme-rsvp.php:5728
 #: includes/eme-rsvp.php:5746
@@ -9607,32 +9647,32 @@ msgstr "Groupe dynamique de membres"
 msgid "Dynamic group of people"
 msgstr "Groupe dynamique de personnes"
 
-#: includes/eme-members.php:7361
+#: includes/eme-members.php:7402
 #: includes/eme-people.php:5777
 msgid "Please enter a name for the group"
 msgstr "Veuillez saisir un nom pour le groupe"
 
-#: includes/eme-members.php:7356
+#: includes/eme-members.php:7397
 #: includes/eme-people.php:5772
 msgid "Dynamic group added"
 msgstr "Groupe dynamique ajouté"
 
-#: includes/eme-members.php:7343
+#: includes/eme-members.php:7384
 #: includes/eme-people.php:5760
 msgid "(Dynamic)"
 msgstr "(Dynamique)"
 
-#: includes/eme-members.php:3287
+#: includes/eme-members.php:3312
 #: includes/eme-people.php:1989
 msgid "Store dynamic group"
 msgstr "Stocker le groupe dynamique"
 
-#: includes/eme-members.php:3286
+#: includes/eme-members.php:3311
 #: includes/eme-people.php:1988
 msgid "Enter a name for this dynamic group"
 msgstr "Entrez un nom pour ce groupe dynamique"
 
-#: includes/eme-members.php:3285
+#: includes/eme-members.php:3310
 #: includes/eme-people.php:1987
 msgid "Store result as dynamic group"
 msgstr "Stocker le résultat en groupe dynamique"
@@ -9681,7 +9721,7 @@ msgstr "Les personnes suivantes ne recevront pas l’e-mail :"
 msgid "The mailing has been put on the queue, but not all persons will receive it."
 msgstr "Le mailing a été mis en file d’attente, mais toutes les personnes ne le recevront pas."
 
-#: includes/eme-members.php:3414
+#: includes/eme-members.php:3439
 #: includes/eme-people.php:2137
 msgid "Filter on membership"
 msgstr "Filtrer sur l’adhésion"
@@ -9858,7 +9898,7 @@ msgstr "Zone de texte"
 msgid "Text"
 msgstr "Texte"
 
-#: includes/eme-members.php:3315
+#: includes/eme-members.php:3340
 msgid "Resend the mail for pending members"
 msgstr "Renvoyer l’e-mail pour les membres en attente"
 
@@ -9975,8 +10015,8 @@ msgstr "Sélectionnez l’image à utiliser comme image de personne"
 msgid "Permission needed to execute cleanup actions, manage cron settings and import actions. Default: %s"
 msgstr "Autorisation nécessaire pour exécuter des actions de nettoyage, gérer les paramètres cron et les actions d’importation. Valeur par défaut : %s"
 
-#: includes/eme-members.php:6512
-#: includes/eme-members.php:6735
+#: includes/eme-members.php:6553
+#: includes/eme-members.php:6776
 msgid "Access denied"
 msgstr "Accès refusé"
 
@@ -10339,7 +10379,7 @@ msgstr "Vous n’avez pas le droit d’ajouter des personnes !"
 msgid "Member signup for %s"
 msgstr "Inscription des membres pour « %s »"
 
-#: includes/eme-members.php:1520
+#: includes/eme-members.php:1528
 #: includes/eme-options.php:556
 msgid "This has already been paid for"
 msgstr "Cela a déjà été payé pour"
@@ -10377,8 +10417,8 @@ msgstr "Droit nécessaire pour gérer les membres et les adhésions. Valeur par 
 msgid "Use EME captcha for forms?"
 msgstr "Utiliser EME captcha pour les formulaires ?"
 
-#: includes/eme-members.php:7573
-#: includes/eme-members.php:7735
+#: includes/eme-members.php:7614
+#: includes/eme-members.php:7776
 #: includes/eme-rsvp.php:6766
 #: includes/eme-rsvp.php:6800
 #: includes/eme-rsvp.php:6835
@@ -10395,8 +10435,8 @@ msgstr "Utiliser EME captcha pour les formulaires ?"
 msgid "There was a problem executing the desired action, please check your logs."
 msgstr "Un problème est survenu lors de l’exécution de l’action souhaitée. Veuillez vérifier vos journaux."
 
-#: includes/eme-members.php:7570
-#: includes/eme-members.php:7732
+#: includes/eme-members.php:7611
+#: includes/eme-members.php:7773
 #: includes/eme-rsvp.php:6763
 #: includes/eme-rsvp.php:6797
 #: includes/eme-rsvp.php:6841
@@ -10409,12 +10449,12 @@ msgstr "Un problème est survenu lors de l’exécution de l’action souhaitée
 msgid "The action has been executed successfully but there were some problems while sending mail."
 msgstr "L’action a bien été exécutée, mais des problèmes sont survenus lors de l’envoi du courrier."
 
-#: includes/eme-members.php:7567
-#: includes/eme-members.php:7593
-#: includes/eme-members.php:7698
-#: includes/eme-members.php:7729
-#: includes/eme-members.php:7754
-#: includes/eme-members.php:7771
+#: includes/eme-members.php:7608
+#: includes/eme-members.php:7634
+#: includes/eme-members.php:7739
+#: includes/eme-members.php:7770
+#: includes/eme-members.php:7795
+#: includes/eme-members.php:7812
 #: includes/eme-rsvp.php:6760
 #: includes/eme-rsvp.php:6794
 #: includes/eme-rsvp.php:6838
@@ -10432,27 +10472,27 @@ msgstr "L’action a bien été exécutée, mais des problèmes sont survenus lo
 msgid "The action has been executed successfully."
 msgstr "L’action a bien été exécutée."
 
-#: includes/eme-members.php:7541
+#: includes/eme-members.php:7582
 msgid "Members deleted."
 msgstr "Membres supprimés."
 
-#: includes/eme-members.php:7475
+#: includes/eme-members.php:7516
 msgid "Memberships deleted."
 msgstr "Adhésions supprimées."
 
-#: includes/eme-members.php:7088
+#: includes/eme-members.php:7129
 msgid "Edit membership"
 msgstr "Modifier l’adhésion"
 
-#: includes/eme-members.php:5544
+#: includes/eme-members.php:5585
 msgid "No membership selected"
 msgstr "Aucune adhésion sélectionnée"
 
-#: includes/eme-members.php:3704
+#: includes/eme-members.php:3729
 msgid "Delete selected memberships"
 msgstr "Supprimer les adhésions sélectionnées"
 
-#: includes/eme-members.php:3682
+#: includes/eme-members.php:3707
 msgid "Add a new membership definition"
 msgstr "Ajouter une nouvelle définition d’adhésion"
 
@@ -10460,35 +10500,35 @@ msgstr "Ajouter une nouvelle définition d’adhésion"
 msgid "Send emails to people upon changes being made?"
 msgstr "Envoyer des e-mails aux membres lors de modifications ?"
 
-#: includes/eme-members.php:3321
+#: includes/eme-members.php:3346
 #: includes/eme-people.php:2028
 #: includes/eme-rsvp.php:5727
 #: includes/eme-rsvp.php:5745
 msgid "PDF output"
 msgstr "Sortie PDF"
 
-#: includes/eme-members.php:3314
+#: includes/eme-members.php:3339
 msgid "Delete selected members"
 msgstr "Supprimer les membres sélectionnés"
 
-#: includes/eme-members.php:3313
+#: includes/eme-members.php:3338
 msgid "Stop membership"
 msgstr "Arrêter l’adhésion"
 
-#: includes/eme-members.php:3312
+#: includes/eme-members.php:3337
 msgid "Set membership unpaid"
 msgstr "Définir l’adhésion non payée"
 
-#: includes/eme-members.php:3281
+#: includes/eme-members.php:3306
 msgid "Filter members"
 msgstr "Filtrer les membres"
 
-#: includes/eme-members.php:3437
-#: includes/eme-members.php:3444
+#: includes/eme-members.php:3462
+#: includes/eme-members.php:3469
 msgid "Filter on member ID"
 msgstr "Filtrer sur l’ID membre"
 
-#: includes/eme-members.php:3407
+#: includes/eme-members.php:3432
 #: includes/eme-people.php:2130
 msgid "Select memberships"
 msgstr "Sélectionner les adhésions"
@@ -10505,94 +10545,94 @@ msgstr "Importer des réponses aux champs dynamiques"
 msgid "Import members"
 msgstr "Importer des membres"
 
-#: includes/eme-members.php:3632
+#: includes/eme-members.php:3657
 msgid "Add a new member"
 msgstr "Ajouter un nouveau membre"
 
-#: includes/eme-members.php:3109
+#: includes/eme-members.php:3134
 msgid "The body of the mail sent to the contactperson when a membership has expired or is stopped."
 msgstr "Le corps de l’e-mail envoyé à la personne de contact à l’expiration ou à l’arrêt d’un abonnement."
 
-#: includes/eme-members.php:3107
+#: includes/eme-members.php:3132
 msgid "The subject of the mail sent to the contactperson when a membership has expired or is stopped."
 msgstr "Le sujet de l’e-mail envoyé à la personne de contact à l’expiration ou à l’arrêt d’un abonnement."
 
-#: includes/eme-members.php:2987
+#: includes/eme-members.php:3012
 msgid "The body of the mail sent to the contactperson after a member is marked as paid."
 msgstr "Le corps de l’e-mail envoyé à la personne de contact après qu’un membre soit marqué comme payé."
 
-#: includes/eme-members.php:2986
+#: includes/eme-members.php:3011
 msgid "The subject of the mail sent to the contactperson after a member is marked as paid."
 msgstr "Le sujet de l’e-mail envoyé à la personne de contact après qu’un membre soit marqué comme payé."
 
-#: includes/eme-members.php:2740
+#: includes/eme-members.php:2765
 msgid "The body of the mail sent to the contactperson when someone signes up as a member."
 msgstr "Le corps de l’e-mail envoyé à la personne de contact quand quelqu’un s’inscrit en tant que membre."
 
-#: includes/eme-members.php:2739
+#: includes/eme-members.php:2764
 msgid "The subject of the mail sent to the contactperson when someone signes up as a member."
 msgstr "Le sujet de l’e-mail envoyé à la personne de contact quand quelqu’un s’inscrit en tant que membre."
 
-#: includes/eme-members.php:3105
+#: includes/eme-members.php:3130
 msgid "The body of the mail sent to the member when a membership has expired or is marked as stopped."
 msgstr "Le corps de l’e-mail envoyé au membre lorsqu’une adhésion a expiré ou est marquée comme arrêtée."
 
-#: includes/eme-members.php:3103
+#: includes/eme-members.php:3128
 msgid "The subject of the mail sent to the member when a membership has expired or is marked as stopped."
 msgstr "L’objet de l’e-mail envoyé au membre lorsqu’une adhésion a expiré ou est marquée comme arrêtée."
 
-#: includes/eme-members.php:3033
+#: includes/eme-members.php:3058
 msgid "The body of the mail sent to the member when membership is about to expire. These reminders will be sent once a day, based on the reminder settings of the defined membership."
 msgstr "Le corps de l’e-mail envoyé au membre lorsque l’adhésion est sur le point d’expirer. Ces rappels seront envoyés une fois par jour, en fonction des paramètres de rappel des membres définis."
 
-#: includes/eme-members.php:3031
+#: includes/eme-members.php:3056
 msgid "The subject of the mail sent to the member when membership is about to expire. These reminders will be sent once a day, based on the reminder settings of the defined membership."
 msgstr "L’objet de l’e-mail envoyé au membre lorsque l’adhésion est sur le point d’expirer. Ces rappels seront envoyés une fois par jour, en fonction des paramètres de rappel des membres définis."
 
-#: includes/eme-members.php:2985
+#: includes/eme-members.php:3010
 msgid "The body of the mail sent to the member when marked as paid."
 msgstr "Le corps de l’e-mail envoyé au membre lorsqu’il est marqué comme payé."
 
-#: includes/eme-members.php:2984
+#: includes/eme-members.php:3009
 msgid "The subject of the mail sent to the member when marked as paid."
 msgstr "Le sujet de l’e-mail envoyé au membre lorsqu’il est marqué comme payé."
 
-#: includes/eme-members.php:2785
+#: includes/eme-members.php:2810
 msgid "The body of the mail sent to the member upon changes."
 msgstr "Le corps de l’e-mail envoyé au membre lors de modifications."
 
-#: includes/eme-members.php:2783
+#: includes/eme-members.php:2808
 msgid "The subject of the mail sent to the member upon changes."
 msgstr "Le sujet de l’e-mail envoyé au membre lors de modifications."
 
-#: includes/eme-members.php:2873
+#: includes/eme-members.php:2898
 msgid "The body of the mail sent to the member when the membership is extended."
 msgstr "Le corps de l’e-mail envoyé au membre lorsque l’adhésion est prolongée."
 
-#: includes/eme-members.php:2872
+#: includes/eme-members.php:2897
 msgid "The subject of the mail sent to the member when the membership is extended."
 msgstr "Le sujet de l’e-mail envoyé au membre lorsque l’adhésion est prolongée."
 
-#: includes/eme-members.php:2738
+#: includes/eme-members.php:2763
 msgid "The body of the mail sent to the person signing up as a member."
 msgstr "Le corps du courrier envoyé à la personne s’inscrivant en tant que membre."
 
-#: includes/eme-members.php:2737
+#: includes/eme-members.php:2762
 msgid "The subject of the mail sent to the person signing up as a member."
 msgstr "Objet du courrier envoyé à la personne qui s’inscrit en tant que membre."
 
-#: includes/eme-members.php:2568
+#: includes/eme-members.php:2593
 msgid "The format of the text shown for the offline payment method. Default: empty."
 msgstr "Le format du texte affiché pour le moyen de paiement hors ligne. Par défaut : vide."
 
-#: includes/eme-members.php:2418
+#: includes/eme-members.php:2443
 msgid "The format of the text shown after someone subscribed. If left empty, a default message will be shown."
 msgstr "Le format du texte affiché après que quelqu’un se soit abonné. Si laissé vide, un message par défaut sera affiché."
 
-#: includes/eme-members.php:2336
-#: includes/eme-members.php:2383
-#: includes/eme-members.php:3342
-#: includes/eme-members.php:3347
+#: includes/eme-members.php:2361
+#: includes/eme-members.php:2408
+#: includes/eme-members.php:3367
+#: includes/eme-members.php:3372
 #: includes/eme-people.php:2050
 #: includes/eme-people.php:2055
 #: includes/eme-rsvp.php:5782
@@ -10600,220 +10640,220 @@ msgstr "Le format du texte affiché après que quelqu’un se soit abonné. Si l
 msgid "Please select a template"
 msgstr "Veuillez sélectionner un modèle"
 
-#: includes/eme-members.php:2308
+#: includes/eme-members.php:2333
 msgid "WP Admin"
 msgstr "Admin WP"
 
-#: includes/eme-members.php:2302
+#: includes/eme-members.php:2327
 #: includes/eme-options.php:3458
 msgid "Contact person"
 msgstr "Personne de contact"
 
-#: includes/eme-members.php:2265
+#: includes/eme-members.php:2290
 #: includes/eme-options.php:3453
 msgid "Currency"
 msgstr "Devise"
 
-#: includes/eme-members.php:2253
+#: includes/eme-members.php:2278
 #: includes/eme-options.php:3452
 msgid "Price"
 msgstr "Prix"
 
-#: includes/eme-members.php:2188
+#: includes/eme-members.php:2213
 msgid "Set the number of days before membership expiration a reminder will be sent out."
 msgstr "Définissez le nombre de jours avant l’expiration de l’adhésion pour qu’un rappel soit envoyé."
 
-#: includes/eme-members.php:2181
-#: includes/eme-members.php:2186
+#: includes/eme-members.php:2206
+#: includes/eme-members.php:2211
 msgid "Reminder"
 msgstr "Rappel"
 
-#: includes/eme-members.php:2069
+#: includes/eme-members.php:2077
 msgid "Update membership"
 msgstr "Mettre à jour l’adhésion"
 
-#: includes/eme-members.php:2069
-#: includes/eme-members.php:3687
+#: includes/eme-members.php:2077
+#: includes/eme-members.php:3712
 msgid "Add membership"
 msgstr "Ajouter une adhésion"
 
-#: includes/eme-members.php:2056
+#: includes/eme-members.php:2064
 msgid "Membership details"
 msgstr "Détails de l’adhésion"
 
-#: includes/eme-members.php:2033
+#: includes/eme-members.php:2041
 msgid "Add a membership definition"
 msgstr "Ajouter une définition d’adhésion"
 
-#: includes/eme-members.php:1899
+#: includes/eme-members.php:1907
 msgid "Member status"
 msgstr "Statut de membre"
 
-#: includes/eme-members.php:1885
 #: includes/eme-members.php:1893
+#: includes/eme-members.php:1901
 msgid "Member status calculated automatically"
 msgstr "Statut de membre calculé automatiquement"
 
 #: includes/eme-events.php:7355
-#: includes/eme-members.php:1861
-#: includes/eme-members.php:1986
+#: includes/eme-members.php:1869
+#: includes/eme-members.php:1994
 msgid "End date"
 msgstr "Date de fin"
 
 #: includes/eme-events.php:7353
-#: includes/eme-members.php:1851
-#: includes/eme-members.php:1985
-#: includes/eme-members.php:2118
+#: includes/eme-members.php:1859
+#: includes/eme-members.php:1993
+#: includes/eme-members.php:2126
 msgid "Start date"
 msgstr "Date de début"
 
-#: includes/eme-members.php:1741
+#: includes/eme-members.php:1749
 msgid "If you want, select an existing person to become a member"
 msgstr "Si vous le souhaitez, sélectionnez une personne existante pour devenir membre"
 
-#: includes/eme-members.php:1706
+#: includes/eme-members.php:1714
 #: includes/eme-rsvp.php:5173
 msgid "Click on this link to edit the corresponding person info"
 msgstr "Cliquez sur ce lien pour modifier les informations personnelles correspondantes"
 
-#: includes/eme-members.php:827
-#: includes/eme-members.php:1683
-#: includes/eme-members.php:1815
-#: includes/eme-members.php:7187
-#: includes/eme-members.php:7196
-#: includes/eme-members.php:7197
-#: includes/eme-members.php:7198
+#: includes/eme-members.php:835
+#: includes/eme-members.php:1691
+#: includes/eme-members.php:1823
+#: includes/eme-members.php:7228
+#: includes/eme-members.php:7237
+#: includes/eme-members.php:7238
+#: includes/eme-members.php:7239
 msgid "Edit member"
 msgstr "Modifier le membre"
 
-#: includes/eme-members.php:1678
-#: includes/eme-members.php:3641
+#: includes/eme-members.php:1686
+#: includes/eme-members.php:3666
 msgid "Add member"
 msgstr "Ajouter un membre"
 
-#: includes/eme-members.php:1066
+#: includes/eme-members.php:1074
 msgid "Problem detected while adding membership"
 msgstr "Problème détecté lors de l’adhésion"
 
-#: includes/eme-members.php:1055
+#: includes/eme-members.php:1063
 msgid "Membership added"
 msgstr "Adhésion ajoutée"
 
-#: includes/eme-members.php:1084
+#: includes/eme-members.php:1092
 msgid "Problem detected while updating membership"
 msgstr "Problème détecté lors de la mise à jour de l’adhésion"
 
-#: includes/eme-members.php:1468
+#: includes/eme-members.php:1476
 msgid "Problem detected while adding personal info: at least last name, first name and email need to be present"
 msgstr "Problème détecté lors de l’ajout d’informations personnelles : au moins nom, prénom et e-mail doivent être présents"
 
-#: includes/eme-members.php:1453
+#: includes/eme-members.php:1461
 msgid "Member added"
 msgstr "Membre ajouté"
 
-#: includes/eme-members.php:1450
-#: includes/eme-members.php:1455
+#: includes/eme-members.php:1458
+#: includes/eme-members.php:1463
 msgid "Member added, but there were some problems sending out the mail"
 msgstr "Membre ajouté, mais il y a eu quelques problèmes pour envoyer l’e-mail"
 
-#: includes/eme-members.php:1348
+#: includes/eme-members.php:1356
 msgid "This person is already a member"
 msgstr "Cette personne est déjà membre"
 
-#: includes/eme-members.php:1463
+#: includes/eme-members.php:1471
 msgid "Problem detected while adding member"
 msgstr "Problème détecté lors de l’ajout d’un membre"
 
-#: includes/eme-members.php:1279
+#: includes/eme-members.php:1287
 msgid "Problem detected while updating member"
 msgstr "Problème détecté lors de la mise à jour du membre"
 
-#: includes/eme-members.php:1252
+#: includes/eme-members.php:1260
 msgid "Member updated"
 msgstr "Membre mis à jour"
 
-#: includes/eme-members.php:1115
+#: includes/eme-members.php:1123
 msgid "No valid membership selected!"
 msgstr "Aucune adhésion valide sélectionné !"
 
-#: includes/eme-members.php:1050
+#: includes/eme-members.php:1058
 msgid "You have no right to manage memberships!"
 msgstr "Vous n’avez pas le droit de gérer les adhésions !"
 
 #: includes/eme-import.php:49
 #: includes/eme-import.php:56
-#: includes/eme-members.php:1002
-#: includes/eme-members.php:1027
-#: includes/eme-members.php:1041
+#: includes/eme-members.php:1010
+#: includes/eme-members.php:1035
+#: includes/eme-members.php:1049
 msgid "You have no right to manage members!"
 msgstr "Vous n’avez pas le droit de gérer les membres !"
 
-#: includes/eme-members.php:756
+#: includes/eme-members.php:764
 msgid "Forever"
 msgstr "Pour toujours"
 
-#: includes/eme-members.php:755
+#: includes/eme-members.php:763
 msgid "Years"
 msgstr "Années"
 
-#: includes/eme-members.php:754
+#: includes/eme-members.php:762
 msgid "Months"
 msgstr "Mois"
 
-#: includes/eme-members.php:753
+#: includes/eme-members.php:761
 msgid "Weeks"
 msgstr "Semaines"
 
-#: includes/eme-members.php:752
+#: includes/eme-members.php:760
 msgid "Days"
 msgstr "Jours"
 
-#: includes/eme-members.php:736
+#: includes/eme-members.php:744
 msgid "Rolling period"
 msgstr "Période continue"
 
-#: includes/eme-members.php:735
+#: includes/eme-members.php:743
 msgid "Fixed startdate"
 msgstr "Date de début fixe"
 
-#: includes/eme-members.php:237
+#: includes/eme-members.php:245
 msgid "Member payment received"
 msgstr "Paiement du membre reçu"
 
-#: includes/eme-members.php:234
+#: includes/eme-members.php:242
 msgid "Member IPN received"
 msgstr "Notification de paiement instantané reçue d’un membre"
 
-#: includes/eme-members.php:228
+#: includes/eme-members.php:236
 msgid "Member stopped"
 msgstr "Membre arrêté"
 
-#: includes/eme-members.php:225
+#: includes/eme-members.php:233
 msgid "New member signed up"
 msgstr "Nouveau membre inscrit"
 
-#: includes/eme-members.php:222
+#: includes/eme-members.php:230
 msgid "Goodbye #_FIRSTNAME"
 msgstr "Au revoir #_FIRSTNAME"
 
-#: includes/eme-members.php:219
+#: includes/eme-members.php:227
 msgid "Expiration reminder for #_MEMBERSHIPNAME"
 msgstr "Rappel d’expiration pour #_MEMBERSHIPNAME"
 
-#: includes/eme-members.php:216
+#: includes/eme-members.php:224
 msgid "Payment received"
 msgstr "Paiement reçu"
 
-#: includes/eme-members.php:213
-#: includes/eme-members.php:1073
+#: includes/eme-members.php:221
+#: includes/eme-members.php:1081
 msgid "Membership updated"
 msgstr "Adhésion mise à jour"
 
-#: includes/eme-members.php:210
+#: includes/eme-members.php:218
 msgid "Membership extended"
 msgstr "Adhésions prolongées"
 
-#: includes/eme-members.php:207
+#: includes/eme-members.php:215
 msgid "Welcome #_FIRSTNAME"
 msgstr "Bienvenue #_FIRSTNAME"
 
@@ -10844,12 +10884,12 @@ msgid "Group"
 msgstr "Groupe"
 
 #: includes/eme-functions.php:1526
-#: includes/eme-members.php:725
+#: includes/eme-members.php:733
 msgid "Expired"
 msgstr "Expiré"
 
 #: includes/eme-functions.php:1524
-#: includes/eme-members.php:744
+#: includes/eme-members.php:752
 msgid "Active"
 msgstr "Actif"
 
@@ -11047,7 +11087,7 @@ msgstr "Réponses"
 #: includes/eme-events.php:10194
 #: includes/eme-gdpr.php:497
 #: includes/eme-gdpr.php:683
-#: includes/eme-members.php:1791
+#: includes/eme-members.php:1799
 msgid "Membership"
 msgstr "Adhésion"
 
@@ -11055,7 +11095,7 @@ msgstr "Adhésion"
 #: includes/eme-attendances.php:109
 #: includes/eme-events.php:10193
 #: includes/eme-gdpr.php:491
-#: includes/eme-members.php:3673
+#: includes/eme-members.php:3698
 #: includes/eme-options.php:1429
 #: includes/eme-options.php:1755
 msgid "Memberships"
@@ -11162,7 +11202,7 @@ msgstr "Tous"
 #: includes/eme-import.php:460
 #: includes/eme-import.php:563
 #: includes/eme-import.php:633
-#: includes/eme-members.php:6899
+#: includes/eme-members.php:6940
 msgid "Import finished: %1$d inserts, %2$d errors"
 msgstr "Importation terminée : %1$d ajoutés, %2$d erreurs"
 
@@ -11255,7 +11295,7 @@ msgstr "Envoi massif d’e-mail"
 msgid "Because mail queueing is not activated, the newsletter functionality is not available."
 msgstr "La mise en file d’attente des messages n’étant pas activée, la fonctionnalité de newsletter n’est pas disponible."
 
-#: includes/eme-members.php:5756
+#: includes/eme-members.php:5797
 #: includes/eme-people.php:463
 #: includes/eme-rsvp.php:6497
 msgid "Never"
@@ -11300,8 +11340,8 @@ msgstr "Importer"
 #: includes/eme-import.php:481
 #: includes/eme-import.php:584
 #: includes/eme-locations.php:215
-#: includes/eme-members.php:6521
-#: includes/eme-members.php:6744
+#: includes/eme-members.php:6562
+#: includes/eme-members.php:6785
 #: includes/eme-people.php:837
 #: includes/eme-rsvp.php:5438
 msgid "Problem detected while uploading the file"
@@ -11654,8 +11694,8 @@ msgstr "Marque de paiement et d’approbation"
 msgid "Filter on unique nbr"
 msgstr "Filtrer sur nombre unique"
 
-#: includes/eme-members.php:3427
-#: includes/eme-members.php:3434
+#: includes/eme-members.php:3452
+#: includes/eme-members.php:3459
 #: includes/eme-people.php:2105
 #: includes/eme-people.php:2112
 #: includes/eme-people.php:2370
@@ -11711,9 +11751,9 @@ msgstr "Supprimer toutes les données EME stockées lors de la mise à niveau ou
 #: includes/eme-mailer.php:2458
 #: includes/eme-mailer.php:2720
 #: includes/eme-mailer.php:2890
-#: includes/eme-members.php:7517
-#: includes/eme-members.php:7596
-#: includes/eme-members.php:7757
+#: includes/eme-members.php:7558
+#: includes/eme-members.php:7637
+#: includes/eme-members.php:7798
 #: includes/eme-rsvp.php:1262
 #: includes/eme-rsvp.php:5414
 #: includes/eme-rsvp.php:7129
@@ -11730,8 +11770,8 @@ msgstr "Il y a eu des problèmes lors de l’envoi du courrier."
 #: includes/eme-gdpr.php:237
 #: includes/eme-gdpr.php:458
 #: includes/eme-gdpr.php:587
-#: includes/eme-members.php:2002
-#: includes/eme-members.php:3897
+#: includes/eme-members.php:2010
+#: includes/eme-members.php:3922
 #: includes/eme-options.php:35
 #: includes/eme-options.php:45
 #: includes/eme-options.php:88
@@ -11763,7 +11803,7 @@ msgstr "Réservations pour"
 #. translators: %d is the discount ID
 #: includes/eme-formfields.php:2488
 #: includes/eme-formfields.php:2843
-#: includes/eme-members.php:5707
+#: includes/eme-members.php:5748
 #: includes/eme-people.php:1380
 #: includes/eme-people.php:1700
 #: includes/eme-rsvp.php:3806
@@ -11875,7 +11915,7 @@ msgstr "Utilisateurs WordPress"
 
 #: includes/eme-events.php:8535
 #: includes/eme-holidays.php:187
-#: includes/eme-members.php:2231
+#: includes/eme-members.php:2256
 #: includes/eme-options.php:1612
 #: includes/eme-options.php:2268
 #: includes/eme-options.php:2304
@@ -12014,7 +12054,7 @@ msgstr "Bon de reduction"
 #: includes/eme-discounts.php:625
 #: includes/eme-discounts.php:810
 #: includes/eme-events.php:10110
-#: includes/eme-members.php:2104
+#: includes/eme-members.php:2112
 #: includes/eme-people.php:2819
 #: includes/eme-tasks.php:1099
 #: includes/eme-templates.php:247
@@ -12050,22 +12090,22 @@ msgid "Stripe"
 msgstr "Stripe"
 
 #: includes/eme-events.php:9207
-#: includes/eme-members.php:2294
+#: includes/eme-members.php:2319
 msgid "The discount group name you want applied (overrides the discount)."
 msgstr "Le nom de remise de groupe à appliquer (remplace la remise)."
 
 #: includes/eme-events.php:9088
-#: includes/eme-members.php:2286
+#: includes/eme-members.php:2311
 msgid "Discount group to apply"
 msgstr "Remise de groupe à appliquer"
 
 #: includes/eme-events.php:9206
-#: includes/eme-members.php:2293
+#: includes/eme-members.php:2318
 msgid "The discount name you want to apply (is overridden by discount group if used)."
 msgstr "Le nom de la remise que vous souhaitez appliquer (sera remplacée par la remise de groupe si elle existe)."
 
 #: includes/eme-events.php:9084
-#: includes/eme-members.php:2282
+#: includes/eme-members.php:2307
 msgid "Discount to apply"
 msgstr "Remise à appliquer"
 
@@ -12137,11 +12177,11 @@ msgstr "Échec de la mise à jour : "
 #: includes/eme-mailer.php:3941
 #: includes/eme-mailer.php:3985
 #: includes/eme-mailer.php:4040
-#: includes/eme-members.php:7028
-#: includes/eme-members.php:7156
-#: includes/eme-members.php:7296
-#: includes/eme-members.php:7378
-#: includes/eme-members.php:7460
+#: includes/eme-members.php:7069
+#: includes/eme-members.php:7197
+#: includes/eme-members.php:7337
+#: includes/eme-members.php:7419
+#: includes/eme-members.php:7501
 #: includes/eme-options.php:148
 #: includes/eme-payments.php:4541
 #: includes/eme-people.php:4387
@@ -12212,8 +12252,8 @@ msgstr "Remises"
 #: includes/eme-import.php:509
 #: includes/eme-import.php:612
 #: includes/eme-locations.php:255
-#: includes/eme-members.php:6559
-#: includes/eme-members.php:6781
+#: includes/eme-members.php:6600
+#: includes/eme-members.php:6822
 #: includes/eme-people.php:877
 #: includes/eme-rsvp.php:5478
 msgid "Not all required fields present."
@@ -12578,7 +12618,7 @@ msgstr "Sélectionner l’(les) évènement(s)"
 #: includes/eme-mailer.php:2456
 #: includes/eme-mailer.php:2709
 #: includes/eme-mailer.php:2882
-#: includes/eme-members.php:7514
+#: includes/eme-members.php:7555
 #: includes/eme-rsvp.php:7126
 #: includes/eme-rsvp.php:7146
 msgid "The mail has been sent."
@@ -12707,9 +12747,9 @@ msgstr "Réservation supprimée"
 #: includes/eme-gdpr.php:354
 #: includes/eme-gdpr.php:370
 #: includes/eme-gdpr.php:379
-#: includes/eme-members.php:1230
-#: includes/eme-members.php:5114
-#: includes/eme-members.php:5533
+#: includes/eme-members.php:1238
+#: includes/eme-members.php:5155
+#: includes/eme-members.php:5574
 #: includes/eme-payments.php:4441
 #: includes/eme-people.php:5006
 #: includes/eme-people.php:5093
@@ -13361,7 +13401,7 @@ msgstr "Le format du texte affiché au-dessus des boutons de paiement dans le fo
 msgid "Multibooking payment form header format"
 msgstr "Format d’en-tête de formulaire de paiement multi-réservations"
 
-#: includes/eme-members.php:2474
+#: includes/eme-members.php:2499
 #: includes/eme-options.php:2862
 msgid "The format of the text shown below the payment buttons. Default: empty."
 msgstr "Le format du texte affiché sous les boutons de paiement. Par défaut : vide."
@@ -13370,7 +13410,7 @@ msgstr "Le format du texte affiché sous les boutons de paiement. Par défaut :
 msgid "RSVP Payment form footer format"
 msgstr "Format du pied de page du formulaire de paiement de la réservation"
 
-#: includes/eme-members.php:2446
+#: includes/eme-members.php:2471
 #: includes/eme-options.php:2861
 msgid "The format of the text shown above the payment buttons. If left empty, a default message will be shown."
 msgstr "Le format du texte affiché au-dessus des boutons de paiement. Si laissé vide, un message par défaut sera affiché."
@@ -13893,11 +13933,11 @@ msgid "Default event list format footer"
 msgstr "Format par défaut du pied de page de la liste évènement"
 
 #. translators: %s is the default format value
-#: includes/eme-members.php:2419
-#: includes/eme-members.php:2447
-#: includes/eme-members.php:2475
-#: includes/eme-members.php:2503
-#: includes/eme-members.php:2569
+#: includes/eme-members.php:2444
+#: includes/eme-members.php:2472
+#: includes/eme-members.php:2500
+#: includes/eme-members.php:2528
+#: includes/eme-members.php:2594
 #: includes/eme-options.php:1885
 #: includes/eme-options.php:1892
 #: includes/eme-options.php:1902
@@ -14639,11 +14679,11 @@ msgstr "Champ modifié"
 #. translators: %s is the default format value
 #: includes/eme-formfields.php:480
 #: includes/eme-holidays.php:160
-#: includes/eme-members.php:2419
-#: includes/eme-members.php:2447
-#: includes/eme-members.php:2475
-#: includes/eme-members.php:2503
-#: includes/eme-members.php:2569
+#: includes/eme-members.php:2444
+#: includes/eme-members.php:2472
+#: includes/eme-members.php:2500
+#: includes/eme-members.php:2528
+#: includes/eme-members.php:2594
 #: includes/eme-options.php:1885
 #: includes/eme-options.php:1892
 #: includes/eme-options.php:1902
@@ -14783,7 +14823,7 @@ msgstr "Ajouter un champ"
 
 #: includes/eme-discounts.php:629
 #: includes/eme-events.php:10089
-#: includes/eme-members.php:2108
+#: includes/eme-members.php:2116
 #: includes/eme-templates.php:264
 msgid "Type"
 msgstr "Type"
@@ -14951,24 +14991,24 @@ msgstr "Ne remplissez ce champ que si vous souhaitez modifier les paramètres pa
 #: includes/eme-events.php:8514
 #: includes/eme-events.php:8909
 #: includes/eme-events.php:8935
-#: includes/eme-members.php:2348
-#: includes/eme-members.php:2396
-#: includes/eme-members.php:2424
-#: includes/eme-members.php:2452
-#: includes/eme-members.php:2480
-#: includes/eme-members.php:2508
-#: includes/eme-members.php:2574
-#: includes/eme-members.php:2648
-#: includes/eme-members.php:2715
-#: includes/eme-members.php:2761
-#: includes/eme-members.php:2808
-#: includes/eme-members.php:2895
-#: includes/eme-members.php:2962
-#: includes/eme-members.php:3009
-#: includes/eme-members.php:3056
+#: includes/eme-members.php:2373
+#: includes/eme-members.php:2421
+#: includes/eme-members.php:2449
+#: includes/eme-members.php:2477
+#: includes/eme-members.php:2505
+#: includes/eme-members.php:2533
+#: includes/eme-members.php:2599
+#: includes/eme-members.php:2673
+#: includes/eme-members.php:2740
+#: includes/eme-members.php:2786
+#: includes/eme-members.php:2833
+#: includes/eme-members.php:2920
+#: includes/eme-members.php:2987
+#: includes/eme-members.php:3034
 #: includes/eme-members.php:3081
-#: includes/eme-members.php:3131
-#: includes/eme-members.php:3175
+#: includes/eme-members.php:3106
+#: includes/eme-members.php:3156
+#: includes/eme-members.php:3200
 #: includes/eme-widgets.php:225
 msgid "Or enter your own (if anything is entered here, it takes precedence over the selected template): "
 msgstr "Ou saisissez le vôtre (si quelque chose est saisi ici, il a priorité sur le modèle sélectionné) : "
@@ -15134,8 +15174,8 @@ msgid "Paypal"
 msgstr "Paypal"
 
 #: includes/eme-events.php:6648
-#: includes/eme-members.php:2540
-#: includes/eme-members.php:2553
+#: includes/eme-members.php:2565
+#: includes/eme-members.php:2578
 #: includes/eme-options.php:3454
 msgid "Payment methods"
 msgstr "Méthodes de payement"
@@ -15470,8 +15510,8 @@ msgstr "Copier"
 
 #: includes/eme-events.php:10070
 #: includes/eme-events.php:10106
-#: includes/eme-members.php:1987
-#: includes/eme-members.php:2112
+#: includes/eme-members.php:1995
+#: includes/eme-members.php:2120
 #: includes/eme-options.php:3506
 #: includes/eme-people.php:1059
 #: includes/eme-people.php:1249
@@ -15509,8 +15549,8 @@ msgstr "Supprimer les évènements sélectionnés"
 #: includes/eme-mailer.php:3969
 #: includes/eme-mailer.php:4025
 #: includes/eme-mailer.php:4058
-#: includes/eme-members.php:3309
-#: includes/eme-members.php:3702
+#: includes/eme-members.php:3334
+#: includes/eme-members.php:3727
 #: includes/eme-people.php:2011
 #: includes/eme-people.php:2378
 #: includes/eme-people.php:2411
@@ -15728,8 +15768,8 @@ msgstr "Insérer un nouvel évènement"
 #: includes/eme-mailer.php:3974
 #: includes/eme-mailer.php:4029
 #: includes/eme-mailer.php:4061
-#: includes/eme-members.php:3350
-#: includes/eme-members.php:3707
+#: includes/eme-members.php:3375
+#: includes/eme-members.php:3732
 #: includes/eme-people.php:2058
 #: includes/eme-people.php:2382
 #: includes/eme-people.php:2416
@@ -15800,7 +15840,7 @@ msgstr "Ajouter une catégorie"
 
 #: includes/eme-events.php:10066
 #: includes/eme-events.php:10250
-#: includes/eme-members.php:2100
+#: includes/eme-members.php:2108
 #: includes/eme-people.php:2815
 #: includes/eme-tasks.php:1095
 #: includes/eme-templates.php:243
@@ -15895,7 +15935,7 @@ msgstr "Ajouter des attributs ici"
 #: includes/eme-gdpr.php:575
 #: includes/eme-gdpr.php:576
 #: includes/eme-locations.php:3413
-#: includes/eme-members.php:7234
+#: includes/eme-members.php:7275
 #: includes/eme-people.php:448
 #: includes/eme-people.php:452
 #: includes/eme-people.php:456
@@ -15936,7 +15976,7 @@ msgstr "Non"
 #: includes/eme-gdpr.php:575
 #: includes/eme-gdpr.php:576
 #: includes/eme-locations.php:3413
-#: includes/eme-members.php:7234
+#: includes/eme-members.php:7275
 #: includes/eme-people.php:448
 #: includes/eme-people.php:452
 #: includes/eme-people.php:456
@@ -15963,42 +16003,19 @@ msgstr "Non"
 msgid "Yes"
 msgstr "Oui"
 
-#: includes/eme-options.php:1905
-msgid "Events in WordPress search results"
+#: includes/eme-members.php:2153
+msgid "This option is only available for memberships with a fixed start date."
 msgstr ""
 
-#: includes/eme-options.php:1908
-msgid "Show events in the WordPress search results?"
+#: includes/eme-members.php:2161
+#: includes/eme-members.php:2166
+msgid "Extra free period: minimum passed percentage"
 msgstr ""
 
-#: includes/eme-options.php:1908
-msgid "Events are not WordPress posts, so they are not found by the WordPress search by default. When enabled, future events matching the search term are added to the first page of the search results (only public events, and private events for logged-in users). The event name and link are shown by your theme, like for any other result."
+#: includes/eme-members.php:2168
+msgid "The percentage of the current period that must have passed before the extra free period is granted."
 msgstr ""
 
-#: includes/eme-options.php:1909
-msgid "Event format in search results"
-msgstr ""
-
-#: includes/eme-options.php:1909
-msgid "The format used as content/excerpt of an event in the search results. Keep it simple, most themes show this inside their own excerpt markup. Use <code>#_EXCERPT</code> for a short piece of the event notes."
-msgstr ""
-
-#: includes/eme-options.php:1955
-msgid "Locations in WordPress search results"
-msgstr ""
-
-#: includes/eme-options.php:1958
-msgid "Show locations in the WordPress search results?"
-msgstr ""
-
-#: includes/eme-options.php:1958
-msgid "Same as for events, but for locations matching the search term (in the name or the description)."
-msgstr ""
-
-#: includes/eme-options.php:1959
-msgid "Location format in search results"
-msgstr ""
-
-#: includes/eme-options.php:1959
-msgid "The format used as content/excerpt of a location in the search results. Use <code>#_LOCATIONEXCERPT</code> for a short piece of the location description."
+#: includes/eme-members.php:2169
+msgid "Set to 0 to always grant the extra free period. Set to e.g. 92 for a 1-year membership to only grant the extra free period to people subscribing in the last month of the current period."
 msgstr ""

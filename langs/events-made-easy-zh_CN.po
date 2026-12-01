@@ -72,11 +72,11 @@ msgstr "代表 %s"
 #: includes/eme-mailer.php:3941
 #: includes/eme-mailer.php:3985
 #: includes/eme-mailer.php:4040
-#: includes/eme-members.php:7028
-#: includes/eme-members.php:7156
-#: includes/eme-members.php:7296
-#: includes/eme-members.php:7378
-#: includes/eme-members.php:7460
+#: includes/eme-members.php:7069
+#: includes/eme-members.php:7197
+#: includes/eme-members.php:7337
+#: includes/eme-members.php:7419
+#: includes/eme-members.php:7501
 #: includes/eme-options.php:148
 #: includes/eme-payments.php:4541
 #: includes/eme-people.php:4387
@@ -200,7 +200,7 @@ msgstr "活动"
 #: includes/eme-attendances.php:109
 #: includes/eme-events.php:10193
 #: includes/eme-gdpr.php:491
-#: includes/eme-members.php:3673
+#: includes/eme-members.php:3698
 #: includes/eme-options.php:1429
 #: includes/eme-options.php:1755
 msgid "Memberships"
@@ -382,7 +382,7 @@ msgstr "ID"
 
 #: includes/eme-events.php:10066
 #: includes/eme-events.php:10250
-#: includes/eme-members.php:2100
+#: includes/eme-members.php:2108
 #: includes/eme-people.php:2815
 #: includes/eme-tasks.php:1095
 #: includes/eme-templates.php:243
@@ -395,7 +395,7 @@ msgstr "名字"
 #: includes/eme-formfields.php:3882
 #: includes/eme-holidays.php:426
 #: includes/eme-locations.php:3377
-#: includes/eme-members.php:7074
+#: includes/eme-members.php:7115
 #: includes/eme-people.php:5580
 #: includes/eme-templates.php:464
 msgid "No name"
@@ -558,8 +558,8 @@ msgstr "月"
 #: includes/eme-mailer.php:3974
 #: includes/eme-mailer.php:4029
 #: includes/eme-mailer.php:4061
-#: includes/eme-members.php:3350
-#: includes/eme-members.php:3707
+#: includes/eme-members.php:3375
+#: includes/eme-members.php:3732
 #: includes/eme-people.php:2058
 #: includes/eme-people.php:2382
 #: includes/eme-people.php:2416
@@ -629,8 +629,8 @@ msgstr "您无权管理折扣!"
 #: includes/eme-import.php:486
 #: includes/eme-import.php:589
 #: includes/eme-locations.php:224
-#: includes/eme-members.php:6530
-#: includes/eme-members.php:6752
+#: includes/eme-members.php:6571
+#: includes/eme-members.php:6793
 #: includes/eme-people.php:847
 #: includes/eme-rsvp.php:5448
 msgid "Problem accessing the uploaded the file, maybe some security issue?"
@@ -642,8 +642,8 @@ msgstr "在访问上传的文件时出现问题，也许是一些安保问题？
 #: includes/eme-import.php:509
 #: includes/eme-import.php:612
 #: includes/eme-locations.php:255
-#: includes/eme-members.php:6559
-#: includes/eme-members.php:6781
+#: includes/eme-members.php:6600
+#: includes/eme-members.php:6822
 #: includes/eme-people.php:877
 #: includes/eme-rsvp.php:5478
 msgid "Not all required fields present."
@@ -664,7 +664,7 @@ msgstr "未被导入：%s"
 #: includes/eme-import.php:460
 #: includes/eme-import.php:563
 #: includes/eme-import.php:633
-#: includes/eme-members.php:6899
+#: includes/eme-members.php:6940
 msgid "Import finished: %1$d inserts, %2$d errors"
 msgstr "导入完成：%1$d 条插入，%2$d 个错误"
 
@@ -674,8 +674,8 @@ msgstr "导入完成：%1$d 条插入，%2$d 个错误"
 #: includes/eme-import.php:481
 #: includes/eme-import.php:584
 #: includes/eme-locations.php:215
-#: includes/eme-members.php:6521
-#: includes/eme-members.php:6744
+#: includes/eme-members.php:6562
+#: includes/eme-members.php:6785
 #: includes/eme-people.php:837
 #: includes/eme-rsvp.php:5438
 msgid "Problem detected while uploading the file"
@@ -823,8 +823,8 @@ msgstr "语言应对应您要支持的WordPress语言之一，或留空作为默
 #: includes/eme-mailer.php:3969
 #: includes/eme-mailer.php:4025
 #: includes/eme-mailer.php:4058
-#: includes/eme-members.php:3309
-#: includes/eme-members.php:3702
+#: includes/eme-members.php:3334
+#: includes/eme-members.php:3727
 #: includes/eme-people.php:2011
 #: includes/eme-people.php:2378
 #: includes/eme-people.php:2411
@@ -1262,7 +1262,7 @@ msgstr "折扣的名称"
 #: includes/eme-discounts.php:625
 #: includes/eme-discounts.php:810
 #: includes/eme-events.php:10110
-#: includes/eme-members.php:2104
+#: includes/eme-members.php:2112
 #: includes/eme-people.php:2819
 #: includes/eme-tasks.php:1099
 #: includes/eme-templates.php:247
@@ -1272,7 +1272,7 @@ msgstr "描述"
 
 #: includes/eme-discounts.php:629
 #: includes/eme-events.php:10089
-#: includes/eme-members.php:2108
+#: includes/eme-members.php:2116
 #: includes/eme-templates.php:264
 msgid "Type"
 msgstr "类型"
@@ -1344,7 +1344,7 @@ msgid "People need to be invited and click on the invitation URL for this discou
 msgstr "需要用户登录后才能使用此折扣。"
 
 #: includes/eme-discounts.php:687
-#: includes/eme-members.php:2316
+#: includes/eme-members.php:2341
 msgid "Logged-in users only"
 msgstr "仅限已登录的用户"
 
@@ -1371,7 +1371,7 @@ msgid "Require EME membership"
 msgstr "需要 EME 会籍"
 
 #: includes/eme-discounts.php:713
-#: includes/eme-members.php:3646
+#: includes/eme-members.php:3671
 msgid "No memberships defined yet!"
 msgstr "还没有定义会籍!"
 
@@ -1472,7 +1472,7 @@ msgstr "每个座位固定"
 #: includes/eme-gdpr.php:575
 #: includes/eme-gdpr.php:576
 #: includes/eme-locations.php:3413
-#: includes/eme-members.php:7234
+#: includes/eme-members.php:7275
 #: includes/eme-people.php:448
 #: includes/eme-people.php:452
 #: includes/eme-people.php:456
@@ -1513,7 +1513,7 @@ msgstr "是的"
 #: includes/eme-gdpr.php:575
 #: includes/eme-gdpr.php:576
 #: includes/eme-locations.php:3413
-#: includes/eme-members.php:7234
+#: includes/eme-members.php:7275
 #: includes/eme-people.php:448
 #: includes/eme-people.php:452
 #: includes/eme-people.php:456
@@ -2011,10 +2011,10 @@ msgstr "地点未被导入：%s"
 #. translators: %1$s is the field name, %2$s is the CSV row data
 #: includes/eme-events.php:6123
 #: includes/eme-events.php:6127
-#: includes/eme-members.php:6604
-#: includes/eme-members.php:6610
-#: includes/eme-members.php:6616
-#: includes/eme-members.php:6622
+#: includes/eme-members.php:6645
+#: includes/eme-members.php:6651
+#: includes/eme-members.php:6657
+#: includes/eme-members.php:6663
 #: includes/eme-people.php:918
 msgid "Not imported (field %1$s not valid): %2$s"
 msgstr "未导入（字段 %1$s 无效）：%2$s"
@@ -2032,15 +2032,15 @@ msgstr "未导入（在数据库中插入活动时出了问题）：%s"
 #. translators: %s is the CSV row data
 #: includes/eme-events.php:6228
 #: includes/eme-locations.php:385
-#: includes/eme-members.php:6598
-#: includes/eme-members.php:6821
+#: includes/eme-members.php:6639
+#: includes/eme-members.php:6862
 msgid "Not imported (not all required fields are present): %s"
 msgstr "未导入（并非所有必要的字段都存在）：%s"
 
 #. translators: %1$d is the number of inserts, %2$d is the number of updates, %3$d is the number of errors
 #: includes/eme-events.php:6232
 #: includes/eme-locations.php:389
-#: includes/eme-members.php:6725
+#: includes/eme-members.php:6766
 #: includes/eme-people.php:980
 msgid "Import finished: %1$d inserts, %2$d updates, %3$d errors"
 msgstr "导入完成：%1$d 条插入，%2$d 条更新，%3$d 个错误"
@@ -2250,8 +2250,8 @@ msgstr "属性"
 #: includes/eme-events.php:8714
 #: includes/eme-locations.php:439
 #: includes/eme-locations.php:850
-#: includes/eme-members.php:2058
-#: includes/eme-members.php:3214
+#: includes/eme-members.php:2066
+#: includes/eme-members.php:3239
 #: includes/eme-options.php:1816
 msgid "Custom fields"
 msgstr "自定义字段"
@@ -2261,8 +2261,8 @@ msgid "Generic RSVP info"
 msgstr "通用的 RSVP 信息"
 
 #: includes/eme-events.php:6648
-#: includes/eme-members.php:2540
-#: includes/eme-members.php:2553
+#: includes/eme-members.php:2565
+#: includes/eme-members.php:2578
 #: includes/eme-options.php:3454
 msgid "Payment methods"
 msgstr "付款方式"
@@ -2414,8 +2414,8 @@ msgstr "删除循环"
 
 #: includes/eme-events.php:10070
 #: includes/eme-events.php:10106
-#: includes/eme-members.php:1987
-#: includes/eme-members.php:2112
+#: includes/eme-members.php:1995
+#: includes/eme-members.php:2120
 #: includes/eme-options.php:3506
 #: includes/eme-people.php:1059
 #: includes/eme-people.php:1249
@@ -2800,24 +2800,24 @@ msgstr "要么从模板中选择："
 #: includes/eme-events.php:8514
 #: includes/eme-events.php:8909
 #: includes/eme-events.php:8935
-#: includes/eme-members.php:2348
-#: includes/eme-members.php:2396
-#: includes/eme-members.php:2424
-#: includes/eme-members.php:2452
-#: includes/eme-members.php:2480
-#: includes/eme-members.php:2508
-#: includes/eme-members.php:2574
-#: includes/eme-members.php:2648
-#: includes/eme-members.php:2715
-#: includes/eme-members.php:2761
-#: includes/eme-members.php:2808
-#: includes/eme-members.php:2895
-#: includes/eme-members.php:2962
-#: includes/eme-members.php:3009
-#: includes/eme-members.php:3056
+#: includes/eme-members.php:2373
+#: includes/eme-members.php:2421
+#: includes/eme-members.php:2449
+#: includes/eme-members.php:2477
+#: includes/eme-members.php:2505
+#: includes/eme-members.php:2533
+#: includes/eme-members.php:2599
+#: includes/eme-members.php:2673
+#: includes/eme-members.php:2740
+#: includes/eme-members.php:2786
+#: includes/eme-members.php:2833
+#: includes/eme-members.php:2920
+#: includes/eme-members.php:2987
+#: includes/eme-members.php:3034
 #: includes/eme-members.php:3081
-#: includes/eme-members.php:3131
-#: includes/eme-members.php:3175
+#: includes/eme-members.php:3106
+#: includes/eme-members.php:3156
+#: includes/eme-members.php:3200
 #: includes/eme-widgets.php:225
 msgid "Or enter your own (if anything is entered here, it takes precedence over the selected template): "
 msgstr "或者输入您自己的（如果这里输入了任何东西，它将优先于所选的模板）："
@@ -2839,7 +2839,7 @@ msgstr "单项活动页面的格式。"
 #: includes/eme-locations.php:857
 #: includes/eme-mailer.php:3633
 #: includes/eme-mailer.php:3817
-#: includes/eme-members.php:3221
+#: includes/eme-members.php:3246
 #: includes/eme-templates.php:256
 msgid "Your account has the ability to post unrestricted HTML content here, except javascript."
 msgstr "您的账户有能力在这里发布不受限制的 HTML 内容，除了 javascript。"
@@ -2849,7 +2849,7 @@ msgid "Contact Person Payment Gateway Notification Email Subject"
 msgstr "联系人 支付网关通知的电子邮件主题"
 
 #: includes/eme-events.php:7623
-#: includes/eme-members.php:3197
+#: includes/eme-members.php:3222
 #: includes/eme-options.php:2601
 #: includes/eme-options.php:2617
 msgid "The subject of the email that will be sent to the contact person when a payment notification is received via a payment gateway."
@@ -2860,7 +2860,7 @@ msgid "Contact Person Payment Gateway Notification Email Body"
 msgstr "联系人 支付网关通知的电子邮件正文"
 
 #: includes/eme-events.php:7624
-#: includes/eme-members.php:3198
+#: includes/eme-members.php:3223
 #: includes/eme-options.php:2602
 #: includes/eme-options.php:2618
 msgid "The body of the email that will be sent to the contact person when a payment notification is received via a payment gateway."
@@ -2868,8 +2868,8 @@ msgstr "当通过支付网关收到付款通知时，将向联系人发送的电
 
 #: includes/eme-events.php:7663
 #: includes/eme-events.php:7668
-#: includes/eme-members.php:2611
-#: includes/eme-members.php:2616
+#: includes/eme-members.php:2636
+#: includes/eme-members.php:2641
 msgid "Dynamic data check on every field"
 msgstr "对每个字段进行动态数据检查"
 
@@ -2963,9 +2963,9 @@ msgstr "预订的邮件附件"
 #: includes/eme-events.php:10046
 #: includes/eme-mailer.php:3658
 #: includes/eme-mailer.php:3839
-#: includes/eme-members.php:2682
-#: includes/eme-members.php:2842
-#: includes/eme-members.php:2929
+#: includes/eme-members.php:2707
+#: includes/eme-members.php:2867
+#: includes/eme-members.php:2954
 #: includes/eme-options.php:2394
 #: includes/eme-options.php:2454
 #: includes/eme-options.php:2574
@@ -2979,9 +2979,9 @@ msgstr "添加附件"
 #: includes/eme-events.php:8394
 #: includes/eme-mailer.php:3659
 #: includes/eme-mailer.php:3840
-#: includes/eme-members.php:2683
-#: includes/eme-members.php:2843
-#: includes/eme-members.php:2930
+#: includes/eme-members.php:2708
+#: includes/eme-members.php:2868
+#: includes/eme-members.php:2955
 #: includes/eme-options.php:2395
 #: includes/eme-options.php:2455
 #: includes/eme-options.php:2575
@@ -3280,13 +3280,13 @@ msgid "Use EME captcha for forms?"
 msgstr "在表格中使用 EME 的验证码？"
 
 #: includes/eme-events.php:8541
-#: includes/eme-members.php:2234
+#: includes/eme-members.php:2259
 #: includes/eme-options.php:1607
 msgid "Only use captcha for logged out users?"
 msgstr "仅对未登录用户使用验证码？"
 
 #: includes/eme-events.php:8542
-#: includes/eme-members.php:2236
+#: includes/eme-members.php:2261
 #: includes/eme-options.php:1607
 msgid "If this option is checked, the captcha will only be used for logged out users."
 msgstr "如果选中此选项，验证码将仅用于未登录用户。"
@@ -3330,7 +3330,7 @@ msgstr "如果存在一个名为 \"表演者\" 的自定义字段，当在谷歌
 
 #: includes/eme-events.php:8769
 #: includes/eme-locations.php:901
-#: includes/eme-members.php:3259
+#: includes/eme-members.php:3284
 msgid "Custom fields of type 'hidden' are useless here and of course won't be shown."
 msgstr "“隐藏\" 类型的自定义字段在这里是无用的，当然也不会被显示。"
 
@@ -3354,7 +3354,7 @@ msgid "If no payment method is selected, the \"Booking Recorded Message\" (defin
 msgstr "如果没有选择付款的方式，将显示 \"预订被记录的信息\"（在 RSVP 表格格式的设置中被定义）。否则，\"预订被记录的信息\" 将被显示，而几秒钟后，用户将被重定向到付款页面（看关于重定向超时和更多付款设置的通用 EME 设置）。"
 
 #: includes/eme-events.php:8827
-#: includes/eme-members.php:2549
+#: includes/eme-members.php:2574
 msgid "No payment methods configured yet. Go in the EME payment settings and configure some."
 msgstr "还没有配置付款的方式。在 EME 的付款设置中去配置一些。"
 
@@ -3479,8 +3479,8 @@ msgid "For multiprice events, separate the values by '||'"
 msgstr "对于多价格活动，用 “||” 分隔数值"
 
 #: includes/eme-events.php:9067
-#: includes/eme-members.php:2255
-#: includes/eme-members.php:2261
+#: includes/eme-members.php:2280
+#: includes/eme-members.php:2286
 #: includes/eme-options.php:2855
 #: includes/eme-options.php:3452
 msgid "Use the point as decimal separator"
@@ -3509,8 +3509,8 @@ msgstr "增值税百分比："
 #: includes/eme-events.php:9079
 #: includes/eme-events.php:9080
 #: includes/eme-events.php:9196
-#: includes/eme-members.php:2269
-#: includes/eme-members.php:2274
+#: includes/eme-members.php:2294
+#: includes/eme-members.php:2299
 msgid "VAT percentage"
 msgstr "增值税百分比"
 
@@ -3519,22 +3519,22 @@ msgid "The price you indicate for events is VAT included, special placeholders a
 msgstr "您所表示的活动价格是包括增值税的，可以预见，特殊的占位符可以表示不含增值税的价格。"
 
 #: includes/eme-events.php:9084
-#: includes/eme-members.php:2282
+#: includes/eme-members.php:2307
 msgid "Discount to apply"
 msgstr "应用的折扣"
 
 #: includes/eme-events.php:9206
-#: includes/eme-members.php:2293
+#: includes/eme-members.php:2318
 msgid "The discount name you want to apply (is overridden by discount group if used)."
 msgstr "您想应用的折扣名称（如果使用的话，会被折扣群组覆盖）。"
 
 #: includes/eme-events.php:9088
-#: includes/eme-members.php:2286
+#: includes/eme-members.php:2311
 msgid "Discount group to apply"
 msgstr "群组折扣的应用"
 
 #: includes/eme-events.php:9207
-#: includes/eme-members.php:2294
+#: includes/eme-members.php:2319
 msgid "The discount group name you want applied (overrides the discount)."
 msgstr "您希望应用的折扣群组名称（覆盖折扣）。"
 
@@ -3628,13 +3628,13 @@ msgid "Require logged-in user to be a member of one of the selected EME membersh
 msgstr "需要登录的用户必须是选定的 EME 会籍之一，才能使用此折扣。"
 
 #: includes/eme-events.php:9139
-#: includes/eme-members.php:2523
+#: includes/eme-members.php:2548
 #: includes/eme-tasks.php:1147
 msgid "Group to add people to"
 msgstr "添加人员到此群组"
 
 #: includes/eme-events.php:9140
-#: includes/eme-members.php:2524
+#: includes/eme-members.php:2549
 #: includes/eme-tasks.php:1149
 msgid "The group you want people to automatically become a member of when they subscribe."
 msgstr "您希望人们在订阅时自动成为该群组的会员。"
@@ -3804,12 +3804,12 @@ msgstr "选择一个或多个群组"
 msgid "Any group"
 msgstr "任何群组"
 
-#: includes/eme-members.php:3414
+#: includes/eme-members.php:3439
 #: includes/eme-people.php:2137
 msgid "Filter on membership"
 msgstr "过滤会籍"
 
-#: includes/eme-members.php:3424
+#: includes/eme-members.php:3449
 #: includes/eme-people.php:2148
 msgid "Filter on member status"
 msgstr "对会员身份进行过滤"
@@ -4161,8 +4161,8 @@ msgstr "群组"
 #: includes/eme-gdpr.php:237
 #: includes/eme-gdpr.php:457
 #: includes/eme-gdpr.php:583
-#: includes/eme-members.php:2001
-#: includes/eme-members.php:3896
+#: includes/eme-members.php:2009
+#: includes/eme-members.php:3921
 #: includes/eme-options.php:34
 #: includes/eme-options.php:44
 #: includes/eme-options.php:87
@@ -4186,8 +4186,8 @@ msgstr "姓氏"
 #: includes/eme-gdpr.php:237
 #: includes/eme-gdpr.php:458
 #: includes/eme-gdpr.php:587
-#: includes/eme-members.php:2002
-#: includes/eme-members.php:3897
+#: includes/eme-members.php:2010
+#: includes/eme-members.php:3922
 #: includes/eme-options.php:35
 #: includes/eme-options.php:45
 #: includes/eme-options.php:88
@@ -4215,8 +4215,8 @@ msgstr "名字"
 #: includes/eme-gdpr.php:308
 #: includes/eme-gdpr.php:459
 #: includes/eme-gdpr.php:591
-#: includes/eme-members.php:2003
-#: includes/eme-members.php:3898
+#: includes/eme-members.php:2011
+#: includes/eme-members.php:3923
 #: includes/eme-options.php:36
 #: includes/eme-options.php:46
 #: includes/eme-options.php:89
@@ -4320,7 +4320,7 @@ msgstr "会员"
 #: includes/eme-events.php:10194
 #: includes/eme-gdpr.php:497
 #: includes/eme-gdpr.php:683
-#: includes/eme-members.php:1791
+#: includes/eme-members.php:1799
 msgid "Membership"
 msgstr "会籍"
 
@@ -4351,7 +4351,7 @@ msgid "End"
 msgstr "结束"
 
 #: includes/eme-events.php:10200
-#: includes/eme-members.php:1873
+#: includes/eme-members.php:1881
 #, fuzzy
 msgid "Usage count"
 msgstr "更新国家"
@@ -4925,11 +4925,11 @@ msgstr "关于表格字段的更多信息，请参见"
 #. translators: %s is the default format value
 #: includes/eme-formfields.php:480
 #: includes/eme-holidays.php:160
-#: includes/eme-members.php:2419
-#: includes/eme-members.php:2447
-#: includes/eme-members.php:2475
-#: includes/eme-members.php:2503
-#: includes/eme-members.php:2569
+#: includes/eme-members.php:2444
+#: includes/eme-members.php:2472
+#: includes/eme-members.php:2500
+#: includes/eme-members.php:2528
+#: includes/eme-members.php:2594
 #: includes/eme-options.php:1885
 #: includes/eme-options.php:1892
 #: includes/eme-options.php:1902
@@ -5265,7 +5265,7 @@ msgstr "应用的折扣群组 %d 已不存在"
 #. translators: %d is the discount ID
 #: includes/eme-formfields.php:2488
 #: includes/eme-formfields.php:2843
-#: includes/eme-members.php:5707
+#: includes/eme-members.php:5748
 #: includes/eme-people.php:1380
 #: includes/eme-people.php:1700
 #: includes/eme-rsvp.php:3806
@@ -5476,18 +5476,18 @@ msgid "Pending"
 msgstr "待订"
 
 #: includes/eme-functions.php:1524
-#: includes/eme-members.php:744
+#: includes/eme-members.php:752
 msgid "Active"
 msgstr "有效"
 
 #: includes/eme-functions.php:1525
-#: includes/eme-members.php:2152
-#: includes/eme-members.php:2157
+#: includes/eme-members.php:2177
+#: includes/eme-members.php:2182
 msgid "Grace period"
 msgstr "宽限期"
 
 #: includes/eme-functions.php:1526
-#: includes/eme-members.php:725
+#: includes/eme-members.php:733
 msgid "Expired"
 msgstr "已过期"
 
@@ -5739,7 +5739,7 @@ msgstr "没有这样的记录"
 #: includes/eme-gdpr.php:131
 #: includes/eme-gdpr.php:205
 #: includes/eme-gdpr.php:321
-#: includes/eme-members.php:5521
+#: includes/eme-members.php:5562
 #: includes/eme-payments.php:4431
 #: includes/eme-people.php:4996
 #: includes/eme-people.php:5082
@@ -5758,9 +5758,9 @@ msgstr "检测到机器人。如果您认为您收到这个消息是错误的，
 #: includes/eme-gdpr.php:354
 #: includes/eme-gdpr.php:370
 #: includes/eme-gdpr.php:379
-#: includes/eme-members.php:1230
-#: includes/eme-members.php:5114
-#: includes/eme-members.php:5533
+#: includes/eme-members.php:1238
+#: includes/eme-members.php:5155
+#: includes/eme-members.php:5574
 #: includes/eme-payments.php:4441
 #: includes/eme-people.php:5006
 #: includes/eme-people.php:5093
@@ -5781,7 +5781,7 @@ msgstr "谢谢您的请求，我们将发送电子邮件提供进一步信息。
 #: includes/eme-gdpr.php:188
 #: includes/eme-gdpr.php:304
 #: includes/eme-gdpr.php:425
-#: includes/eme-members.php:1971
+#: includes/eme-members.php:1979
 #: includes/eme-people.php:5069
 #: includes/eme-people.php:5154
 #: includes/eme-rsvp.php:160
@@ -6145,9 +6145,9 @@ msgstr "复制这个地点"
 #: includes/eme-mailer.php:2458
 #: includes/eme-mailer.php:2720
 #: includes/eme-mailer.php:2890
-#: includes/eme-members.php:7517
-#: includes/eme-members.php:7596
-#: includes/eme-members.php:7757
+#: includes/eme-members.php:7558
+#: includes/eme-members.php:7637
+#: includes/eme-members.php:7798
 #: includes/eme-rsvp.php:1262
 #: includes/eme-rsvp.php:5414
 #: includes/eme-rsvp.php:7129
@@ -6235,8 +6235,8 @@ msgid "Cancel"
 msgstr "取消"
 
 #: includes/eme-mailer.php:2319
-#: includes/eme-members.php:1312
-#: includes/eme-members.php:1315
+#: includes/eme-members.php:1320
+#: includes/eme-members.php:1323
 #: includes/eme-people.php:4258
 #: includes/eme-people.php:4406
 #: includes/eme-people.php:4519
@@ -6252,7 +6252,7 @@ msgstr "请输入有效的电子邮件地址"
 #: includes/eme-mailer.php:2456
 #: includes/eme-mailer.php:2709
 #: includes/eme-mailer.php:2882
-#: includes/eme-members.php:7514
+#: includes/eme-members.php:7555
 #: includes/eme-rsvp.php:7126
 #: includes/eme-rsvp.php:7146
 msgid "The mail has been sent."
@@ -6660,410 +6660,410 @@ msgstr "只显示失败的电子邮件"
 msgid "Here you can find an overview of all archived mailings"
 msgstr "在这里您可以找到所有存档邮寄的概览"
 
-#: includes/eme-members.php:207
+#: includes/eme-members.php:215
 msgid "Welcome #_FIRSTNAME"
 msgstr "欢迎 #_FIRSTNAME"
 
-#: includes/eme-members.php:210
+#: includes/eme-members.php:218
 msgid "Membership extended"
 msgstr "已延期会籍"
 
-#: includes/eme-members.php:213
-#: includes/eme-members.php:1073
+#: includes/eme-members.php:221
+#: includes/eme-members.php:1081
 msgid "Membership updated"
 msgstr "已更新会籍"
 
-#: includes/eme-members.php:216
+#: includes/eme-members.php:224
 msgid "Payment received"
 msgstr "已收到付款"
 
-#: includes/eme-members.php:219
+#: includes/eme-members.php:227
 msgid "Expiration reminder for #_MEMBERSHIPNAME"
 msgstr "#_MEMBERSHIPNAME 的过期提醒"
 
-#: includes/eme-members.php:222
+#: includes/eme-members.php:230
 msgid "Goodbye #_FIRSTNAME"
 msgstr "再见 #_FIRSTNAME"
 
-#: includes/eme-members.php:225
+#: includes/eme-members.php:233
 msgid "New member signed up"
 msgstr "新会员已注册"
 
-#: includes/eme-members.php:228
+#: includes/eme-members.php:236
 msgid "Member stopped"
 msgstr "会员已停止"
 
-#: includes/eme-members.php:234
+#: includes/eme-members.php:242
 msgid "Member IPN received"
 msgstr "已收到的会员的 IPN"
 
-#: includes/eme-members.php:237
+#: includes/eme-members.php:245
 msgid "Member payment received"
 msgstr "已收到的会员的付款"
 
-#: includes/eme-members.php:735
+#: includes/eme-members.php:743
 msgid "Fixed startdate"
 msgstr "固定的开始日期"
 
-#: includes/eme-members.php:736
+#: includes/eme-members.php:744
 msgid "Rolling period"
 msgstr "滚动期"
 
-#: includes/eme-members.php:752
+#: includes/eme-members.php:760
 msgid "Days"
 msgstr "天"
 
-#: includes/eme-members.php:753
+#: includes/eme-members.php:761
 msgid "Weeks"
 msgstr "周"
 
-#: includes/eme-members.php:754
+#: includes/eme-members.php:762
 msgid "Months"
 msgstr "月"
 
-#: includes/eme-members.php:755
+#: includes/eme-members.php:763
 msgid "Years"
 msgstr "年"
 
-#: includes/eme-members.php:756
+#: includes/eme-members.php:764
 msgid "Forever"
 msgstr "永久"
 
 #: includes/eme-import.php:49
 #: includes/eme-import.php:56
-#: includes/eme-members.php:1002
-#: includes/eme-members.php:1027
-#: includes/eme-members.php:1041
+#: includes/eme-members.php:1010
+#: includes/eme-members.php:1035
+#: includes/eme-members.php:1049
 msgid "You have no right to manage members!"
 msgstr "您没有权利管理会员！"
 
-#: includes/eme-members.php:1018
+#: includes/eme-members.php:1026
 msgid "You have no right to edit this member!"
 msgstr "您没有权限编辑这个会员！"
 
-#: includes/eme-members.php:1050
+#: includes/eme-members.php:1058
 msgid "You have no right to manage memberships!"
 msgstr "您无权管理会籍!"
 
-#: includes/eme-members.php:1055
+#: includes/eme-members.php:1063
 msgid "Membership added"
 msgstr "已添加会籍"
 
-#: includes/eme-members.php:1066
+#: includes/eme-members.php:1074
 msgid "Problem detected while adding membership"
 msgstr "添加会籍时发现问题"
 
-#: includes/eme-members.php:1084
+#: includes/eme-members.php:1092
 msgid "Problem detected while updating membership"
 msgstr "更新会籍时发现问题"
 
-#: includes/eme-members.php:1115
+#: includes/eme-members.php:1123
 #, fuzzy
 msgid "No valid membership selected!"
 msgstr "没有选择有效的会籍"
 
-#: includes/eme-members.php:1198
+#: includes/eme-members.php:1206
 msgid "Linking to yourself is not allowed."
 msgstr "不允许链接到自己。"
 
-#: includes/eme-members.php:1208
+#: includes/eme-members.php:1216
 msgid "The related family member you're trying to set already belongs to another family account, so this is not allowed."
 msgstr "您试图设置的相关家庭成员已经属于另一个家庭账户，所以这是不允许的。"
 
-#: includes/eme-members.php:1249
+#: includes/eme-members.php:1257
 msgid "Member updated, but there were some problems uploading files"
 msgstr "会员已更新，但上传文件时有一些问题"
 
-#: includes/eme-members.php:1252
+#: includes/eme-members.php:1260
 msgid "Member updated"
 msgstr "已更新会员"
 
-#: includes/eme-members.php:1279
+#: includes/eme-members.php:1287
 msgid "Problem detected while updating member"
 msgstr "更新会员时发现问题"
 
-#: includes/eme-members.php:1303
+#: includes/eme-members.php:1311
 msgid "No such person found"
 msgstr "没有发现这样的人"
 
-#: includes/eme-members.php:1308
+#: includes/eme-members.php:1316
 msgid "Please enter at least the last name for a new member"
 msgstr "请至少输入一个新会员的姓氏"
 
-#: includes/eme-members.php:1348
+#: includes/eme-members.php:1356
 msgid "This person is already a member"
 msgstr "这个人已经是会员了"
 
-#: includes/eme-members.php:1363
+#: includes/eme-members.php:1371
 msgid "Payment not possible for this member."
 msgstr "此会员无法进行支付。"
 
 #. translators: %s is the payment URL
-#: includes/eme-members.php:1366
+#: includes/eme-members.php:1374
 msgid "This person is already a member, but the membership has expired. No updates have been done. Please click <a href=\"%s\">here</a> to complete the payment process and reactivate the membership."
 msgstr "这个人已经是一个会员，但会员资格已经过期。没有做任何更新。请点击<a href=\"%s\">这里</a>，完成付款程序，重新激活会员资格。"
 
 #. translators: %s is the payment URL
-#: includes/eme-members.php:1369
+#: includes/eme-members.php:1377
 msgid "This person is already a member, but has not paid yet. Please click <a href=\"%s\">here</a> to complete the payment process."
 msgstr "此人已经是会员，但还没有付款。请点击<a href=\"%s\">这里</a>，完成付款程序。"
 
-#: includes/eme-members.php:1388
+#: includes/eme-members.php:1396
 msgid "Member added, but there were some problems uploading files"
 msgstr "会员已加入，但在上传文件时出现了一些问题"
 
-#: includes/eme-members.php:1391
+#: includes/eme-members.php:1399
 msgid "There were some problems uploading files, please try again"
 msgstr "上传文件时出现了一些问题，请重试。"
 
-#: includes/eme-members.php:1450
-#: includes/eme-members.php:1455
+#: includes/eme-members.php:1458
+#: includes/eme-members.php:1463
 msgid "Member added, but there were some problems sending out the mail"
 msgstr "已添加会员，但在发送邮件时出现了一些问题"
 
-#: includes/eme-members.php:1453
+#: includes/eme-members.php:1461
 msgid "Member added"
 msgstr "已添加会员"
 
-#: includes/eme-members.php:1468
+#: includes/eme-members.php:1476
 msgid "Problem detected while adding personal info: at least last name, first name and email need to be present"
 msgstr "在添加个人信息时发现问题：至少要有姓氏、名字和电子邮件。"
 
-#: includes/eme-members.php:1520
+#: includes/eme-members.php:1528
 #: includes/eme-options.php:556
 msgid "This has already been paid for"
 msgstr "这已经支付过了"
 
 #. translators: %s is the membership end date
-#: includes/eme-members.php:1530
+#: includes/eme-members.php:1538
 msgid "Your membership is currently active until %s. It is not allowed to extend the membership yet (too soon)."
 msgstr "您的会员资格目前是有效的，直到%s。现在还不允许延长会员资格（太早）。"
 
 #. translators: %s is the contact person name
-#: includes/eme-members.php:1540
+#: includes/eme-members.php:1548
 msgid "Your membership has expired but renewal is not allowed, please contact %s."
 msgstr "您的会籍已经过期，但不允许续期，请联系 %s。"
 
-#: includes/eme-members.php:1678
-#: includes/eme-members.php:3641
+#: includes/eme-members.php:1686
+#: includes/eme-members.php:3666
 msgid "Add member"
 msgstr "添加会员"
 
-#: includes/eme-members.php:827
-#: includes/eme-members.php:1683
-#: includes/eme-members.php:1815
-#: includes/eme-members.php:7187
-#: includes/eme-members.php:7196
-#: includes/eme-members.php:7197
-#: includes/eme-members.php:7198
+#: includes/eme-members.php:835
+#: includes/eme-members.php:1691
+#: includes/eme-members.php:1823
+#: includes/eme-members.php:7228
+#: includes/eme-members.php:7237
+#: includes/eme-members.php:7238
+#: includes/eme-members.php:7239
 msgid "Edit member"
 msgstr "编辑会员"
 
-#: includes/eme-members.php:1706
+#: includes/eme-members.php:1714
 #: includes/eme-rsvp.php:5173
 msgid "Click on this link to edit the corresponding person info"
 msgstr "点击此链接以编辑相应的人员信息"
 
-#: includes/eme-members.php:1735
+#: includes/eme-members.php:1743
 msgid "Send mail to new member?"
 msgstr "向新会员发送邮件？"
 
-#: includes/eme-members.php:1741
+#: includes/eme-members.php:1749
 msgid "If you want, select an existing person to become a member"
 msgstr "如果您要，选择一个现有的人员成为会员"
 
-#: includes/eme-members.php:1759
+#: includes/eme-members.php:1767
 #, fuzzy
 msgid "Send mail for changed member?"
 msgstr "向新会员发送邮件？"
 
-#: includes/eme-members.php:1766
+#: includes/eme-members.php:1774
 msgid "If you want, select an existing person to transfer this member to"
 msgstr "如果您要，选择一个现有的人来转移这个会员："
 
-#: includes/eme-members.php:1777
+#: includes/eme-members.php:1785
 msgid "If you want, select a different membership to transfer this member to: "
 msgstr "如果您要，选择一个不同的会员会籍来转移这个会员："
 
-#: includes/eme-members.php:1786
+#: includes/eme-members.php:1794
 msgid "Warning: if you transfer a member from one membership to another, make sure both memberships have the same index values for dynamic fields, otherwise the answers to those fields will either get mixed up or become empty."
 msgstr "警告：如果您把一个会员从一个会员会籍转移到另一个会员会籍，请确保两个会员会籍的动态字段有相同的索引值，否则这些字段的答案会被混淆或者会变成空。"
 
-#: includes/eme-members.php:1799
+#: includes/eme-members.php:1807
 msgid "'Head of the family' account"
 msgstr "“一家之主” 账户"
 
-#: includes/eme-members.php:1808
+#: includes/eme-members.php:1816
 msgid "This member is head of the family for other members."
 msgstr "这个成员是其他成员的一家之主。"
 
-#: includes/eme-members.php:1809
+#: includes/eme-members.php:1817
 #: includes/eme-people.php:2581
 msgid "Family members:"
 msgstr "家庭成员："
 
-#: includes/eme-members.php:1840
+#: includes/eme-members.php:1848
 msgid "You can link this member to a 'head of the family' account, after which this member's start/end date and status are linked to the values of the head of the family and the below values for those fields are then ignored. This person will then no longer be charged for his membership too."
 msgstr "您可以将这个会员与 \"一家之主\" 的账户联系起来，之后这个会员的开始或结束日期和状态就会与一家之主的数值联系起来，下面这些字段的数值就会被忽略。这样，这个人也将不再被收取会员费。"
 
-#: includes/eme-members.php:1844
+#: includes/eme-members.php:1852
 msgid "Since this member relates to another family member, you can't edit the basic membership info. Please first remove the relationship (by emptying this field) and press save if you want to do that."
 msgstr "由于这个会员与另一个家庭成员有关，您不能编辑基本的成员信息。如果您想这样做，请先删除关系（通过清空这个字段），然后按保存。"
 
 #: includes/eme-events.php:7353
-#: includes/eme-members.php:1851
-#: includes/eme-members.php:1985
-#: includes/eme-members.php:2118
+#: includes/eme-members.php:1859
+#: includes/eme-members.php:1993
+#: includes/eme-members.php:2126
 msgid "Start date"
 msgstr "开始日期"
 
 #: includes/eme-events.php:7355
-#: includes/eme-members.php:1861
-#: includes/eme-members.php:1986
+#: includes/eme-members.php:1869
+#: includes/eme-members.php:1994
 msgid "End date"
 msgstr "结束日期"
 
-#: includes/eme-members.php:1875
+#: includes/eme-members.php:1883
 msgid "This indicates the amount of times this member has RSVP-ed to an event that requires this membership."
 msgstr "这表示该会员已回复需要此会员资格的活动的次数。"
 
-#: includes/eme-members.php:1878
+#: includes/eme-members.php:1886
 msgid "Warning: usage count is at its maximum, the status will therefore always be set to Expired!"
 msgstr "警告：使用次数已达到最大值，因此状态将始终设置为已过期！"
 
-#: includes/eme-members.php:1885
 #: includes/eme-members.php:1893
+#: includes/eme-members.php:1901
 msgid "Member status calculated automatically"
 msgstr "自动计算会员状态"
 
-#: includes/eme-members.php:1889
+#: includes/eme-members.php:1897
 msgid "Warning: membership is not paid for, so automatic status calculation will not happen!"
 msgstr "警告：会籍没有付款，所以不会发生自动状态的计算!"
 
-#: includes/eme-members.php:1894
+#: includes/eme-members.php:1902
 msgid "If set to automatic and the membership is paid for, the status will be recalculated on a daily basis."
 msgstr "如果设置为自动，并且会籍资格已被支付，那么状态将以每天重新计算。"
 
-#: includes/eme-members.php:1899
+#: includes/eme-members.php:1907
 msgid "Member status"
 msgstr "会员状态"
 
-#: includes/eme-members.php:1902
+#: includes/eme-members.php:1910
 msgid "Has the member paid?"
 msgstr "该成员是否已付款？"
 
-#: includes/eme-members.php:1905
-#: includes/eme-members.php:1917
+#: includes/eme-members.php:1913
+#: includes/eme-members.php:1925
 msgid "Last payment received date"
 msgstr "最后收到付款的日期"
 
-#: includes/eme-members.php:1918
+#: includes/eme-members.php:1926
 msgid "This indicates the last date a payment was received. Changing this will only change that date, no new payment will actually be processed and the membership state is not influenced by this."
 msgstr "这表示收到付款的最后日期。改变这一点只会改变该日期，实际上不会有新的付款被处理，会员状态不受此影响。"
 
 #. translators: %d is the membership ID
-#: includes/eme-members.php:1942
+#: includes/eme-members.php:1950
 msgid "No membership with ID %d found"
 msgstr "没有找到 ID 为 %d 的会员"
 
-#: includes/eme-members.php:2033
+#: includes/eme-members.php:2041
 msgid "Add a membership definition"
 msgstr "添加一个会籍定义"
 
 #. translators: %s is the membership name
-#: includes/eme-members.php:2036
+#: includes/eme-members.php:2044
 msgid "Edit membership '%s'"
 msgstr "编辑会员 '%s'。"
 
-#: includes/eme-members.php:2056
+#: includes/eme-members.php:2064
 msgid "Membership details"
 msgstr "会籍详情"
 
-#: includes/eme-members.php:2057
+#: includes/eme-members.php:2065
 msgid "Mail format settings"
 msgstr "邮件格式设置"
 
-#: includes/eme-members.php:2069
-#: includes/eme-members.php:3687
+#: includes/eme-members.php:2077
+#: includes/eme-members.php:3712
 msgid "Add membership"
 msgstr "添加会籍"
 
-#: includes/eme-members.php:2069
+#: includes/eme-members.php:2077
 msgid "Update membership"
 msgstr "更新会籍"
 
-#: includes/eme-members.php:2123
-#: includes/eme-members.php:2128
+#: includes/eme-members.php:2131
+#: includes/eme-members.php:2136
 msgid "Duration period"
 msgstr "期间"
 
-#: includes/eme-members.php:2129
+#: includes/eme-members.php:2137
 msgid "Once this duration period has passed, the membership start date for new members will be increased by the passed period."
 msgstr "一旦过了这个期限，新会员的入会日期将增加过期的时间。"
 
-#: includes/eme-members.php:2136
-#: includes/eme-members.php:2141
+#: includes/eme-members.php:2144
+#: includes/eme-members.php:2149
 msgid "One extra free period"
 msgstr "一个额外的免费期"
 
-#: includes/eme-members.php:2143
+#: includes/eme-members.php:2151
 msgid "When someone becomes a member, the end date is the end date of the current period calculated for this membership."
 msgstr "当某人成为会员时，结束日期是为这个会籍计算的当前期间的结束日期。"
 
-#: includes/eme-members.php:2144
+#: includes/eme-members.php:2152
 msgid "If you want new members to get one extra membership period for free, set this option."
 msgstr "如果您想让新会员免费获得一个额外的会籍期，请设置这个选项。"
 
-#: includes/eme-members.php:2159
+#: includes/eme-members.php:2184
 msgid "After a membership has expired, people can still be considered as a member until this many days have passed."
 msgstr "在会籍过期后，人员仍然可以被视为会员，直到这么多天过去。"
 
-#: includes/eme-members.php:2160
+#: includes/eme-members.php:2185
 msgid "After the mentioned number of days have passed, the membership will be set to expired."
 msgstr "在上述天数过后，会籍将被设置为过期。"
 
-#: includes/eme-members.php:2168
-#: includes/eme-members.php:2173
+#: includes/eme-members.php:2193
+#: includes/eme-members.php:2198
 #, fuzzy
 msgid "Maximum usage"
 msgstr "最大使用数量"
 
-#: includes/eme-members.php:2174
+#: includes/eme-members.php:2199
 msgid "If set to something bigger than 0, this will indicate the maximum times a member can RSVP to an event that requires this membership."
 msgstr "如果设置为大于0的值，这将表示会员可以回复需要此会员资格的活动的最大次数。"
 
-#: includes/eme-members.php:2181
-#: includes/eme-members.php:2186
+#: includes/eme-members.php:2206
+#: includes/eme-members.php:2211
 msgid "Reminder"
 msgstr "提醒"
 
-#: includes/eme-members.php:2188
+#: includes/eme-members.php:2213
 msgid "Set the number of days before membership expiration a reminder will be sent out."
 msgstr "设置会籍到期前的天数，以便发出提醒。"
 
-#: includes/eme-members.php:2197
+#: includes/eme-members.php:2222
 msgid "Automatically remove pending members"
 msgstr "自动删除待订会员"
 
-#: includes/eme-members.php:2199
+#: includes/eme-members.php:2224
 msgid "Set the number of days after which pending members are automatically removed. Leave empty or 0 for no automatic removal."
 msgstr "设置待订会员自动删除的天数。留空或 0 表示没有自动删除。"
 
-#: includes/eme-members.php:2203
-#: includes/eme-members.php:2208
+#: includes/eme-members.php:2228
+#: includes/eme-members.php:2233
 msgid "Allow membership renewal"
 msgstr "允许续期会员资格"
 
-#: includes/eme-members.php:2209
+#: includes/eme-members.php:2234
 msgid "Select this option if you want members to be able to renew/extend the membership after payment via the unique payment url generated by the member placeholder #_PAYMENT_URL or the generic placeholder #_MEMBERSHIP_PAYMENT_URL{xx} (with xx being the membership id, see the doc)."
 msgstr "如果您希望会员在付款后能够通过会员占位符 #_PAYMENT_URL 或通用占位符#_MEMBERSHIP_PAYMENT_URL{xx}（xx为会员ID，见文档）生成的唯一付款网址续期/延长会员资格，请选择此选项。"
 
-#: includes/eme-members.php:2216
-#: includes/eme-members.php:2221
+#: includes/eme-members.php:2241
+#: includes/eme-members.php:2246
 msgid "Renewal for active members based on end date"
 msgstr "基于结束日期的有效会员的续期"
 
-#: includes/eme-members.php:2222
+#: includes/eme-members.php:2247
 msgid "Allow active members to pay for a renewal only if the membership end date is less than the mentioned number of days away. This prevents people from payment many times in a row. Enter 0 or nothing to disable this (the default)."
 msgstr "只有当会员资格结束日期少于所提到的天数时，才允许有效的会员支付续约费用。这可以防止人员连续多次付款。输入 \"0\" 或 \"无\" 来禁用它（默认）。"
 
@@ -7079,60 +7079,60 @@ msgstr "hCaptcha"
 msgid "Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile"
 
-#: includes/eme-members.php:2240
-#: includes/eme-members.php:2245
+#: includes/eme-members.php:2265
+#: includes/eme-members.php:2270
 msgid "Create WP user after signup"
 msgstr "注册后创建 WP 用户"
 
-#: includes/eme-members.php:2246
+#: includes/eme-members.php:2271
 msgid "This will create a WP user after the membership signup is completed, as if the person registered in WP itself. This will only create a user if the person signing up was not logged in and the email is not yet taken by another WP user."
 msgstr "这将在会员注册完成后创建一个 WP 用户，就像这个人在 WP 本身注册一样。这只会在注册的人没有登录，并且电子邮件还没有被其他 WP 用户占用的情况下创建一个用户。"
 
-#: includes/eme-members.php:2253
+#: includes/eme-members.php:2278
 #: includes/eme-options.php:3452
 msgid "Price"
 msgstr "价格"
 
-#: includes/eme-members.php:2259
+#: includes/eme-members.php:2284
 msgid "Extra charge for new members"
 msgstr "对新成员的额外收费"
 
-#: includes/eme-members.php:2265
+#: includes/eme-members.php:2290
 #: includes/eme-options.php:3453
 msgid "Currency"
 msgstr "货币"
 
-#: includes/eme-members.php:2275
+#: includes/eme-members.php:2300
 msgid "The price you indicate for memberships is VAT included, special placeholders are foreseen to indicate the price without VAT."
 msgstr "您所表示的会员资格价格是包含增值税的，可以预见特殊的占位符表示不含增值税的价格。"
 
-#: includes/eme-members.php:2302
+#: includes/eme-members.php:2327
 #: includes/eme-options.php:3458
 msgid "Contact person"
 msgstr "联系人"
 
-#: includes/eme-members.php:2308
+#: includes/eme-members.php:2333
 msgid "WP Admin"
 msgstr "WP 管理员"
 
-#: includes/eme-members.php:2318
+#: includes/eme-members.php:2343
 msgid "Require users to be logged-in before being able to sign up for this membership."
 msgstr "要求用户在能够注册这个会籍之前必须先登录。"
 
-#: includes/eme-members.php:2322
-#: includes/eme-members.php:2327
+#: includes/eme-members.php:2347
+#: includes/eme-members.php:2352
 msgid "Keep attendance records?"
 msgstr "保留出席记录？"
 
-#: includes/eme-members.php:2335
-#: includes/eme-members.php:2340
+#: includes/eme-members.php:2360
+#: includes/eme-members.php:2365
 msgid "Member Form:"
 msgstr "会员表格："
 
-#: includes/eme-members.php:2336
-#: includes/eme-members.php:2383
-#: includes/eme-members.php:3342
-#: includes/eme-members.php:3347
+#: includes/eme-members.php:2361
+#: includes/eme-members.php:2408
+#: includes/eme-members.php:3367
+#: includes/eme-members.php:3372
 #: includes/eme-people.php:2050
 #: includes/eme-people.php:2055
 #: includes/eme-rsvp.php:5782
@@ -7140,66 +7140,66 @@ msgstr "会员表格："
 msgid "Please select a template"
 msgstr "请选择一个模板"
 
-#: includes/eme-members.php:2342
+#: includes/eme-members.php:2367
 msgid "This is the form that will be shown when a new member wants to sign up for this membership."
 msgstr "这是一个新会员要注册这个会籍时将显示的表格。"
 
-#: includes/eme-members.php:2343
+#: includes/eme-members.php:2368
 #, fuzzy
 msgid "The template should at least contain the placeholders #_LASTNAME, #_FIRSTNAME, #_EMAIL and #_SUBMIT. If not, the form will not be shown. If empty, a simple default will be used."
 msgstr "模板应该至少包含占位符 #_LASTNAME, #_FIRSTNAME, #_EMAIL。如果没有，表格将不会被显示。如果为空，将使用一个简单的默认值。"
 
-#: includes/eme-members.php:2363
-#: includes/eme-members.php:2368
+#: includes/eme-members.php:2388
+#: includes/eme-members.php:2393
 msgid "Ask for family member info when someone signs up"
 msgstr "当有人注册时要求提供家庭成员的信息"
 
-#: includes/eme-members.php:2369
+#: includes/eme-members.php:2394
 msgid "Select this option if you want to ask for extra info for each family member of the person that signs up. These will also become a member but payment will only be handled by the initial member that signs up. The membership member form must include the placeholder \"#_FAMILYCOUNT\" to ask for the number of extra family members and \"#_FAMILYMEMBERS\" to ask for the extra family members info."
 msgstr "如果您想要求注册者的每个家庭成员都提供额外的信息，请选择这个选项。这些人也将成为会员，但付款将只由最初注册的会员处理。会员表格必须包括占位符 \"#_FAMILYCOUNT\" 来询问额外的家庭成员数量，以及 \"#_FAMILYMEMBERS\" 来询问额外的家庭成员信息。"
 
-#: includes/eme-members.php:2376
+#: includes/eme-members.php:2401
 #, fuzzy
 msgid "Maximum number of family members"
 msgstr "相关的家庭成员"
 
-#: includes/eme-members.php:2378
+#: includes/eme-members.php:2403
 #, fuzzy
 msgid "The maximum number of family members allowed to sign up."
 msgstr "一个人可以一次性预订的最大座位数。"
 
-#: includes/eme-members.php:2382
-#: includes/eme-members.php:2387
+#: includes/eme-members.php:2407
+#: includes/eme-members.php:2412
 msgid "Family Member Form:"
 msgstr "家庭成员表格。"
 
-#: includes/eme-members.php:2389
+#: includes/eme-members.php:2414
 msgid "This is the form that will be shown/repeated for the family members when a new member wants to sign up for this membership."
 msgstr "当新会员想注册这个会员时，这个表格将显示或重复显示给家庭成员。"
 
-#: includes/eme-members.php:2390
+#: includes/eme-members.php:2415
 msgid "The template should at least contain the placeholders #_LASTNAME, #_FIRSTNAME, #_EMAIL. If not, the form will not be shown. If empty, a simple default will be used."
 msgstr "模板应该至少包含占位符 #_LASTNAME, #_FIRSTNAME, #_EMAIL。如果没有，表格将不会被显示。如果为空，将使用一个简单的默认值。"
 
-#: includes/eme-members.php:2391
+#: includes/eme-members.php:2416
 msgid "The template may contain the person placeholders #_LASTNAME, #_FIRSTNAME, #_EMAIL, #_OPT_IN (or #_OPT_OUT), #_BIRTHDATE, #_BIRTHPLACE, #_PHONE and placeholders referring to custom person fields, nothing else. #_LASTNAME, #_FIRSTNAME are required. If #_EMAIL, #_PHONE, #_OPT_IN (or #_OPT_OUT) is not set, it is copied over from the person signing up. The address info is always copied over from the person signing up."
 msgstr "模板可以包含人名占位符 #_LASTNAME, #_FIRSTNAME, #_EMAIL, #_OPT_IN (或 #_OPT_OUT), #_BIRTHDATE, #_BIRTHHPLACE, #_PHONE 以及指向自定义人名字段的占位符，其他都不需要。#_LASTNAME, #_FIRSTNAME 是必须的。如果 #_EMAIL, #_PHONE, #_OPT_IN (或 #_OPT_OUT) 没有被设置，它将从注册的人那里复制过来。地址信息总是从报名者那里复制过来的。"
 
-#: includes/eme-members.php:2411
-#: includes/eme-members.php:2416
+#: includes/eme-members.php:2436
+#: includes/eme-members.php:2441
 msgid "Member Added Message:"
 msgstr "会员被添加的信息。"
 
-#: includes/eme-members.php:2418
+#: includes/eme-members.php:2443
 msgid "The format of the text shown after someone subscribed. If left empty, a default message will be shown."
 msgstr "有人订阅后显示的文本格式。如果留空，将显示一个默认信息。"
 
 #. translators: %s is the default format value
-#: includes/eme-members.php:2419
-#: includes/eme-members.php:2447
-#: includes/eme-members.php:2475
-#: includes/eme-members.php:2503
-#: includes/eme-members.php:2569
+#: includes/eme-members.php:2444
+#: includes/eme-members.php:2472
+#: includes/eme-members.php:2500
+#: includes/eme-members.php:2528
+#: includes/eme-members.php:2594
 #: includes/eme-options.php:1885
 #: includes/eme-options.php:1892
 #: includes/eme-options.php:1902
@@ -7301,45 +7301,45 @@ msgstr "有人订阅后显示的文本格式。如果留空，将显示一个默
 msgid "For all possible placeholders, see "
 msgstr "关于所有可能的占位符，见"
 
-#: includes/eme-members.php:2439
-#: includes/eme-members.php:2444
+#: includes/eme-members.php:2464
+#: includes/eme-members.php:2469
 msgid "Payment Form Header:"
 msgstr "付款表格的页头："
 
-#: includes/eme-members.php:2446
+#: includes/eme-members.php:2471
 #: includes/eme-options.php:2861
 msgid "The format of the text shown above the payment buttons. If left empty, a default message will be shown."
 msgstr "显示在付款按钮上方的文本格式。如果留空，将显示一个默认信息。"
 
-#: includes/eme-members.php:2467
-#: includes/eme-members.php:2472
+#: includes/eme-members.php:2492
+#: includes/eme-members.php:2497
 msgid "Payment Form Footer:"
 msgstr "付款表格的页脚："
 
-#: includes/eme-members.php:2474
+#: includes/eme-members.php:2499
 #: includes/eme-options.php:2862
 msgid "The format of the text shown below the payment buttons. Default: empty."
 msgstr "显示在付款按钮下面的文本格式。默认值：空。"
 
-#: includes/eme-members.php:2495
-#: includes/eme-members.php:2500
+#: includes/eme-members.php:2520
+#: includes/eme-members.php:2525
 msgid "Payment Success Message:"
 msgstr "付款成功的信息。"
 
-#: includes/eme-members.php:2502
+#: includes/eme-members.php:2527
 msgid "The message shown when the payment is succesfull for membership signup. Default: see global EME settings for payments, subsection \"General options\"."
 msgstr "当会员注册的付款成功时显示的信息。默认值：见全局 EME 支付设置，分节 \"常规选项\"。"
 
-#: includes/eme-members.php:2527
-#: includes/eme-members.php:2532
+#: includes/eme-members.php:2552
+#: includes/eme-members.php:2557
 msgid "Membership card PDF template"
 msgstr "会籍卡的 PDF 模板"
 
-#: includes/eme-members.php:2533
+#: includes/eme-members.php:2558
 msgid "This optional template is used to send a PDF attachment in the mail when the membership is paid for."
 msgstr "这个可选的模板用于支付会籍费时在邮件中发送一个 PDF 附件。"
 
-#: includes/eme-members.php:2543
+#: includes/eme-members.php:2568
 msgid "If no payment method is selected, the \"Member Added Message\" will be shown. Otherwise the \"Member Added Message\" will be shown and after some seconds the user gets redirected to the payment page (see the generic EME settings on the redirection timeout and more payment settings)."
 msgstr "如果没有选择付款的方式，将显示 \"新增会员的信息\"。否则，\"新增会员的信息\" 将在几秒钟后，用户被重定向到付款页面时被显示（见通用 EME 设置中的重定向超时和更多付款的设置）。"
 
@@ -7347,335 +7347,335 @@ msgstr "如果没有选择付款的方式，将显示 \"新增会员的信息\"�
 msgid "Offline"
 msgstr "离线"
 
-#: includes/eme-members.php:2554
+#: includes/eme-members.php:2579
 msgid "If one or more payment methods are selected, the person signing up will be redirected to a payment page. In that case, make sure to check the different payment templates defined for this membership."
 msgstr "如果选择了一种或多种付款方式，注册者将被转到一个付款页面。在这种情况下，请确保检查为该会员定义的不同付款模板。"
 
-#: includes/eme-members.php:2561
-#: includes/eme-members.php:2566
+#: includes/eme-members.php:2586
+#: includes/eme-members.php:2591
 msgid "Offline Payment Format:"
 msgstr "离线付款的格式："
 
-#: includes/eme-members.php:2568
+#: includes/eme-members.php:2593
 msgid "The format of the text shown for the offline payment method. Default: empty."
 msgstr "离线支付方式显示的文本格式。默认值：空。"
 
-#: includes/eme-members.php:2589
+#: includes/eme-members.php:2614
 #, fuzzy
 msgid "Skip payment methods after registration:"
 msgstr "预订后跳过付款方式"
 
-#: includes/eme-members.php:2590
+#: includes/eme-members.php:2615
 #, fuzzy
 msgid "Skip payment methods"
 msgstr "Stripe 的付款方式"
 
-#: includes/eme-members.php:2592
+#: includes/eme-members.php:2617
 #, fuzzy
 msgid "If you want to skip the possibility to pay immediately after registration, select this option. This might be useful if you for example want to approve unpaid members internally and only then send them the payment link using #_PAYMENT_URL (for example via the Reminder template)."
 msgstr "如果您想跳过预订后立即付款的可能性，选择这个选项。这可能是有用的，例如您想批准未付款的预订，然后才在预订的电子邮件中使用 #_PAYMENT_URL 向他们发送付款链接。"
 
-#: includes/eme-members.php:2618
+#: includes/eme-members.php:2643
 msgid "By default the dynamic data check only happens for the fields mentioned in your dynamic data condition if those are present in your membership form definition. Using this option, you can use all membership placeholders, even if not defined in your membership form. The small disadvantage is that more requests will be made to the backend, so use only when absolutely needed."
 msgstr "默认情况下，动态数据检查只发生在动态数据条件中提到的字段，如果这些字段存在于您的会员表定义中。使用这个选项，您可以使用所有的会籍占位符，即使没有定义在您的会籍表格中。小小的缺点是会向后台发出更多的请求，所以只有在绝对需要时才使用。"
 
-#: includes/eme-members.php:2619
+#: includes/eme-members.php:2644
 msgid "If your membership uses a discount of type code and you want the dynamic price (using #_DYNAMICPRICE) to be updated taking that discount into account too, then also check this option."
 msgstr "如果您的会员使用代码类型的折扣，并且您希望动态价格（使用 #_DYNAMICPRICE）在更新时也考虑到该折扣，那么也要选中这个选项。"
 
-#: includes/eme-members.php:2633
-#: includes/eme-members.php:2735
+#: includes/eme-members.php:2658
+#: includes/eme-members.php:2760
 msgid "New member email"
 msgstr "新会员的电子邮件"
 
-#: includes/eme-members.php:2635
+#: includes/eme-members.php:2660
 msgid "Warning: when the membership is configured to ask for family member info, this mail is NOT sent to each of the family members, just the member that is signing up."
 msgstr "警告：当会员资格被配置为要求提供家庭成员信息时，该邮件不会发送给每个家庭成员，只是发送给正在注册的会员。"
 
-#: includes/eme-members.php:2638
+#: includes/eme-members.php:2663
 msgid "New member email subject"
 msgstr "新会员的电子邮件主题"
 
-#: includes/eme-members.php:2737
+#: includes/eme-members.php:2762
 msgid "The subject of the mail sent to the person signing up as a member."
 msgstr "发送给注册为会员的人员的邮件主题。"
 
-#: includes/eme-members.php:2643
+#: includes/eme-members.php:2668
 msgid "New member email body"
 msgstr "新会员的电子邮件正文"
 
-#: includes/eme-members.php:2738
+#: includes/eme-members.php:2763
 msgid "The body of the mail sent to the person signing up as a member."
 msgstr "发送给注册为会员的人员的邮件正文。"
 
-#: includes/eme-members.php:2646
-#: includes/eme-members.php:2713
-#: includes/eme-members.php:2759
-#: includes/eme-members.php:2806
-#: includes/eme-members.php:2893
-#: includes/eme-members.php:2960
-#: includes/eme-members.php:3007
-#: includes/eme-members.php:3054
+#: includes/eme-members.php:2671
+#: includes/eme-members.php:2738
+#: includes/eme-members.php:2784
+#: includes/eme-members.php:2831
+#: includes/eme-members.php:2918
+#: includes/eme-members.php:2985
+#: includes/eme-members.php:3032
 #: includes/eme-members.php:3079
-#: includes/eme-members.php:3129
-#: includes/eme-members.php:3173
+#: includes/eme-members.php:3104
+#: includes/eme-members.php:3154
+#: includes/eme-members.php:3198
 msgid "No template shown in the list? Then go in the section Templates and create a template of type \"Membership related mail\"."
 msgstr "列表中没有显示模板？那进入模板部分，创建一个 \"会籍邮件\" 的模板。"
 
-#: includes/eme-members.php:2662
+#: includes/eme-members.php:2687
 msgid "New member mail attachments"
 msgstr "新会员的邮件附件"
 
-#: includes/eme-members.php:2684
+#: includes/eme-members.php:2709
 msgid "Optionally add attachments to the mail when a new member signs up."
 msgstr "当新会员注册时，可以选择在邮件中添加附件。"
 
-#: includes/eme-members.php:2705
+#: includes/eme-members.php:2730
 msgid "Contactperson new member email subject"
 msgstr "联络人 新会员的电子邮件主题"
 
-#: includes/eme-members.php:2739
+#: includes/eme-members.php:2764
 msgid "The subject of the mail sent to the contactperson when someone signes up as a member."
 msgstr "当有人注册成为会员时，发送给联系人的邮件主题。"
 
-#: includes/eme-members.php:2710
+#: includes/eme-members.php:2735
 msgid "Contactperson new member email body"
 msgstr "联络人 新会员的电子邮件正文"
 
-#: includes/eme-members.php:2740
+#: includes/eme-members.php:2765
 msgid "The body of the mail sent to the contactperson when someone signes up as a member."
 msgstr "当有人注册成为会员时，发送至联系人的邮件正文。"
 
-#: includes/eme-members.php:2747
-#: includes/eme-members.php:2781
+#: includes/eme-members.php:2772
+#: includes/eme-members.php:2806
 msgid "Member updated Email"
 msgstr "会员更新的电子邮件"
 
-#: includes/eme-members.php:2751
+#: includes/eme-members.php:2776
 msgid "Updated member email subject"
 msgstr "已更新会员的电子邮件主题"
 
-#: includes/eme-members.php:2783
+#: includes/eme-members.php:2808
 msgid "The subject of the mail sent to the member upon changes."
 msgstr "变化时发给会员的邮件主题。"
 
-#: includes/eme-members.php:2784
-#: includes/eme-members.php:2786
+#: includes/eme-members.php:2809
+#: includes/eme-members.php:2811
 msgid "Currently only used when a member is manually marked as unpaid."
 msgstr "目前只在会员被手动标记为未付款时使用。"
 
-#: includes/eme-members.php:2756
+#: includes/eme-members.php:2781
 msgid "Updated member email body"
 msgstr "已更新会员的电子邮件正文"
 
-#: includes/eme-members.php:2785
+#: includes/eme-members.php:2810
 msgid "The body of the mail sent to the member upon changes."
 msgstr "变化时发给会员的邮件正文。"
 
-#: includes/eme-members.php:2793
-#: includes/eme-members.php:2870
+#: includes/eme-members.php:2818
+#: includes/eme-members.php:2895
 msgid "Membership extended email"
 msgstr "会籍延期的电子邮件"
 
-#: includes/eme-members.php:2795
-#: includes/eme-members.php:2882
-#: includes/eme-members.php:3043
+#: includes/eme-members.php:2820
+#: includes/eme-members.php:2907
+#: includes/eme-members.php:3068
 msgid "Warning: when the membership is configured to ask for family member info, this mail is ALSO sent to each of the family members."
 msgstr "警告：当会员资格被配置为要求提供家庭成员信息时，该邮件也会被发送到每个家庭成员手中。"
 
-#: includes/eme-members.php:2798
+#: includes/eme-members.php:2823
 msgid "Membership extended email subject"
 msgstr "会籍已延期的电子邮件主题"
 
-#: includes/eme-members.php:2872
+#: includes/eme-members.php:2897
 msgid "The subject of the mail sent to the member when the membership is extended."
 msgstr "延期会籍时发给会员的邮件主题。"
 
-#: includes/eme-members.php:2803
+#: includes/eme-members.php:2828
 msgid "Membership extended email body"
 msgstr "会籍已延期的电子邮件正文"
 
-#: includes/eme-members.php:2873
+#: includes/eme-members.php:2898
 msgid "The body of the mail sent to the member when the membership is extended."
 msgstr "延期会籍时发给会员的邮件正文。"
 
-#: includes/eme-members.php:2880
-#: includes/eme-members.php:2982
+#: includes/eme-members.php:2905
+#: includes/eme-members.php:3007
 msgid "Membership paid email"
 msgstr "会籍已付费的电子邮件"
 
-#: includes/eme-members.php:2885
+#: includes/eme-members.php:2910
 msgid "Membership paid email subject"
 msgstr "会籍已支付的电子邮件主题"
 
-#: includes/eme-members.php:2984
+#: includes/eme-members.php:3009
 msgid "The subject of the mail sent to the member when marked as paid."
 msgstr "标记为已付款时发送给会员的邮件主题。"
 
-#: includes/eme-members.php:2890
+#: includes/eme-members.php:2915
 msgid "Membership paid email body"
 msgstr "会籍提醒的电子邮件正文"
 
-#: includes/eme-members.php:2985
+#: includes/eme-members.php:3010
 msgid "The body of the mail sent to the member when marked as paid."
 msgstr "标注为已付款时发送给会员的邮件正文。"
 
-#: includes/eme-members.php:2952
+#: includes/eme-members.php:2977
 msgid "Contactperson membership paid email subject"
 msgstr "联络人 会籍已支付的电子邮件主题"
 
-#: includes/eme-members.php:2986
+#: includes/eme-members.php:3011
 msgid "The subject of the mail sent to the contactperson after a member is marked as paid."
 msgstr "在会员被标记为已付费后发送给联系人的邮件主题。"
 
-#: includes/eme-members.php:2957
+#: includes/eme-members.php:2982
 msgid "Contactperson membership paid email body"
 msgstr "联络人 会籍已支付的电子邮件正文"
 
-#: includes/eme-members.php:2987
+#: includes/eme-members.php:3012
 msgid "The body of the mail sent to the contactperson after a member is marked as paid."
 msgstr "在会员被标记为已付费后，发送给联络人的邮件正文。"
 
-#: includes/eme-members.php:2994
-#: includes/eme-members.php:3029
+#: includes/eme-members.php:3019
+#: includes/eme-members.php:3054
 msgid "Membership reminder email"
 msgstr "会籍提醒的电子邮件"
 
-#: includes/eme-members.php:2996
+#: includes/eme-members.php:3021
 msgid "Warning: when the membership is configured to ask for family member info, this mail is NOT sent to each of the family members, just the head of the family."
 msgstr "警告：当会员资格被配置为要求提供家庭成员信息时，这封邮件不会发送给每个家庭成员，只是发送给一家之主。"
 
-#: includes/eme-members.php:2999
+#: includes/eme-members.php:3024
 msgid "Membership reminder email subject"
 msgstr "会籍提醒的电子邮件主题"
 
-#: includes/eme-members.php:3031
+#: includes/eme-members.php:3056
 msgid "The subject of the mail sent to the member when membership is about to expire. These reminders will be sent once a day, based on the reminder settings of the defined membership."
 msgstr "当会籍即将到期时，发送给会员的邮件的主题。这些提醒将根据定义的会籍的提醒设置，每天发送一次。"
 
-#: includes/eme-members.php:3032
-#: includes/eme-members.php:3034
+#: includes/eme-members.php:3057
+#: includes/eme-members.php:3059
 msgid "This reminder email does NOT take into account an optional grace period."
 msgstr "这封提醒电子邮件没有考虑到可选的宽限期。"
 
-#: includes/eme-members.php:3004
+#: includes/eme-members.php:3029
 msgid "Membership reminder email body"
 msgstr "会籍提醒的电子邮件正文"
 
-#: includes/eme-members.php:3033
+#: includes/eme-members.php:3058
 msgid "The body of the mail sent to the member when membership is about to expire. These reminders will be sent once a day, based on the reminder settings of the defined membership."
 msgstr "当会籍即将到期时，发送给会员的邮件正文。这些提醒将根据定义的会籍的提醒设置，每天发送一次。"
 
-#: includes/eme-members.php:3041
-#: includes/eme-members.php:3101
+#: includes/eme-members.php:3066
+#: includes/eme-members.php:3126
 msgid "Membership stopped email"
 msgstr "会籍停止的电子邮件"
 
-#: includes/eme-members.php:3046
+#: includes/eme-members.php:3071
 msgid "Membership stopped email subject"
 msgstr "会籍已停止的电子邮件主题"
 
-#: includes/eme-members.php:3103
+#: includes/eme-members.php:3128
 msgid "The subject of the mail sent to the member when a membership has expired or is marked as stopped."
 msgstr "当会员资格过期或被标记为停止时，发送给会员的邮件主题。"
 
-#: includes/eme-members.php:3104
-#: includes/eme-members.php:3106
-#: includes/eme-members.php:3108
-#: includes/eme-members.php:3110
+#: includes/eme-members.php:3129
+#: includes/eme-members.php:3131
+#: includes/eme-members.php:3133
+#: includes/eme-members.php:3135
 msgid "If a grace period is defined for the membership, the expiry email is only sent at the end of the grace period."
 msgstr "如果为会员定义了一个宽限期，那么只有在宽限期结束时才会发送过期的电子邮件。"
 
-#: includes/eme-members.php:3051
+#: includes/eme-members.php:3076
 msgid "Membership stopped email body"
 msgstr "会籍已停止的电子邮件正文"
 
-#: includes/eme-members.php:3105
+#: includes/eme-members.php:3130
 msgid "The body of the mail sent to the member when a membership has expired or is marked as stopped."
 msgstr "当会员资格过期或被标记为停止时，发送给会员的邮件正文。"
 
-#: includes/eme-members.php:3071
+#: includes/eme-members.php:3096
 msgid "Contactperson membership stopped email subject"
 msgstr "联络人 会籍已停止的电子邮件主题"
 
-#: includes/eme-members.php:3107
+#: includes/eme-members.php:3132
 msgid "The subject of the mail sent to the contactperson when a membership has expired or is stopped."
 msgstr "当会籍资格过期或停止时，发送给联系人的邮件主题。"
 
-#: includes/eme-members.php:3076
+#: includes/eme-members.php:3101
 msgid "Contactperson membership stopped email body"
 msgstr "联络人 会籍已停止的电子邮件正文"
 
-#: includes/eme-members.php:3109
+#: includes/eme-members.php:3134
 msgid "The body of the mail sent to the contactperson when a membership has expired or is stopped."
 msgstr "当会籍过期或被停止时，发送给联系人的邮件正文。"
 
-#: includes/eme-members.php:3161
-#: includes/eme-members.php:3195
+#: includes/eme-members.php:3186
+#: includes/eme-members.php:3220
 msgid "Contactperson payment notification email"
 msgstr "联系人 付款通知的电子邮件"
 
-#: includes/eme-members.php:3165
+#: includes/eme-members.php:3190
 msgid "Contactperson payment notification email subject"
 msgstr "联系人 付款通知的电子邮件主题"
 
-#: includes/eme-members.php:3170
+#: includes/eme-members.php:3195
 msgid "Contactperson payment notification email body"
 msgstr "联系人 付款通知的电子邮件正文"
 
-#: includes/eme-members.php:3217
+#: includes/eme-members.php:3242
 msgid "Here custom fields of type 'Membership' are shown."
 msgstr "这里显示的是 \"会籍\" 类型的自定义字段。"
 
-#: includes/eme-members.php:3281
+#: includes/eme-members.php:3306
 msgid "Filter members"
 msgstr "筛选会员"
 
-#: includes/eme-members.php:3285
+#: includes/eme-members.php:3310
 #: includes/eme-people.php:1987
 msgid "Store result as dynamic group"
 msgstr "将结果保存为动态群组"
 
-#: includes/eme-members.php:3286
+#: includes/eme-members.php:3311
 #: includes/eme-people.php:1988
 msgid "Enter a name for this dynamic group"
 msgstr "为这个动态群组输入一个名称"
 
-#: includes/eme-members.php:3287
+#: includes/eme-members.php:3312
 #: includes/eme-people.php:1989
 msgid "Store dynamic group"
 msgstr "保存动态群组"
 
-#: includes/eme-members.php:3311
+#: includes/eme-members.php:3336
 msgid "Accept membership payment"
 msgstr "接受会籍付款"
 
-#: includes/eme-members.php:3312
+#: includes/eme-members.php:3337
 msgid "Set membership unpaid"
 msgstr "设置会籍为未支付"
 
-#: includes/eme-members.php:3313
+#: includes/eme-members.php:3338
 msgid "Stop membership"
 msgstr "停止会籍"
 
-#: includes/eme-members.php:3314
+#: includes/eme-members.php:3339
 msgid "Delete selected members"
 msgstr "删除选定的会员"
 
-#: includes/eme-members.php:3315
+#: includes/eme-members.php:3340
 msgid "Resend the mail for pending members"
 msgstr "重新发送待订会员的邮件"
 
-#: includes/eme-members.php:3316
+#: includes/eme-members.php:3341
 msgid "Resend the mail for paid members"
 msgstr "为付费会员重新发送邮件"
 
-#: includes/eme-members.php:3317
+#: includes/eme-members.php:3342
 msgid "Resend the expiration reminder mail"
 msgstr "重新发送过期提醒邮件"
 
 #: includes/eme-mailer.php:3970
-#: includes/eme-members.php:3318
+#: includes/eme-members.php:3343
 #: includes/eme-people.php:2012
 #: includes/eme-rsvp.php:5710
 #: includes/eme-rsvp.php:5723
@@ -7684,44 +7684,44 @@ msgstr "重新发送过期提醒邮件"
 msgid "Send generic email to selected persons"
 msgstr "向选定的人们发送通用的电子邮件"
 
-#: includes/eme-members.php:3319
+#: includes/eme-members.php:3344
 msgid "Send membership related email to selected members"
 msgstr "向选定的会员发送会员相关的电子邮件"
 
-#: includes/eme-members.php:3321
+#: includes/eme-members.php:3346
 #: includes/eme-people.php:2028
 #: includes/eme-rsvp.php:5727
 #: includes/eme-rsvp.php:5745
 msgid "PDF output"
 msgstr "PDF 输出"
 
-#: includes/eme-members.php:3322
+#: includes/eme-members.php:3347
 #: includes/eme-people.php:2029
 #: includes/eme-rsvp.php:5728
 #: includes/eme-rsvp.php:5746
 msgid "HTML output"
 msgstr "HTML 输出"
 
-#: includes/eme-members.php:3326
+#: includes/eme-members.php:3351
 msgid "Send emails to members upon changes being made?"
 msgstr "做出改变后向会员发送邮件？"
 
-#: includes/eme-members.php:3332
+#: includes/eme-members.php:3357
 msgid "Move corresponding persons to the trash bin?"
 msgstr "把相应的人员移到回收站里？"
 
-#: includes/eme-members.php:3337
+#: includes/eme-members.php:3362
 #: includes/eme-rsvp.php:5777
 msgid "Select a subject template"
 msgstr "选择一个主题模板"
 
-#: includes/eme-members.php:3338
+#: includes/eme-members.php:3363
 #: includes/eme-rsvp.php:5778
 msgid "Please select a body template"
 msgstr "请选择一个主体模板"
 
-#: includes/eme-members.php:3341
-#: includes/eme-members.php:3346
+#: includes/eme-members.php:3366
+#: includes/eme-members.php:3371
 #: includes/eme-people.php:2049
 #: includes/eme-people.php:2054
 #: includes/eme-rsvp.php:5781
@@ -7729,8 +7729,8 @@ msgstr "请选择一个主体模板"
 msgid "Select an optional header template"
 msgstr "选择一个可选的页头模板"
 
-#: includes/eme-members.php:3343
-#: includes/eme-members.php:3348
+#: includes/eme-members.php:3368
+#: includes/eme-members.php:3373
 #: includes/eme-people.php:2051
 #: includes/eme-people.php:2056
 #: includes/eme-rsvp.php:5783
@@ -7738,18 +7738,18 @@ msgstr "选择一个可选的页头模板"
 msgid "Select an optional footer template"
 msgstr "选择一个可选的页脚模板"
 
-#: includes/eme-members.php:3407
+#: includes/eme-members.php:3432
 #: includes/eme-people.php:2130
 msgid "Select memberships"
 msgstr "选择会籍"
 
-#: includes/eme-members.php:3417
+#: includes/eme-members.php:3442
 #: includes/eme-people.php:2141
 msgid "Select member status"
 msgstr "选择会员状态"
 
-#: includes/eme-members.php:3427
-#: includes/eme-members.php:3434
+#: includes/eme-members.php:3452
+#: includes/eme-members.php:3459
 #: includes/eme-people.php:2105
 #: includes/eme-people.php:2112
 #: includes/eme-people.php:2370
@@ -7757,26 +7757,26 @@ msgstr "选择会员状态"
 msgid "Filter on person"
 msgstr "过滤人员"
 
-#: includes/eme-members.php:3437
-#: includes/eme-members.php:3444
+#: includes/eme-members.php:3462
+#: includes/eme-members.php:3469
 msgid "Filter on member ID"
 msgstr "过滤会员 ID"
 
-#: includes/eme-members.php:3445
+#: includes/eme-members.php:3470
 #: includes/eme-rsvp.php:5689
 msgid "Filter on payment id"
 msgstr "筛选支付 ID"
 
-#: includes/eme-members.php:3446
+#: includes/eme-members.php:3471
 #: includes/eme-rsvp.php:5690
 msgid "Filter on payment GW id"
 msgstr "筛选支付 GW ID"
 
-#: includes/eme-members.php:3632
+#: includes/eme-members.php:3657
 msgid "Add a new member"
 msgstr "添加新会员"
 
-#: includes/eme-members.php:3651
+#: includes/eme-members.php:3676
 msgid "Manage members"
 msgstr "管理会员"
 
@@ -7788,177 +7788,177 @@ msgstr "导入会员"
 msgid "Import dynamic field answers"
 msgstr "导入动态字段的答案"
 
-#: includes/eme-members.php:3682
+#: includes/eme-members.php:3707
 msgid "Add a new membership definition"
 msgstr "添加一个新的会籍定义"
 
-#: includes/eme-members.php:3692
+#: includes/eme-members.php:3717
 msgid "Manage memberships"
 msgstr "管理会籍"
 
-#: includes/eme-members.php:3704
+#: includes/eme-members.php:3729
 msgid "Delete selected memberships"
 msgstr "删除选定的会籍"
 
-#: includes/eme-members.php:5178
+#: includes/eme-members.php:5219
 msgid "Members CSV"
 msgstr "会员 CSV"
 
-#: includes/eme-members.php:5445
+#: includes/eme-members.php:5486
 msgid "Limit access to EME members of"
 msgstr "限制只让 EME 会员访问"
 
-#: includes/eme-members.php:5451
+#: includes/eme-members.php:5492
 msgid "Allow access after the membership has been active for this many days (drip content):"
 msgstr "在会籍有效了这么多天后允许登录（滴灌内容）。"
 
-#: includes/eme-members.php:5454
+#: includes/eme-members.php:5495
 msgid "Limit access to EME people that are members of the following groups"
 msgstr "只让属于以下群体的EME成员进入。"
 
-#: includes/eme-members.php:5461
-#: includes/eme-members.php:5467
+#: includes/eme-members.php:5502
+#: includes/eme-members.php:5508
 msgid "Access denied message template"
 msgstr "拒绝登录的信息模板"
 
-#: includes/eme-members.php:5468
+#: includes/eme-members.php:5509
 msgid "The format of the text shown if access to the page is denied. If left empty, a default message will be shown."
 msgstr "如果访问该网页被拒绝所显示的文本格式。如果留空，将显示一个默认信息。"
 
-#: includes/eme-members.php:5544
+#: includes/eme-members.php:5585
 msgid "No membership selected"
 msgstr "没有选择会籍"
 
-#: includes/eme-members.php:5564
+#: includes/eme-members.php:5605
 #: includes/eme-rsvp.php:1583
 msgid "You did not enter a valid discount code"
 msgstr "您没有输入有效的折扣代码"
 
-#: includes/eme-members.php:5756
+#: includes/eme-members.php:5797
 #: includes/eme-people.php:463
 #: includes/eme-rsvp.php:6497
 msgid "Never"
 msgstr "从未"
 
-#: includes/eme-members.php:5777
-#: includes/eme-members.php:5799
-#: includes/eme-members.php:5833
-#: includes/eme-members.php:5859
+#: includes/eme-members.php:5818
+#: includes/eme-members.php:5840
+#: includes/eme-members.php:5874
+#: includes/eme-members.php:5900
 msgid "no end date"
 msgstr "没有结束日期"
 
-#: includes/eme-members.php:5853
+#: includes/eme-members.php:5894
 msgid "expired"
 msgstr "已过期"
 
-#: includes/eme-members.php:6512
-#: includes/eme-members.php:6735
+#: includes/eme-members.php:6553
+#: includes/eme-members.php:6776
 msgid "Access denied"
 msgstr "拒绝访问"
 
 #. translators: %s is the CSV row data
 #. translators: %s is the CSV row data that failed to import
-#: includes/eme-members.php:6655
+#: includes/eme-members.php:6696
 #: includes/eme-people.php:946
 msgid "Not imported (problem updating the person in the db): %s"
 msgstr "未导入（在数据库中更新人时出了问题）：%s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6662
-#: includes/eme-members.php:6840
+#: includes/eme-members.php:6703
+#: includes/eme-members.php:6881
 msgid "Not imported (membership does not exist): %s"
 msgstr "未导入（会籍不存在）：%s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6717
+#: includes/eme-members.php:6758
 msgid "Not imported (problem inserting the member in the db): %s"
 msgstr "未导入（在数据库中插入该会员时出了问题）：%s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6834
+#: includes/eme-members.php:6875
 msgid "Not imported (person does not exist): %s"
 msgstr "未导入（人不存在）：%s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6887
+#: includes/eme-members.php:6928
 msgid "Not imported (member does not exist): %s"
 msgstr "未导入（会员不存在）：%s"
 
-#: includes/eme-members.php:7088
+#: includes/eme-members.php:7129
 msgid "Edit membership"
 msgstr "编辑会籍"
 
-#: includes/eme-members.php:7097
+#: includes/eme-members.php:7138
 msgid "No membership form has been defined for this membership, a simple default will be used."
 msgstr "此会员资格未定义会员表单，将使用简单的默认表单。"
 
 #. translators: %1$d is the number of head-of-family accounts, %2$d is the number of family members
-#: includes/eme-members.php:7111
+#: includes/eme-members.php:7152
 msgid "%1$d head of the family accounts + %2$d family members"
 msgstr "%d 家庭账户的户主 + %d 家庭成员"
 
-#: includes/eme-members.php:7183
+#: includes/eme-members.php:7224
 #: includes/eme-people.php:5476
 msgid "(family member)"
 msgstr "(家庭成员)"
 
-#: includes/eme-members.php:7188
+#: includes/eme-members.php:7229
 msgid "Head of the family: "
 msgstr "一家之主"
 
-#: includes/eme-members.php:7191
+#: includes/eme-members.php:7232
 msgid "(head of the family)"
 msgstr "(一家之主)"
 
 #. translators: %d is the payment ID
-#: includes/eme-members.php:7237
+#: includes/eme-members.php:7278
 msgid "This is based on the payment ID of the member: %d"
 msgstr "这基于会员的支付ID：%d"
 
-#: includes/eme-members.php:7343
+#: includes/eme-members.php:7384
 #: includes/eme-people.php:5760
 msgid "(Dynamic)"
 msgstr "(动态)"
 
-#: includes/eme-members.php:7356
+#: includes/eme-members.php:7397
 #: includes/eme-people.php:5772
 msgid "Dynamic group added"
 msgstr "已添加动态群组"
 
-#: includes/eme-members.php:7358
+#: includes/eme-members.php:7399
 #: includes/eme-people.php:5774
 #, fuzzy
 msgid "There was a problem adding the group"
 msgstr "添加字段时出现了问题"
 
-#: includes/eme-members.php:7361
+#: includes/eme-members.php:7402
 #: includes/eme-people.php:5777
 msgid "Please enter a name for the group"
 msgstr "请为该群组输入名称"
 
-#: includes/eme-members.php:7420
-#: includes/eme-members.php:7490
+#: includes/eme-members.php:7461
+#: includes/eme-members.php:7531
 msgid "Content of subject or body was empty, no mail has been sent."
 msgstr "主题或正文的内容是空的，没有邮件被发送。"
 
-#: includes/eme-members.php:7475
+#: includes/eme-members.php:7516
 msgid "Memberships deleted."
 msgstr "已删除会籍。"
 
-#: includes/eme-members.php:7531
+#: includes/eme-members.php:7572
 msgid "No corresponding persons found."
 msgstr "没有找到相应的人们。"
 
-#: includes/eme-members.php:7541
+#: includes/eme-members.php:7582
 msgid "Members deleted."
 msgstr "已删除会员。"
 
-#: includes/eme-members.php:7567
-#: includes/eme-members.php:7593
-#: includes/eme-members.php:7698
-#: includes/eme-members.php:7729
-#: includes/eme-members.php:7754
-#: includes/eme-members.php:7771
+#: includes/eme-members.php:7608
+#: includes/eme-members.php:7634
+#: includes/eme-members.php:7739
+#: includes/eme-members.php:7770
+#: includes/eme-members.php:7795
+#: includes/eme-members.php:7812
 #: includes/eme-rsvp.php:6760
 #: includes/eme-rsvp.php:6794
 #: includes/eme-rsvp.php:6838
@@ -7976,8 +7976,8 @@ msgstr "已删除会员。"
 msgid "The action has been executed successfully."
 msgstr "该行动已成功执行。"
 
-#: includes/eme-members.php:7570
-#: includes/eme-members.php:7732
+#: includes/eme-members.php:7611
+#: includes/eme-members.php:7773
 #: includes/eme-rsvp.php:6763
 #: includes/eme-rsvp.php:6797
 #: includes/eme-rsvp.php:6841
@@ -7990,8 +7990,8 @@ msgstr "该行动已成功执行。"
 msgid "The action has been executed successfully but there were some problems while sending mail."
 msgstr "该行动已成功执行，但在发送邮件时出现了一些问题。"
 
-#: includes/eme-members.php:7573
-#: includes/eme-members.php:7735
+#: includes/eme-members.php:7614
+#: includes/eme-members.php:7776
 #: includes/eme-rsvp.php:6766
 #: includes/eme-rsvp.php:6800
 #: includes/eme-rsvp.php:6835
@@ -8518,7 +8518,7 @@ msgstr "自动完成来源"
 
 #: includes/eme-events.php:8535
 #: includes/eme-holidays.php:187
-#: includes/eme-members.php:2231
+#: includes/eme-members.php:2256
 #: includes/eme-options.php:1612
 #: includes/eme-options.php:2268
 #: includes/eme-options.php:2304
@@ -13122,11 +13122,11 @@ msgstr "https://www.e-dynamics.be/"
 msgid "Only take unpaid bookings into account"
 msgstr "仅考虑未付款的预订"
 
-#: includes/eme-members.php:1611
+#: includes/eme-members.php:1619
 msgid "The membership price is not a valid price and has been reset to 0"
 msgstr "会员价格不是有效价格，已重置为0"
 
-#: includes/eme-members.php:1619
+#: includes/eme-members.php:1627
 msgid "The extra charge for the membership is not a valid price and has been reset to 0"
 msgstr "会员资格的额外费用不是有效价格，已重置为0"
 
@@ -13142,9 +13142,9 @@ msgstr "注册日期"
 #: includes/eme-events.php:7842
 #: includes/eme-events.php:8031
 #: includes/eme-events.php:8395
-#: includes/eme-members.php:2688
-#: includes/eme-members.php:2848
-#: includes/eme-members.php:2935
+#: includes/eme-members.php:2713
+#: includes/eme-members.php:2873
+#: includes/eme-members.php:2960
 #: includes/eme-options.php:2401
 #: includes/eme-options.php:2461
 #: includes/eme-options.php:2581
@@ -13155,12 +13155,12 @@ msgstr "PDF模板作为附件"
 #: includes/eme-events.php:7746
 #: includes/eme-events.php:7937
 #: includes/eme-events.php:8301
-#: includes/eme-members.php:2694
-#: includes/eme-members.php:2697
-#: includes/eme-members.php:2854
-#: includes/eme-members.php:2857
-#: includes/eme-members.php:2941
-#: includes/eme-members.php:2944
+#: includes/eme-members.php:2719
+#: includes/eme-members.php:2722
+#: includes/eme-members.php:2879
+#: includes/eme-members.php:2882
+#: includes/eme-members.php:2966
+#: includes/eme-members.php:2969
 #: includes/eme-options.php:2403
 #: includes/eme-options.php:2463
 #: includes/eme-options.php:2583
@@ -13171,9 +13171,9 @@ msgstr "可选择将PDF模板作为附件添加到邮件中。"
 #: includes/eme-events.php:7847
 #: includes/eme-events.php:8036
 #: includes/eme-events.php:8400
-#: includes/eme-members.php:2699
-#: includes/eme-members.php:2859
-#: includes/eme-members.php:2946
+#: includes/eme-members.php:2724
+#: includes/eme-members.php:2884
+#: includes/eme-members.php:2971
 #: includes/eme-options.php:2406
 #: includes/eme-options.php:2466
 #: includes/eme-options.php:2586
@@ -13186,16 +13186,16 @@ msgstr "尚未定义PDF模板。"
 msgid "Optionally add attachments to the mail when a booking is pending."
 msgstr "可选择在预订待处理时添加邮件附件。"
 
-#: includes/eme-members.php:2822
-#: includes/eme-members.php:2909
+#: includes/eme-members.php:2847
+#: includes/eme-members.php:2934
 msgid "Mail attachments"
 msgstr "邮件附件"
 
-#: includes/eme-members.php:2844
+#: includes/eme-members.php:2869
 msgid "Optionally add attachments to the mail when a member extends its membership."
 msgstr "可选择在会员续期会籍时添加邮件附件。"
 
-#: includes/eme-members.php:2931
+#: includes/eme-members.php:2956
 msgid "Optionally add attachments to the mail when a member has paid for the membership."
 msgstr "可选择在会员支付会籍费用时添加邮件附件。"
 
@@ -13203,15 +13203,15 @@ msgstr "可选择在会员支付会籍费用时添加邮件附件。"
 msgid "Move people who are no longer referenced in bookings, groups or memberships to the trash bin"
 msgstr "将不再在预订、群组或会员资格中引用的人员移至回收站"
 
-#: includes/eme-members.php:725
+#: includes/eme-members.php:733
 msgid "Period"
 msgstr "期间"
 
-#: includes/eme-members.php:725
+#: includes/eme-members.php:733
 msgid "New"
 msgstr "新建"
 
-#: includes/eme-members.php:725
+#: includes/eme-members.php:733
 msgid "Total"
 msgstr "合计"
 
@@ -13227,7 +13227,7 @@ msgstr "设置过期会员自动匿名化的天数。留空或0表示不需要�
 msgid "If set, the value must be greater than the number of days after which you want expired members to be anonymized."
 msgstr "如果设置，该值必须大于您希望过期会员被匿名化的天数。"
 
-#: includes/eme-members.php:725
+#: includes/eme-members.php:733
 msgid "Renewed"
 msgstr "已续期"
 
@@ -13237,14 +13237,14 @@ msgstr "未找到与此支付关联的会员。如果您认为收到此消息有
 
 #. translators: %s is the CSV row data
 #. translators: %s is the CSV row data that failed to import
-#: includes/eme-members.php:6585
-#: includes/eme-members.php:6808
+#: includes/eme-members.php:6626
+#: includes/eme-members.php:6849
 #: includes/eme-people.php:905
 msgid "Not imported (both email and lastname are empty): %s"
 msgstr "未导入（电子邮件和姓氏均为空）：%s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6892
+#: includes/eme-members.php:6933
 msgid "Not imported (no matching person found): %s"
 msgstr "未导入（未找到匹配的人员）：%s"
 
@@ -13273,28 +13273,28 @@ msgstr "请为 Events Made Easy 的开发捐赠"
 msgid "Dismiss"
 msgstr "关闭"
 
-#: includes/eme-members.php:231
+#: includes/eme-members.php:239
 msgid "Member deleted"
 msgstr "会员已删除"
 
-#: includes/eme-members.php:3117
-#: includes/eme-members.php:3151
+#: includes/eme-members.php:3142
+#: includes/eme-members.php:3176
 msgid "Member deleted email"
 msgstr "会员删除电子邮件"
 
-#: includes/eme-members.php:3121
+#: includes/eme-members.php:3146
 msgid "Contactperson member deleted email subject"
 msgstr "联系人会员删除邮件主题"
 
-#: includes/eme-members.php:3153
+#: includes/eme-members.php:3178
 msgid "The subject of the mail sent to the contactperson just before a member is deleted."
 msgstr "在会员被删除之前发送给联系人的邮件主题。"
 
-#: includes/eme-members.php:3126
+#: includes/eme-members.php:3151
 msgid "Contactperson member deleted email body"
 msgstr "联系人会员删除邮件正文"
 
-#: includes/eme-members.php:3154
+#: includes/eme-members.php:3179
 msgid "The body of the mail sent to the contactperson just before a member is deleted."
 msgstr "在会员被删除之前发送给联系人的邮件正文。"
 
@@ -13434,11 +13434,11 @@ msgstr "如果您希望提交者在未登录（或没有所需访问权限）且
 msgid "Access right to submit new events"
 msgstr "提交新活动的访问权限"
 
-#: includes/eme-members.php:743
+#: includes/eme-members.php:751
 msgid "Inactive"
 msgstr "未激活"
 
-#: includes/eme-members.php:2114
+#: includes/eme-members.php:2122
 msgid "Inactive memberships will not be shown in membership selection lists."
 msgstr "未激活的会员资格将不会显示在会员资格选择列表中。"
 
@@ -13456,7 +13456,7 @@ msgid "Event submit payment page"
 msgstr "活动提交付款页面"
 
 #: includes/eme-events.php:8537
-#: includes/eme-members.php:2231
+#: includes/eme-members.php:2256
 #: includes/eme-options.php:3472
 msgid "Select a captcha to use"
 msgstr "选择要使用的验证码"
@@ -13729,7 +13729,7 @@ msgstr "%s 将检查是否应将新活动通过电子邮件发送给EME注册者
 msgid "Select this option if you want an attendance record to be kept every time the RSVP attendance QRCODE is scanned by an authorized user."
 msgstr "如果您希望每次授权用户扫描回复出席二维码时都保留出勤记录，请选中此选项。"
 
-#: includes/eme-members.php:2328
+#: includes/eme-members.php:2353
 msgid "Select this option if you want an attendance record to be kept every time the member QRCODE is scanned by an EME admin."
 msgstr "如果您希望每次EME管理员扫描会员二维码时都保留出勤记录，请选中此选项。"
 
@@ -13774,7 +13774,7 @@ msgstr "输入搜索文本（留空显示全部）"
 msgid "Select the event(s)"
 msgstr "选择活动"
 
-#: includes/eme-members.php:7253
+#: includes/eme-members.php:7294
 #: includes/eme-rsvp.php:6520
 msgid "Get IBAN"
 msgstr "获取IBAN"
@@ -13997,7 +13997,7 @@ msgstr "免费："
 #: includes/eme-events.php:6966
 #: includes/eme-events.php:10584
 #: includes/eme-events.php:10587
-#: includes/eme-members.php:7222
+#: includes/eme-members.php:7263
 #: includes/eme-recurrence.php:773
 #: includes/eme-rsvp.php:6400
 #: includes/eme-rsvp.php:6403
@@ -14514,8 +14514,8 @@ msgstr "选择州/省"
 #: includes/eme-events.php:10043
 #: includes/eme-mailer.php:3688
 #: includes/eme-mailer.php:3869
-#: includes/eme-members.php:1744
-#: includes/eme-members.php:1769
+#: includes/eme-members.php:1752
+#: includes/eme-members.php:1777
 #: includes/eme-people.php:2038
 #: includes/eme-people.php:2567
 #: includes/eme-rsvp.php:5190
@@ -14595,7 +14595,7 @@ msgstr "扫描 #_QRCODE 或 #_ATTENDANCE_URL 生成的 URL 时，您还可以选
 msgid "For multiseat events, separate the values by '||'"
 msgstr "对于多座位活动，请用 '||' 分隔值"
 
-#: includes/eme-members.php:1834
+#: includes/eme-members.php:1842
 msgid "Select a member"
 msgstr "选择一个成员"
 
@@ -14759,11 +14759,11 @@ msgstr "筛选内容"
 msgid "Location fields"
 msgstr "地点字段"
 
-#: includes/eme-members.php:3365
+#: includes/eme-members.php:3390
 msgid "Member fields"
 msgstr "成员字段"
 
-#: includes/eme-members.php:3718
+#: includes/eme-members.php:3743
 msgid "Membership fields"
 msgstr "会员资格字段"
 
@@ -14781,15 +14781,15 @@ msgid "Delete this group"
 msgstr "删除此分组"
 
 #: includes/eme-locations.php:3674
-#: includes/eme-members.php:7606
+#: includes/eme-members.php:7647
 msgid "No permission"
 msgstr "无权限"
 
-#: includes/eme-members.php:7617
+#: includes/eme-members.php:7658
 msgid "Invalid parameters"
 msgstr "无效的参数"
 
-#: includes/eme-members.php:7636
+#: includes/eme-members.php:7677
 msgid "Occurrence deleted and remaining occurrences renumbered."
 msgstr "已删除发生次数，剩余发生次数已重新编号。"
 
@@ -15286,8 +15286,8 @@ msgstr "如果选择了这个选项，新注册的人如果有非空的生日，
 #: includes/eme-import.php:478
 #: includes/eme-import.php:581
 #: includes/eme-locations.php:212
-#: includes/eme-members.php:6518
-#: includes/eme-members.php:6741
+#: includes/eme-members.php:6559
+#: includes/eme-members.php:6782
 #: includes/eme-people.php:834
 #: includes/eme-rsvp.php:5435
 msgid "Invalid file type. Please upload a CSV file."
@@ -15402,7 +15402,7 @@ msgstr ""
 msgid "Transfer this booking to this person"
 msgstr ""
 
-#: includes/eme-members.php:1463
+#: includes/eme-members.php:1471
 msgid "Problem detected while adding member"
 msgstr ""
 
@@ -15441,7 +15441,7 @@ msgid "The attribution text shown on the map. You can use HTML links."
 msgstr ""
 
 #: includes/eme-events.php:6353
-#: includes/eme-members.php:3298
+#: includes/eme-members.php:3323
 msgid "Hint: pick a custom field and enter a value to filter on. Click \"+ Add custom field filter\" to filter on multiple fields at once (all conditions must match); use the × to remove a filter."
 msgstr ""
 
@@ -15548,7 +15548,7 @@ msgstr ""
 msgid "Resolve missing coordinates"
 msgstr ""
 
-#: includes/eme-members.php:3451
+#: includes/eme-members.php:3476
 #: includes/eme-people.php:2154
 msgid "Custom field filters"
 msgstr ""
@@ -15565,7 +15565,7 @@ msgstr ""
 msgid "Import events from a CSV file. Required column: event_name. If providing categories, use the column category_names (pipe-separated, e.g. \"Music||Concerts\"). Optional: the columns event_taskslist and event_todoslist contain tasks/todos as json (as generated by the events export), when present they fully replace the existing tasks/todos of the event; if not present they are left untouched."
 msgstr ""
 
-#: includes/eme-members.php:2189
+#: includes/eme-members.php:2214
 msgid "If you want to send out multiple reminders, seperate the days here by commas. This can contain negative numbers too, if you want to send out a reminder past the membership end date, e.g. during the grace period. Leave empty for no reminders."
 msgstr ""
 
@@ -15590,19 +15590,19 @@ msgstr ""
 msgid "Uncheck this option if you don't want to show the booking form again after a successful booking."
 msgstr ""
 
-#: includes/eme-members.php:3675
+#: includes/eme-members.php:3700
 msgid "Statistics"
 msgstr ""
 
-#: includes/eme-members.php:3737
+#: includes/eme-members.php:3762
 msgid "Membership statistics"
 msgstr ""
 
-#: includes/eme-members.php:3740
+#: includes/eme-members.php:3765
 msgid "There are no memberships yet."
 msgstr ""
 
-#: includes/eme-members.php:3747
+#: includes/eme-members.php:3772
 msgid "Show statistics"
 msgstr ""
 
@@ -15610,15 +15610,15 @@ msgstr ""
 msgid "An invitation is required to use the discount you entered"
 msgstr ""
 
-#: includes/eme-members.php:1305
-#: includes/eme-members.php:1331
+#: includes/eme-members.php:1313
+#: includes/eme-members.php:1339
 #: includes/eme-rsvp.php:1425
 #: includes/eme-tasks.php:2043
 msgid "The name and email address you entered do not match your account."
 msgstr ""
 
 #: includes/eme-events.php:4439
-#: includes/eme-members.php:5265
+#: includes/eme-members.php:5306
 #: includes/eme-people.php:271
 msgid "The shortcode parameters are not correct."
 msgstr ""
@@ -15964,7 +15964,7 @@ msgstr ""
 msgid "Check if this location is purely virtual (like a meeting URL)."
 msgstr ""
 
-#: includes/eme-members.php:2291
+#: includes/eme-members.php:2316
 msgid "Discount precedence"
 msgstr ""
 
@@ -16059,4 +16059,21 @@ msgstr ""
 
 #: includes/eme-options.php:1959
 msgid "The format used as content/excerpt of a location in the search results. Use <code>#_LOCATIONEXCERPT</code> for a short piece of the location description."
+msgstr ""
+
+#: includes/eme-members.php:2153
+msgid "This option is only available for memberships with a fixed start date."
+msgstr ""
+
+#: includes/eme-members.php:2161
+#: includes/eme-members.php:2166
+msgid "Extra free period: minimum passed percentage"
+msgstr ""
+
+#: includes/eme-members.php:2168
+msgid "The percentage of the current period that must have passed before the extra free period is granted."
+msgstr ""
+
+#: includes/eme-members.php:2169
+msgid "Set to 0 to always grant the extra free period. Set to e.g. 92 for a 1-year membership to only grant the extra free period to people subscribing in the last month of the current period."
 msgstr ""

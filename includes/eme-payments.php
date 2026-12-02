@@ -690,7 +690,7 @@ function eme_payment_amount_is_sufficient( $received, $expected ) {
     $expected = (float) $expected;
     return is_finite( $received ) && is_finite( $expected ) &&
         $received >= 0 && $expected >= 0 &&
-        $received >= $expected + 0.01;
+        $received >= $expected - 0.01;
 }
 
 function eme_payment_currency( $payment ) {
@@ -3959,11 +3959,11 @@ function eme_create_booking_payment( $booking_ids ) {
     return $payment_id;
 }
 
-function eme_get_payment( $payment_id=0, $payment_randomid = 0 ) {
+function eme_get_payment( $payment_id=0, $payment_randomid = 0, $cache = true ) {
     global $wpdb;
     $payments_table = EME_DB_PREFIX . EME_PAYMENTS_TBNAME;
 
-    if ( $payment_id ) {
+    if ( $payment_id && $cache ) {
         $payment = wp_cache_get( "eme_payment $payment_id" );
     } else {
         $payment = false;
@@ -4258,7 +4258,7 @@ function eme_claim_payment_notification( $payment, $pg_pid ) {
 }
 
 function eme_mark_payment_paid( $payment_id, $is_ipn = 1, $pg = '', $pg_pid = '' ) {
-    $payment = eme_get_payment( $payment_id );
+    $payment = eme_get_payment( $payment_id, 0, false ); // cache=false so fresh read: the claim below compares against pg_pid/pg_handled
     if ( empty( $payment ) ) {
         return;
     }

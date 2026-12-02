@@ -3212,7 +3212,7 @@ function eme_are_seats_available_for( $event_id, $seats, $exclude_waiting_list =
 function eme_are_multiseats_available_for( $event_id, $multiseats, $exclude_waiting_list = 0, $exclude_pending_booking_id = 0 ) {
     $available_seats = eme_get_available_multiseats( $event_id, $exclude_waiting_list, $exclude_pending_booking_id );
     foreach ( $available_seats as $key => $value ) {
-        $remaining_seats = $value - $multiseats[ $key ];
+        $remaining_seats = $value - ( $multiseats[ $key ] ?? 0 );
         if ( $remaining_seats < 0 ) {
             return 0;
         }

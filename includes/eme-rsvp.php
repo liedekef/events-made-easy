@@ -1277,6 +1277,16 @@ function eme_cancel_bookings_ajax() {
     wp_die();
 }
 
+function eme_multiseats_violate( $counts, $limits, $below = false ) {
+    foreach ( $limits as $key => $limit ) {
+        $count = $counts[ $key ] ?? 0;
+        if ( $below ? $count < $limit : $count > $limit ) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1, $simple = 0 ) {
     $eme_is_admin_request = eme_is_admin_request();
     $booking_ids          = [];
@@ -1300,7 +1310,7 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
     $event = $events[0];
     $stored_password = $event['event_properties']['rsvp_password'];
     if ( ! eme_is_empty_string( $stored_password) && ! $eme_is_admin_request ) {
-        $submitted_password = eme_sanitize_request( $_POST['rsvp_password'] );
+        $submitted_password = isset( $_POST['rsvp_password'] ) && is_string( $_POST['rsvp_password'] ) ? eme_sanitize_request( $_POST['rsvp_password'] ) : '';
         // Check if password is empty or if passwords don't match
         if ( empty( $submitted_password ) || ! hash_equals( $stored_password, $submitted_password ) ) {
             $form_html = __( 'Incorrect password given', 'events-made-easy' );
@@ -1614,12 +1624,12 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
 
         if ( ! eme_is_multi( $min_allowed ) && $bookedSeats < $min_allowed ) {
             $form_html .= __( 'Please enter a correct number of seats to reserve', 'events-made-easy' );
-        } elseif ( eme_is_multi( $min_allowed ) && eme_is_multi( $event['event_seats'] ) && $bookedSeats_mp < eme_convert_multi2array( $min_allowed ) ) {
+        } elseif ( eme_is_multi( $min_allowed ) && eme_is_multi( $event['event_seats'] ) && eme_multiseats_violate( $bookedSeats_mp, eme_convert_multi2array( $min_allowed ), true ) ) {
             $form_html .= __( 'Please enter a correct number of seats to reserve', 'events-made-easy' );
         } elseif ( ! eme_is_multi( $max_allowed ) && $max_allowed > 0 && $bookedSeats > $max_allowed ) {
             // we check the max, but only is max_allowed>0, max_allowed=0 means no limit
             $form_html .= __( 'Please enter a correct number of seats to reserve', 'events-made-easy' );
-        } elseif ( eme_is_multi( $max_allowed ) && eme_is_multi( $event['event_seats'] ) && eme_get_total( $max_allowed ) > 0 && $bookedSeats_mp > eme_convert_multi2array( $max_allowed ) ) {
+        } elseif ( eme_is_multi( $max_allowed ) && eme_is_multi( $event['event_seats'] ) && eme_get_total( $max_allowed ) > 0 && eme_multiseats_violate( $bookedSeats_mp, eme_convert_multi2array( $max_allowed ) ) ) {
             // we check the max, but only is the total max_allowed>0, max_allowed=0 means no limit
             // currently we don't support 0 as being no limit per array element
             $form_html .= __( 'Please enter a correct number of seats to reserve', 'events-made-easy' );
@@ -1674,9 +1684,7 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
                 if ($event['location_id'] != $t2_info['location_id']) {
                     continue;
                 }
-                if (($event['event_start']>=$t2_info['start'] && $event['event_start']<=$t2_info['end']) ||
-                    ($event['event_end']>=$t2_info['start'] && $event['event_end']<=$t2_info['end'])
-                ) {
+                if ( $event['event_start'] <= $t2_info['end'] && $event['event_end'] >= $t2_info['start'] ) {
                     $booked_cap += $t2_info['bookedSeats'];
                 }
             }

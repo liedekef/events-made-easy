@@ -2292,7 +2292,8 @@ function eme_booking_from_form( $event ) {
         $booking['seat_ids'] = $seat_ids;
     } elseif ( ! eme_is_multi( $event['price'] ) ) {
         if ( isset( $_POST['bookings'][ $event_id ]['bookedSeats'] ) ) {
-            $bookedSeats = min( 8388607, max( 0, intval( $_POST['bookings'][ $event_id ]['bookedSeats'] ) ) );
+            // EME_RSVP_MAX_SEATS_TO_BOOK as a absolute and ridiculous max, we could use unsigned medium int max too, but come on ...
+            $bookedSeats = min( EME_RSVP_MAX_SEATS_TO_BOOK, max( 0, intval( $_POST['bookings'][ $event_id ]['bookedSeats'] ) ) );
         } else {
             $bookedSeats = 0;
         }
@@ -2310,7 +2311,7 @@ function eme_booking_from_form( $event ) {
                 if ( preg_match( '/^bookedSeats(\d+)$/', (string) $key, $matches ) ) {
                     $field_id = intval( $matches[1] ) - 1;
                     if ( isset( $bookedSeats_mp[ $field_id ] ) ) {
-                        $bookedSeats_mp[ $field_id ] = min( 8388607, max( 0, intval( $value ) ) );
+                        $bookedSeats_mp[ $field_id ] = min( EME_RSVP_MAX_SEATS_TO_BOOK, max( 0, intval( $value ) ) );
                     }
                 }
             }

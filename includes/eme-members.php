@@ -642,25 +642,30 @@ function eme_member_stats_calc_period( $period ) {
     $queries = [
         // sql for new members
         'new_nbr'     => [ "SELECT membership_id,COUNT(*) AS nbr FROM $table WHERE COALESCE(NULLIF(DATE(payment_date), '0000-00-00'), start_date)>=%s AND COALESCE(NULLIF(DATE(payment_date), '0000-00-00'), start_date) <= %s AND renewal_count=0 AND status<>0 GROUP BY membership_id", [ $limit_start, $limit_end ] ],
-        // sql for expired members
-        'expired_nbr' => [ "SELECT membership_id,COUNT(*) AS nbr FROM $table WHERE end_date>=%s AND end_date <= %s AND status=100 GROUP BY membership_id", [ $limit_start, $limit_end ] ],
+        // sql for expired members: the current term ended in this month (a member in the grace period is already out of the total, so count it too),
+        // or the previous term ended in this month and the member only came back after the month was over
+        // (so a late renewal doesn't change the figures of a month that is already closed)
+        'expired_nbr' => [ "SELECT membership_id,COUNT(*) AS nbr FROM $table WHERE status<>0 AND ( (end_date>=%s AND end_date <= %s AND status IN (%d,%d)) OR (previous_end>=%s AND previous_end <= %s AND start_date>%s) ) GROUP BY membership_id", [ $limit_start, $limit_end, EME_MEMBER_STATUS_GRACE, EME_MEMBER_STATUS_EXPIRED, $limit_start, $limit_end, $limit_end ] ],
         // sql for renewed members
         'renewed_nbr' => [ "SELECT membership_id,COUNT(*) AS nbr FROM $table WHERE DATE(payment_date)>=%s AND DATE(payment_date) <= %s AND renewal_count>0 GROUP BY membership_id", [ $limit_start, $limit_end ] ],
+        // sql for reactivated members: a new term starts in this month, but the previous term ended in an earlier month
+        // (so they were counted as expired back then and are not in the total of the previous month)
+        'reactivated_nbr' => [ "SELECT membership_id,COUNT(*) AS nbr FROM $table WHERE start_date>=%s AND start_date <= %s AND previous_end<>'0000-00-00' AND previous_end<%s AND status<>0 GROUP BY membership_id", [ $limit_start, $limit_end, $limit_start ] ],
     ];
     if ( $period == eme_member_stats_current_period() ) {
         // for current month: just count active members
         $queries['total_nbr'] = [ "SELECT membership_id,COUNT(*) AS nbr FROM $table WHERE status=1 GROUP BY membership_id", [] ];
     } else {
-        // for previous months: take members that started before the end of the month and were still a member after the end of the month
+        // for previous months: take members whose current term (or else their previous term) covers the last day of the month
         // Always ignore pending (a member could've signed up months ago and still not paid)
-        $queries['total_nbr'] = [ "SELECT membership_id,COUNT(*) AS nbr FROM $table WHERE ( (start_date<=%s AND (end_date > %s OR end_date = '0000-00-00') ) OR (previous_end>=%s AND previous_end<=%s) OR (previous_start<=%s AND previous_end>%s)) AND status<>0 GROUP BY membership_id", [ $limit_end, $limit_end, $limit_start, $limit_end, $limit_start, $limit_end ] ];
+        $queries['total_nbr'] = [ "SELECT membership_id,COUNT(*) AS nbr FROM $table WHERE ( (start_date<=%s AND (end_date > %s OR end_date = '0000-00-00') ) OR (previous_start<=%s AND previous_end>%s)) AND status<>0 GROUP BY membership_id", [ $limit_end, $limit_end, $limit_end, $limit_end ] ];
     }
     $stats = [];
     foreach ( $queries as $key => $query ) {
         $sql = $query[1] ? $wpdb->prepare( $query[0], $query[1] ) : $query[0]; // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
         foreach ( $wpdb->get_results( $sql, ARRAY_A ) as $row ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
             $id = intval( $row['membership_id'] );
-            $stats[ $id ] ??= [ 'new_nbr' => 0, 'expired_nbr' => 0, 'renewed_nbr' => 0, 'total_nbr' => 0 ];
+            $stats[ $id ] ??= [ 'new_nbr' => 0, 'expired_nbr' => 0, 'renewed_nbr' => 0, 'reactivated_nbr' => 0, 'total_nbr' => 0 ];
             $stats[ $id ][ $key ] = intval( $row['nbr'] );
         }
     }
@@ -718,8 +723,8 @@ function eme_get_membership_stats( $ids = '' ) {
     }
 
     // the stored months, the current month is always calculated live
-    $rows = $wpdb->get_results( "SELECT period,SUM(new_nbr) AS new_nbr,SUM(expired_nbr) AS expired_nbr,SUM(renewed_nbr) AS renewed_nbr,SUM(total_nbr) AS total_nbr FROM $table WHERE $where GROUP BY period ORDER BY period", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared -- $where is prepared, the ids are integers
-    $now  = [ 'period' => $current, 'new_nbr' => 0, 'expired_nbr' => 0, 'renewed_nbr' => 0, 'total_nbr' => 0 ];
+    $rows = $wpdb->get_results( "SELECT period,SUM(new_nbr) AS new_nbr,SUM(expired_nbr) AS expired_nbr,SUM(renewed_nbr) AS renewed_nbr,SUM(reactivated_nbr) AS reactivated_nbr,SUM(total_nbr) AS total_nbr FROM $table WHERE $where GROUP BY period ORDER BY period", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared -- $where is prepared, the ids are integers
+    $now  = [ 'period' => $current, 'new_nbr' => 0, 'expired_nbr' => 0, 'renewed_nbr' => 0, 'reactivated_nbr' => 0, 'total_nbr' => 0 ];
     foreach ( eme_member_stats_calc_period( $current ) as $membership_id => $val ) {
         if ( ! $ids_arr || in_array( $membership_id, $ids_arr, true ) ) {
             foreach ( $val as $key => $nbr ) {
@@ -730,9 +735,9 @@ function eme_get_membership_stats( $ids = '' ) {
     $rows[] = $now;
 
     $res = '<table class="eme_admin_table">';
-    $res .= "<tr><td>".__('Period','events-made-easy')."</td><td>".__('New','events-made-easy')."</td><td>".__('Expired','events-made-easy')."</td><td>".__('Renewed','events-made-easy')."</td><td>".__('Total','events-made-easy')."</td></tr>";
+    $res .= "<tr><td>".__('Period','events-made-easy')."</td><td>".__('New','events-made-easy')."</td><td>".__('Expired','events-made-easy')."</td><td>".__('Renewed','events-made-easy')."</td><td>".__('Reactivated','events-made-easy')."</td><td>".__('Total','events-made-easy')."</td></tr>";
     foreach ( $rows as $row ) {
-        $res .= "<tr><td>{$row['period']}</td><td>{$row['new_nbr']}</td><td>{$row['expired_nbr']}</td><td>{$row['renewed_nbr']}</td><td>{$row['total_nbr']}</td></tr>";
+        $res .= "<tr><td>{$row['period']}</td><td>{$row['new_nbr']}</td><td>{$row['expired_nbr']}</td><td>{$row['renewed_nbr']}</td><td>{$row['reactivated_nbr']}</td><td>{$row['total_nbr']}</td></tr>";
     }
     $res .= '</table>';
     return $res;

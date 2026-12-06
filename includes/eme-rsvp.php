@@ -1624,12 +1624,12 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
 
         if ( ! eme_is_multi( $min_allowed ) && $bookedSeats < $min_allowed ) {
             $form_html .= __( 'Please enter a correct number of seats to reserve', 'events-made-easy' );
-        } elseif ( eme_is_multi( $min_allowed ) && eme_is_multi( $event['event_seats'] ) && eme_multiseats_violate( $bookedSeats_mp, eme_convert_multi2array( $min_allowed ), true ) ) {
+        } elseif ( eme_is_multi( $min_allowed ) && eme_is_multi( $event['price'] ) && eme_multiseats_violate( $bookedSeats_mp, eme_convert_multi2array( $min_allowed ), true ) ) {
             $form_html .= __( 'Please enter a correct number of seats to reserve', 'events-made-easy' );
         } elseif ( ! eme_is_multi( $max_allowed ) && $max_allowed > 0 && $bookedSeats > $max_allowed ) {
             // we check the max, but only is max_allowed>0, max_allowed=0 means no limit
             $form_html .= __( 'Please enter a correct number of seats to reserve', 'events-made-easy' );
-        } elseif ( eme_is_multi( $max_allowed ) && eme_is_multi( $event['event_seats'] ) && eme_get_total( $max_allowed ) > 0 && eme_multiseats_violate( $bookedSeats_mp, eme_convert_multi2array( $max_allowed ) ) ) {
+        } elseif ( eme_is_multi( $max_allowed ) && eme_is_multi( $event['price'] ) && eme_get_total( $max_allowed ) > 0 && eme_multiseats_violate( $bookedSeats_mp, eme_convert_multi2array( $max_allowed ) ) ) {
             // we check the max, but only is the total max_allowed>0, max_allowed=0 means no limit
             // currently we don't support 0 as being no limit per array element
             $form_html .= __( 'Please enter a correct number of seats to reserve', 'events-made-easy' );

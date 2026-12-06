@@ -103,6 +103,9 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
+= 3.3.15  (2026/12/) =
+* Be more strict in payments: currency and amount must now be what is expected or the payment will be refused
+
 = 3.3.14  (2026/12/01) =
 * Memberships: the "one extra free period" option can now require a configurable percentage of the current period to have passed, and is only available for fixed startdate memberships
 * Added options to simplify the title of event/location searches in WP search results

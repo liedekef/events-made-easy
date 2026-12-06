@@ -8832,8 +8832,8 @@ function eme_meta_box_div_event_payment_methods( $event, $is_new_event ) {
 ?>
                 </p>
                 <p id='span_skippaymentoptions'>
-                    <?php esc_html_e( 'Skip payment methods after booking', 'events-made-easy' ); ?><?php echo eme_help_button( 'eme-help-event-skip-payment', __( 'Skip payment methods after booking', 'events-made-easy' ) ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted HTML from eme_help_button() ?><br>
                     <input id="eme_prop_skippaymentoptions" name='eme_prop_skippaymentoptions' value='1' type='checkbox' <?php checked( $event['event_properties']['skippaymentoptions'] ); ?>>
+                    <label for="eme_prop_skippaymentoptions"><?php esc_html_e( 'Skip payment methods after booking', 'events-made-easy' ); ?></label><?php echo eme_help_button( 'eme-help-event-skip-payment', __( 'Skip payment methods after booking', 'events-made-easy' ) ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted HTML from eme_help_button() ?>
                 </p>
 <?php
     eme_help(

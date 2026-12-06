@@ -312,7 +312,7 @@ function eme_replace_email_event_placeholders( $format, $email, $lastname, $firs
         }
         if ( $found ) {
             // to be sure
-            if (is_null($replacement)) {
+            if ($replacement === null) {
                 $replacement = "";
             }
             $format         = substr_replace( $format, $replacement, $orig_result_needle, $orig_result_length );
@@ -799,7 +799,7 @@ function eme_replace_people_placeholders( $format, $person, $target = 'html', $l
 
         if ( $found ) {
             // to be sure
-            if (is_null($replacement)) {
+            if ($replacement === null) {
                 $replacement = "";
             }
             if ( $need_escape ) {

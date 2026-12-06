@@ -474,7 +474,7 @@ function eme_generate_captchas_html($selected_captcha = '', $eme_captcha_only_lo
     if ( eme_is_admin_request() ) {
         return '';
     }
-    if ( is_null($eme_captcha_only_logged_out)) {
+    if ( $eme_captcha_only_logged_out === null ) {
         $eme_captcha_only_logged_out = get_option( 'eme_captcha_only_logged_out' );
     }
     if ( $eme_captcha_only_logged_out && is_user_logged_in() ) {
@@ -812,7 +812,7 @@ function eme_get_contact( $contact_id = 0 ) {
 }
 
 function eme_get_event_contact( $event = null ) {
-    if ( ! is_null( $event ) && isset( $event['event_contactperson_id'] ) ) {
+    if ( $event !== null && isset( $event['event_contactperson_id'] ) ) {
         $contact_id = intval($event['event_contactperson_id']);
         if ( $contact_id < 1 && isset( $event['event_author'] ) && $event['event_author'] > 0 ) {
             $contact_id = $event['event_author'];
@@ -2097,11 +2097,7 @@ function eme_is_email( $email, $extra_checks_required = 0 ) {
 }
 
 function eme_is_multi( $element ) {
-    if ( preg_match( '/\|\|/', $element ) ) {
-        return 1;
-    } else {
-        return 0;
-    }
+    return str_contains( (string) $element, '||' );
 }
 
 function eme_convert_multi2br( $multistring ) {
@@ -3288,7 +3284,7 @@ function eme_get_wpid_by_post() {
 
 // sanitize_text_field and sanitize_textarea_field strip html tags, be aware
 function eme_sanitize_request( $value ) {
-    if (is_null($value) || empty($value))
+    if ( empty( $value ) )
         return $value;
     if ( is_array( $value ) ) {
         return array_map( 'eme_sanitize_request', $value );
@@ -3353,7 +3349,7 @@ function eme_rss_cdata( $value ) {
 }
 
 function eme_esc_html( $value ) {
-    if ( is_null( $value ) || $value === '' ) {
+    if ( $value === null || $value === '' ) {
         return $value;
     }
     if ( is_array( $value ) ) {
@@ -4581,7 +4577,7 @@ function eme_migrate_event_reminder_days_options() {
 }
 
 function eme_is_empty_string( $text ) {
-    if ( $text === '' || is_null( $text ) ) {
+    if ( $text === '' || $text === null ) {
         return true;
     } elseif ( is_array( $text ) ) {
         foreach ( $text as $item ) {

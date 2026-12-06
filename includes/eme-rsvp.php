@@ -470,7 +470,7 @@ function eme_mybooking_list_shortcode( $atts ) {
     $approval_status = intval( $atts['approval_status'] );
     $rsvp_status     = intval( $atts['rsvp_status'] );
 
-    if ( ! is_null( $atts['future'] ) ) {
+    if ( $atts['future'] !== null ) {
         $atts['scope'] = intval( $atts['future'] );
     }
     if ( $approval_status == 1 ) {

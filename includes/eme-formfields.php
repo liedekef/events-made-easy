@@ -1289,7 +1289,7 @@ function eme_replace_eventtaskformfields_placeholders( $format, $task, $event ) 
 
         if ( $found ) {
             // to be sure
-            if (is_null($replacement)) {
+            if ($replacement === null) {
                 $replacement = "";
             }
             $format         = substr_replace( $format, $replacement, $orig_result_needle, $orig_result_length );
@@ -1481,7 +1481,7 @@ function eme_replace_cancel_payment_placeholders( $format, $person, $booking_ids
             }
         }
         if ( $found ) {
-            if ( is_null( $replacement ) ) { $replacement = ''; }
+            if ( $replacement === null ) { $replacement = ''; }
             $format        = substr_replace( $format, $replacement, $orig_result_needle, $orig_result_length );
             $needle_offset += $orig_result_length - strlen( $replacement );
         }
@@ -1878,7 +1878,7 @@ function eme_run_formfield_dispatch( $format, $handlers, $ctx ) {
                     $replacement .= "<div class='eme-required-field'>$req_str</div>";
                 }
             }
-            if ( is_null( $replacement ) ) {
+            if ( $replacement === null ) {
                 $replacement = '';
             }
             $format        = substr_replace( $format, $replacement, $orig_result_needle, $orig_result_length );
@@ -2653,7 +2653,7 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
                     $replacement .= "<div class='eme-required-field'>$req_str</div>";
                 }
             }
-            if ( is_null( $replacement ) ) { $replacement = ''; }
+            if ( $replacement === null ) { $replacement = ''; }
             $format        = substr_replace( $format, $replacement, $orig_result_needle, $orig_result_length );
             $needle_offset += $orig_result_length - strlen( $replacement );
         }
@@ -2945,7 +2945,7 @@ function eme_replace_membership_formfields_placeholders( $form_id, $membership, 
                 $req_str = eme_translate( get_option( 'eme_form_required_field_string' ) );
                 if ( ! empty( $req_str ) ) { $replacement .= "<div class='eme-required-field'>$req_str</div>"; }
             }
-            if ( is_null( $replacement ) ) { $replacement = ''; }
+            if ( $replacement === null ) { $replacement = ''; }
             $format        = substr_replace( $format, $replacement, $orig_result_needle, $orig_result_length );
             $needle_offset += $orig_result_length - strlen( $replacement );
         }

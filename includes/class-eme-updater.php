@@ -74,7 +74,7 @@ class EME_GitHub_Updater {
     }
 
     private function get_readme_data($current_version, $latest_version) {
-        if (!is_null($this->readme_data)) {
+        if ($this->readme_data !== null) {
             return;
         }
 

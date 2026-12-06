@@ -116,13 +116,13 @@ class emeExpressiveDate extends DateTime {
 
 		$date->setDate( ! empty( $year ) ? $year : $date->getYear(), ! empty( $month ) ? $month : $date->getMonth(), ! empty( $day ) ? $day : $date->getDay() );
 
-		if ( is_null( $hour ) ) {
+		if ( $hour === null ) {
 			$hour = $date->getHour();
 		}
-		if ( is_null( $minute ) ) {
+		if ( $minute === null ) {
 			$minute = $date->getMinute();
 		}
-		if ( is_null( $second ) ) {
+		if ( $second === null ) {
 			$second = 0;
 		}
 		$date->setTime( $hour, $minute, $second );
@@ -152,7 +152,7 @@ class emeExpressiveDate extends DateTime {
 	 * @return DateTimeZone
 	 */
 	public static function parseSuppliedTimezone( $timezone ): DateTimeZone {
-		if ( $timezone instanceof DateTimeZone or is_null( $timezone ) ) {
+		if ( $timezone instanceof DateTimeZone or $timezone === null ) {
 			return $timezone;
 		}
 

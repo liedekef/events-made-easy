@@ -1318,7 +1318,7 @@ function eme_get_location( $location_id ) {
 
 function eme_get_extra_location_data( $location ) {
     foreach ( $location as $key => $val ) {
-        if ( is_null( $val ) ) {
+        if ( $val === null ) {
             $location[ $key ] = '';
         }
     }
@@ -1446,14 +1446,14 @@ function eme_normalize_location( $location ) {
         }
     }
 
-    if ( is_null( $location['location_longitude'] ) ) {
+    if ( $location['location_longitude'] === null ) {
         // explicit null (e.g. a location still pending coordinate resolution) is left as-is
     } elseif ( empty( $location['location_longitude'] ) || ! is_numeric( $location['location_longitude'] ) ) {
         $location['location_longitude'] = '';
     } else {
         $location['location_longitude'] = floatval( $location['location_longitude'] );
     }
-    if ( is_null( $location['location_latitude'] ) ) {
+    if ( $location['location_latitude'] === null ) {
         // explicit null (e.g. a location still pending coordinate resolution) is left as-is
     } elseif ( empty( $location['location_latitude'] ) || ! is_numeric( $location['location_latitude'] ) ) {
         $location['location_latitude'] = '';
@@ -2798,7 +2798,7 @@ function eme_replace_locations_placeholders( $format, $location = '', $target = 
 
             if ( $found ) {
                 // to be sure
-                if (is_null($replacement)) {
+                if ($replacement === null) {
                     $replacement = "";
                 }
                 if ( $need_escape ) {
@@ -2926,7 +2926,7 @@ function eme_replace_locationnotes_placeholders( $format, $location, $target = '
             }
             if ( $found ) {
                 // to be sure
-                if (is_null($replacement)) {
+                if ($replacement === null) {
                     $replacement = "";
                 }
                 if ( $need_escape ) {

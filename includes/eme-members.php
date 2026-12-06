@@ -6279,7 +6279,7 @@ function eme_replace_member_placeholders( $format, $membership, $member, $target
         }
         if ( $found ) {
             // to be sure
-            if (is_null($replacement)) {
+            if ($replacement === null) {
                 $replacement = "";
             }
             $format     = substr_replace( $format, $replacement, $orig_result_needle, $orig_result_length );
@@ -6479,7 +6479,7 @@ function eme_replace_membership_placeholders( $format, $membership, $target = 'h
             }
             if ( $found ) {
                 // to be sure
-                if (is_null($replacement)) {
+                if ($replacement === null) {
                     $replacement = "";
                 }
                 $format         = substr_replace( $format, $replacement, $orig_result_needle, $orig_result_length );
@@ -6526,7 +6526,7 @@ function eme_replace_membership_placeholders( $format, $membership, $target = 'h
         }
         if ( $found ) {
             // to be sure
-            if (is_null($replacement)) {
+            if ($replacement === null) {
                 $replacement = "";
             }
             $format         = substr_replace( $format, $replacement, $orig_result_needle, $orig_result_length );

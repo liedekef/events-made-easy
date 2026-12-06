@@ -2382,7 +2382,7 @@ function eme_replace_generic_placeholders( $format, $target = 'html' ) {
 
         if ( $found ) {
             // to be sure
-            if (is_null($replacement)) {
+            if ($replacement === null) {
                 $replacement = "";
             }
             if ( $need_escape ) {
@@ -3995,7 +3995,7 @@ function eme_replace_event_placeholders( $format, $event, $target = 'html', $lan
             }
             if ( $found ) {
                 // to be sure
-                if (is_null($replacement)) {
+                if ($replacement === null) {
                     $replacement = "";
                 }
                 $format         = substr_replace( $format, $replacement, $orig_result_needle, $orig_result_length );
@@ -4066,7 +4066,7 @@ function eme_replace_event_placeholders( $format, $event, $target = 'html', $lan
             }
             if ( $found ) {
                 // to be sure
-                if (is_null($replacement)) {
+                if ($replacement === null) {
                     $replacement = "";
                 }
                 if ( $need_escape ) {
@@ -4241,7 +4241,7 @@ function eme_replace_notes_placeholders( $format, $event = '', $target = 'html' 
             }
             if ( $found ) {
                 // to be sure
-                if (is_null($replacement)) {
+                if ($replacement === null) {
                     $replacement = "";
                 }
                 if ( $need_escape ) {

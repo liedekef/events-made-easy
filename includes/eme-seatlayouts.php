@@ -84,7 +84,7 @@ function eme_seatlayout_event_uses_seatmap( $event, $format = null ) {
     if ( empty( $layout ) ) {
         return false;
     }
-    if ( is_null( $format ) || eme_is_empty_string( $format ) ) {
+    if ( eme_is_empty_string( $format ) ) {
         $format = eme_seatlayout_get_form_format( $event );
     }
     return strstr( (string) $format, '#_SEATMAP' ) !== false;

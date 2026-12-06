@@ -1748,7 +1748,12 @@ function eme_complete_transaction_fondy( $payment ) {
     $order       = $orderStatus->getData();
 
     if ( $order['order_status'] == 'approved' ) {
-        $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment['id'] ), eme_payment_currency( $payment ), $gateway );
+        $expected_cur = eme_payment_currency( $payment );
+        $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment['id'] ), $expected_cur, $gateway );
+        if ( ! eme_payment_currency_matches( $order['currency'] ?? null, $expected_cur ) ) {
+            error_log( 'EME complete_transaction_fondy currency mismatch' );
+            return false;
+        }
         $amount_paid = $order['amount'];
         if ( ! eme_payment_amount_is_sufficient( $amount_paid, $expected_price ) ) {
             error_log( "EME fondy completion price mismatch for payment {$payment['id']}: paid $amount_paid, expected $expected_price" );
@@ -1847,7 +1852,14 @@ function eme_notification_mercadopago() {
             }
 
             // If the payment's transaction amount is equal (or bigger) than the merchant_order's amount you can release your items
-            $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), eme_payment_currency( $payment ), $gateway );
+            $expected_cur = eme_payment_currency( $payment );
+            $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), $expected_cur, $gateway );
+            $paid_currency = $merchant_order->payments[0]->currency_id ?? null;
+            if ( ! eme_payment_currency_matches( $paid_currency, $expected_cur ) ) {
+                error_log( 'EME notification_mercadopago currency mismatch' );
+                http_response_code( 400 );
+                return;
+            }
             if ( $paid_amount >= $merchant_order->total_amount && $paid_amount >= $expected_price ) {
                 eme_mark_payment_paid( $payment_id, 1, $gateway, $mercadopago_paymentid );
                 http_response_code( 200 );
@@ -1872,7 +1884,13 @@ function eme_notification_mercadopago() {
                 http_response_code( 400 );
                 return;
             }
-            $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), eme_payment_currency( $payment ), $gateway );
+            $expected_cur = eme_payment_currency( $payment );
+            $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), $expected_cur, $gateway );
+            if ( ! eme_payment_currency_matches( $mercadopago_payment->currency_id ?? null, $expected_cur ) ) {
+                error_log( 'EME notification_mercadopago currency mismatch' );
+                http_response_code( 400 );
+                return;
+            }
             if ( $paid_amount >= $expected_price ) {
                 eme_mark_payment_paid( $payment_id, 1, $gateway, $mercadopago_paymentid );
                 http_response_code( 200 );
@@ -2168,8 +2186,13 @@ function eme_notification_fondy() {
             $order_id = $result->getData()['order_id'];
             $payment  = eme_get_payment_by_pg_pid( $order_id );
             if ( $payment ) {
+                $expected_cur = eme_payment_currency( $payment );
                 $fondy_amount = $result->getData()['amount'];
-                $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment['id'] ), eme_payment_currency( $payment ), $gateway );
+                $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment['id'] ), $expected_cur, $gateway );
+                if ( ! eme_payment_currency_matches( $result->getData()['currency'] ?? null, $expected_cur ) ) {
+                    error_log( 'EME notification_fondy currency mismatch' );
+                    return;
+                }
                 if ( ! eme_payment_amount_is_sufficient( $fondy_amount, $expected_price ) ) {
                     error_log( "EME fondy notification price mismatch for payment {$payment['id']}: paid $fondy_amount, expected $expected_price" );
                     return;
@@ -3635,7 +3658,13 @@ function eme_notification_worldpay() {
     if ( ! $payment ) {
         return;
     }
-    $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), eme_payment_currency( $payment ), 'worldpay' );
+    $expected_cur = eme_payment_currency( $payment );
+    $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), $expected_cur, 'worldpay' );
+    $received_cur = eme_sanitize_request( $_POST['authCurrency'] ?? ( $_POST['currency'] ?? null ) );
+    if ( ! eme_payment_currency_matches( $received_cur, $expected_cur ) ) {
+        error_log( 'EME notification_worldpay currency mismatch' );
+        return;
+    }
     if ( ! eme_payment_amount_is_sufficient( $amount, $expected_price ) ) {
         error_log( "EME worldpay notification price mismatch for payment $payment_id: paid $amount, expected $expected_price" );
         return;
@@ -3669,8 +3698,13 @@ function eme_notification_opayo() {
             if ( ! $payment ) {
                 return;
             }
-            $cur = eme_payment_currency( $payment );
-            $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), $cur, 'opayo' );
+            $expected_cur = eme_payment_currency( $payment );
+            $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), $expected_cur, 'opayo' );
+            $received_cur = $decryptArr['Currency'] ?? null;
+            if ( ! eme_payment_currency_matches( $received_cur, $expected_cur ) ) {
+                error_log( 'EME notification_opayo currency mismatch' );
+                return;
+            }
             if ( ! eme_payment_amount_is_sufficient( $amount, $expected_price ) ) {
                 error_log( "EME opayo notification price mismatch for payment $payment_id: paid $amount, expected $expected_price" );
                 return;

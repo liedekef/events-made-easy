@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // we define all db-constants here, this also means the uninstall can include this file and use it
 // and doesn't need to include the main file
-define( 'EME_DB_VERSION', 450 ); // increase this if the db schema changes or the options change
+define( 'EME_DB_VERSION', 451 ); // increase this if the db schema changes or the options change
 define( 'EME_EVENTS_TBNAME', 'eme_events' );
 define( 'EME_RECURRENCE_TBNAME', 'eme_recurrence' );
 define( 'EME_LOCATIONS_TBNAME', 'eme_locations' );
@@ -628,12 +628,12 @@ function eme_create_recurrence_table( $charset, $collate, $db_version, $db_prefi
 			$wpdb->query( "ALTER TABLE $table_name MODIFY recurrence_end_date date DEFAULT NULL;" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is a safe variable
             $wpdb->update( $table_name, [ 'recurrence_end_date' => null ], [ 'recurrence_end_date' => '' ], [ '%s' ], [ '%s' ]); // null is converted to SQL NULL, format ignored
 		}
-		if ( $db_version < 417 ) {
-            eme_paypal_webhook();
-        }
 		if ( $db_version < 439 ) {
 			$wpdb->query( "ALTER TABLE $table_name MODIFY recurrence_id int unsigned NOT NULL AUTO_INCREMENT, MODIFY holidays_id int unsigned DEFAULT 0;" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is a safe variable
 		}
+		if ( $db_version < 451 ) {
+            eme_paypal_webhook();
+        }
 	}
 }
 

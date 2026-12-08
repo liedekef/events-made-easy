@@ -105,6 +105,7 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 == Changelog ==
 = 3.3.15  (2026/12/) =
 * Be more strict in payments: currency and amount must now be what is expected or the payment will be refused
+* Fix a borderline case in Paypal (pending captures now handled). You need to recreate the paypal webhook for this to work.
 
 = 3.3.14  (2026/12/01) =
 * Memberships: the "one extra free period" option can now require a configurable percentage of the current period to have passed, and is only available for fixed startdate memberships

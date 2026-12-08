@@ -130,7 +130,8 @@ class EME_PayPal_Client {
             'url' => $webhook_url,
             'event_types' => [
                 ['name' => 'CHECKOUT.ORDER.APPROVED'],
-                // Add more if needed
+                ['name' => 'PAYMENT.CAPTURE.COMPLETED'],
+                ['name' => 'PAYMENT.CAPTURE.DENIED'],
             ],
         ];
 

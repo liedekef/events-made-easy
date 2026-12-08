@@ -1569,7 +1569,9 @@ function eme_complete_transaction_instamojo( $payment ) {
                 error_log( "EME instamojo completion price mismatch for payment {$payment['id']}: paid $amount_paid, expected $expected_price" );
                 return false;
             }
-            eme_mark_payment_paid( $payment['id'], 1, $gateway, $instamojo_requestid );
+            if ( ! eme_mark_payment_paid( $payment['id'], 1, $gateway, $instamojo_requestid ) ) {
+                return false;
+            }
             return true;
         }
     } catch ( Exception $e ) {
@@ -1603,7 +1605,9 @@ function eme_complete_transaction_sumup( $payment ) {
                 error_log( "EME sumup completion price mismatch for payment {$payment['id']}: paid $amount_paid, expected $expected_price" );
                 return false;
             }
-            eme_mark_payment_paid( $payment['id'], 1, $gateway, $checkout_id );
+            if ( ! eme_mark_payment_paid( $payment['id'], 1, $gateway, $checkout_id ) ) {
+                return false;
+            }
             return true;
     }
     return false;
@@ -1639,49 +1643,76 @@ function eme_complete_transaction_stripe( $payment ) {
                 return false;
             }
             // we store the payment intent id, so we can refund later
-            eme_mark_payment_paid( $payment_id, 1, $gateway, $stripe_pi_id );
+            if ( ! eme_mark_payment_paid( $payment['id'], 1, $gateway, $stripe_pi_id ) ) {
+                return false;
+            }
             return true;
         }
     }
     return false;
 }
 
-function eme_complete_transaction_paypal($payment) {
+// Captures a PayPal order and marks the payment paid only when both the order
+// and the capture are COMPLETED. PayPal docs note a COMPLETED order can still
+// have a PENDING capture (e.g. under review or unsupported currency), so the
+// capture status must also be checked before fulfilling the order.
+// Returns 'paid', 'pending' (final result will arrive via the PAYMENT.CAPTURE.COMPLETED webhook) or 'failed'.
+function eme_paypal_capture_payment( $payment ) {
+    $gateway = 'paypal';
     if ( ! class_exists( 'EME_PayPal_Client' ) ) {
         require_once EME_PLUGIN_DIR . 'payment_gateways/paypal/class_eme_paypal.php';
     }
     $client = new EME_PayPal_Client();
-    if ( ! $client->is_configured() ) return 0;
+    if ( ! $client->is_configured() ) {
+        return 'failed';
+    }
     try {
         $paypal_orderid = $payment['pg_pid'];
         $response = $client->capture_order( $paypal_orderid );
-        if ( $response['status'] === 'COMPLETED' ) {
-            $capture_id = $response['purchase_units'][0]['payments']['captures'][0]['id'] ?? $paypal_orderid;
-            $expected_cur = eme_payment_currency( $payment );
-            $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment['id'] ), $expected_cur, 'paypal' );
-            if ( ! eme_payment_currency_matches( $response['purchase_units'][0]['payments']['captures'][0]['amount']['currency_code'] ?? null, $expected_cur ) ) {
-                error_log( 'EME complete_transaction_paypal currency mismatch' );
-                return false;
-            }
-            $amount_paid = floatval( $response['purchase_units'][0]['payments']['captures'][0]['amount']['value'] );
-            if ( ! eme_payment_amount_is_sufficient( $amount_paid, $expected_price ) ) {
-                error_log( "EME paypal completion price mismatch for payment {$payment['id']}: paid $amount_paid, expected $expected_price" );
-                return false;
-            }
-            eme_mark_payment_paid( $payment['id'], 1, 'paypal', $capture_id );
-            return true;
+        $capture = $response['purchase_units'][0]['payments']['captures'][0] ?? [];
+        $capture_status = $capture['status'] ?? '';
+        if ( $response['status'] !== 'COMPLETED' ) {
+            return 'failed';
         }
+        if ( $capture_status === 'PENDING' ) {
+            return 'pending';
+        }
+        if ( $capture_status !== 'COMPLETED' ) {
+            return 'failed';
+        }
+        $capture_id = $capture['id'] ?? $paypal_orderid;
+        $capture_currency = $capture['amount']['currency_code'] ?? null;
+        $amount_paid = $capture['amount']['value'] ?? null;
+        $expected_cur = eme_payment_currency( $payment );
+        $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment['id'] ), $expected_cur, $gateway );
+        if ( ! eme_payment_currency_matches( $capture_currency, $expected_cur ) ) {
+            error_log( 'EME complete_transaction_paypal currency mismatch' );
+            return 'failed';
+        }
+        if ( ! eme_payment_amount_is_sufficient( floatval( $amount_paid ), $expected_price ) ) {
+            error_log( "EME paypal completion price mismatch for payment {$payment['id']}: paid $amount_paid, expected $expected_price" );
+            return 'failed';
+        }
+        if ( ! eme_mark_payment_paid( $payment['id'], 1, $gateway, $capture_id ) ) {
+            return 'failed';
+        }
+        return 'paid';
     } catch ( Exception $e ) {
         error_log( 'PayPal capture error: ' . $e->getMessage() );
     }
-    return false;
+    return 'failed';
+}
+
+function eme_complete_transaction_paypal( $payment ) {
+    return eme_paypal_capture_payment( $payment ) === 'paid';
 }
 
 function eme_notification_paypal() {
+    $gateway = 'paypal';
     // require POST
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            http_response_code( 403 );
-            exit;
+        http_response_code( 403 );
+        exit;
     }
 
     if ( ! class_exists( 'EME_PayPal_Client' ) ) {
@@ -1689,8 +1720,8 @@ function eme_notification_paypal() {
     }
     $client = new EME_PayPal_Client();
     if ( ! $client->is_configured() ) {
-            http_response_code( 403 );
-            exit;
+        http_response_code( 403 );
+        exit;
     }
 
     $payload = file_get_contents('php://input');
@@ -1708,16 +1739,68 @@ function eme_notification_paypal() {
     }
 
     $data = json_decode( $payload, true );
-    if ( $data && $data['event_type'] === 'CHECKOUT.ORDER.APPROVED' ) {
-        $order_id = $data['resource']['id'];
-        $payment = eme_get_payment_by_pg_pid( $order_id );
-        if ( $payment ) {
-            $res = eme_complete_transaction_paypal( $payment );
-            if (!$res) {
+    if ( ! $data || empty( $data['event_type'] ) ) {
+        http_response_code( 200 );
+        exit;
+    }
+
+    $event_type = $data['event_type'];
+    $resource   = $data['resource'] ?? [];
+
+    $order_id         = null;
+    $capture_id       = null;
+    $capture_status   = null;
+    $capture_currency = null;
+    $amount_paid      = null;
+
+    if ( $event_type === 'CHECKOUT.ORDER.APPROVED' ) {
+        $order_id = $resource['id'] ?? null;
+    } elseif ( in_array( $event_type, [ 'PAYMENT.CAPTURE.COMPLETED', 'PAYMENT.CAPTURE.DENIED' ], true ) ) {
+        $capture_id       = $resource['id'] ?? null;
+        $capture_status   = $resource['status'] ?? null;
+        $capture_currency = $resource['amount']['currency_code'] ?? null;
+        $amount_paid      = $resource['amount']['value'] ?? null;
+        $order_id         = $resource['supplementary_data']['related_ids']['order_id'] ?? null;
+    }
+
+    if ( ! $order_id ) {
+        http_response_code( 200 );
+        exit;
+    }
+
+    $payment = eme_get_payment_by_pg_pid( $order_id );
+    if ( ! $payment ) {
+        http_response_code( 200 );
+        exit;
+    }
+
+    if ( $event_type === 'CHECKOUT.ORDER.APPROVED' ) {
+        // pending capture: not an error, PAYMENT.CAPTURE.COMPLETED will follow, so don't make PayPal retry this one
+        if ( eme_paypal_capture_payment( $payment ) === 'failed' ) {
+            http_response_code( 402 );
+            exit;
+        }
+    } elseif ( $event_type === 'PAYMENT.CAPTURE.COMPLETED' ) {
+        if ( $capture_status === 'COMPLETED' ) {
+            $expected_cur = eme_payment_currency( $payment );
+            $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment['id'] ), $expected_cur, 'paypal' );
+            if ( ! eme_payment_currency_matches( $capture_currency, $expected_cur ) ) {
+                error_log( 'EME complete_transaction_paypal currency mismatch' );
+                http_response_code( 402 );
+                exit;
+            }
+            if ( ! eme_payment_amount_is_sufficient( floatval( $amount_paid ), $expected_price ) ) {
+                error_log( "EME paypal completion price mismatch for payment {$payment['id']}: paid $amount_paid, expected $expected_price" );
+                http_response_code( 402 );
+                exit;
+            }
+            if ( ! eme_mark_payment_paid( $payment['id'], 1, $gateway, $capture_id ) ) {
                 http_response_code( 402 );
                 exit;
             }
         }
+    } elseif ( $event_type === 'PAYMENT.CAPTURE.DENIED' ) {
+        error_log( 'EME paypal capture denied for order ' . $order_id );
     }
 
     http_response_code( 200 );
@@ -1759,7 +1842,9 @@ function eme_complete_transaction_fondy( $payment ) {
             error_log( "EME fondy completion price mismatch for payment {$payment['id']}: paid $amount_paid, expected $expected_price" );
             return false;
         }
-        eme_mark_payment_paid( $payment['id'], 1, $gateway, $order_id );
+        if ( ! eme_mark_payment_paid( $payment['id'], 1, $gateway, $order_id ) ) {
+            return false;
+        }
         return true;
     } else {
         return false;
@@ -1861,7 +1946,10 @@ function eme_notification_mercadopago() {
                 return;
             }
             if ( $paid_amount >= $merchant_order->total_amount && $paid_amount >= $expected_price ) {
-                eme_mark_payment_paid( $payment_id, 1, $gateway, $mercadopago_paymentid );
+                if ( ! eme_mark_payment_paid( $payment['id'], 1, $gateway, $mercadopago_paymentid ) ) {
+                    http_response_code( 400 );
+                    return;
+                }
                 http_response_code( 200 );
             } else {
                 http_response_code( 400 );
@@ -1892,7 +1980,10 @@ function eme_notification_mercadopago() {
                 return;
             }
             if ( $paid_amount >= $expected_price ) {
-                eme_mark_payment_paid( $payment_id, 1, $gateway, $mercadopago_paymentid );
+                if ( ! eme_mark_payment_paid( $payment['id'], 1, $gateway, $mercadopago_paymentid ) ) {
+                    http_response_code( 400 );
+                    return;
+                }
                 http_response_code( 200 );
             } else {
                 http_response_code( 400 );
@@ -2862,7 +2953,10 @@ function eme_charge_braintree() {
     );
     if ( $result->success ) {
         $transaction = $result->transaction;
-        eme_mark_payment_paid( $payment_id, 1, $gateway, $transaction->id );
+        if (!eme_mark_payment_paid( $payment_id, 1, $gateway, $transaction->id )) {
+            // the customer was charged already: log for manual follow-up, but don't send them to the fail page
+            error_log( "EME $gateway: charged (transaction {$transaction->id}) but could not mark payment $payment_id as paid" );
+        }
         wp_safe_redirect($success_link);
         exit;
     } else {
@@ -2981,7 +3075,10 @@ function eme_charge_mercadopago() {
 
     $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), eme_payment_currency( $payment ), $gateway );
     if ( $paid_amount >= $expected_price ) {
-        eme_mark_payment_paid( $payment_id, 1, $gateway, $mercadopago_paymentid );
+        if (!eme_mark_payment_paid( $payment_id, 1, $gateway, $mercadopago_paymentid )) {
+            // the customer was charged already: log for manual follow-up, but don't send them to the fail page
+            error_log( "EME $gateway: charged (payment $mercadopago_paymentid) but could not mark payment $payment_id as paid" );
+        }
         wp_safe_redirect($success_link);
         exit;
     } else {
@@ -3394,7 +3491,9 @@ function eme_notification_mollie( $mollie_payment_id = 0 ) {
             error_log( "EME mollie completion price mismatch for payment $payment_id: paid $amount_paid, expected $expected_price" );
             return false;
         }
-        eme_mark_payment_paid( $payment_id, 1, $gateway, $mollie_payment_id );
+        if (!eme_mark_payment_paid( $payment_id, 1, $gateway, $mollie_payment_id )) {
+            return false;
+        }
         return true;
     }
     return false;
@@ -3508,7 +3607,9 @@ function eme_complete_transaction_bancontactwero( $payment ) {
     $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), eme_payment_currency( $payment ), $gateway );
     // The payment is paid and to be sure we also check the paid amount
     if ( $bancontactwero_payment->status == 'SUCCEEDED' && $bancontactwero_payment->amount >= $expected_price ) {
-        eme_mark_payment_paid( $payment_id, 1, $gateway, $bancontactwero_paymentid );
+        if (!eme_mark_payment_paid( $payment_id, 1, $gateway, $bancontactwero_paymentid )) {
+            return false;
+        }
         return true;
     }
     return false;
@@ -4256,19 +4357,6 @@ function eme_update_payment_pg_pid( $payment_id, $pg_pid = '' ) {
     wp_cache_delete( "eme_payment ".$payment_id );
 }
 
-function eme_update_payment_pg_handled( $payment_id ) {
-    global $wpdb;
-    $table = EME_DB_PREFIX . EME_PAYMENTS_TBNAME;
-    $wpdb->update(
-        $table,
-        [ 'pg_handled' => 1 ],
-        [ 'id' => $payment_id, 'pg_handled' => 0 ],
-        [ '%d' ],
-        [ '%d' ]
-    );
-    wp_cache_delete( "eme_payment ".$payment_id );
-}
-
 // Claim the observed state in one database write, rather than a read followed by an unconditional update.
 function eme_claim_payment_notification( $payment, $pg_pid ) {
     global $wpdb;
@@ -4294,11 +4382,26 @@ function eme_claim_payment_notification( $payment, $pg_pid ) {
 function eme_mark_payment_paid( $payment_id, $is_ipn = 1, $pg = '', $pg_pid = '' ) {
     $payment = eme_get_payment( $payment_id, 0, false ); // cache=false so fresh read: the claim below compares against pg_pid/pg_handled
     if ( empty( $payment ) ) {
-        return;
+        return false;
+    }
+    // check for valid bookings before claiming, otherwise a failed attempt would leave the payment claimed (pg_handled=1) and all retries would be refused
+    $booking_ids = [];
+    if ( $payment['target'] != 'member' && $payment['target'] != 'fs_event' ) {
+        $booking_ids = eme_get_payment_booking_ids( $payment_id );
+        if ( empty( $booking_ids ) ) {
+            error_log( 'EME mark_payment_paid: no valid bookings for payment ' . $payment_id );
+            return false;
+        }
     }
     if ( $is_ipn ) {
         if ( ! eme_claim_payment_notification( $payment, $pg_pid ) ) {
-            return;
+            // Lost the claim: if the same pg_pid was already handled (duplicate webhook, webhook racing the return url, page refresh), the payment is paid, so report success.
+            // Only a different pg_pid (or no pg_pid) counts as a real failure.
+            if ( (string) $pg_pid === '' ) {
+                return false;
+            }
+            $fresh = eme_get_payment( $payment_id, 0, false );
+            return ! empty( $fresh ) && (int) $fresh['pg_handled'] === 1 && (string) $fresh['pg_pid'] === (string) $pg_pid;
         }
     } elseif ( $payment['pg_pid'] != $pg_pid ) {
         eme_update_payment_pg_pid( $payment_id, $pg_pid );
@@ -4313,6 +4416,7 @@ function eme_mark_payment_paid( $payment_id, $is_ipn = 1, $pg = '', $pg_pid = ''
                 do_action( 'eme_ipn_member_action', $member );
             }
         }
+        return true;
     } elseif ( $payment['target'] == 'fs_event' ) {
         // set event status to the wanted one of FS
         $eme_fs_options = get_option('eme_fs');
@@ -4324,9 +4428,8 @@ function eme_mark_payment_paid( $payment_id, $is_ipn = 1, $pg = '', $pg_pid = ''
                 do_action( 'eme_ipn_fs_event_action', $event );
             }
         }
-        return;
+        return true;
     } else {
-        $booking_ids = eme_get_payment_booking_ids( $payment_id );
         $total_price = eme_get_payment_price( $payment_id );
         foreach ( $booking_ids as $booking_id ) {
             $booking = eme_get_booking( $booking_id );
@@ -4400,6 +4503,7 @@ function eme_mark_payment_paid( $payment_id, $is_ipn = 1, $pg = '', $pg_pid = ''
             }
         }
     }
+    return true;
 }
 
 function eme_replace_payment_gateway_placeholders( $format, $pg, $total_price, $currency, $vat_pct, $target='html', $lang='', $do_shortcode = 1 ) {

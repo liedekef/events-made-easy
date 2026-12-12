@@ -1237,9 +1237,11 @@ function eme_events_page_content() {
             $result = eme_sanitize_request($result);
             $func   = 'eme_complete_transaction_' . $result ;
             if ( function_exists( $func ) ) {
-                $paid = eme_get_payment_paid( $payment );
+                $status = 'failed';
+                $paid   = eme_get_payment_paid( $payment );
                 if ( ( $payment['pg_handled'] == 0 || ! $paid ) && ! empty( $payment['pg_pid'] ) ) {
-                    $func( $payment );
+                    // returns 'paid', 'pending' or 'failed'
+                    $status = $func( $payment );
                 }
                 // the state can change after the last function call, so check it
                 $payment = eme_get_payment( payment_randomid: $payment_randomid );
@@ -1248,6 +1250,9 @@ function eme_events_page_content() {
                     $result = 'fail';
                 } elseif ( $payment['pg_handled'] == 1 && $paid ) {
                     $result = 'success';
+                } elseif ( $status === 'pending' ) {
+                    // e.g. SEPA debit: not paid yet, but not failed either (the notification will complete it)
+                    $result = 'pending';
                 } else {
                     $result = 'fail';
                 }
@@ -1268,6 +1273,11 @@ function eme_events_page_content() {
                 if ( eme_is_empty_string( $format ) ) {
                     $format = "<div class='eme-message-success eme-member-message-success'>" . __( 'Payment success for your membership signup for #_MEMBERSHIPNAME', 'events-made-easy' ) . '</div>';
                 }
+            } elseif ( $result == 'pending' ) {
+                $format = get_option( 'eme_payment_member_pending_format' );
+                if ( eme_is_empty_string( $format ) ) {
+                    $format = "<div class='eme-message-success eme-member-message-success eme-message-pending'>" . __( 'Your payment for your membership signup for #_MEMBERSHIPNAME is being processed. You will be notified as soon as it has been received.', 'events-made-easy' ) . '</div>';
+                }
             } else {
                 $format = get_option( 'eme_payment_member_fail_format' );
                 if ( eme_is_empty_string( $format ) ) {
@@ -1278,6 +1288,8 @@ function eme_events_page_content() {
         } elseif ( $payment['target'] == 'fs_event' ) {
             if ( $result == 'success' ) {
                 $format = "<div class='eme-message-success eme-fs-event-message-success'>" . __( 'Payment success for your event submission', 'events-made-easy' ) . '</div>';
+            } elseif ( $result == 'pending' ) {
+                $format = "<div class='eme-message-success eme-fs-event-message-success eme-message-pending'>" . __( 'Your payment for your event submission is being processed', 'events-made-easy' ) . '</div>';
             } else {
                 $format = "<div class='eme-message-error eme-fs-event-message-error'>" . __( 'Payment failed for your event submission', 'events-made-easy' ) . '</div>';
             }
@@ -1296,6 +1308,11 @@ function eme_events_page_content() {
                     } else {
                         $format = "<div class='eme-message-success eme-rsvp-message-success'>" . __( 'Payment success', 'events-made-easy' ) . '</div>';
                     }
+                }
+            } elseif ( $result == 'pending' ) {
+                $format = get_option( 'eme_payment_pending_format' );
+                if ( eme_is_empty_string( $format ) ) {
+                    $format = "<div class='eme-message-success eme-rsvp-message-success eme-message-pending'>" . __( 'Your payment is being processed. You will be notified as soon as it has been received.', 'events-made-easy' ) . '</div>';
                 }
             } else {
                 $format = get_option( 'eme_payment_fail_format' );

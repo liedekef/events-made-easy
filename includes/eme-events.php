@@ -1242,6 +1242,12 @@ function eme_events_page_content() {
                 if ( ( $payment['pg_handled'] == 0 || ! $paid ) && ! empty( $payment['pg_pid'] ) ) {
                     // returns 'paid', 'pending' or 'failed'
                     $status = $func( $payment );
+                    // backwards compatibility: older extensions still return true/false (or nothing)
+                    if ( $status === true ) {
+                        $status = 'paid';
+                    } elseif ( ! in_array( $status, [ 'paid', 'pending' ], true ) ) {
+                        $status = 'failed';
+                    }
                 }
                 // the state can change after the last function call, so check it
                 $payment = eme_get_payment( payment_randomid: $payment_randomid );

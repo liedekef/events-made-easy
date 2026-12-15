@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T22:25:44+00:00\n"
+"POT-Creation-Date: 2026-12-15T22:15:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0-alpha-1b3a27a\n"
 "X-Domain: events-made-easy\n"
@@ -80,8 +80,8 @@ msgstr ""
 #: events-manager.php:362
 #: includes/eme-attendances.php:108
 #: includes/eme-events.php:6319
-#: includes/eme-events.php:10083
-#: includes/eme-functions.php:2172
+#: includes/eme-events.php:10091
+#: includes/eme-functions.php:2178
 #: includes/eme-import.php:94
 #: includes/eme-install.php:2011
 #: includes/eme-options.php:132
@@ -93,8 +93,8 @@ msgid "Events"
 msgstr ""
 
 #: events-manager.php:363
-#: includes/eme-events.php:10172
-#: includes/eme-functions.php:2175
+#: includes/eme-events.php:10180
+#: includes/eme-functions.php:2181
 #: includes/eme-import.php:99
 #: includes/eme-options.php:1429
 #: includes/eme-options.php:1679
@@ -102,7 +102,7 @@ msgid "Locations"
 msgstr ""
 
 #: events-manager.php:365
-#: includes/eme-events.php:10255
+#: includes/eme-events.php:10263
 #: includes/eme-options.php:1696
 msgid "Categories"
 msgstr ""
@@ -116,13 +116,13 @@ msgid "Holidays"
 msgstr ""
 
 #: events-manager.php:368
-#: includes/eme-events.php:10137
+#: includes/eme-events.php:10145
 msgid "Custom Fields"
 msgstr ""
 
 #: events-manager.php:369
-#: includes/eme-events.php:10132
-#: includes/eme-formfields.php:3704
+#: includes/eme-events.php:10140
+#: includes/eme-formfields.php:3713
 #: includes/eme-options.php:1718
 msgid "Templates"
 msgstr ""
@@ -130,7 +130,7 @@ msgstr ""
 #: events-manager.php:371
 #: includes/eme-discounts.php:234
 #: includes/eme-events.php:9227
-#: includes/eme-events.php:10144
+#: includes/eme-events.php:10152
 #: includes/eme-import.php:101
 #: includes/eme-options.php:1729
 msgid "Discounts"
@@ -145,7 +145,7 @@ msgid "Approved Bookings"
 msgstr ""
 
 #: events-manager.php:376
-#: includes/eme-events.php:10119
+#: includes/eme-events.php:10127
 msgid "Task signups"
 msgstr ""
 
@@ -154,14 +154,14 @@ msgid "People & Groups"
 msgstr ""
 
 #: events-manager.php:380
-#: includes/eme-events.php:10215
+#: includes/eme-events.php:10223
 #: includes/eme-import.php:97
 msgid "Members"
 msgstr ""
 
 #: events-manager.php:381
 #: includes/eme-attendances.php:109
-#: includes/eme-events.php:10216
+#: includes/eme-events.php:10224
 #: includes/eme-gdpr.php:491
 #: includes/eme-members.php:3703
 #: includes/eme-options.php:1431
@@ -237,52 +237,52 @@ msgstr ""
 #: includes/eme-countries.php:863
 #: includes/eme-discounts.php:1582
 #: includes/eme-discounts.php:1634
-#: includes/eme-events.php:10410
-#: includes/eme-events.php:10818
-#: includes/eme-events.php:10827
+#: includes/eme-events.php:10418
+#: includes/eme-events.php:10826
 #: includes/eme-events.php:10835
-#: includes/eme-events.php:11195
-#: includes/eme-formfields.php:3846
-#: includes/eme-formfields.php:3901
-#: includes/eme-formfields.php:3912
-#: includes/eme-formfields.php:3933
-#: includes/eme-functions.php:3879
-#: includes/eme-functions.php:3918
-#: includes/eme-functions.php:3961
+#: includes/eme-events.php:10843
+#: includes/eme-events.php:11203
+#: includes/eme-formfields.php:3855
+#: includes/eme-formfields.php:3910
+#: includes/eme-formfields.php:3921
+#: includes/eme-formfields.php:3942
+#: includes/eme-functions.php:3885
+#: includes/eme-functions.php:3924
+#: includes/eme-functions.php:3967
 #: includes/eme-holidays.php:408
 #: includes/eme-holidays.php:447
 #: includes/eme-locations.php:3288
-#: includes/eme-mailer.php:1882
-#: includes/eme-mailer.php:1971
-#: includes/eme-mailer.php:2076
-#: includes/eme-mailer.php:2114
-#: includes/eme-mailer.php:2170
-#: includes/eme-mailer.php:2196
-#: includes/eme-mailer.php:2279
-#: includes/eme-mailer.php:2313
-#: includes/eme-mailer.php:2348
-#: includes/eme-mailer.php:2395
-#: includes/eme-mailer.php:2406
-#: includes/eme-mailer.php:2466
-#: includes/eme-mailer.php:3073
-#: includes/eme-mailer.php:3118
-#: includes/eme-mailer.php:3131
-#: includes/eme-mailer.php:3262
-#: includes/eme-mailer.php:3407
-#: includes/eme-mailer.php:3416
-#: includes/eme-mailer.php:3425
-#: includes/eme-mailer.php:3434
-#: includes/eme-mailer.php:3443
-#: includes/eme-mailer.php:3941
-#: includes/eme-mailer.php:3985
-#: includes/eme-mailer.php:4040
+#: includes/eme-mailer.php:1890
+#: includes/eme-mailer.php:1979
+#: includes/eme-mailer.php:2084
+#: includes/eme-mailer.php:2122
+#: includes/eme-mailer.php:2178
+#: includes/eme-mailer.php:2204
+#: includes/eme-mailer.php:2287
+#: includes/eme-mailer.php:2321
+#: includes/eme-mailer.php:2356
+#: includes/eme-mailer.php:2403
+#: includes/eme-mailer.php:2414
+#: includes/eme-mailer.php:2474
+#: includes/eme-mailer.php:3081
+#: includes/eme-mailer.php:3126
+#: includes/eme-mailer.php:3139
+#: includes/eme-mailer.php:3270
+#: includes/eme-mailer.php:3415
+#: includes/eme-mailer.php:3424
+#: includes/eme-mailer.php:3433
+#: includes/eme-mailer.php:3442
+#: includes/eme-mailer.php:3451
+#: includes/eme-mailer.php:3949
+#: includes/eme-mailer.php:3993
+#: includes/eme-mailer.php:4048
 #: includes/eme-members.php:7074
 #: includes/eme-members.php:7202
 #: includes/eme-members.php:7342
 #: includes/eme-members.php:7424
 #: includes/eme-members.php:7506
 #: includes/eme-options.php:150
-#: includes/eme-payments.php:4773
+#: includes/eme-payments.php:4785
 #: includes/eme-people.php:4387
 #: includes/eme-people.php:5450
 #: includes/eme-people.php:5557
@@ -313,7 +313,7 @@ msgstr ""
 
 #: includes/eme-actions.php:324
 #: includes/eme-events.php:6629
-#: includes/eme-events.php:10124
+#: includes/eme-events.php:10132
 #: includes/eme-templates.php:44
 msgid "Event"
 msgstr ""
@@ -321,28 +321,28 @@ msgstr ""
 #: includes/eme-actions.php:333
 #: includes/eme-events.php:6630
 #: includes/eme-events.php:8607
-#: includes/eme-events.php:10097
+#: includes/eme-events.php:10105
 #: includes/eme-locations.php:435
 msgid "Location"
 msgstr ""
 
 #: includes/eme-actions.php:444
-#: includes/eme-events.php:10041
+#: includes/eme-events.php:10049
 msgid "Select state"
 msgstr ""
 
 #: includes/eme-actions.php:445
-#: includes/eme-events.php:10042
+#: includes/eme-events.php:10050
 msgid "Select country"
 msgstr ""
 
 #: includes/eme-actions.php:446
-#: includes/eme-events.php:10043
+#: includes/eme-events.php:10051
 msgid "Make your choice"
 msgstr ""
 
 #: includes/eme-actions.php:448
-#: includes/eme-events.php:10045
+#: includes/eme-events.php:10053
 msgid "An error has occurred"
 msgstr ""
 
@@ -352,17 +352,17 @@ msgid "Clear"
 msgstr ""
 
 #: includes/eme-actions.php:450
-#: includes/eme-events.php:10046
+#: includes/eme-events.php:10054
 msgid "Mailing preferences"
 msgstr ""
 
 #: includes/eme-actions.php:451
-#: includes/eme-events.php:10047
+#: includes/eme-events.php:10055
 msgid "Yes, I'm sure"
 msgstr ""
 
 #: includes/eme-actions.php:453
-#: includes/eme-events.php:10104
+#: includes/eme-events.php:10112
 msgid "Please wait"
 msgstr ""
 
@@ -375,29 +375,29 @@ msgid "Could not calculate route"
 msgstr ""
 
 #: includes/eme-actions.php:517
-#: includes/eme-events.php:10082
+#: includes/eme-events.php:10090
 msgid "No matching location found"
 msgstr ""
 
 #: includes/eme-actions.php:529
-#: includes/eme-events.php:10300
+#: includes/eme-events.php:10308
 msgid "Insert image"
 msgstr ""
 
 #: includes/eme-actions.php:530
-#: includes/eme-events.php:10301
+#: includes/eme-events.php:10309
 msgid "Insert"
 msgstr ""
 
 #: includes/eme-actions.php:531
 #: includes/eme-cleanup.php:435
 #: includes/eme-events.php:6873
-#: includes/eme-events.php:10302
+#: includes/eme-events.php:10310
 #: includes/eme-holidays.php:254
-#: includes/eme-mailer.php:2007
-#: includes/eme-mailer.php:2018
-#: includes/eme-mailer.php:2023
-#: includes/eme-mailer.php:2265
+#: includes/eme-mailer.php:2015
+#: includes/eme-mailer.php:2026
+#: includes/eme-mailer.php:2031
+#: includes/eme-mailer.php:2273
 #: includes/eme-people.php:2741
 #: includes/eme-people.php:2857
 #: includes/eme-seatlayouts.php:498
@@ -405,31 +405,31 @@ msgid "Cancel"
 msgstr ""
 
 #: includes/eme-actions.php:532
-#: includes/eme-events.php:10303
+#: includes/eme-events.php:10311
 msgid "Insert from Media Library"
 msgstr ""
 
 #: includes/eme-actions.php:533
 #: includes/eme-cleanup.php:482
 #: includes/eme-cleanup.php:498
-#: includes/eme-events.php:10304
+#: includes/eme-events.php:10312
 msgid "Preview"
 msgstr ""
 
 #: includes/eme-actions.php:534
-#: includes/eme-events.php:10305
+#: includes/eme-events.php:10313
 msgid "Visual"
 msgstr ""
 
 #: includes/eme-actions.php:535
 #: includes/eme-countries.php:311
 #: includes/eme-discounts.php:1502
-#: includes/eme-events.php:10306
+#: includes/eme-events.php:10314
 msgid "Code"
 msgstr ""
 
 #: includes/eme-actions.php:536
-#: includes/eme-events.php:10307
+#: includes/eme-events.php:10315
 msgid "Insert non-breaking space"
 msgstr ""
 
@@ -503,9 +503,9 @@ msgid "You have no right to add attendance records!"
 msgstr ""
 
 #: includes/eme-attendances.php:127
-#: includes/eme-events.php:10066
-#: includes/eme-mailer.php:3688
-#: includes/eme-mailer.php:3869
+#: includes/eme-events.php:10074
+#: includes/eme-mailer.php:3696
+#: includes/eme-mailer.php:3877
 #: includes/eme-members.php:1757
 #: includes/eme-members.php:1782
 #: includes/eme-people.php:2038
@@ -579,7 +579,7 @@ msgid "Edit person"
 msgstr ""
 
 #: includes/eme-attendances.php:258
-#: includes/eme-events.php:10740
+#: includes/eme-events.php:10748
 #: includes/eme-rsvp.php:6476
 msgid "All day"
 msgstr ""
@@ -589,7 +589,7 @@ msgid "Manual entry"
 msgstr ""
 
 #: includes/eme-attendances.php:303
-#: includes/eme-events.php:10881
+#: includes/eme-events.php:10889
 msgid "Events deleted"
 msgstr ""
 
@@ -602,7 +602,7 @@ msgid "Attribute Name"
 msgstr ""
 
 #: includes/eme-attributes.php:98
-#: includes/eme-events.php:10149
+#: includes/eme-events.php:10157
 msgid "Value"
 msgstr ""
 
@@ -612,7 +612,7 @@ msgstr ""
 
 #: includes/eme-attributes.php:123
 #: includes/eme-attributes.php:143
-#: includes/eme-formfields.php:3682
+#: includes/eme-formfields.php:3691
 #: includes/eme-seatlayouts.php:523
 #: includes/eme-tasks.php:1067
 #: includes/eme-todos.php:220
@@ -671,9 +671,9 @@ msgstr ""
 #: includes/eme-formfields.php:245
 #: includes/eme-holidays.php:108
 #: includes/eme-locations.php:961
-#: includes/eme-mailer.php:3969
-#: includes/eme-mailer.php:4025
-#: includes/eme-mailer.php:4058
+#: includes/eme-mailer.php:3977
+#: includes/eme-mailer.php:4033
+#: includes/eme-mailer.php:4066
 #: includes/eme-members.php:3339
 #: includes/eme-members.php:3732
 #: includes/eme-people.php:2011
@@ -708,13 +708,13 @@ msgstr ""
 #: includes/eme-events.php:6407
 #: includes/eme-events.php:6459
 #: includes/eme-events.php:6495
-#: includes/eme-events.php:10105
+#: includes/eme-events.php:10113
 #: includes/eme-formfields.php:248
 #: includes/eme-holidays.php:111
 #: includes/eme-locations.php:972
-#: includes/eme-mailer.php:3974
-#: includes/eme-mailer.php:4029
-#: includes/eme-mailer.php:4061
+#: includes/eme-mailer.php:3982
+#: includes/eme-mailer.php:4037
+#: includes/eme-mailer.php:4069
 #: includes/eme-members.php:3380
 #: includes/eme-members.php:3737
 #: includes/eme-people.php:2058
@@ -767,8 +767,8 @@ msgid "The description of the category"
 msgstr ""
 
 #: includes/eme-categories.php:697
-#: includes/eme-events.php:10529
-#: includes/eme-formfields.php:3882
+#: includes/eme-events.php:10537
+#: includes/eme-formfields.php:3891
 #: includes/eme-holidays.php:426
 #: includes/eme-locations.php:3377
 #: includes/eme-members.php:7120
@@ -833,8 +833,8 @@ msgid "Cleanup done: all data concerning events, locations and bookings have bee
 msgstr ""
 
 #: includes/eme-cleanup.php:377
-#: includes/eme-mailer.php:1988
-#: includes/eme-mailer.php:2131
+#: includes/eme-mailer.php:1996
+#: includes/eme-mailer.php:2139
 msgid "Are you sure you want to do this?"
 msgstr ""
 
@@ -856,7 +856,7 @@ msgid "The following %d people are no longer referenced in any bookings, members
 msgstr ""
 
 #: includes/eme-cleanup.php:400
-#: includes/eme-events.php:10088
+#: includes/eme-events.php:10096
 #: includes/eme-gdpr.php:456
 #: includes/eme-gdpr.php:496
 #: includes/eme-people.php:1031
@@ -869,11 +869,11 @@ msgid "ID"
 msgstr ""
 
 #: includes/eme-cleanup.php:401
-#: includes/eme-events.php:10194
+#: includes/eme-events.php:10202
 #: includes/eme-formfields.php:1365
 #: includes/eme-formfields.php:1608
-#: includes/eme-formfields.php:3197
-#: includes/eme-formfields.php:3393
+#: includes/eme-formfields.php:3206
+#: includes/eme-formfields.php:3402
 #: includes/eme-gdpr.php:237
 #: includes/eme-gdpr.php:458
 #: includes/eme-gdpr.php:587
@@ -895,11 +895,11 @@ msgid "First name"
 msgstr ""
 
 #: includes/eme-cleanup.php:402
-#: includes/eme-events.php:10193
+#: includes/eme-events.php:10201
 #: includes/eme-formfields.php:1359
 #: includes/eme-formfields.php:1584
-#: includes/eme-formfields.php:3184
-#: includes/eme-formfields.php:3383
+#: includes/eme-formfields.php:3193
+#: includes/eme-formfields.php:3392
 #: includes/eme-gdpr.php:237
 #: includes/eme-gdpr.php:457
 #: includes/eme-gdpr.php:583
@@ -920,12 +920,12 @@ msgid "Last name"
 msgstr ""
 
 #: includes/eme-cleanup.php:403
-#: includes/eme-events.php:10195
+#: includes/eme-events.php:10203
 #: includes/eme-formfields.php:773
 #: includes/eme-formfields.php:1371
 #: includes/eme-formfields.php:1716
-#: includes/eme-formfields.php:3207
-#: includes/eme-formfields.php:3412
+#: includes/eme-formfields.php:3216
+#: includes/eme-formfields.php:3421
 #: includes/eme-gdpr.php:118
 #: includes/eme-gdpr.php:192
 #: includes/eme-gdpr.php:308
@@ -949,17 +949,17 @@ msgid "Email"
 msgstr ""
 
 #: includes/eme-cleanup.php:404
-#: includes/eme-events.php:10102
+#: includes/eme-events.php:10110
 msgid "Created on"
 msgstr ""
 
 #: includes/eme-cleanup.php:405
-#: includes/eme-events.php:10103
+#: includes/eme-events.php:10111
 msgid "Modified on"
 msgstr ""
 
 #: includes/eme-cleanup.php:406
-#: includes/eme-events.php:10212
+#: includes/eme-events.php:10220
 msgid "Last seen on"
 msgstr ""
 
@@ -1133,12 +1133,12 @@ msgid "This is NOT used for event locations, only for personal info of people."
 msgstr ""
 
 #: includes/eme-countries.php:189
-#: includes/eme-events.php:10161
+#: includes/eme-events.php:10169
 msgid "Countries"
 msgstr ""
 
 #: includes/eme-countries.php:190
-#: includes/eme-events.php:10163
+#: includes/eme-events.php:10171
 msgid "States"
 msgstr ""
 
@@ -1228,7 +1228,7 @@ msgid "The name of the state"
 msgstr ""
 
 #: includes/eme-countries.php:320
-#: includes/eme-events.php:10164
+#: includes/eme-events.php:10172
 #: includes/eme-gdpr.php:465
 #: includes/eme-gdpr.php:615
 #: includes/eme-locations.php:644
@@ -1262,22 +1262,22 @@ msgid "The name of the country"
 msgstr ""
 
 #: includes/eme-countries.php:373
-#: includes/eme-events.php:10168
+#: includes/eme-events.php:10176
 msgid "Alpha-2"
 msgstr ""
 
 #: includes/eme-countries.php:377
-#: includes/eme-events.php:10169
+#: includes/eme-events.php:10177
 msgid "Alpha-3"
 msgstr ""
 
 #: includes/eme-countries.php:381
-#: includes/eme-events.php:10170
+#: includes/eme-events.php:10178
 msgid "Num-3"
 msgstr ""
 
 #: includes/eme-countries.php:385
-#: includes/eme-events.php:10166
+#: includes/eme-events.php:10174
 #: includes/eme-people.php:2651
 msgid "Language"
 msgstr ""
@@ -1319,12 +1319,12 @@ msgid "Incorrect country selection"
 msgstr ""
 
 #: includes/eme-countries.php:910
-#: includes/eme-functions.php:3943
+#: includes/eme-functions.php:3949
 msgid "Update failed: "
 msgstr ""
 
 #: includes/eme-countries.php:912
-#: includes/eme-functions.php:3945
+#: includes/eme-functions.php:3951
 msgid "Insert failed: "
 msgstr ""
 
@@ -1598,7 +1598,7 @@ msgstr ""
 
 #: includes/eme-discounts.php:235
 #: includes/eme-discounts.php:661
-#: includes/eme-events.php:10145
+#: includes/eme-events.php:10153
 msgid "Discount groups"
 msgstr ""
 
@@ -1693,7 +1693,7 @@ msgstr ""
 
 #: includes/eme-discounts.php:625
 #: includes/eme-discounts.php:810
-#: includes/eme-events.php:10133
+#: includes/eme-events.php:10141
 #: includes/eme-members.php:2117
 #: includes/eme-people.php:2819
 #: includes/eme-tasks.php:1099
@@ -1703,7 +1703,7 @@ msgid "Description"
 msgstr ""
 
 #: includes/eme-discounts.php:629
-#: includes/eme-events.php:10112
+#: includes/eme-events.php:10120
 #: includes/eme-members.php:2121
 #: includes/eme-templates.php:264
 msgid "Type"
@@ -1751,7 +1751,7 @@ msgid "If wanted, you can make this discount a part of one or more discount grou
 msgstr ""
 
 #: includes/eme-discounts.php:667
-#: includes/eme-events.php:10152
+#: includes/eme-events.php:10160
 msgid "Valid from"
 msgstr ""
 
@@ -1760,7 +1760,7 @@ msgid "An optional coupon start date and time, if entered the coupon is not vali
 msgstr ""
 
 #: includes/eme-discounts.php:674
-#: includes/eme-events.php:10153
+#: includes/eme-events.php:10161
 msgid "Valid until"
 msgstr ""
 
@@ -1805,8 +1805,8 @@ msgstr ""
 
 #: includes/eme-discounts.php:710
 #: includes/eme-events.php:9158
-#: includes/eme-mailer.php:3602
-#: includes/eme-mailer.php:3770
+#: includes/eme-mailer.php:3610
+#: includes/eme-mailer.php:3778
 msgid "Select one or more memberships"
 msgstr ""
 
@@ -1908,17 +1908,17 @@ msgid "A discount group exists of several discounts, and you can ask for several
 msgstr ""
 
 #: includes/eme-discounts.php:1500
-#: includes/eme-events.php:10155
+#: includes/eme-events.php:10163
 msgid "Fixed"
 msgstr ""
 
 #: includes/eme-discounts.php:1501
-#: includes/eme-events.php:10157
+#: includes/eme-events.php:10165
 msgid "Percentage"
 msgstr ""
 
 #: includes/eme-discounts.php:1503
-#: includes/eme-events.php:10156
+#: includes/eme-events.php:10164
 msgid "Fixed per seat"
 msgstr ""
 
@@ -1926,10 +1926,10 @@ msgstr ""
 #: includes/eme-discounts.php:1573
 #: includes/eme-formfields.php:1744
 #: includes/eme-formfields.php:1758
-#: includes/eme-formfields.php:3885
-#: includes/eme-formfields.php:3887
-#: includes/eme-formfields.php:3888
-#: includes/eme-formfields.php:3889
+#: includes/eme-formfields.php:3894
+#: includes/eme-formfields.php:3896
+#: includes/eme-formfields.php:3897
+#: includes/eme-formfields.php:3898
 #: includes/eme-fs.php:656
 #: includes/eme-gdpr.php:453
 #: includes/eme-gdpr.php:454
@@ -1967,10 +1967,10 @@ msgstr ""
 #: includes/eme-discounts.php:1573
 #: includes/eme-formfields.php:1745
 #: includes/eme-formfields.php:1759
-#: includes/eme-formfields.php:3885
-#: includes/eme-formfields.php:3887
-#: includes/eme-formfields.php:3888
-#: includes/eme-formfields.php:3889
+#: includes/eme-formfields.php:3894
+#: includes/eme-formfields.php:3896
+#: includes/eme-formfields.php:3897
+#: includes/eme-formfields.php:3898
 #: includes/eme-fs.php:655
 #: includes/eme-gdpr.php:453
 #: includes/eme-gdpr.php:454
@@ -2038,8 +2038,8 @@ msgstr ""
 #: includes/eme-events.php:1093
 #: includes/eme-events.php:1341
 #: includes/eme-events.php:4886
-#: includes/eme-mailer.php:2441
-#: includes/eme-payments.php:164
+#: includes/eme-mailer.php:2449
+#: includes/eme-payments.php:167
 #: includes/eme-rsvp.php:5607
 msgid "No such event"
 msgstr ""
@@ -2083,12 +2083,12 @@ msgstr ""
 #: includes/eme-events.php:756
 #: includes/eme-events.php:914
 #: includes/eme-events.php:6613
-#: includes/eme-events.php:10760
+#: includes/eme-events.php:10768
 msgid "Edit Recurrence"
 msgstr ""
 
 #: includes/eme-events.php:689
-#: includes/eme-fs.php:852
+#: includes/eme-fs.php:873
 msgid "Database insert failed!"
 msgstr ""
 
@@ -2140,7 +2140,7 @@ msgid "Failed to update '%s'"
 msgstr ""
 
 #: includes/eme-events.php:817
-#: includes/eme-events.php:10090
+#: includes/eme-events.php:10098
 msgid "Insert New Event"
 msgstr ""
 
@@ -2220,7 +2220,7 @@ msgstr ""
 #: includes/eme-events.php:1345
 #: includes/eme-events.php:1358
 #: includes/eme-payments.php:81
-#: includes/eme-payments.php:548
+#: includes/eme-payments.php:551
 msgid "Nothing linked to this payment id"
 msgstr ""
 
@@ -2384,7 +2384,7 @@ msgid "GDPR approval"
 msgstr ""
 
 #: includes/eme-events.php:1723
-#: includes/eme-events.php:10205
+#: includes/eme-events.php:10213
 msgid "GDPR"
 msgstr ""
 
@@ -2397,9 +2397,9 @@ msgid "Events Made Easy plugin page"
 msgstr ""
 
 #: includes/eme-events.php:2437
-#: includes/eme-events.php:10134
+#: includes/eme-events.php:10142
 #: includes/eme-locations.php:2584
-#: includes/eme-mailer.php:2031
+#: includes/eme-mailer.php:2039
 #: includes/eme-rsvp.php:6359
 msgid "Edit"
 msgstr ""
@@ -2643,7 +2643,7 @@ msgid "Event fields"
 msgstr ""
 
 #: includes/eme-events.php:6320
-#: includes/eme-events.php:10084
+#: includes/eme-events.php:10092
 msgid "Recurrences"
 msgstr ""
 
@@ -2824,8 +2824,8 @@ msgid "If you change this event, it will become an independent event and be remo
 msgstr ""
 
 #: includes/eme-events.php:6632
-#: includes/eme-events.php:10085
-#: includes/eme-events.php:10710
+#: includes/eme-events.php:10093
+#: includes/eme-events.php:10718
 #: includes/eme-options.php:1434
 #: includes/eme-rsvp.php:6434
 msgid "RSVP"
@@ -2869,7 +2869,7 @@ msgid "Payment methods"
 msgstr ""
 
 #: includes/eme-events.php:6675
-#: includes/eme-formfields.php:3762
+#: includes/eme-formfields.php:3771
 msgid "Dynamic data"
 msgstr ""
 
@@ -3037,7 +3037,7 @@ msgid "Move event to trash bin"
 msgstr ""
 
 #: includes/eme-events.php:6856
-#: includes/eme-events.php:10176
+#: includes/eme-events.php:10184
 msgid "View"
 msgstr ""
 
@@ -3065,7 +3065,7 @@ msgid "Change status on"
 msgstr ""
 
 #: includes/eme-events.php:6909
-#: includes/eme-events.php:10087
+#: includes/eme-events.php:10095
 msgid "Date and time"
 msgstr ""
 
@@ -3082,7 +3082,7 @@ msgid "Bookings and tasks"
 msgstr ""
 
 #: includes/eme-events.php:6940
-#: includes/eme-events.php:10552
+#: includes/eme-events.php:10560
 #: includes/eme-rsvp.php:6369
 msgid "RSVP Info: "
 msgstr ""
@@ -3094,12 +3094,12 @@ msgstr ""
 #: includes/eme-events.php:6969
 #: includes/eme-events.php:6972
 #: includes/eme-events.php:7026
-#: includes/eme-events.php:10576
-#: includes/eme-events.php:10578
-#: includes/eme-events.php:10583
-#: includes/eme-events.php:10585
-#: includes/eme-events.php:10649
-#: includes/eme-events.php:10651
+#: includes/eme-events.php:10584
+#: includes/eme-events.php:10586
+#: includes/eme-events.php:10591
+#: includes/eme-events.php:10593
+#: includes/eme-events.php:10657
+#: includes/eme-events.php:10659
 #: includes/eme-rsvp.php:6372
 #: includes/eme-rsvp.php:6462
 msgid "Approved:"
@@ -3107,26 +3107,26 @@ msgstr ""
 
 #: includes/eme-events.php:6976
 #: includes/eme-events.php:7024
-#: includes/eme-events.php:10591
-#: includes/eme-events.php:10593
-#: includes/eme-events.php:10643
-#: includes/eme-events.php:10645
+#: includes/eme-events.php:10599
+#: includes/eme-events.php:10601
+#: includes/eme-events.php:10651
+#: includes/eme-events.php:10653
 #: includes/eme-rsvp.php:6399
 #: includes/eme-rsvp.php:6460
 msgid "Pending:"
 msgstr ""
 
 #: includes/eme-events.php:6981
-#: includes/eme-events.php:10600
-#: includes/eme-events.php:10602
+#: includes/eme-events.php:10608
+#: includes/eme-events.php:10610
 #: includes/eme-rsvp.php:6404
 msgid "Absent:"
 msgstr ""
 
 #: includes/eme-events.php:6986
 #: includes/eme-events.php:6989
-#: includes/eme-events.php:10607
-#: includes/eme-events.php:10610
+#: includes/eme-events.php:10615
+#: includes/eme-events.php:10618
 #: includes/eme-members.php:7268
 #: includes/eme-recurrence.php:773
 #: includes/eme-rsvp.php:6408
@@ -3135,26 +3135,26 @@ msgid "Max:"
 msgstr ""
 
 #: includes/eme-events.php:6987
-#: includes/eme-events.php:10608
+#: includes/eme-events.php:10616
 #: includes/eme-rsvp.php:6409
 msgid "Max (from location):"
 msgstr ""
 
 #. translators: %d is the number of waiting list seats
 #: includes/eme-events.php:6994
-#: includes/eme-events.php:10615
+#: includes/eme-events.php:10623
 #: includes/eme-rsvp.php:6417
 msgid "(%d waiting list seats included)"
 msgstr ""
 
 #: includes/eme-events.php:6999
-#: includes/eme-events.php:10620
+#: includes/eme-events.php:10628
 #: includes/eme-rsvp.php:6423
 msgid "Printable view"
 msgstr ""
 
 #: includes/eme-events.php:7000
-#: includes/eme-events.php:10621
+#: includes/eme-events.php:10629
 #: includes/eme-rsvp.php:6424
 #: includes/eme-tasks.php:2312
 msgid "CSV export"
@@ -3162,7 +3162,7 @@ msgstr ""
 
 #. translators: %d is the number of tasks
 #: includes/eme-events.php:7022
-#: includes/eme-events.php:10640
+#: includes/eme-events.php:10648
 #: includes/eme-rsvp.php:6458
 msgid "Task Info: %d tasks"
 msgstr ""
@@ -3203,8 +3203,8 @@ msgstr ""
 
 #: includes/eme-events.php:7099
 #: includes/eme-events.php:7104
-#: includes/eme-events.php:10247
-#: includes/eme-events.php:10540
+#: includes/eme-events.php:10255
+#: includes/eme-events.php:10548
 #: includes/eme-locations.php:515
 #: includes/eme-locations.php:520
 #: includes/eme-locations.php:3387
@@ -3377,64 +3377,64 @@ msgid "Bookings found for this event, so not possible to convert to a recurring 
 msgstr ""
 
 #: includes/eme-events.php:7419
-#: includes/eme-mailer.php:2904
+#: includes/eme-mailer.php:2912
 #: includes/eme-widgets.php:158
 msgid "Daily"
 msgstr ""
 
 #: includes/eme-events.php:7420
-#: includes/eme-mailer.php:2905
+#: includes/eme-mailer.php:2913
 msgid "Weekly"
 msgstr ""
 
 #: includes/eme-events.php:7421
-#: includes/eme-mailer.php:2906
+#: includes/eme-mailer.php:2914
 #: includes/eme-widgets.php:159
 msgid "Monthly"
 msgstr ""
 
 #: includes/eme-events.php:7422
-#: includes/eme-mailer.php:2907
+#: includes/eme-mailer.php:2915
 msgid "Specific days"
 msgstr ""
 
 #: includes/eme-events.php:7423
-#: includes/eme-mailer.php:2908
+#: includes/eme-mailer.php:2916
 msgid "Specific months"
 msgstr ""
 
 #: includes/eme-events.php:7449
-#: includes/eme-mailer.php:2919
+#: includes/eme-mailer.php:2927
 msgid "first"
 msgstr ""
 
 #: includes/eme-events.php:7450
-#: includes/eme-mailer.php:2920
+#: includes/eme-mailer.php:2928
 msgid "second"
 msgstr ""
 
 #: includes/eme-events.php:7451
-#: includes/eme-mailer.php:2921
+#: includes/eme-mailer.php:2929
 msgid "third"
 msgstr ""
 
 #: includes/eme-events.php:7452
-#: includes/eme-mailer.php:2922
+#: includes/eme-mailer.php:2930
 msgid "fourth"
 msgstr ""
 
 #: includes/eme-events.php:7453
-#: includes/eme-mailer.php:2923
+#: includes/eme-mailer.php:2931
 msgid "fifth"
 msgstr ""
 
 #: includes/eme-events.php:7454
-#: includes/eme-mailer.php:2924
+#: includes/eme-mailer.php:2932
 msgid "last"
 msgstr ""
 
 #: includes/eme-events.php:7455
-#: includes/eme-mailer.php:2925
+#: includes/eme-mailer.php:2933
 msgid "Start day"
 msgstr ""
 
@@ -3577,9 +3577,9 @@ msgstr ""
 #: includes/eme-events.php:8533
 #: includes/eme-events.php:8928
 #: includes/eme-events.php:8954
-#: includes/eme-mailer.php:3611
-#: includes/eme-mailer.php:3621
-#: includes/eme-mailer.php:3803
+#: includes/eme-mailer.php:3619
+#: includes/eme-mailer.php:3629
+#: includes/eme-mailer.php:3811
 #: includes/eme-widgets.php:220
 msgid "Either choose from a template: "
 msgstr ""
@@ -3660,8 +3660,8 @@ msgstr ""
 #: includes/eme-events.php:8745
 #: includes/eme-locations.php:743
 #: includes/eme-locations.php:857
-#: includes/eme-mailer.php:3633
-#: includes/eme-mailer.php:3817
+#: includes/eme-mailer.php:3641
+#: includes/eme-mailer.php:3825
 #: includes/eme-members.php:3251
 #: includes/eme-templates.php:256
 msgid "Your account has the ability to post unrestricted HTML content here, except javascript."
@@ -3822,9 +3822,9 @@ msgstr ""
 #: includes/eme-events.php:7863
 #: includes/eme-events.php:8052
 #: includes/eme-events.php:8416
-#: includes/eme-events.php:10069
-#: includes/eme-mailer.php:3658
-#: includes/eme-mailer.php:3839
+#: includes/eme-events.php:10077
+#: includes/eme-mailer.php:3666
+#: includes/eme-mailer.php:3847
 #: includes/eme-members.php:2712
 #: includes/eme-members.php:2872
 #: includes/eme-members.php:2959
@@ -3839,8 +3839,8 @@ msgstr ""
 #: includes/eme-events.php:7864
 #: includes/eme-events.php:8053
 #: includes/eme-events.php:8417
-#: includes/eme-mailer.php:3659
-#: includes/eme-mailer.php:3840
+#: includes/eme-mailer.php:3667
+#: includes/eme-mailer.php:3848
 #: includes/eme-members.php:2713
 #: includes/eme-members.php:2873
 #: includes/eme-members.php:2960
@@ -4232,7 +4232,7 @@ msgstr ""
 
 #: includes/eme-events.php:8808
 #: includes/eme-events.php:8815
-#: includes/eme-events.php:10183
+#: includes/eme-events.php:10191
 #: includes/eme-locations.php:806
 msgid "External URL"
 msgstr ""
@@ -4389,7 +4389,7 @@ msgstr ""
 
 #: includes/eme-events.php:9067
 #: includes/eme-events.php:9211
-#: includes/eme-events.php:10246
+#: includes/eme-events.php:10254
 #: includes/eme-options.php:38
 #: includes/eme-people.php:1247
 #: includes/eme-people.php:1565
@@ -4533,10 +4533,10 @@ msgstr ""
 
 #: includes/eme-events.php:9153
 #: includes/eme-events.php:9163
-#: includes/eme-mailer.php:3573
-#: includes/eme-mailer.php:3593
-#: includes/eme-mailer.php:3744
-#: includes/eme-mailer.php:3761
+#: includes/eme-mailer.php:3581
+#: includes/eme-mailer.php:3601
+#: includes/eme-mailer.php:3752
+#: includes/eme-mailer.php:3769
 #: includes/eme-people.php:2669
 #: includes/eme-tasks.php:1139
 msgid "Select one or more groups"
@@ -4716,58 +4716,58 @@ msgstr ""
 msgid "Allow RSVP cancellation until this many days after the booking has been made."
 msgstr ""
 
-#: includes/eme-events.php:10055
+#: includes/eme-events.php:10063
 msgid "Select the image to be used as person image"
 msgstr ""
 
-#: includes/eme-events.php:10056
+#: includes/eme-events.php:10064
 msgid "Set image"
 msgstr ""
 
-#: includes/eme-events.php:10057
+#: includes/eme-events.php:10065
 #: includes/eme-people.php:2883
 #: includes/eme-people.php:2923
 msgid "Choose image"
 msgstr ""
 
-#: includes/eme-events.php:10058
+#: includes/eme-events.php:10066
 msgid "Replace image"
 msgstr ""
 
-#: includes/eme-events.php:10063
+#: includes/eme-events.php:10071
 msgid "Confirm delete"
 msgstr ""
 
-#: includes/eme-events.php:10064
+#: includes/eme-events.php:10072
 msgid "Are you sure you want to delete the selected records?"
 msgstr ""
 
-#: includes/eme-events.php:10065
+#: includes/eme-events.php:10073
 msgid "Are you sure you want to delete this file?"
 msgstr ""
 
-#: includes/eme-events.php:10067
+#: includes/eme-events.php:10075
 msgid "Select one or more persons"
 msgstr ""
 
-#: includes/eme-events.php:10068
+#: includes/eme-events.php:10076
 msgid "Select one or more members"
 msgstr ""
 
-#: includes/eme-events.php:10070
+#: includes/eme-events.php:10078
 msgid "Select a discount"
 msgstr ""
 
-#: includes/eme-events.php:10071
+#: includes/eme-events.php:10079
 msgid "Select a discountgroup"
 msgstr ""
 
-#: includes/eme-events.php:10086
+#: includes/eme-events.php:10094
 msgid "Event price"
 msgstr ""
 
-#: includes/eme-events.php:10089
-#: includes/eme-events.php:10273
+#: includes/eme-events.php:10097
+#: includes/eme-events.php:10281
 #: includes/eme-members.php:2113
 #: includes/eme-people.php:2815
 #: includes/eme-tasks.php:1095
@@ -4777,12 +4777,12 @@ msgid "Name"
 msgstr ""
 
 #. translators: %s is the event name
-#: includes/eme-events.php:10092
+#: includes/eme-events.php:10100
 msgid "Edit Event"
 msgstr ""
 
-#: includes/eme-events.php:10093
-#: includes/eme-events.php:10129
+#: includes/eme-events.php:10101
+#: includes/eme-events.php:10137
 #: includes/eme-members.php:2000
 #: includes/eme-members.php:2125
 #: includes/eme-options.php:3510
@@ -4792,102 +4792,102 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: includes/eme-events.php:10094
-#: includes/eme-formfields.php:3893
+#: includes/eme-events.php:10102
+#: includes/eme-formfields.php:3902
 msgid "Copy"
 msgstr ""
 
-#: includes/eme-events.php:10095
+#: includes/eme-events.php:10103
 msgid "CSV"
 msgstr ""
 
-#: includes/eme-events.php:10096
+#: includes/eme-events.php:10104
 msgid "Print"
 msgstr ""
 
-#: includes/eme-events.php:10098
-#: includes/eme-events.php:10278
+#: includes/eme-events.php:10106
+#: includes/eme-events.php:10286
 msgid "Recurrence info"
 msgstr ""
 
-#: includes/eme-events.php:10099
+#: includes/eme-events.php:10107
 msgid "Single event duration"
 msgstr ""
 
-#: includes/eme-events.php:10100
+#: includes/eme-events.php:10108
 #: includes/eme-formfields.php:764
 msgid "Date"
 msgstr ""
 
-#: includes/eme-events.php:10101
+#: includes/eme-events.php:10109
 msgid "Selected dates:"
 msgstr ""
 
-#: includes/eme-events.php:10106
-#: includes/eme-events.php:10185
+#: includes/eme-events.php:10114
+#: includes/eme-events.php:10193
 msgid "Select the image to be used as featured image"
 msgstr ""
 
-#: includes/eme-events.php:10107
-#: includes/eme-events.php:10186
+#: includes/eme-events.php:10115
+#: includes/eme-events.php:10194
 msgid "Set featured image"
 msgstr ""
 
-#: includes/eme-events.php:10108
+#: includes/eme-events.php:10116
 msgid "Since the event is repeated, you must specify an end date"
 msgstr ""
 
-#: includes/eme-events.php:10109
+#: includes/eme-events.php:10117
 msgid "In a recurrence, start and end date can't be identical"
 msgstr ""
 
-#: includes/eme-events.php:10110
+#: includes/eme-events.php:10118
 #: includes/eme-filters.php:527
 #: includes/eme-options.php:2031
 msgid "Event author"
 msgstr ""
 
-#: includes/eme-events.php:10113
+#: includes/eme-events.php:10121
 msgid "Recorded on"
 msgstr ""
 
-#: includes/eme-events.php:10114
-#: includes/eme-events.php:10127
+#: includes/eme-events.php:10122
+#: includes/eme-events.php:10135
 msgid "Person"
 msgstr ""
 
-#: includes/eme-events.php:10115
+#: includes/eme-events.php:10123
 msgid "Attendance reports"
 msgstr ""
 
-#: includes/eme-events.php:10116
+#: includes/eme-events.php:10124
 msgid "Are you sure to delete this record?"
 msgstr ""
 
-#: includes/eme-events.php:10117
+#: includes/eme-events.php:10125
 msgid "No matching person found"
 msgstr ""
 
-#: includes/eme-events.php:10120
+#: includes/eme-events.php:10128
 #: includes/eme-people.php:1034
 #: includes/eme-tasks.php:644
 msgid "Task name"
 msgstr ""
 
-#: includes/eme-events.php:10121
+#: includes/eme-events.php:10129
 #: includes/eme-people.php:1035
 msgid "Task start date"
 msgstr ""
 
-#: includes/eme-events.php:10122
+#: includes/eme-events.php:10130
 #: includes/eme-people.php:1036
 msgid "Task end date"
 msgstr ""
 
-#: includes/eme-events.php:10123
-#: includes/eme-formfields.php:2339
-#: includes/eme-formfields.php:3008
-#: includes/eme-formfields.php:3083
+#: includes/eme-events.php:10131
+#: includes/eme-formfields.php:2341
+#: includes/eme-formfields.php:3017
+#: includes/eme-formfields.php:3092
 #: includes/eme-options.php:39
 #: includes/eme-people.php:1060
 #: includes/eme-people.php:1260
@@ -4896,24 +4896,24 @@ msgstr ""
 msgid "Comment"
 msgstr ""
 
-#: includes/eme-events.php:10125
+#: includes/eme-events.php:10133
 msgid "Select a task"
 msgstr ""
 
-#: includes/eme-events.php:10126
+#: includes/eme-events.php:10134
 msgid "First select an event"
 msgstr ""
 
-#: includes/eme-events.php:10130
+#: includes/eme-events.php:10138
 #: includes/eme-people.php:1033
 msgid "Signup date"
 msgstr ""
 
-#: includes/eme-events.php:10135
+#: includes/eme-events.php:10143
 msgid "Press the delete button to remove"
 msgstr ""
 
-#: includes/eme-events.php:10138
+#: includes/eme-events.php:10146
 #: includes/eme-formfields.php:420
 #: includes/eme-options.php:2890
 #: includes/eme-options.php:2923
@@ -4933,52 +4933,52 @@ msgstr ""
 msgid "Extra charge"
 msgstr ""
 
-#: includes/eme-events.php:10139
+#: includes/eme-events.php:10147
 msgid "Searchable"
 msgstr ""
 
-#: includes/eme-events.php:10140
+#: includes/eme-events.php:10148
 msgid "Purpose"
 msgstr ""
 
-#: includes/eme-events.php:10141
+#: includes/eme-events.php:10149
 msgid "Used in replies"
 msgstr ""
 
-#: includes/eme-events.php:10142
+#: includes/eme-events.php:10150
 msgid "Required"
 msgstr ""
 
-#: includes/eme-events.php:10146
+#: includes/eme-events.php:10154
 msgid "Coupon"
 msgstr ""
 
-#: includes/eme-events.php:10147
+#: includes/eme-events.php:10155
 msgid "Case sensitive"
 msgstr ""
 
-#: includes/eme-events.php:10148
+#: includes/eme-events.php:10156
 msgid "Track discount usage per booked seat"
 msgstr ""
 
-#: includes/eme-events.php:10150
+#: includes/eme-events.php:10158
 msgid "Max Usage"
 msgstr ""
 
-#: includes/eme-events.php:10151
+#: includes/eme-events.php:10159
 msgid "Usage"
 msgstr ""
 
-#: includes/eme-events.php:10154
+#: includes/eme-events.php:10162
 msgid "Max Discounts"
 msgstr ""
 
-#: includes/eme-events.php:10162
+#: includes/eme-events.php:10170
 msgid "Country ID"
 msgstr ""
 
 #. translators: "state" refers to a geographical region (e.g., province, canton, department)
-#: includes/eme-events.php:10165
+#: includes/eme-events.php:10173
 #: includes/eme-gdpr.php:464
 #: includes/eme-gdpr.php:611
 #: includes/eme-locations.php:636
@@ -4989,22 +4989,22 @@ msgstr ""
 msgid "State"
 msgstr ""
 
-#: includes/eme-events.php:10167
+#: includes/eme-events.php:10175
 msgid "No country associated with this state, it will not show up in dropdown lists. Please edit this state and correct the country info."
 msgstr ""
 
-#: includes/eme-events.php:10173
+#: includes/eme-events.php:10181
 #: includes/eme-locations.php:423
 msgid "Insert New Location"
 msgstr ""
 
 #. translators: %s is the location name
-#: includes/eme-events.php:10175
+#: includes/eme-events.php:10183
 #: includes/eme-locations.php:426
 msgid "Edit Location '%s'"
 msgstr ""
 
-#: includes/eme-events.php:10179
+#: includes/eme-events.php:10187
 #: includes/eme-formfields.php:1657
 #: includes/eme-gdpr.php:462
 #: includes/eme-gdpr.php:603
@@ -5016,7 +5016,7 @@ msgstr ""
 msgid "City"
 msgstr ""
 
-#: includes/eme-events.php:10180
+#: includes/eme-events.php:10188
 #: includes/eme-formfields.php:1666
 #: includes/eme-gdpr.php:463
 #: includes/eme-gdpr.php:607
@@ -5028,33 +5028,33 @@ msgstr ""
 msgid "Postal code"
 msgstr ""
 
-#: includes/eme-events.php:10181
+#: includes/eme-events.php:10189
 #: includes/eme-locations.php:657
 msgid "Latitude"
 msgstr ""
 
-#: includes/eme-events.php:10182
+#: includes/eme-events.php:10190
 #: includes/eme-locations.php:661
 msgid "Longitude"
 msgstr ""
 
-#: includes/eme-events.php:10184
+#: includes/eme-events.php:10192
 msgid "Online only"
 msgstr ""
 
-#: includes/eme-events.php:10189
-#: includes/eme-events.php:10242
+#: includes/eme-events.php:10197
+#: includes/eme-events.php:10250
 #: includes/eme-gdpr.php:579
 #: includes/eme-people.php:1032
 #: includes/eme-people.php:1211
 msgid "Person ID"
 msgstr ""
 
-#: includes/eme-events.php:10190
+#: includes/eme-events.php:10198
 msgid "Group ID"
 msgstr ""
 
-#: includes/eme-events.php:10191
+#: includes/eme-events.php:10199
 #: includes/eme-import.php:95
 #: includes/eme-options.php:1430
 #: includes/eme-people.php:2342
@@ -5062,16 +5062,16 @@ msgstr ""
 msgid "People"
 msgstr ""
 
-#: includes/eme-events.php:10192
-#: includes/eme-events.php:10202
+#: includes/eme-events.php:10200
+#: includes/eme-events.php:10210
 #: includes/eme-people.php:2343
 #: includes/eme-people.php:2667
 msgid "Groups"
 msgstr ""
 
-#: includes/eme-events.php:10196
+#: includes/eme-events.php:10204
 #: includes/eme-formfields.php:1730
-#: includes/eme-formfields.php:3403
+#: includes/eme-formfields.php:3412
 #: includes/eme-gdpr.php:466
 #: includes/eme-gdpr.php:619
 #: includes/eme-options.php:37
@@ -5083,45 +5083,45 @@ msgstr ""
 msgid "Phone number"
 msgstr ""
 
-#: includes/eme-events.php:10197
+#: includes/eme-events.php:10205
 msgid "Birth date"
 msgstr ""
 
-#: includes/eme-events.php:10198
+#: includes/eme-events.php:10206
 msgid "Birth place"
 msgstr ""
 
-#: includes/eme-events.php:10199
+#: includes/eme-events.php:10207
 #: includes/eme-people.php:1853
 #: includes/eme-people.php:2692
 msgid "Linked WP user"
 msgstr ""
 
-#: includes/eme-events.php:10200
+#: includes/eme-events.php:10208
 msgid "Show all bookings"
 msgstr ""
 
-#: includes/eme-events.php:10201
+#: includes/eme-events.php:10209
 msgid "Member of"
 msgstr ""
 
-#: includes/eme-events.php:10203
+#: includes/eme-events.php:10211
 msgid "Bookings made"
 msgstr ""
 
-#: includes/eme-events.php:10204
+#: includes/eme-events.php:10212
 msgid "Answers"
 msgstr ""
 
-#: includes/eme-events.php:10206
+#: includes/eme-events.php:10214
 msgid "GDPR modification date"
 msgstr ""
 
-#: includes/eme-events.php:10207
+#: includes/eme-events.php:10215
 msgid "Related to"
 msgstr ""
 
-#: includes/eme-events.php:10208
+#: includes/eme-events.php:10216
 #: includes/eme-gdpr.php:467
 #: includes/eme-gdpr.php:623
 #: includes/eme-options.php:2238
@@ -5131,360 +5131,360 @@ msgstr ""
 msgid "MassMail"
 msgstr ""
 
-#: includes/eme-events.php:10209
+#: includes/eme-events.php:10217
 #: includes/eme-options.php:2774
 msgid "Birthday Email"
 msgstr ""
 
-#: includes/eme-events.php:10210
+#: includes/eme-events.php:10218
 msgid "Public group"
 msgstr ""
 
-#: includes/eme-events.php:10211
+#: includes/eme-events.php:10219
 msgid "Nbr People"
 msgstr ""
 
-#: includes/eme-events.php:10214
+#: includes/eme-events.php:10222
 msgid "No matching member found"
 msgstr ""
 
-#: includes/eme-events.php:10217
+#: includes/eme-events.php:10225
 #: includes/eme-gdpr.php:497
 #: includes/eme-gdpr.php:683
 #: includes/eme-members.php:1804
 msgid "Membership"
 msgstr ""
 
-#: includes/eme-events.php:10218
+#: includes/eme-events.php:10226
 #: includes/eme-gdpr.php:679
 msgid "Member ID"
 msgstr ""
 
-#: includes/eme-events.php:10219
+#: includes/eme-events.php:10227
 msgid "Contact"
 msgstr ""
 
-#: includes/eme-events.php:10220
+#: includes/eme-events.php:10228
 msgid "Nbr Active Members"
 msgstr ""
 
-#: includes/eme-events.php:10221
+#: includes/eme-events.php:10229
 #: includes/eme-gdpr.php:498
 #: includes/eme-gdpr.php:687
 msgid "Start"
 msgstr ""
 
-#: includes/eme-events.php:10222
+#: includes/eme-events.php:10230
 #: includes/eme-gdpr.php:499
 #: includes/eme-gdpr.php:691
 #: includes/eme-tasks.php:1097
 msgid "End"
 msgstr ""
 
-#: includes/eme-events.php:10223
+#: includes/eme-events.php:10231
 #: includes/eme-members.php:1886
 msgid "Usage count"
 msgstr ""
 
-#: includes/eme-events.php:10224
+#: includes/eme-events.php:10232
 msgid "Registered on"
 msgstr ""
 
-#: includes/eme-events.php:10225
+#: includes/eme-events.php:10233
 msgid "Paid on"
 msgstr ""
 
-#: includes/eme-events.php:10226
+#: includes/eme-events.php:10234
 #: includes/eme-people.php:1258
 msgid "Unique nbr"
 msgstr ""
 
-#: includes/eme-events.php:10227
+#: includes/eme-events.php:10235
 msgid "Payment ID"
 msgstr ""
 
-#: includes/eme-events.php:10228
+#: includes/eme-events.php:10236
 #: includes/eme-people.php:1250
 #: includes/eme-people.php:1586
 msgid "Paid"
 msgstr ""
 
-#: includes/eme-events.php:10229
+#: includes/eme-events.php:10237
 msgid "Payment GW"
 msgstr ""
 
-#: includes/eme-events.php:10230
+#: includes/eme-events.php:10238
 msgid "Payment GW ID"
 msgstr ""
 
-#: includes/eme-events.php:10231
+#: includes/eme-events.php:10239
 msgid "Last reminder"
 msgstr ""
 
-#: includes/eme-events.php:10232
+#: includes/eme-events.php:10240
 msgid "Reminders sent"
 msgstr ""
 
-#: includes/eme-events.php:10233
+#: includes/eme-events.php:10241
 #: includes/eme-people.php:1255
 #: includes/eme-people.php:1598
 msgid "Discount"
 msgstr ""
 
-#: includes/eme-events.php:10234
+#: includes/eme-events.php:10242
 msgid "Used discount codes"
 msgstr ""
 
-#: includes/eme-events.php:10235
+#: includes/eme-events.php:10243
 #: includes/eme-people.php:1254
 #: includes/eme-people.php:1604
 msgid "Total price"
 msgstr ""
 
-#: includes/eme-events.php:10236
+#: includes/eme-events.php:10244
 msgid "Membership price"
 msgstr ""
 
-#: includes/eme-events.php:10237
+#: includes/eme-events.php:10245
 msgid "Are you sure you want to delete this group? This cannot be undone."
 msgstr ""
 
-#: includes/eme-events.php:10239
+#: includes/eme-events.php:10247
 msgid "No matching event found"
 msgstr ""
 
-#: includes/eme-events.php:10240
+#: includes/eme-events.php:10248
 #: includes/eme-options.php:1776
 msgid "Bookings"
 msgstr ""
 
-#: includes/eme-events.php:10241
+#: includes/eme-events.php:10249
 msgid "Event ID"
 msgstr ""
 
-#: includes/eme-events.php:10243
+#: includes/eme-events.php:10251
 msgid "Event info"
 msgstr ""
 
-#: includes/eme-events.php:10244
+#: includes/eme-events.php:10252
 msgid "Booker"
 msgstr ""
 
-#: includes/eme-events.php:10245
+#: includes/eme-events.php:10253
 #: includes/eme-people.php:1253
 #: includes/eme-people.php:1592
 msgid "Booking date"
 msgstr ""
 
-#: includes/eme-events.php:10248
+#: includes/eme-events.php:10256
 #: includes/eme-people.php:1252
 msgid "Remaining"
 msgstr ""
 
-#: includes/eme-events.php:10249
+#: includes/eme-events.php:10257
 #: includes/eme-people.php:1251
 msgid "Received"
 msgstr ""
 
-#: includes/eme-events.php:10250
+#: includes/eme-events.php:10258
 msgid "Mark paid and approve"
 msgstr ""
 
-#: includes/eme-events.php:10251
+#: includes/eme-events.php:10259
 #: includes/eme-rsvp.php:5726
 #: includes/eme-rsvp.php:5744
 msgid "Mark paid"
 msgstr ""
 
-#: includes/eme-events.php:10252
+#: includes/eme-events.php:10260
 #: includes/eme-people.php:1259
 msgid "Attendance count"
 msgstr ""
 
-#: includes/eme-events.php:10253
+#: includes/eme-events.php:10261
 msgid "Please select only one record in order to do partial payments"
 msgstr ""
 
-#: includes/eme-events.php:10257
+#: includes/eme-events.php:10265
 msgid "Holiday lists"
 msgstr ""
 
-#: includes/eme-events.php:10259
-#: includes/eme-mailer.php:3692
-#: includes/eme-mailer.php:3874
+#: includes/eme-events.php:10267
+#: includes/eme-mailer.php:3700
+#: includes/eme-mailer.php:3882
 msgid "Send email"
 msgstr ""
 
-#: includes/eme-events.php:10260
+#: includes/eme-events.php:10268
 msgid "Queue email"
 msgstr ""
 
-#: includes/eme-events.php:10261
+#: includes/eme-events.php:10269
 msgid "Planned execution time"
 msgstr ""
 
-#: includes/eme-events.php:10262
+#: includes/eme-events.php:10270
 msgid "Queued on"
 msgstr ""
 
-#: includes/eme-events.php:10263
+#: includes/eme-events.php:10271
 msgid "Sent on"
 msgstr ""
 
-#: includes/eme-events.php:10264
+#: includes/eme-events.php:10272
 msgid "First read on"
 msgstr ""
 
-#: includes/eme-events.php:10265
+#: includes/eme-events.php:10273
 msgid "Last read on"
 msgstr ""
 
-#: includes/eme-events.php:10266
+#: includes/eme-events.php:10274
 msgid "Unique read count"
 msgstr ""
 
-#: includes/eme-events.php:10267
+#: includes/eme-events.php:10275
 msgid "Read count"
 msgstr ""
 
-#: includes/eme-events.php:10268
+#: includes/eme-events.php:10276
 msgid "Error message"
 msgstr ""
 
-#: includes/eme-events.php:10269
-#: includes/eme-mailer.php:3783
+#: includes/eme-events.php:10277
+#: includes/eme-mailer.php:3791
 msgid "Sender name"
 msgstr ""
 
-#: includes/eme-events.php:10270
-#: includes/eme-mailer.php:3787
+#: includes/eme-events.php:10278
+#: includes/eme-mailer.php:3795
 msgid "Sender email"
 msgstr ""
 
-#: includes/eme-events.php:10271
+#: includes/eme-events.php:10279
 msgid "Recipient name"
 msgstr ""
 
-#: includes/eme-events.php:10272
+#: includes/eme-events.php:10280
 msgid "Recipient email"
 msgstr ""
 
-#: includes/eme-events.php:10274
-#: includes/eme-mailer.php:3609
-#: includes/eme-mailer.php:3794
+#: includes/eme-events.php:10282
+#: includes/eme-mailer.php:3617
+#: includes/eme-mailer.php:3802
 msgid "Subject"
 msgstr ""
 
-#: includes/eme-events.php:10275
+#: includes/eme-events.php:10283
 msgid "Action"
 msgstr ""
 
-#: includes/eme-events.php:10276
-#: includes/eme-functions.php:2479
+#: includes/eme-events.php:10284
+#: includes/eme-functions.php:2485
 msgid "Extra info"
 msgstr ""
 
-#: includes/eme-events.php:10277
-#: includes/eme-mailer.php:2060
+#: includes/eme-events.php:10285
+#: includes/eme-mailer.php:2068
 msgid "Report"
 msgstr ""
 
-#: includes/eme-events.php:10279
-#: includes/eme-mailer.php:3911
+#: includes/eme-events.php:10287
+#: includes/eme-mailer.php:3919
 msgid "Mailing report"
 msgstr ""
 
-#: includes/eme-events.php:10280
+#: includes/eme-events.php:10288
 msgid "Mails"
 msgstr ""
 
-#: includes/eme-events.php:10281
-#: includes/eme-mailer.php:3466
+#: includes/eme-events.php:10289
+#: includes/eme-mailer.php:3474
 msgid "Mailings"
 msgstr ""
 
-#: includes/eme-events.php:10282
-#: includes/eme-mailer.php:4045
+#: includes/eme-events.php:10290
+#: includes/eme-mailer.php:4053
 msgid "Archived mailings"
 msgstr ""
 
-#: includes/eme-events.php:10283
+#: includes/eme-events.php:10291
 #: includes/eme-rsvp.php:5193
 msgid "Select an event"
 msgstr ""
 
-#: includes/eme-events.php:10284
+#: includes/eme-events.php:10292
 msgid "Select one or more events"
 msgstr ""
 
-#: includes/eme-events.php:10536
+#: includes/eme-events.php:10544
 #: includes/eme-rsvp.php:6362
 #: includes/eme-tasks.php:2310
 msgid "Edit event"
 msgstr ""
 
-#: includes/eme-events.php:10659
+#: includes/eme-events.php:10667
 #: includes/eme-locations.php:3381
 #: includes/eme-recurrence.php:803
 msgid "Edit location"
 msgstr ""
 
-#: includes/eme-events.php:10661
+#: includes/eme-events.php:10669
 #: includes/eme-locations.php:3383
 #: includes/eme-recurrence.php:805
 msgid "Location map coordinates are empty! Please edit the location to correct this, otherwise it will not show correctly on your website."
 msgstr ""
 
 #. translators: %1$s is the new event status, %2$s is the date for the scheduled status change
-#: includes/eme-events.php:10682
+#: includes/eme-events.php:10690
 msgid "Scheduled change to %1$s on %2$s"
 msgstr ""
 
-#: includes/eme-events.php:10689
+#: includes/eme-events.php:10697
 msgid "Preview event"
 msgstr ""
 
-#: includes/eme-events.php:10691
+#: includes/eme-events.php:10699
 msgid "View event"
 msgstr ""
 
-#: includes/eme-events.php:10698
+#: includes/eme-events.php:10706
 msgid "Duplicate this event"
 msgstr ""
 
-#: includes/eme-events.php:10710
+#: includes/eme-events.php:10718
 #: includes/eme-rsvp.php:6434
 msgid "Add booking for this event"
 msgstr ""
 
-#: includes/eme-events.php:10712
+#: includes/eme-events.php:10720
 #: includes/eme-rsvp.php:6436
 msgid "Password protected"
 msgstr ""
 
-#: includes/eme-events.php:10720
+#: includes/eme-events.php:10728
 #: includes/eme-recurrence.php:775
 msgid "Free"
 msgstr ""
 
-#: includes/eme-events.php:10871
+#: includes/eme-events.php:10879
 #: includes/eme-recurrence.php:870
 msgid "No action defined!"
 msgstr ""
 
-#: includes/eme-events.php:10889
+#: includes/eme-events.php:10897
 msgid "Events moved to the trash bin"
 msgstr ""
 
-#: includes/eme-events.php:10897
+#: includes/eme-events.php:10905
 msgid "Restored selected events to draft status"
 msgstr ""
 
-#: includes/eme-events.php:10905
+#: includes/eme-events.php:10913
 msgid "Events status updated"
 msgstr ""
 
-#: includes/eme-events.php:10920
+#: includes/eme-events.php:10928
 msgid "Events added to category"
 msgstr ""
 
@@ -5725,7 +5725,7 @@ msgid "Include this field in the CSV export for bookings."
 msgstr ""
 
 #: includes/eme-formfields.php:401
-#: includes/eme-formfields.php:3703
+#: includes/eme-formfields.php:3712
 msgid "Field condition"
 msgstr ""
 
@@ -6134,8 +6134,8 @@ msgid "Checkbox (vertical)"
 msgstr ""
 
 #: includes/eme-formfields.php:759
-#: includes/eme-formfields.php:2429
-#: includes/eme-formfields.php:3090
+#: includes/eme-formfields.php:2438
+#: includes/eme-formfields.php:3099
 msgid "Password"
 msgstr ""
 
@@ -6212,7 +6212,7 @@ msgid "This is a hidden field, but in the backend it is shown as text so an admi
 msgstr ""
 
 #: includes/eme-formfields.php:1351
-#: includes/eme-formfields.php:2983
+#: includes/eme-formfields.php:2992
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME and #_EMAIL placeholders."
 msgstr ""
 
@@ -6229,17 +6229,17 @@ msgid "Notice: since you're logged in as a person with the right to edit or auth
 msgstr ""
 
 #: includes/eme-formfields.php:1591
-#: includes/eme-formfields.php:3187
+#: includes/eme-formfields.php:3196
 msgid "You can change your last name in your WP profile."
 msgstr ""
 
 #: includes/eme-formfields.php:1612
-#: includes/eme-formfields.php:3200
+#: includes/eme-formfields.php:3209
 msgid "You can change your first name in your WP profile."
 msgstr ""
 
 #: includes/eme-formfields.php:1621
-#: includes/eme-formfields.php:3449
+#: includes/eme-formfields.php:3458
 #: includes/eme-people.php:1048
 #: includes/eme-people.php:1223
 #: includes/eme-people.php:2633
@@ -6248,7 +6248,7 @@ msgid "Date of birth"
 msgstr ""
 
 #: includes/eme-formfields.php:1630
-#: includes/eme-formfields.php:3439
+#: includes/eme-formfields.php:3448
 #: includes/eme-people.php:1049
 #: includes/eme-people.php:1224
 #: includes/eme-people.php:2647
@@ -6257,12 +6257,12 @@ msgid "Place of birth"
 msgstr ""
 
 #: includes/eme-formfields.php:1721
-#: includes/eme-formfields.php:3210
+#: includes/eme-formfields.php:3219
 msgid "You can change your email in your WP profile."
 msgstr ""
 
 #: includes/eme-formfields.php:1779
-#: includes/eme-formfields.php:3251
+#: includes/eme-formfields.php:3260
 msgid "Remember me?"
 msgstr ""
 
@@ -6279,53 +6279,53 @@ msgstr ""
 msgid "Delete this group"
 msgstr ""
 
-#: includes/eme-formfields.php:2349
+#: includes/eme-formfields.php:2351
 msgid "The seat layout for this event has not been defined."
 msgstr ""
 
-#: includes/eme-formfields.php:2382
-#: includes/eme-formfields.php:2419
+#: includes/eme-formfields.php:2384
+#: includes/eme-formfields.php:2428
 msgid "Select"
 msgstr ""
 
-#: includes/eme-formfields.php:2403
+#: includes/eme-formfields.php:2406
 msgid "By using #_SEATS{xx}, you are using multiple seat categories in your RSVP template, but you have not defined a price for each category in your event RSVP settings. Please correct the event RSVP settings."
-msgstr ""
-
-#: includes/eme-formfields.php:2463
-#: includes/eme-formfields.php:2818
-msgid "Discount code"
-msgstr ""
-
-#: includes/eme-formfields.php:2468
-#: includes/eme-formfields.php:2823
-msgid "Enter a new fixed discount value if wanted, or leave as is to keep the calculated value %s based on the following applied discounts:"
 msgstr ""
 
 #: includes/eme-formfields.php:2472
 #: includes/eme-formfields.php:2827
+msgid "Discount code"
+msgstr ""
+
+#: includes/eme-formfields.php:2477
+#: includes/eme-formfields.php:2832
+msgid "Enter a new fixed discount value if wanted, or leave as is to keep the calculated value %s based on the following applied discounts:"
+msgstr ""
+
+#: includes/eme-formfields.php:2481
+#: includes/eme-formfields.php:2836
 msgid "Enter a fixed discount value if wanted"
 msgstr ""
 
 #. translators: %s is the discount group name
-#: includes/eme-formfields.php:2477
-#: includes/eme-formfields.php:2832
+#: includes/eme-formfields.php:2486
+#: includes/eme-formfields.php:2841
 #: includes/eme-people.php:1361
 #: includes/eme-people.php:1681
 msgid "Discountgroup %s"
 msgstr ""
 
 #. translators: %d is the discount group ID
-#: includes/eme-formfields.php:2478
-#: includes/eme-formfields.php:2833
+#: includes/eme-formfields.php:2487
+#: includes/eme-formfields.php:2842
 #: includes/eme-people.php:1364
 #: includes/eme-people.php:1684
 msgid "Applied discount group %d no longer exists"
 msgstr ""
 
 #. translators: %d is the discount ID
-#: includes/eme-formfields.php:2488
-#: includes/eme-formfields.php:2843
+#: includes/eme-formfields.php:2497
+#: includes/eme-formfields.php:2852
 #: includes/eme-members.php:5753
 #: includes/eme-people.php:1380
 #: includes/eme-people.php:1700
@@ -6333,154 +6333,154 @@ msgstr ""
 msgid "Applied discount %d no longer exists"
 msgstr ""
 
-#: includes/eme-formfields.php:2494
-#: includes/eme-formfields.php:2849
+#: includes/eme-formfields.php:2503
+#: includes/eme-formfields.php:2858
 msgid "Only one discount field can be used in the admin backend, the others are not rendered"
 msgstr ""
 
-#: includes/eme-formfields.php:2559
+#: includes/eme-formfields.php:2568
 msgid "Update booking"
 msgstr ""
 
-#: includes/eme-formfields.php:2586
+#: includes/eme-formfields.php:2595
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME, #_EMAIL, #_SEATS and #_SUBMIT (or similar) placeholders."
 msgstr ""
 
-#: includes/eme-formfields.php:2589
+#: includes/eme-formfields.php:2598
 msgid "Since this is a multiprice event, make sure you changed the setting 'Booking Form' for the event to include #_SEATS{xx} placeholders for each price."
 msgstr ""
 
-#: includes/eme-formfields.php:2592
+#: includes/eme-formfields.php:2601
 msgid "Check that the placeholder #_PASSWORD is present in the form."
 msgstr ""
 
-#: includes/eme-formfields.php:2684
-#: includes/eme-formfields.php:3304
+#: includes/eme-formfields.php:2693
+#: includes/eme-formfields.php:3313
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME, #_FIRSTNAME, #_EMAIL and #_SUBMIT (or similar) placeholders."
 msgstr ""
 
-#: includes/eme-formfields.php:2800
+#: includes/eme-formfields.php:2809
 msgid "In the backend you can't add or edit family member info, use the frontend form for that."
 msgstr ""
 
-#: includes/eme-formfields.php:2888
+#: includes/eme-formfields.php:2897
 msgid "Update member"
 msgstr ""
 
-#: includes/eme-formfields.php:2892
+#: includes/eme-formfields.php:2901
 msgid "Become member"
 msgstr ""
 
-#: includes/eme-formfields.php:3021
-#: includes/eme-formfields.php:3269
+#: includes/eme-formfields.php:3030
+#: includes/eme-formfields.php:3278
 msgid "Subscribe"
 msgstr ""
 
-#: includes/eme-formfields.php:3154
+#: includes/eme-formfields.php:3163
 msgid "Not all required fields are present in the form. We need at least #_EMAIL and #_SUBMIT (or similar) placeholders."
 msgstr ""
 
-#: includes/eme-formfields.php:3221
-#: includes/eme-formfields.php:3234
+#: includes/eme-formfields.php:3230
+#: includes/eme-formfields.php:3243
 msgid "Newsletter concerning new events"
 msgstr ""
 
-#: includes/eme-formfields.php:3232
+#: includes/eme-formfields.php:3241
 #: includes/eme-tasks.php:666
 #: includes/eme-templates.php:43
 msgid "All"
 msgstr ""
 
-#: includes/eme-formfields.php:3267
+#: includes/eme-formfields.php:3276
 msgid "Unsubscribe"
 msgstr ""
 
-#: includes/eme-formfields.php:3357
+#: includes/eme-formfields.php:3366
 msgid "Save personal info"
 msgstr ""
 
-#: includes/eme-formfields.php:3372
+#: includes/eme-formfields.php:3381
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME and #_FIRSTNAME placeholders."
 msgstr ""
 
-#: includes/eme-formfields.php:3653
+#: includes/eme-formfields.php:3662
 #: includes/eme-tasks.php:1032
 #: includes/eme-todos.php:202
 msgid "Reorder"
 msgstr ""
 
-#: includes/eme-formfields.php:3667
+#: includes/eme-formfields.php:3676
 msgid "Field"
 msgstr ""
 
-#: includes/eme-formfields.php:3668
+#: includes/eme-formfields.php:3677
 msgid "Condition"
 msgstr ""
 
-#: includes/eme-formfields.php:3669
+#: includes/eme-formfields.php:3678
 msgid "Condition value"
 msgstr ""
 
-#: includes/eme-formfields.php:3673
+#: includes/eme-formfields.php:3682
 msgid "Header template"
 msgstr ""
 
-#: includes/eme-formfields.php:3674
+#: includes/eme-formfields.php:3683
 msgid "Template"
 msgstr ""
 
-#: includes/eme-formfields.php:3675
+#: includes/eme-formfields.php:3684
 msgid "Footer template"
 msgstr ""
 
-#: includes/eme-formfields.php:3682
+#: includes/eme-formfields.php:3691
 msgid "Add new condition"
 msgstr ""
 
-#: includes/eme-formfields.php:3685
+#: includes/eme-formfields.php:3694
 msgid "Warning: there are already answers entered based on this condition, changing or removing this condition might lead to unwanted side effects."
 msgstr ""
 
-#: includes/eme-formfields.php:3697
+#: includes/eme-formfields.php:3706
 msgid "Dynamically show fields based on a number of conditions"
 msgstr ""
 
-#: includes/eme-formfields.php:3702
+#: includes/eme-formfields.php:3711
 msgid "Index"
 msgstr ""
 
-#: includes/eme-formfields.php:3705
+#: includes/eme-formfields.php:3714
 msgid "Repeat"
 msgstr ""
 
-#: includes/eme-formfields.php:3764
+#: includes/eme-formfields.php:3773
 msgid "This will additionally show the selected template in the form if the condition is met."
 msgstr ""
 
-#: includes/eme-formfields.php:3765
+#: includes/eme-formfields.php:3774
 msgid "The 'Field' parameter is to be filled out with any valid placeholder allowed in the form."
 msgstr ""
 
-#: includes/eme-formfields.php:3766
+#: includes/eme-formfields.php:3775
 msgid "The selected template will be shown several times if the repeat option is used (based on the number of times the field is different from the condition value. This is not used for the 'equal to' condition selector."
 msgstr ""
 
-#: includes/eme-formfields.php:3767
+#: includes/eme-formfields.php:3776
 msgid "The selected template can contain html and also have placeholders for custom form fields (no other placeholders allowed)."
 msgstr ""
 
-#: includes/eme-formfields.php:3768
+#: includes/eme-formfields.php:3777
 msgid "Use the placeholder #_DYNAMICDATA to show the dynamic forms in your form."
 msgstr ""
 
-#: includes/eme-formfields.php:3920
-#: includes/eme-formfields.php:3930
-#: includes/eme-functions.php:3915
+#: includes/eme-formfields.php:3929
+#: includes/eme-formfields.php:3939
+#: includes/eme-functions.php:3921
 msgid "Records deleted!"
 msgstr ""
 
 #: includes/eme-fs.php:181
-#: includes/eme-fs.php:932
+#: includes/eme-fs.php:953
 msgid "Sorry, but you're not allowed to submit new events."
 msgstr ""
 
@@ -6507,25 +6507,25 @@ msgstr ""
 msgid "New event succesfully created."
 msgstr ""
 
-#: includes/eme-fs.php:735
+#: includes/eme-fs.php:756
 msgid "Please enter a name for the event"
 msgstr ""
 
-#: includes/eme-fs.php:738
+#: includes/eme-fs.php:759
 msgid "Enter the event's start date"
 msgstr ""
 
-#: includes/eme-fs.php:765
+#: includes/eme-fs.php:786
 msgid "The end date/time must occur <strong>after</strong> the start date/time"
 msgstr ""
 
-#: includes/eme-fs.php:911
+#: includes/eme-fs.php:932
 #: includes/eme-gdpr.php:42
 #: includes/eme-gdpr.php:131
 #: includes/eme-gdpr.php:205
 #: includes/eme-gdpr.php:321
 #: includes/eme-members.php:5567
-#: includes/eme-payments.php:4663
+#: includes/eme-payments.php:4675
 #: includes/eme-people.php:4996
 #: includes/eme-people.php:5082
 #: includes/eme-rsvp.php:857
@@ -6534,7 +6534,7 @@ msgstr ""
 msgid "Bot detected. If you believe you've received this message in error please contact the site owner."
 msgstr ""
 
-#: includes/eme-fs.php:921
+#: includes/eme-fs.php:942
 #: includes/eme-gdpr.php:52
 #: includes/eme-gdpr.php:141
 #: includes/eme-gdpr.php:215
@@ -6546,7 +6546,7 @@ msgstr ""
 #: includes/eme-members.php:1243
 #: includes/eme-members.php:5160
 #: includes/eme-members.php:5579
-#: includes/eme-payments.php:4673
+#: includes/eme-payments.php:4685
 #: includes/eme-people.php:5006
 #: includes/eme-people.php:5093
 #: includes/eme-rsvp.php:869
@@ -6793,117 +6793,117 @@ msgstr ""
 msgid "South African Rand"
 msgstr ""
 
-#: includes/eme-functions.php:2481
+#: includes/eme-functions.php:2487
 msgid "Group"
 msgstr ""
 
-#: includes/eme-functions.php:3444
+#: includes/eme-functions.php:3450
 msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini"
 msgstr ""
 
-#: includes/eme-functions.php:3445
+#: includes/eme-functions.php:3451
 msgid "The uploaded file exceeds the MAX_FILE_SIZE directive that was specified in the HTML form"
 msgstr ""
 
-#: includes/eme-functions.php:3446
+#: includes/eme-functions.php:3452
 msgid "The uploaded file was only partially uploaded"
 msgstr ""
 
-#: includes/eme-functions.php:3447
+#: includes/eme-functions.php:3453
 msgid "No file was uploaded"
 msgstr ""
 
-#: includes/eme-functions.php:3448
+#: includes/eme-functions.php:3454
 msgid "Missing a temporary folder"
 msgstr ""
 
-#: includes/eme-functions.php:3449
+#: includes/eme-functions.php:3455
 msgid "Failed to write file to disk"
 msgstr ""
 
-#: includes/eme-functions.php:3450
+#: includes/eme-functions.php:3456
 msgid "File upload stopped by extension"
 msgstr ""
 
-#: includes/eme-functions.php:3451
+#: includes/eme-functions.php:3457
 msgid "Unknown upload error"
 msgstr ""
 
-#: includes/eme-functions.php:3491
+#: includes/eme-functions.php:3497
 msgid "Failure creating upload dir, please check your permissions."
 msgstr ""
 
-#: includes/eme-functions.php:3526
-#: includes/eme-functions.php:3588
+#: includes/eme-functions.php:3532
+#: includes/eme-functions.php:3594
 msgid "File upload is required."
-msgstr ""
-
-#: includes/eme-functions.php:3534
-#: includes/eme-functions.php:3596
-msgid "Illegal filename."
 msgstr ""
 
 #: includes/eme-functions.php:3540
 #: includes/eme-functions.php:3602
-msgid "File already exists."
+msgid "Illegal filename."
 msgstr ""
 
 #: includes/eme-functions.php:3546
 #: includes/eme-functions.php:3608
-msgid "File too large."
+msgid "File already exists."
 msgstr ""
 
-#: includes/eme-functions.php:3562
-#: includes/eme-functions.php:3624
-msgid "Incorrect file type."
+#: includes/eme-functions.php:3552
+#: includes/eme-functions.php:3614
+msgid "File too large."
 msgstr ""
 
 #: includes/eme-functions.php:3568
 #: includes/eme-functions.php:3630
+msgid "Incorrect file type."
+msgstr ""
+
+#: includes/eme-functions.php:3574
+#: includes/eme-functions.php:3636
 msgid "Upload failed."
 msgstr ""
 
-#: includes/eme-functions.php:3637
+#: includes/eme-functions.php:3643
 msgid "Errors encountered while uploading files"
 msgstr ""
 
-#: includes/eme-functions.php:3895
+#: includes/eme-functions.php:3901
 msgid "Invalid column name!"
 msgstr ""
 
-#: includes/eme-functions.php:3930
+#: includes/eme-functions.php:3936
 msgid "No such record"
 msgstr ""
 
-#: includes/eme-functions.php:4839
+#: includes/eme-functions.php:4845
 msgid "Google reCAPTCHA"
 msgstr ""
 
-#: includes/eme-functions.php:4841
+#: includes/eme-functions.php:4847
 msgid "hCaptcha"
 msgstr ""
 
-#: includes/eme-functions.php:4843
+#: includes/eme-functions.php:4849
 msgid "Cloudflare Turnstile"
 msgstr ""
 
-#: includes/eme-functions.php:4845
+#: includes/eme-functions.php:4851
 msgid "Friendly Captcha"
 msgstr ""
 
-#: includes/eme-functions.php:4847
+#: includes/eme-functions.php:4853
 msgid "Basic EME Captcha"
 msgstr ""
 
-#: includes/eme-functions.php:4902
+#: includes/eme-functions.php:4908
 msgid "Hint: right-click on the column headers to show/hide columns"
 msgstr ""
 
-#: includes/eme-functions.php:4906
+#: includes/eme-functions.php:4912
 msgid "Use Ctrl-click to sort on multiple columns"
 msgstr ""
 
-#: includes/eme-functions.php:4908
+#: includes/eme-functions.php:4914
 msgid "All selected columns are used for sorting"
 msgstr ""
 
@@ -7616,17 +7616,17 @@ msgstr ""
 msgid "No permission"
 msgstr ""
 
-#: includes/eme-mailer.php:294
-#: includes/eme-mailer.php:381
+#: includes/eme-mailer.php:302
+#: includes/eme-mailer.php:389
 msgid "Empty email"
 msgstr ""
 
-#: includes/eme-mailer.php:299
-#: includes/eme-mailer.php:2341
-#: includes/eme-mailer.php:2388
-#: includes/eme-mailer.php:2458
-#: includes/eme-mailer.php:2720
-#: includes/eme-mailer.php:2890
+#: includes/eme-mailer.php:307
+#: includes/eme-mailer.php:2349
+#: includes/eme-mailer.php:2396
+#: includes/eme-mailer.php:2466
+#: includes/eme-mailer.php:2728
+#: includes/eme-mailer.php:2898
 #: includes/eme-members.php:7563
 #: includes/eme-members.php:7642
 #: includes/eme-members.php:7803
@@ -7637,167 +7637,167 @@ msgstr ""
 msgid "There were some problems while sending mail."
 msgstr ""
 
-#: includes/eme-mailer.php:1072
+#: includes/eme-mailer.php:1080
 msgid "Mailing completed with errors"
 msgstr ""
 
 #. translators: %1$s is the mailing name, %2$d is the number of errors
-#: includes/eme-mailer.php:1074
+#: includes/eme-mailer.php:1082
 msgid "Mailing \"%1$s\" completed with %2$d errors, please check the mailing report"
 msgstr ""
 
-#: includes/eme-mailer.php:1367
-#: includes/eme-mailer.php:1380
+#: includes/eme-mailer.php:1375
+#: includes/eme-mailer.php:1388
 msgid "Planned"
 msgstr ""
 
-#: includes/eme-mailer.php:1368
+#: includes/eme-mailer.php:1376
 msgid "Sent"
 msgstr ""
 
-#: includes/eme-mailer.php:1369
+#: includes/eme-mailer.php:1377
 msgid "Failed"
 msgstr ""
 
-#: includes/eme-mailer.php:1370
-#: includes/eme-mailer.php:1383
+#: includes/eme-mailer.php:1378
+#: includes/eme-mailer.php:1391
 msgid "Cancelled"
 msgstr ""
 
-#: includes/eme-mailer.php:1371
+#: includes/eme-mailer.php:1379
 msgid "Ignored"
 msgstr ""
 
-#: includes/eme-mailer.php:1372
+#: includes/eme-mailer.php:1380
 msgid "Delayed"
 msgstr ""
 
-#: includes/eme-mailer.php:1379
+#: includes/eme-mailer.php:1387
 msgid "Archived"
 msgstr ""
 
-#: includes/eme-mailer.php:1381
+#: includes/eme-mailer.php:1389
 msgid "Ongoing"
 msgstr ""
 
-#: includes/eme-mailer.php:1382
+#: includes/eme-mailer.php:1390
 msgid "Completed"
 msgstr ""
 
-#: includes/eme-mailer.php:1384
+#: includes/eme-mailer.php:1392
 msgid "Initializing ..."
 msgstr ""
 
-#: includes/eme-mailer.php:1934
-#: includes/eme-mailer.php:2259
-#: includes/eme-mailer.php:2265
+#: includes/eme-mailer.php:1942
+#: includes/eme-mailer.php:2267
+#: includes/eme-mailer.php:2273
 msgid "Reuse this mail"
 msgstr ""
 
-#: includes/eme-mailer.php:1934
-#: includes/eme-mailer.php:2033
-#: includes/eme-mailer.php:2140
-#: includes/eme-mailer.php:2259
-#: includes/eme-mailer.php:2265
+#: includes/eme-mailer.php:1942
+#: includes/eme-mailer.php:2041
+#: includes/eme-mailer.php:2148
+#: includes/eme-mailer.php:2267
+#: includes/eme-mailer.php:2273
 msgid "Reuse"
 msgstr ""
 
 #. translators: %1$d is the number of emails sent, %2$d is the number of emails failed, %3$d is the number of emails cancelled
-#: includes/eme-mailer.php:2002
-#: includes/eme-mailer.php:2138
+#: includes/eme-mailer.php:2010
+#: includes/eme-mailer.php:2146
 msgid "%1$d emails sent, %2$d emails failed, %3$d emails cancelled"
 msgstr ""
 
-#: includes/eme-mailer.php:2003
-#: includes/eme-mailer.php:2018
-#: includes/eme-mailer.php:2028
-#: includes/eme-mailer.php:2139
+#: includes/eme-mailer.php:2011
+#: includes/eme-mailer.php:2026
+#: includes/eme-mailer.php:2036
+#: includes/eme-mailer.php:2147
 msgid "Delete"
 msgstr ""
 
-#: includes/eme-mailer.php:2003
-#: includes/eme-mailer.php:2028
+#: includes/eme-mailer.php:2011
+#: includes/eme-mailer.php:2036
 msgid "Archive"
 msgstr ""
 
 #. translators: %d is the number of emails left to send
-#: includes/eme-mailer.php:2017
+#: includes/eme-mailer.php:2025
 msgid "%d emails left"
 msgstr ""
 
-#: includes/eme-mailer.php:2018
-#: includes/eme-mailer.php:2028
-#: includes/eme-mailer.php:2139
+#: includes/eme-mailer.php:2026
+#: includes/eme-mailer.php:2036
+#: includes/eme-mailer.php:2147
 msgid "Delete this mailing"
 msgstr ""
 
-#: includes/eme-mailer.php:2018
-#: includes/eme-mailer.php:2023
+#: includes/eme-mailer.php:2026
+#: includes/eme-mailer.php:2031
 msgid "Cancel the sending of this mailing"
 msgstr ""
 
 #. translators: %1$d is the number of emails sent, %2$d is the number of emails failed, %3$d is the number of emails left to send
-#: includes/eme-mailer.php:2022
+#: includes/eme-mailer.php:2030
 msgid "%1$d emails sent, %2$d emails failed, %3$d emails left"
 msgstr ""
 
 #. translators: %1$d is the number of emails sent, %2$d is the number of emails failed
-#: includes/eme-mailer.php:2027
+#: includes/eme-mailer.php:2035
 msgid "%1$d emails sent, %2$d emails failed"
 msgstr ""
 
-#: includes/eme-mailer.php:2028
+#: includes/eme-mailer.php:2036
 msgid "Archive this mailing"
 msgstr ""
 
-#: includes/eme-mailer.php:2031
+#: includes/eme-mailer.php:2039
 msgid "Edit this mailing"
 msgstr ""
 
-#: includes/eme-mailer.php:2033
-#: includes/eme-mailer.php:2140
+#: includes/eme-mailer.php:2041
+#: includes/eme-mailer.php:2148
 msgid "Reuse this mailing"
 msgstr ""
 
-#: includes/eme-mailer.php:2035
+#: includes/eme-mailer.php:2043
 msgid "Retry failed messages from this mailing"
 msgstr ""
 
-#: includes/eme-mailer.php:2035
+#: includes/eme-mailer.php:2043
 msgid "Retry failed emails"
 msgstr ""
 
 #. translators: %s is the mailing creation date
-#: includes/eme-mailer.php:2055
+#: includes/eme-mailer.php:2063
 msgid "The number of emails to be sent was estimated the moment the mailing was created (%s). This will be re-evaluated at send time."
 msgstr ""
 
-#: includes/eme-mailer.php:2060
+#: includes/eme-mailer.php:2068
 msgid "Show mailing report"
 msgstr ""
 
-#: includes/eme-mailer.php:2089
+#: includes/eme-mailer.php:2097
 msgid "Mailings archived"
 msgstr ""
 
-#: includes/eme-mailer.php:2099
-#: includes/eme-mailer.php:2183
+#: includes/eme-mailer.php:2107
+#: includes/eme-mailer.php:2191
 msgid "Mailings deleted"
 msgstr ""
 
-#: includes/eme-mailer.php:2265
+#: includes/eme-mailer.php:2273
 msgid "Cancel the sending of this mail"
 msgstr ""
 
-#: includes/eme-mailer.php:2292
+#: includes/eme-mailer.php:2300
 msgid "Emails scheduled to be resend"
 msgstr ""
 
-#: includes/eme-mailer.php:2302
+#: includes/eme-mailer.php:2310
 msgid "Emails deleted"
 msgstr ""
 
-#: includes/eme-mailer.php:2319
+#: includes/eme-mailer.php:2327
 #: includes/eme-members.php:1325
 #: includes/eme-members.php:1328
 #: includes/eme-people.php:4258
@@ -7810,443 +7810,443 @@ msgstr ""
 msgid "Please enter a valid email address"
 msgstr ""
 
-#: includes/eme-mailer.php:2339
-#: includes/eme-mailer.php:2386
-#: includes/eme-mailer.php:2456
-#: includes/eme-mailer.php:2709
-#: includes/eme-mailer.php:2882
+#: includes/eme-mailer.php:2347
+#: includes/eme-mailer.php:2394
+#: includes/eme-mailer.php:2464
+#: includes/eme-mailer.php:2717
+#: includes/eme-mailer.php:2890
 #: includes/eme-members.php:7560
 #: includes/eme-rsvp.php:7134
 #: includes/eme-rsvp.php:7154
 msgid "The mail has been sent."
 msgstr ""
 
-#: includes/eme-mailer.php:2373
-#: includes/eme-mailer.php:2434
+#: includes/eme-mailer.php:2381
+#: includes/eme-mailer.php:2442
 msgid "Please select a person to send the preview mail to."
 msgstr ""
 
-#: includes/eme-mailer.php:2424
-#: includes/eme-mailer.php:2749
+#: includes/eme-mailer.php:2432
+#: includes/eme-mailer.php:2757
 #: includes/eme-rsvp.php:880
 #: includes/eme-rsvp.php:896
 msgid "Please select at least one event."
 msgstr ""
 
-#: includes/eme-mailer.php:2509
-#: includes/eme-mailer.php:2568
+#: includes/eme-mailer.php:2517
+#: includes/eme-mailer.php:2576
 msgid "Please enter both subject and message for the mail to be sent."
 msgstr ""
 
-#: includes/eme-mailer.php:2520
+#: includes/eme-mailer.php:2528
 msgid "No default sender defined and no event contact email found, bailing out"
 msgstr ""
 
-#: includes/eme-mailer.php:2670
+#: includes/eme-mailer.php:2678
 msgid "Please select at least one recipient."
 msgstr ""
 
-#: includes/eme-mailer.php:2705
-#: includes/eme-mailer.php:2878
+#: includes/eme-mailer.php:2713
+#: includes/eme-mailer.php:2886
 msgid "The mailing has been updated."
 msgstr ""
 
-#: includes/eme-mailer.php:2708
-#: includes/eme-mailer.php:2881
+#: includes/eme-mailer.php:2716
+#: includes/eme-mailer.php:2889
 msgid "The mailing has been planned."
 msgstr ""
 
-#: includes/eme-mailer.php:2715
+#: includes/eme-mailer.php:2723
 msgid "The mailing has been put on the queue, but not all persons will receive it."
 msgstr ""
 
-#: includes/eme-mailer.php:2717
+#: includes/eme-mailer.php:2725
 msgid "The following persons will not receive the mail:"
 msgstr ""
 
-#: includes/eme-mailer.php:2722
-#: includes/eme-mailer.php:2892
+#: includes/eme-mailer.php:2730
+#: includes/eme-mailer.php:2900
 msgid "Email to the following persons has not been sent:"
 msgstr ""
 
-#: includes/eme-mailer.php:2790
+#: includes/eme-mailer.php:2798
 msgid "Please select the type of mail to be sent."
 msgstr ""
 
-#: includes/eme-mailer.php:2888
+#: includes/eme-mailer.php:2896
 msgid "Only emails for events you have the right to send emails for have been sent."
 msgstr ""
 
-#: includes/eme-mailer.php:2940
+#: includes/eme-mailer.php:2948
 msgid "Repeat this mailing"
 msgstr ""
 
-#: includes/eme-mailer.php:2942
+#: includes/eme-mailer.php:2950
 msgid "(each time it finishes sending, the next occurrence gets planned automatically)"
 msgstr ""
 
-#: includes/eme-mailer.php:2945
+#: includes/eme-mailer.php:2953
 msgid "Frequency: "
 msgstr ""
 
-#: includes/eme-mailer.php:2949
+#: includes/eme-mailer.php:2957
 msgid "Uses every date picked in the start date field above."
 msgstr ""
 
-#: includes/eme-mailer.php:2950
+#: includes/eme-mailer.php:2958
 msgid "every"
 msgstr ""
 
-#: includes/eme-mailer.php:2960
+#: includes/eme-mailer.php:2968
 msgid "on the"
 msgstr ""
 
-#: includes/eme-mailer.php:2970
+#: includes/eme-mailer.php:2978
 msgid "In these months:"
 msgstr ""
 
-#: includes/eme-mailer.php:2975
+#: includes/eme-mailer.php:2983
 msgid "Stop repeating after (optional):"
 msgstr ""
 
-#: includes/eme-mailer.php:3464
+#: includes/eme-mailer.php:3472
 msgid "Event related email"
 msgstr ""
 
-#: includes/eme-mailer.php:3465
+#: includes/eme-mailer.php:3473
 msgid "Generic email"
 msgstr ""
 
-#: includes/eme-mailer.php:3467
+#: includes/eme-mailer.php:3475
 msgid "Mailings archive"
 msgstr ""
 
-#: includes/eme-mailer.php:3468
+#: includes/eme-mailer.php:3476
 msgid "All emails"
 msgstr ""
 
-#: includes/eme-mailer.php:3469
+#: includes/eme-mailer.php:3477
 msgid "Test email"
 msgstr ""
 
-#: includes/eme-mailer.php:3481
+#: includes/eme-mailer.php:3489
 msgid "Send event related emails"
 msgstr ""
 
-#: includes/eme-mailer.php:3488
-#: includes/eme-mailer.php:3491
+#: includes/eme-mailer.php:3496
 #: includes/eme-mailer.php:3499
+#: includes/eme-mailer.php:3507
 msgid "Select the event(s)"
 msgstr ""
 
-#: includes/eme-mailer.php:3495
+#: includes/eme-mailer.php:3503
 #: includes/eme-rsvp.php:5194
 msgid "Check this box to search through all events and not just future ones."
 msgstr ""
 
-#: includes/eme-mailer.php:3500
+#: includes/eme-mailer.php:3508
 msgid "Remark: if you select multiple events, a mailing will be created for each selected event"
 msgstr ""
 
-#: includes/eme-mailer.php:3507
+#: includes/eme-mailer.php:3515
 msgid "Select the type of mail"
 msgstr ""
 
-#: includes/eme-mailer.php:3511
-#: includes/eme-mailer.php:3646
+#: includes/eme-mailer.php:3519
+#: includes/eme-mailer.php:3654
 msgid "Attendee emails"
 msgstr ""
 
-#: includes/eme-mailer.php:3512
-#: includes/eme-mailer.php:3647
+#: includes/eme-mailer.php:3520
+#: includes/eme-mailer.php:3655
 msgid "Booking emails"
 msgstr ""
 
-#: includes/eme-mailer.php:3513
+#: includes/eme-mailer.php:3521
 msgid "Email to all people registered in EME"
 msgstr ""
 
-#: includes/eme-mailer.php:3514
+#: includes/eme-mailer.php:3522
 msgid "Email to people and/or groups registered in EME"
 msgstr ""
 
-#: includes/eme-mailer.php:3515
+#: includes/eme-mailer.php:3523
 msgid "Email to all WP users"
 msgstr ""
 
-#: includes/eme-mailer.php:3522
+#: includes/eme-mailer.php:3530
 msgid "Select your target audience"
 msgstr ""
 
-#: includes/eme-mailer.php:3526
+#: includes/eme-mailer.php:3534
 msgid "All registered persons"
 msgstr ""
 
-#: includes/eme-mailer.php:3527
+#: includes/eme-mailer.php:3535
 msgid "Only approved bookings"
 msgstr ""
 
-#: includes/eme-mailer.php:3528
+#: includes/eme-mailer.php:3536
 msgid "Only pending bookings"
 msgstr ""
 
-#: includes/eme-mailer.php:3535
+#: includes/eme-mailer.php:3543
 msgid "Exclude people already registered for the selected event(s)"
 msgstr ""
 
-#: includes/eme-mailer.php:3542
+#: includes/eme-mailer.php:3550
 msgid "Also exclude emails of people already registered for these other event(s)"
 msgstr ""
 
-#: includes/eme-mailer.php:3547
+#: includes/eme-mailer.php:3555
 msgid "Optional: pick any event(s) whose registrants should be skipped, independent of which event(s) this mailing is about."
 msgstr ""
 
-#: includes/eme-mailer.php:3551
+#: includes/eme-mailer.php:3559
 msgid "Only send emails to attendees who did not pay yet"
 msgstr ""
 
-#: includes/eme-mailer.php:3552
+#: includes/eme-mailer.php:3560
 msgid "Only take unpaid bookings into account"
 msgstr ""
 
-#: includes/eme-mailer.php:3562
-#: includes/eme-mailer.php:3734
+#: includes/eme-mailer.php:3570
+#: includes/eme-mailer.php:3742
 msgid "Send to a number of people"
 msgstr ""
 
-#: includes/eme-mailer.php:3572
-#: includes/eme-mailer.php:3742
+#: includes/eme-mailer.php:3580
+#: includes/eme-mailer.php:3750
 msgid "Send to a number of groups"
 msgstr ""
 
-#: includes/eme-mailer.php:3582
-#: includes/eme-mailer.php:3751
+#: includes/eme-mailer.php:3590
+#: includes/eme-mailer.php:3759
 msgid "Send to a number of members"
 msgstr ""
 
-#: includes/eme-mailer.php:3591
-#: includes/eme-mailer.php:3759
+#: includes/eme-mailer.php:3599
+#: includes/eme-mailer.php:3767
 msgid "Send to a number of member groups"
 msgstr ""
 
-#: includes/eme-mailer.php:3600
-#: includes/eme-mailer.php:3768
+#: includes/eme-mailer.php:3608
+#: includes/eme-mailer.php:3776
 msgid "Send to active members belonging to"
 msgstr ""
 
-#: includes/eme-mailer.php:3615
-#: includes/eme-mailer.php:3625
-#: includes/eme-mailer.php:3808
+#: includes/eme-mailer.php:3623
+#: includes/eme-mailer.php:3633
+#: includes/eme-mailer.php:3816
 msgid "Or enter your own: "
 msgstr ""
 
-#: includes/eme-mailer.php:3619
-#: includes/eme-mailer.php:3800
+#: includes/eme-mailer.php:3627
+#: includes/eme-mailer.php:3808
 msgid "Message"
 msgstr ""
 
-#: includes/eme-mailer.php:3643
-#: includes/eme-mailer.php:3827
+#: includes/eme-mailer.php:3651
+#: includes/eme-mailer.php:3835
 msgid "You can use any placeholders mentioned here:"
 msgstr ""
 
-#: includes/eme-mailer.php:3644
+#: includes/eme-mailer.php:3652
 msgid "Event placeholders"
 msgstr ""
 
-#: includes/eme-mailer.php:3645
-#: includes/eme-mailer.php:3828
+#: includes/eme-mailer.php:3653
+#: includes/eme-mailer.php:3836
 msgid "People placeholders"
 msgstr ""
 
-#: includes/eme-mailer.php:3646
+#: includes/eme-mailer.php:3654
 msgid "Attendees placeholders"
 msgstr ""
 
-#: includes/eme-mailer.php:3646
-#: includes/eme-mailer.php:3647
-#: includes/eme-mailer.php:3828
-#: includes/eme-mailer.php:3829
+#: includes/eme-mailer.php:3654
+#: includes/eme-mailer.php:3655
+#: includes/eme-mailer.php:3836
+#: includes/eme-mailer.php:3837
 msgid "for "
 msgstr ""
 
-#: includes/eme-mailer.php:3647
+#: includes/eme-mailer.php:3655
 msgid "Booking placeholders"
 msgstr ""
 
-#: includes/eme-mailer.php:3648
-#: includes/eme-mailer.php:3829
+#: includes/eme-mailer.php:3656
+#: includes/eme-mailer.php:3837
 msgid "Member placeholders"
 msgstr ""
 
-#: includes/eme-mailer.php:3648
+#: includes/eme-mailer.php:3656
 msgid "if you selected members, memberships or member groups"
 msgstr ""
 
-#: includes/eme-mailer.php:3649
-#: includes/eme-mailer.php:3830
+#: includes/eme-mailer.php:3657
+#: includes/eme-mailer.php:3838
 msgid "You can also use any shortcode you want."
 msgstr ""
 
-#: includes/eme-mailer.php:3655
-#: includes/eme-mailer.php:3836
+#: includes/eme-mailer.php:3663
+#: includes/eme-mailer.php:3844
 msgid "Optionally add attachments to your mailing"
 msgstr ""
 
-#: includes/eme-mailer.php:3668
-#: includes/eme-mailer.php:3849
+#: includes/eme-mailer.php:3676
+#: includes/eme-mailer.php:3857
 msgid "Set mailing name and start date and time"
 msgstr ""
 
-#: includes/eme-mailer.php:3669
-#: includes/eme-mailer.php:3850
+#: includes/eme-mailer.php:3677
+#: includes/eme-mailer.php:3858
 msgid "Mailing name: "
 msgstr ""
 
-#: includes/eme-mailer.php:3670
-#: includes/eme-mailer.php:3851
+#: includes/eme-mailer.php:3678
+#: includes/eme-mailer.php:3859
 msgid "Start date and time: "
 msgstr ""
 
-#: includes/eme-mailer.php:3671
-#: includes/eme-mailer.php:3852
+#: includes/eme-mailer.php:3679
+#: includes/eme-mailer.php:3860
 msgid "Leave empty to send the mail immediately"
-msgstr ""
-
-#: includes/eme-mailer.php:3673
-#: includes/eme-mailer.php:3854
-msgid "(multiple dates can be selected, in which case the mailing will be planned on each selected date and time)"
 msgstr ""
 
 #: includes/eme-mailer.php:3681
 #: includes/eme-mailer.php:3862
-msgid "Ignore massmail setting:"
-msgstr ""
-
-#: includes/eme-mailer.php:3683
-#: includes/eme-mailer.php:3864
-msgid "When sending a mail to all EME people or certain groups, it is by default only sent to the people who have indicated they want to receive mass mailings. If you need to send the mail to all the persons regardless their massmail setting, check this option."
-msgstr ""
-
-#: includes/eme-mailer.php:3687
-#: includes/eme-mailer.php:3868
-msgid "Enter a test recipient"
+msgid "(multiple dates can be selected, in which case the mailing will be planned on each selected date and time)"
 msgstr ""
 
 #: includes/eme-mailer.php:3689
 #: includes/eme-mailer.php:3870
+msgid "Ignore massmail setting:"
+msgstr ""
+
+#: includes/eme-mailer.php:3691
+#: includes/eme-mailer.php:3872
+msgid "When sending a mail to all EME people or certain groups, it is by default only sent to the people who have indicated they want to receive mass mailings. If you need to send the mail to all the persons regardless their massmail setting, check this option."
+msgstr ""
+
+#: includes/eme-mailer.php:3695
+#: includes/eme-mailer.php:3876
+msgid "Enter a test recipient"
+msgstr ""
+
+#: includes/eme-mailer.php:3697
+#: includes/eme-mailer.php:3878
 msgid "Send Preview Email"
 msgstr ""
 
-#: includes/eme-mailer.php:3696
-#: includes/eme-mailer.php:3880
+#: includes/eme-mailer.php:3704
+#: includes/eme-mailer.php:3888
 msgid "Warning: using this functionality to send emails to attendees can result in a php timeout, so not everybody will receive the mail then. This depends on the number of attendees, the load on the server, ... . If this happens, activate and configure mail queueing."
 msgstr ""
 
 #. translators: %s is the URL to the Email settings page
-#: includes/eme-mailer.php:3705
-#: includes/eme-mailer.php:3889
+#: includes/eme-mailer.php:3713
+#: includes/eme-mailer.php:3897
 msgid "Email queueing has been activated but not scheduled. Go in the <a href=\"%s\">Email settings</a> and select a schedule or make sure to run the registered REST API call from system cron with the appropriate options to process the queue."
 msgstr ""
 
 #. translators: %s is the default capability name
-#: includes/eme-mailer.php:3717
+#: includes/eme-mailer.php:3725
 #: includes/eme-options.php:1808
 msgid "Send generic emails"
 msgstr ""
 
-#: includes/eme-mailer.php:3718
+#: includes/eme-mailer.php:3726
 msgid "Use the below form to send a generic mail. Don't forget to use the #_UNSUB_URL for unsubscribe possibility."
 msgstr ""
 
-#: includes/eme-mailer.php:3722
+#: includes/eme-mailer.php:3730
 msgid "Target audience:"
 msgstr ""
 
-#: includes/eme-mailer.php:3723
+#: includes/eme-mailer.php:3731
 msgid "Send to all EME people"
 msgstr ""
 
-#: includes/eme-mailer.php:3727
+#: includes/eme-mailer.php:3735
 msgid "Deselect this to select specific groups and/or memberships for your mailing"
 msgstr ""
 
-#: includes/eme-mailer.php:3828
+#: includes/eme-mailer.php:3836
 msgid "People or groups"
 msgstr ""
 
-#: includes/eme-mailer.php:3829
+#: includes/eme-mailer.php:3837
 msgid "members"
 msgstr ""
 
-#: includes/eme-mailer.php:3871
+#: includes/eme-mailer.php:3879
 msgid "Small remark: the preview mail will not replace booking or attendee related placeholders."
 msgstr ""
 
-#: includes/eme-mailer.php:3913
+#: includes/eme-mailer.php:3921
 #: includes/eme-tasks.php:646
 msgid "Person name"
 msgstr ""
 
-#: includes/eme-mailer.php:3914
-#: includes/eme-mailer.php:4019
-#: includes/eme-mailer.php:4053
+#: includes/eme-mailer.php:3922
+#: includes/eme-mailer.php:4027
+#: includes/eme-mailer.php:4061
 msgid "Filter"
 msgstr ""
 
-#: includes/eme-mailer.php:3917
+#: includes/eme-mailer.php:3925
 msgid "Remark: the list of recipients below is just an indication based on the moment the mailing was created. Just before the mailing will actually start, this list will be refreshed based on the conditions the mailing was created with."
 msgstr ""
 
-#: includes/eme-mailer.php:3927
+#: includes/eme-mailer.php:3935
 msgid "Test mail settings"
 msgstr ""
 
-#: includes/eme-mailer.php:3929
+#: includes/eme-mailer.php:3937
 msgid "Use the below form to send a test mail"
 msgstr ""
 
-#: includes/eme-mailer.php:3931
+#: includes/eme-mailer.php:3939
 msgid "Enter the recipient"
 msgstr ""
 
-#: includes/eme-mailer.php:3932
+#: includes/eme-mailer.php:3940
 msgid "Enter any valid mail address"
 msgstr ""
 
-#: includes/eme-mailer.php:3933
+#: includes/eme-mailer.php:3941
 msgid "Send Email"
 msgstr ""
 
-#: includes/eme-mailer.php:3947
+#: includes/eme-mailer.php:3955
 msgid "Sent emails"
 msgstr ""
 
-#: includes/eme-mailer.php:3952
-#: includes/eme-mailer.php:4001
+#: includes/eme-mailer.php:3960
+#: includes/eme-mailer.php:4009
 msgid "If you want to archive old mailings and clean up old emails automatically, check the option \"Automatically archive old mailings and remove old emails\" in the GDPR Settings of EME"
 msgstr ""
 
 #. translators: %d is the number of days between automatic archiving
-#: includes/eme-mailer.php:3955
-#: includes/eme-mailer.php:4004
+#: includes/eme-mailer.php:3963
+#: includes/eme-mailer.php:4012
 msgid "Every %d days, old mailings will be archived and old emails will be cleaned up (see the option \"Automatically archive old mailings and remove old emails\" in the GDPR Settings of EME)"
 msgstr ""
 
-#: includes/eme-mailer.php:3960
+#: includes/eme-mailer.php:3968
 msgid "Enter an optional search text"
 msgstr ""
 
-#: includes/eme-mailer.php:3962
+#: includes/eme-mailer.php:3970
 msgid "Only show failed emails"
 msgstr ""
 
-#: includes/eme-mailer.php:3963
+#: includes/eme-mailer.php:3971
 msgid "Filter emails"
 msgstr ""
 
-#: includes/eme-mailer.php:3970
+#: includes/eme-mailer.php:3978
 #: includes/eme-members.php:3348
 #: includes/eme-people.php:2012
 #: includes/eme-rsvp.php:5718
@@ -8256,57 +8256,57 @@ msgstr ""
 msgid "Send generic email to selected persons"
 msgstr ""
 
-#: includes/eme-mailer.php:3971
+#: includes/eme-mailer.php:3979
 msgid "Resend selected emails"
 msgstr ""
 
-#: includes/eme-mailer.php:3972
+#: includes/eme-mailer.php:3980
 msgid "Delete selected emails"
 msgstr ""
 
-#: includes/eme-mailer.php:3991
+#: includes/eme-mailer.php:3999
 msgid "Mailings overview"
 msgstr ""
 
-#: includes/eme-mailer.php:3994
+#: includes/eme-mailer.php:4002
 msgid "Here you can find an overview of all planned, ongoing or completed mailings. For an overview of all emails, check the \"Sent emails\" tab."
 msgstr ""
 
-#: includes/eme-mailer.php:4011
+#: includes/eme-mailer.php:4019
 msgid "Email queueing is not activated, so sent emails will only be visible in the \"Sent emails\" tab"
 msgstr ""
 
-#: includes/eme-mailer.php:4017
-#: includes/eme-mailer.php:4051
+#: includes/eme-mailer.php:4025
+#: includes/eme-mailer.php:4059
 msgid "Enter the search text (leave empty to show all)"
 msgstr ""
 
-#: includes/eme-mailer.php:4026
+#: includes/eme-mailer.php:4034
 msgid "Archive selected mailings"
 msgstr ""
 
-#: includes/eme-mailer.php:4027
-#: includes/eme-mailer.php:4059
+#: includes/eme-mailer.php:4035
+#: includes/eme-mailer.php:4067
 msgid "Delete selected mailings"
 msgstr ""
 
-#: includes/eme-mailer.php:4047
+#: includes/eme-mailer.php:4055
 msgid "Here you can find an overview of all archived mailings"
 msgstr ""
 
-#: includes/eme-mailer.php:4245
+#: includes/eme-mailer.php:4253
 msgid "IMAP bounce handler is not active."
 msgstr ""
 
-#: includes/eme-mailer.php:4248
+#: includes/eme-mailer.php:4256
 msgid "Only the data master can process bounces."
 msgstr ""
 
-#: includes/eme-mailer.php:4255
+#: includes/eme-mailer.php:4263
 msgid "IMAP bounce handler is not fully configured."
 msgstr ""
 
-#: includes/eme-mailer.php:4297
+#: includes/eme-mailer.php:4305
 msgid "Bounced (type %s). Reason: %s"
 msgstr ""
 
@@ -14223,155 +14223,159 @@ msgstr ""
 msgid "The payment method you selected is no longer available, please choose another one."
 msgstr ""
 
-#: includes/eme-payments.php:142
-#: includes/eme-payments.php:149
+#: includes/eme-payments.php:93
+msgid "A current payment is pending or you returned here after cancelling a payment. Please verify any outstanding payments and continue with caution."
+msgstr ""
+
+#: includes/eme-payments.php:145
+#: includes/eme-payments.php:152
 msgid "Thank you for confirming these bookings."
 msgstr ""
 
-#: includes/eme-payments.php:144
-#: includes/eme-payments.php:151
+#: includes/eme-payments.php:147
+#: includes/eme-payments.php:154
 msgid "Thank you for confirming this booking."
 msgstr ""
 
-#: includes/eme-payments.php:184
+#: includes/eme-payments.php:187
 msgid "Between the time of booking and the payment, all available seats have unfortunately all been taken already"
 msgstr ""
 
-#: includes/eme-payments.php:203
+#: includes/eme-payments.php:206
 msgid "Payment failed for your booking for #_EVENTNAME, please try again."
 msgstr ""
 
-#: includes/eme-payments.php:219
-#: includes/eme-payments.php:357
-#: includes/eme-payments.php:476
+#: includes/eme-payments.php:222
+#: includes/eme-payments.php:360
+#: includes/eme-payments.php:479
 msgid "Payment handling"
 msgstr ""
 
 #. translators: %s is the localized payment amount
-#: includes/eme-payments.php:222
-#: includes/eme-payments.php:360
-#: includes/eme-payments.php:479
+#: includes/eme-payments.php:225
+#: includes/eme-payments.php:363
+#: includes/eme-payments.php:482
 msgid "The amount to pay is %s"
 msgstr ""
 
-#: includes/eme-payments.php:293
-#: includes/eme-payments.php:437
+#: includes/eme-payments.php:296
+#: includes/eme-payments.php:440
 msgid "Payment failed for your membership for #_MEMBERSHIPNAME, please try again."
 msgstr ""
 
-#: includes/eme-payments.php:302
+#: includes/eme-payments.php:305
 msgid "No member found linked to this payment. If you believe you've received this message in error please contact the site owner."
 msgstr ""
 
 #. translators: %1$s is the current membership end date, %2$s is the extended membership end date
-#: includes/eme-payments.php:314
+#: includes/eme-payments.php:317
 msgid "Your membership is currently active until %1$s. If you pay the membership fee again, your membership will be extended until %2$s"
 msgstr ""
 
 #. translators: %s is the membership reactivation end date
-#: includes/eme-payments.php:321
+#: includes/eme-payments.php:324
 msgid "Your membership has expired. If you pay the membership fee again, your membership will be reactivated until %s"
 msgstr ""
 
-#: includes/eme-payments.php:445
+#: includes/eme-payments.php:448
 msgid "No event found linked to this payment. If you believe you've received this message in error please contact the site owner."
 msgstr ""
 
-#: includes/eme-payments.php:554
+#: includes/eme-payments.php:557
 msgid "No member found"
 msgstr ""
 
-#: includes/eme-payments.php:558
-msgid "No membership found"
-msgstr ""
-
 #: includes/eme-payments.php:561
-#: includes/eme-payments.php:574
-#: includes/eme-payments.php:608
-msgid "No payment method allowed"
+msgid "No membership found"
 msgstr ""
 
 #: includes/eme-payments.php:564
 #: includes/eme-payments.php:577
 #: includes/eme-payments.php:611
+msgid "No payment method allowed"
+msgstr ""
+
+#: includes/eme-payments.php:567
+#: includes/eme-payments.php:580
+#: includes/eme-payments.php:614
 msgid "Payment method not allowed"
 msgstr ""
 
-#: includes/eme-payments.php:571
+#: includes/eme-payments.php:574
 msgid "No event found"
 msgstr ""
 
-#: includes/eme-payments.php:591
+#: includes/eme-payments.php:594
 msgid "No bookings found"
 msgstr ""
 
-#: includes/eme-payments.php:605
+#: includes/eme-payments.php:608
 msgid "The event linked to this payment has been cancelled, payment is no longer possible."
 msgstr ""
 
-#: includes/eme-payments.php:614
+#: includes/eme-payments.php:617
 msgid "Bookings for this event are disabled, payment is no longer possible."
 msgstr ""
 
-#: includes/eme-payments.php:620
+#: includes/eme-payments.php:623
 msgid "The bookings linked to this payment have been cancelled, payment is no longer possible."
 msgstr ""
 
-#: includes/eme-payments.php:1068
 #: includes/eme-payments.php:1071
+#: includes/eme-payments.php:1074
 msgid "The SumUp payment could not be initialized."
 msgstr ""
 
 #. translators: %s is the localized payment amount
-#: includes/eme-payments.php:1458
+#: includes/eme-payments.php:1461
 msgid "Pay %s"
 msgstr ""
 
-#: includes/eme-payments.php:1479
+#: includes/eme-payments.php:1482
 msgid "Mercado Pago API returned an error: "
 msgstr ""
 
-#: includes/eme-payments.php:2124
+#: includes/eme-payments.php:2127
 msgid "Incorrect payment id."
 msgstr ""
 
-#: includes/eme-payments.php:2135
+#: includes/eme-payments.php:2138
 msgid "Hash Incorrect"
 msgstr ""
 
-#: includes/eme-payments.php:2320
+#: includes/eme-payments.php:2323
 msgid "Webhook not created: localhost not allowed."
 msgstr ""
 
-#: includes/eme-payments.php:2343
+#: includes/eme-payments.php:2346
 msgid "since this is a site running on localhost, no webhook will be created"
 msgstr ""
 
-#: includes/eme-payments.php:2630
-#: includes/eme-payments.php:2737
-#: includes/eme-payments.php:2813
+#: includes/eme-payments.php:2633
+#: includes/eme-payments.php:2740
+#: includes/eme-payments.php:2816
 msgid "Pay"
 msgstr ""
 
 #. translators: %1$s is the event name, %2$d is the payment ID
-#: includes/eme-payments.php:3203
-#: includes/eme-payments.php:3269
-#: includes/eme-payments.php:3720
-#: includes/eme-payments.php:3736
+#: includes/eme-payments.php:3207
+#: includes/eme-payments.php:3273
+#: includes/eme-payments.php:3732
+#: includes/eme-payments.php:3748
 msgid "Booking refunded for %1$s, payment id %2$d"
 msgstr ""
 
-#: includes/eme-payments.php:4631
-#: includes/eme-payments.php:4692
+#: includes/eme-payments.php:4643
+#: includes/eme-payments.php:4704
 msgid "Nothing found or booking already cancelled"
 msgstr ""
 
-#: includes/eme-payments.php:4634
-#: includes/eme-payments.php:4695
+#: includes/eme-payments.php:4646
+#: includes/eme-payments.php:4707
 msgid "Booking already cancelled"
 msgstr ""
 
-#: includes/eme-payments.php:4808
+#: includes/eme-payments.php:4820
 msgid "Configured"
 msgstr ""
 

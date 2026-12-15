@@ -89,6 +89,9 @@ function eme_payment_form( $payment_id, $resultcode = 0, $standalone = 0 ) {
     if ( ! empty( $_GET['eme_pg_na'] ) ) {
         $notice = "<div class='eme-message-error eme-rsvp-message-error'>" . __( 'The payment method you selected is no longer available, please choose another one.', 'events-made-easy' ) . '</div>';
     }
+    if ( ! empty( $payment['pg_pid'] ) && (int) $payment['pg_handled'] === 0 ) {
+        $notice .= "<div class='eme-message-error eme-rsvp-message-error eme-message-pending'>" . __( 'A current payment is pending or you returned here after cancelling a payment. Please verify any outstanding payments and continue with caution.', 'events-made-easy' ) . '</div>';
+    }
     if ( $payment['target'] == 'member' ) {
         return $notice . eme_member_payment_form( $payment, $resultcode, $standalone );
     }

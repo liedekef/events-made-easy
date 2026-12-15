@@ -105,6 +105,7 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 == Changelog ==
 = 3.3.16 (unreleased) =
 * Braintree payments are now submitted for settlement; refunds follow transaction status.
+* Security: fix for CVE-2026-152858 (reported by Wordfence)
 
 = 3.3.15  (2026/12/08) =
 * Be more strict in payments: currency and amount must now be what is expected or the payment will be refused

@@ -208,11 +208,15 @@ function eme_build_attachment_paths( $atts_arr ) {
     if ( ! is_array( $atts_arr ) ) {
         $atts_arr = [];
     }
+    $base = realpath( EME_UPLOAD_DIR );
     foreach ( $atts_arr as $attachment ) {
         if ( empty( $attachment ) ) {
             continue;
         }
         if ( is_numeric( $attachment ) ) {
+            if ( get_post_type($attachment) !== 'attachment' ) {
+                continue;
+            }
             $file_path = get_attached_file( $attachment );
             if ( ! empty( $file_path ) && file_exists( $file_path ) ) {
                 $attach_name = eme_sanitize_attach_filename( basename( $file_path ) );
@@ -221,33 +225,37 @@ function eme_build_attachment_paths( $atts_arr ) {
                 }
             }
         } elseif ( is_array( $attachment ) ) {
-            if ( file_exists( $attachment[1] ) ) {
+            if (count($attachment) !=2) continue;
+            $attachment_real = realpath( $attachment[1] );
+            if ( $attachment_real !== false && $base !==false && str_starts_with( $attachment_real . DIRECTORY_SEPARATOR, rtrim( $base, DIRECTORY_SEPARATOR ) . DIRECTORY_SEPARATOR ) ) {
                 if ( eme_is_empty_string( $attachment[0] ) ) {
-                    $filename = pathinfo( $attachment[1], PATHINFO_FILENAME );
-                    $extension = pathinfo( $attachment[1], PATHINFO_EXTENSION );
+                    $filename = pathinfo( $attachment_real, PATHINFO_FILENAME );
+                    $extension = pathinfo( $attachment_real, PATHINFO_EXTENSION );
                     if ( empty( $extension ) ) {
                         $extension = 'none';
                     }
                     $filename = preg_replace( '/(member-\d+|booking-\d+)-.*/', '$1', $filename );
                     $filename = preg_replace( '/.*-(qrcode.*)/', '$1', $filename );
                     $attach_name = eme_sanitize_attach_filename( $filename . '.' . $extension );
-                    $attachment_paths_arr[ $attach_name ] = $attachment[1];
+                    $attachment_paths_arr[ $attach_name ] = $attachment_real;
                 } else {
                     $filename = eme_sanitize_attach_filename( $attachment[0] );
-                    $attachment_paths_arr[ $filename ] = $attachment[1];
+                    $attachment_paths_arr[ $filename ] = $attachment_real;
                 }
             }
         } else {
-            if ( file_exists( $attachment ) ) {
-                $filename = pathinfo( $attachment, PATHINFO_FILENAME );
-                $extension = pathinfo( $attachment, PATHINFO_EXTENSION );
+            // only allow file paths from the expected EME upload folder (block arbitrary file reads)
+            $attachment_real = realpath( $attachment );
+            if ( $attachment_real !== false && $base !==false && str_starts_with( $attachment_real . DIRECTORY_SEPARATOR, rtrim( $base, DIRECTORY_SEPARATOR ) . DIRECTORY_SEPARATOR ) ) {
+                $filename = pathinfo( $attachment_real, PATHINFO_FILENAME );
+                $extension = pathinfo( $attachment_real, PATHINFO_EXTENSION );
                 if ( empty( $extension ) ) {
                     $extension = 'none';
                 }
                 $filename = preg_replace( '/(member-\d+|booking-\d+)-.*/', '$1', $filename );
                 $filename = preg_replace( '/.*-(qrcode.*)/', '$1', $filename );
                 $attach_name = eme_sanitize_attach_filename( $filename . '.' . $extension );
-                $attachment_paths_arr[ $attach_name ] = $attachment;
+                $attachment_paths_arr[ $attach_name ] = $attachment_real;
             }
         }
     }

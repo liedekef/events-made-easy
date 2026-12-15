@@ -718,8 +718,29 @@ function eme_fs_process_newevent() {
         }
         if ( is_array( $event_data['event_properties'] ?? null ) ) {
             unset( $event_data['event_properties']['rsvp_addpersontogroup'] );
+            // guests do not have access to the media gallery, so block attaching media altogether
+            unset( $event_data['event_properties']['booking_attach_ids'] );
+            unset( $event_data['event_properties']['pending_attach_ids'] );
+            unset( $event_data['event_properties']['paid_attach_ids'] );
         }
         $event_data = eme_neutralize_template_syntax( $event_data, 'text' ); // recursive: attributes, properties, notes, ...
+    }
+    // event_properties attach ids: only allow numeric ids from frontend submit
+    if ( is_array( $event_data['event_properties'] ?? null ) ) {
+        foreach ( [ 'booking_attach_ids', 'pending_attach_ids', 'paid_attach_ids' ] as $key ) {
+            if ( ! isset( $event_data['event_properties'][ $key ] ) ) {
+                continue;
+            }
+            $value = $event_data['event_properties'][ $key ];
+            if ( ! eme_is_list_of_int( $value ) ) {
+                unset( $event_data['event_properties'][ $key ] );
+                continue;
+            }
+            $ids = array_filter( $ids, function ( $id ) {
+                return get_post_type( $id ) === 'attachment' && current_user_can( 'read_post', (int) $id );
+            } );
+            $event_data['event_properties'][ $key ] = implode( ',', array_values( $ids ) );
+        }
     }
     // things nobody should touch in FS submit
     unset( $event_data[ 'recurrence_id' ] );

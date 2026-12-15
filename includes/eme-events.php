@@ -9761,6 +9761,14 @@ function eme_normalize_event( $event ) {
         }
     }
 
+    // attach template ids should be integers
+    $tmpl_id_vars = [ 'booking_attach_tmpl_ids', 'pending_attach_tmpl_ids', 'paid_attach_tmpl_ids' ];
+    foreach ( $tmpl_id_vars as $tmpl_var ) {
+        if ( isset( $event_properties[ $tmpl_var ] ) && is_array( $event_properties[ $tmpl_var ] ) && ! eme_is_integer_array( $event_properties[ $tmpl_var ] ) ) {
+            $event_properties[ $tmpl_var ] = array_values( array_filter( $event_properties[ $tmpl_var ], 'eme_isInt' ) );
+        }
+    }
+
     // the properties might have changed too
     $event['event_properties'] = $event_properties;
 

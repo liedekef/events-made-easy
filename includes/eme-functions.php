@@ -1994,6 +1994,12 @@ function eme_is_integer_array( $only_integers ) {
 }
 
 function eme_is_list_of_int( $text ) {
+    if ( is_int( $text ) ) {
+        return true;
+    }
+    if (!is_string($text )) {
+        return false;
+    }
     $id_arr = explode( ',', $text );
     return eme_is_integer_array( $id_arr );
 }

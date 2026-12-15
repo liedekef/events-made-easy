@@ -2956,6 +2956,7 @@ function eme_charge_braintree() {
             'amount'             => $price,
             'paymentMethodNonce' => sanitize_text_field( wp_unslash( $_POST['braintree_nonce'] ) ),
             'orderId'            => $payment_id,
+            'options'            => [ 'submitForSettlement' => true ],
         ]
     );
     if ( $result->success ) {
@@ -3352,7 +3353,15 @@ function eme_refund_booking_braintree( $booking ) {
     );
     $transaction_id    = $booking['pg_pid'];
     try {
-        $result = $braintree_gateway->transaction()->refund( $transaction_id );
+        $transaction_gateway = $braintree_gateway->transaction();
+        $transaction         = $transaction_gateway->find( $transaction_id );
+        if ( in_array( $transaction->status, [ Braintree\Transaction::AUTHORIZED, Braintree\Transaction::SUBMITTED_FOR_SETTLEMENT ], true ) ) {
+            $result = $transaction_gateway->void( $transaction_id );
+        } elseif ( Braintree\Transaction::SETTLED === $transaction->status ) {
+            $result = $transaction_gateway->refund( $transaction_id );
+        } else {
+            return false;
+        }
     } catch ( Exception $e ) {
         return false;
     }

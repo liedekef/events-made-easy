@@ -2220,7 +2220,7 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
         $multi_avail      = $allow_overbooking ? $event_multiseats : eme_get_available_multiseats( $event_id );
         foreach ( $multi_avail as $key => $avail_seats ) {
             $booked_seats_options[ $key ] = [];
-            $real_max_allowed             = $max_allowed_is_multi ? (int) $multi_max_allowed[ $key ] : (int) $max_allowed;
+            $real_max_allowed             = $max_allowed_is_multi ? (int) ( $multi_max_allowed[ $key ] ?? 0 ) : (int) $max_allowed;
             if ( $event_multiseats[ $key ] > 0 && ( $real_max_allowed > $avail_seats || $real_max_allowed == 0 ) ) {
                 $real_max_allowed = $avail_seats;
             }
@@ -2236,13 +2236,14 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
             }
             if ( $editing_booking_from_backend && isset( $booking_seats_mp[ $key ] ) ) {
                 $real_max_allowed += intval( $booking_seats_mp[ $key ] );
-                if ( $max_allowed_is_multi && $real_max_allowed > intval( $multi_max_allowed[ $key ] ) && intval( $multi_max_allowed[ $key ] ) > 0 ) {
-                    $real_max_allowed = intval( $multi_max_allowed[ $key ] );
+                $category_max_allowed = $max_allowed_is_multi ? intval( $multi_max_allowed[ $key ] ?? 0 ) : 0;
+                if ( $max_allowed_is_multi && $real_max_allowed > $category_max_allowed && $category_max_allowed > 0 ) {
+                    $real_max_allowed = $category_max_allowed;
                 } elseif ( $real_max_allowed > $max_allowed && $max_allowed > 0 ) {
                     $real_max_allowed = $max_allowed;
                 }
             }
-            $real_min_allowed = $min_allowed_is_multi ? $multi_min_allowed[ $key ] : 0;
+            $real_min_allowed = $min_allowed_is_multi ? intval( $multi_min_allowed[ $key ] ?? 0 ) : 0;
             for ( $i = $real_min_allowed; $i <= $real_max_allowed; $i++ ) {
                 $booked_seats_options[ $key ][ $i ] = $i;
             }
@@ -2250,7 +2251,7 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
     } elseif ( eme_is_multi( $event['price'] ) ) {
         foreach ( eme_convert_multi2array( $event['price'] ) as $key => $value ) {
             $booked_seats_options[ $key ] = [];
-            $real_max_allowed             = $max_allowed_is_multi ? (int) $multi_max_allowed[ $key ] : (int) $max_allowed;
+            $real_max_allowed             = $max_allowed_is_multi ? (int) ( $multi_max_allowed[ $key ] ?? 0 ) : (int) $max_allowed;
             if ( $event_seats > 0 && ( $real_max_allowed > $avail_seats || $real_max_allowed == 0 ) ) {
                 $real_max_allowed = $avail_seats;
             }
@@ -2266,13 +2267,14 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
             }
             if ( $editing_booking_from_backend && isset( $booking_seats_mp[ $key ] ) ) {
                 $real_max_allowed += $booking_seats_mp[ $key ];
-                if ( $max_allowed_is_multi && $real_max_allowed > intval( $multi_max_allowed[ $key ] ) && intval( $multi_max_allowed[ $key ] ) > 0 ) {
-                    $real_max_allowed = intval( $multi_max_allowed[ $key ] );
+                $category_max_allowed = $max_allowed_is_multi ? intval( $multi_max_allowed[ $key ] ?? 0 ) : 0;
+                if ( $max_allowed_is_multi && $real_max_allowed > $category_max_allowed && $category_max_allowed > 0 ) {
+                    $real_max_allowed = $category_max_allowed;
                 } elseif ( $real_max_allowed > $max_allowed && $max_allowed > 0 ) {
                     $real_max_allowed = $max_allowed;
                 }
             }
-            $real_min_allowed = $min_allowed_is_multi ? intval( $multi_min_allowed[ $key ] ) : 0;
+            $real_min_allowed = $min_allowed_is_multi ? intval( $multi_min_allowed[ $key ] ?? 0 ) : 0;
             for ( $i = $real_min_allowed; $i <= $real_max_allowed; $i++ ) {
                 $booked_seats_options[ $key ][ $i ] = $i;
             }
@@ -2377,7 +2379,7 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
             } else {
                 $empty_first = '';
                 $seats_options = $booked_seats_options;
-                if ( $ctx['required'] && $seats_options[0] == 0 ) {
+                if ( $ctx['required'] && isset( $seats_options[0] ) && $seats_options[0] == 0 ) {
                     $seats_options = array_filter( $seats_options, fn( $k ) => $k !== 0, ARRAY_FILTER_USE_KEY );
                     $empty_first = __( 'Select', 'events-made-easy');
                 }
@@ -2395,26 +2397,33 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
             return '';
         }
         $field_id    = intval( $matches[2] );
+        $category_key = $field_id - 1;
         $fieldname   = "bookings[$event_id][bookedSeats{$field_id}]";
-        $entered_val = ( $editing_booking_from_backend && $field_id > 0 && isset( $booking_seats_mp[ $field_id - 1 ] ) )
-            ? intval( $booking_seats_mp[ $field_id - 1 ] ) : 0;
+        $entered_val = ( $editing_booking_from_backend && $category_key >= 0 && isset( $booking_seats_mp[ $category_key ] ) )
+            ? intval( $booking_seats_mp[ $category_key ] ) : 0;
         $dfc_basic   = $ctx['dfc_basic'];
         if ( ! eme_is_multi( $event['price'] ) ) {
             $error_msg = __( 'By using #_SEATS{xx}, you are using multiple seat categories in your RSVP template, but you have not defined a price for each category in your event RSVP settings. Please correct the event RSVP settings.', 'events-made-easy' );
             return [ 'html' => '', 'early_return' => "<div class='eme-message-error eme-rsvp-message-error'>$error_msg</div>" ];
-        } elseif ( $event['event_properties']['take_attendance'] ) {
-            if ( $min_allowed_is_multi && $multi_min_allowed[ $field_id - 1 ] > 0 ) {
+        }
+        if ( $category_key < 0 || ! array_key_exists( $category_key, eme_convert_multi2array( $event['price'] ) ) ) {
+            return [ 'html' => '' ];
+        }
+        $category_min_allowed = $min_allowed_is_multi ? intval( $multi_min_allowed[ $category_key ] ?? 0 ) : 0;
+        $category_max_allowed = intval( $multi_max_allowed[ $category_key ] ?? 0 );
+        if ( $event['event_properties']['take_attendance'] ) {
+            if ( $category_min_allowed > 0 ) {
                 $replacement = "<input type='hidden' name='$fieldname' value='1'>";
             } else {
                 $replacement = eme_ui_select_binary( $entered_val, $fieldname, 0, "$dynamic_price_class_basic $dfc_basic eme_snapselect" );
             }
         } else {
-            if ( $min_allowed_is_multi && $multi_min_allowed[ $field_id - 1 ] > 0 && $multi_min_allowed[ $field_id - 1 ] == $multi_max_allowed[ $field_id - 1 ] ) {
-                $replacement = "<input type='hidden' name='$fieldname' value='{$multi_min_allowed[$field_id-1]}'>";
+            if ( $category_min_allowed > 0 && $category_min_allowed == $category_max_allowed ) {
+                $replacement = "<input type='hidden' name='$fieldname' value='{$category_min_allowed}'>";
             } else {
                 $empty_first = '';
-                $seats_options = $booked_seats_options[ $field_id - 1 ];
-                if ( $ctx['required'] && $seats_options[0] == 0 ) {
+                $seats_options = $booked_seats_options[ $category_key ] ?? [];
+                if ( $ctx['required'] && isset( $seats_options[0] ) && $seats_options[0] == 0 ) {
                     $seats_options = array_filter( $seats_options, fn( $k ) => $k !== 0, ARRAY_FILTER_USE_KEY );
                     $empty_first = __( 'Select', 'events-made-easy');
                 }

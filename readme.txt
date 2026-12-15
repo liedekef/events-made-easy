@@ -103,6 +103,9 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
+= 3.3.16 (unreleased) =
+* Braintree payments are now submitted for settlement; refunds follow transaction status.
+
 = 3.3.15  (2026/12/08) =
 * Be more strict in payments: currency and amount must now be what is expected or the payment will be refused
 * Fix a borderline case in Paypal (pending captures now handled). You need to recreate the paypal webhook for this to work.

@@ -339,16 +339,20 @@ table.fullcalendar a.prev-month, table.smallcalendar a.prev-month, div.emeDivTab
     padding-left:.7em;
     text-decoration:none;
 }
-table.fullcalendar a.prev-month img, table.smallcalendar a.prev-month img {
-    display: inline;
-}
 table.fullcalendar a.next-month, table.smallcalendar a.next-month, div.emeDivTableHead a.next-month {
     float:right;
     padding-right:.7em;
     text-decoration:none;
 }
-table.fullcalendar a.next-month img, table.smallcalendar a.next-month img {
-    display: inline;
+table.fullcalendar a.prev-month-rtl, table.smallcalendar a.prev-month-rtl, div.emeDivTableHead a.prev-month-rtl {
+    float:right;
+    padding-left:.7em;
+    text-decoration:none;
+}
+table.fullcalendar a.next-month-rtl, table.smallcalendar a.next-month-rtl, div.emeDivTableHead a.next-month-rtl {
+    float:left;
+    padding-right:.7em;
+    text-decoration:none;
 }
 table.fullcalendar tr.days-names td, div.days-names {
     height: 1.4em;

@@ -621,8 +621,14 @@ function eme_get_calendar( $category=0, $notcategory=0, $full=0, $month='', $yea
 
 	// the real links are created via js when clicking on the prev-month or next-month class-links
 	$cal_div_id    = "eme-calendar-".eme_random_id();
-	$previous_link = "<a class='prev-month eme-cal-prev-month' title='" . esc_attr__( 'Previous month', 'events-made-easy' ) . "' href='#' data-full='" . esc_attr( $full ) . "' data-htmltable='" . esc_attr( $htmltable ) . "' data-htmldiv='" . esc_attr( $htmldiv ) . "' data-long_events='" . esc_attr( $long_events ) . "' data-month='" . esc_attr( $iPrevMonth ) . "' data-year='" . esc_attr( $iPrevYear ) . "' data-category='" . esc_attr( $category ) . "' data-author='" . esc_attr( $author ) . "' data-contact_person='" . esc_attr( $contact_person ) . "' data-location_id='" . esc_attr( $location_id ) . "' data-notcategory='" . esc_attr( $notcategory ) . "' data-template_id='" . esc_attr( $template_id ) . "' data-holiday_id='" . esc_attr( $holiday_id ) . "' data-weekdays='" . esc_attr( $weekdays ) . "' data-calendar_divid='" . esc_attr( $cal_div_id ) . "'>&lt;&lt;</a>";
-	$next_link     = "<a class='next-month eme-cal-next-month' title='" . esc_attr__( 'Next month', 'events-made-easy' ) . "' href='#' data-full='" . esc_attr( $full ) . "' data-htmltable='" . esc_attr( $htmltable ) . "' data-htmldiv='" . esc_attr( $htmldiv ) . "' data-long_events='" . esc_attr( $long_events ) . "' data-month='" . esc_attr( $iNextMonth ) . "' data-year='" . esc_attr( $iNextYear ) . "' data-category='" . esc_attr( $category ) . "' data-author='" . esc_attr( $author ) . "' data-contact_person='" . esc_attr( $contact_person ) . "' data-location_id='" . esc_attr( $location_id ) . "' data-notcategory='" . esc_attr( $notcategory ) . "' data-template_id='" . esc_attr( $template_id ) . "' data-holiday_id='" . esc_attr( $holiday_id ) . "' data-weekdays='" . esc_attr( $weekdays ) . "' data-calendar_divid='" . esc_attr( $cal_div_id ) . "'>&gt;&gt;</a>";
+    $prev_class="prev-month eme-cal-prev-month";
+    $next_class="next-month eme-cal-next-month";
+    if (is_rtl()) {
+        $prev_class="prev-month-rtl eme-cal-prev-month";
+        $next_class="next-month-rtl eme-cal-next-month";
+    }
+	$previous_link = "<a class='" . esc_attr( $prev_class ) . "' title='" . esc_attr__( 'Previous month', 'events-made-easy' ) . "' href='#' data-full='" . esc_attr( $full ) . "' data-htmltable='" . esc_attr( $htmltable ) . "' data-htmldiv='" . esc_attr( $htmldiv ) . "' data-long_events='" . esc_attr( $long_events ) . "' data-month='" . esc_attr( $iPrevMonth ) . "' data-year='" . esc_attr( $iPrevYear ) . "' data-category='" . esc_attr( $category ) . "' data-author='" . esc_attr( $author ) . "' data-contact_person='" . esc_attr( $contact_person ) . "' data-location_id='" . esc_attr( $location_id ) . "' data-notcategory='" . esc_attr( $notcategory ) . "' data-template_id='" . esc_attr( $template_id ) . "' data-holiday_id='" . esc_attr( $holiday_id ) . "' data-weekdays='" . esc_attr( $weekdays ) . "' data-calendar_divid='" . esc_attr( $cal_div_id ) . "'>&lt;&lt;</a>";
+	$next_link     = "<a class='" . esc_attr( $next_class ) . "' title='" . esc_attr__( 'Next month', 'events-made-easy' ) . "' href='#' data-full='" . esc_attr( $full ) . "' data-htmltable='" . esc_attr( $htmltable ) . "' data-htmldiv='" . esc_attr( $htmldiv ) . "' data-long_events='" . esc_attr( $long_events ) . "' data-month='" . esc_attr( $iNextMonth ) . "' data-year='" . esc_attr( $iNextYear ) . "' data-category='" . esc_attr( $category ) . "' data-author='" . esc_attr( $author ) . "' data-contact_person='" . esc_attr( $contact_person ) . "' data-location_id='" . esc_attr( $location_id ) . "' data-notcategory='" . esc_attr( $notcategory ) . "' data-template_id='" . esc_attr( $template_id ) . "' data-holiday_id='" . esc_attr( $holiday_id ) . "' data-weekdays='" . esc_attr( $weekdays ) . "' data-calendar_divid='" . esc_attr( $cal_div_id ) . "'>&gt;&gt;</a>";
 
 	$full ? $class = 'eme-calendar-full' : $class = 'eme-calendar';
 	$calendar      = "<div class='$class' id='" . esc_attr( $cal_div_id ) . "'>";
@@ -638,8 +644,8 @@ function eme_get_calendar( $category=0, $notcategory=0, $full=0, $month='', $yea
 		$fullclass = 'smallcalendar';
 	}
 
-	$CalTblHead = "<th class='month_name' colspan='$colspan'>$previous_link $cal_datestring $next_link</th>\n";
-	$CalDivHead = "<div class='emeDivTableHead month_name'>$previous_link $cal_datestring $next_link</div>\n";
+    $CalTblHead = "<th class='month_name' colspan='$colspan'>$previous_link $cal_datestring $next_link</th>\n";
+    $CalDivHead = "<div class='emeDivTableHead month_name'>$previous_link $cal_datestring $next_link</div>\n";
 	// Build the heading portion of the calendar table
 	if ( $htmltable && ! $htmldiv ) {
 		$calendar .= "<table class='eme-calendar-table $fullclass'>\n" .

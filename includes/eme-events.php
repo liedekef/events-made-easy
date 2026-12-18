@@ -7153,11 +7153,9 @@ function eme_validate_event( $event ) {
 
     $troubles        = '';
     if ( eme_is_empty_datetime( $event['event_start'] ) ) {
-        // translators: %s is the name of the required field
         $troubles .= '<li>' . __( 'The start date is missing!', 'events-made-easy' ) . '</li>';
     }
     if ( eme_is_empty_string( $event['event_name'] ) ) {
-        // translators: %s is the name of the required field
         $troubles .= '<li>' .  __( 'The event name is missing!', 'events-made-easy' ) . '</li>';
     }
 

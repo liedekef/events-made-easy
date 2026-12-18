@@ -997,7 +997,10 @@ function eme_scrollToInvalidInput(el) {
             // Small delay to ensure tab is visible before scrolling
             setTimeout(() => {
                 if (typeof el.reportValidity === 'function') {
-                    el.reportValidity();
+                    if (el.reportValidity()) {
+                        eme_addClass(el, 'eme_required');
+                        eme_scrollToEl(el);
+                    }
                 } else {
                     eme_addClass(el, 'eme_required');
                     eme_scrollToEl(el);
@@ -1009,7 +1012,12 @@ function eme_scrollToInvalidInput(el) {
 
     // If not in tab or tab is already active, scroll normally
     if (typeof el.reportValidity === 'function') {
-        el.reportValidity();
+        if (el.reportValidity()) {
+            // the browser considers it valid, but we don't (like just spaces in a required text field)
+            // so then we add the class and scroll to it ourselves
+            eme_addClass(el, 'eme_required');
+            eme_scrollToEl(el);
+        }
     } else {
         eme_addClass(el, 'eme_required');
         eme_scrollToEl(el);

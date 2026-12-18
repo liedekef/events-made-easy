@@ -7151,18 +7151,14 @@ function eme_event_form( $event, $info, $edit_recurrence = 0 ) {
 function eme_validate_event( $event ) {
     $event_properties = $event['event_properties'];
 
-    $required_fields = [
-        'event_name' => __( 'The event name', 'events-made-easy' ),
-        'start_date' => __( 'The start date', 'events-made-easy' ),
-    ];
     $troubles        = '';
     if ( eme_is_empty_datetime( $event['event_start'] ) ) {
         // translators: %s is the name of the required field
-        $troubles .= '<li>' . sprintf( __( '%s is missing!', 'events-made-easy' ), $required_fields['start_date'] ) . '</li>';
+        $troubles .= '<li>' . __( 'The start date is missing!', 'events-made-easy' ) . '</li>';
     }
-    if ( empty( $event['event_name'] ) ) {
+    if ( eme_is_empty_string( $event['event_name'] ) ) {
         // translators: %s is the name of the required field
-        $troubles .= '<li>' . sprintf( __( '%s is missing!', 'events-made-easy' ), $required_fields['event_name'] ) . '</li>';
+        $troubles .= '<li>' .  __( 'The event name is missing!', 'events-made-easy' ) . '</li>';
     }
 
     if ( $event['event_rsvp'] ) {

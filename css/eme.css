@@ -310,6 +310,9 @@ table.eme-calendar-table thead {
     font-size: 120%;
     font-weight: bold;
 }
+table.eme-calendar-table.smallcalendar thead {
+    font-size: 100%;
+}
 table.eme-calendar-table th.month_name, div.month_name {
     text-align: center;
     vertical-align: middle;
@@ -333,6 +336,9 @@ table.fullcalendar td {
     border:1px solid #000;
     text-align:left;
     vertical-align:top;
+}
+table.eme-calendar-table.smallcalendar th.month_name {
+    padding: unset;
 }
 table.fullcalendar a.prev-month, table.smallcalendar a.prev-month, div.emeDivTableHead a.prev-month {
     float:left;
@@ -395,18 +401,27 @@ table.eme_admin_table , table.eme_admin_table th , table.eme_admin_table td {
 
 .emeDivTable {
     display: table;
+    table-layout: fixed;
     border-collapse: collapse;
     width: 100%;
 }
 .emeDivTableHead {
     font-weight: bold;
 }
+
+.emeDivTable + .emeDivTable {
+    /* this trick avoids a double line between header div and body div */
+    margin-top: -1px;
+}
+
 .emeDivTableRow {
     display: table-row;
 }
 .emeDivTableHeading {
     display: table-header-group;
     font-weight: bold;
+    font-size: 120%;
+    height: 3em;
 }
 .emeDivTableCell {
     height: 4em;
@@ -415,7 +430,8 @@ table.eme_admin_table , table.eme_admin_table th , table.eme_admin_table td {
     display: table-cell;
     padding: 3px 0px;
     border: 1px solid #999999;
-    width: 12%;
+    overflow: hidden;
+    overflow-wrap: anywhere;
 }
 .emeDivTableCell ul {
     list-style-position: inside;

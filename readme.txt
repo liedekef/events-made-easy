@@ -103,6 +103,9 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
+= 3.3.18 (2026/12/19) =
+* Fix for GHSA-h25h-9qj6-73qf
+
 = 3.3.17 (2026/12/19) =
 * RTL fixes in the calendar, ftable, snapselect and fdatepicker
 * Small CSS fixes for the div-layout of the calendar

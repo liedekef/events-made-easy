@@ -959,6 +959,17 @@ function eme_add_bookings_ajax() {
     }
 
     $event       = $events[0];
+    if ( eme_event_rsvp_status( $event ) !== 1 ) {
+        $form_html = __( 'RSVP is not allowed for this event at this time.', 'events-made-easy' );
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
+        echo wp_json_encode(
+            [
+                'Result'      => 'NOK',
+                'htmlmessage' => $form_html,
+            ]
+        );
+        wp_die();
+    }
     $captcha_res = eme_check_captcha( $event['event_properties'] );
 
     if ( isset( $_POST['eme_is_multibooking'] ) && intval( $_POST['eme_is_multibooking'] ) > 0 ) {
@@ -1205,6 +1216,42 @@ function eme_cancel_bookings_ajax() {
     $event = eme_get_event( $event_id );
     if ( empty( $event ) ) {
         $form_html = __( 'No event id detected', 'events-made-easy' );
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
+        echo wp_json_encode(
+            [
+                'Result'      => 'NOK',
+                'htmlmessage' => $form_html,
+            ]
+        );
+        wp_die();
+    }
+
+    if ( ! eme_is_event_rsvp( $event ) ) {
+        $form_html = __( 'RSVP is not active for this event.', 'events-made-easy' );
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
+        echo wp_json_encode(
+            [
+                'Result'      => 'NOK',
+                'htmlmessage' => $form_html,
+            ]
+        );
+        wp_die();
+    }
+
+    if ( $event['event_status'] == EME_EVENT_STATUS_TRASH ) {
+        $form_html = __( 'Not allowed', 'events-made-easy' );
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
+        echo wp_json_encode(
+            [
+                'Result'      => 'NOK',
+                'htmlmessage' => $form_html,
+            ]
+        );
+        wp_die();
+    }
+
+    if ( eme_is_event_rsvp_ended( $event ) || eme_is_event_cancelrsvp_ended( $event ) ) {
+        $form_html = get_option( 'eme_rsvp_cancel_no_longer_allowed_string' );
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
         echo wp_json_encode(
             [

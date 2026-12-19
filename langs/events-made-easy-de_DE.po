@@ -164,7 +164,7 @@ msgid "Select one or more states"
 msgstr ""
 
 #: includes/eme-actions.php:444
-#: includes/eme-events.php:10049
+#: includes/eme-events.php:10043
 msgid "Select state"
 msgstr "Bundesland/Region auswählen"
 
@@ -192,11 +192,11 @@ msgstr ""
 msgid "Locations deleted"
 msgstr ""
 
-#: includes/eme-events.php:10134
+#: includes/eme-events.php:10128
 msgid "First select an event"
 msgstr ""
 
-#: includes/eme-events.php:10133
+#: includes/eme-events.php:10127
 msgid "Select a task"
 msgstr ""
 
@@ -632,7 +632,7 @@ msgid "e.g. 123 Main St, City"
 msgstr "z.B. Musterstraße 1, Berlin"
 
 #. translators: %s is the event name
-#: includes/eme-events.php:10100
+#: includes/eme-events.php:10094
 msgid "Edit Event"
 msgstr "Veranstaltung bearbeiten"
 
@@ -742,7 +742,7 @@ msgstr "Die konfliktbehaftete Seite kann <a href=\"%s\" target=\"_blank\" rel=\"
 msgid "Select"
 msgstr "Auswählen"
 
-#: includes/eme-events.php:10071
+#: includes/eme-events.php:10065
 msgid "Confirm delete"
 msgstr "Löschen bestätigen"
 
@@ -764,7 +764,7 @@ msgstr "Keine Berechtigung"
 msgid "Delete this group"
 msgstr "Diese Gruppe löschen"
 
-#: includes/eme-events.php:10245
+#: includes/eme-events.php:10239
 msgid "Are you sure you want to delete this group? This cannot be undone."
 msgstr "Möchten Sie diese Gruppe wirklich löschen? Dies kann nicht rückgängig gemacht werden."
 
@@ -800,12 +800,12 @@ msgstr "Sende E-Mails an Mitglieder nach der Aktualisierung?"
 msgid "Invalid column name!"
 msgstr "Ungültiger Spaltenname!"
 
-#: includes/eme-events.php:7767
+#: includes/eme-events.php:7761
 #: includes/eme-options.php:2375
 msgid "The body of the email that will be sent to the contact person when a booking is made."
 msgstr "Der E-Mail-Text der Nachricht, die an die Kontaktperson verschickt wird, wenn eine Buchung getätigt wurde."
 
-#: includes/eme-events.php:7766
+#: includes/eme-events.php:7760
 #: includes/eme-options.php:2374
 msgid "The subject of the email that will be sent to the contact person when a booking is made."
 msgstr "Der E-Mail-Betreff der Nachricht, die an die Kontaktperson verschickt wird, wenn eine Buchung getätigt wurde."
@@ -959,7 +959,7 @@ msgstr "Ausgewählte Personen zur Gruppe hinzufügen"
 msgid "Send the configured reminder mail for pending bookings"
 msgstr "Die konfigurierte Erinnerungs-E-Mail für ausstehende Buchungen senden"
 
-#: includes/eme-events.php:10291
+#: includes/eme-events.php:10285
 #: includes/eme-rsvp.php:5193
 msgid "Select an event"
 msgstr "Eine Veranstaltung auswählen"
@@ -2098,115 +2098,115 @@ msgstr "Benutzerdefiniertes Feld hinzufügen"
 msgid "Error: the field values need to be unique for this type of field."
 msgstr ""
 
-#: includes/eme-events.php:10897
+#: includes/eme-events.php:10891
 msgid "Events moved to the trash bin"
 msgstr "Ereignisse in den Papierkorb verschoben"
 
-#: includes/eme-events.php:10290
+#: includes/eme-events.php:10284
 #: includes/eme-mailer.php:4053
 msgid "Archived mailings"
 msgstr "Archivierte Mailings"
 
-#: includes/eme-events.php:10280
+#: includes/eme-events.php:10274
 msgid "Recipient email"
 msgstr "Empfänger-E-Mail"
 
-#: includes/eme-events.php:10265
+#: includes/eme-events.php:10259
 msgid "Holiday lists"
 msgstr "Feiertagslisten"
 
-#: includes/eme-events.php:10249
+#: includes/eme-events.php:10243
 msgid "Event ID"
 msgstr "Veranstaltungs-ID"
 
-#: includes/eme-events.php:10231
+#: includes/eme-events.php:10225
 #: includes/eme-members.php:1886
 msgid "Usage count"
 msgstr "Anzahl der Verwendungen"
 
-#: includes/eme-events.php:9296
+#: includes/eme-events.php:9290
 msgid "(Leave empty or 0 to disable this limit. Negative numbers are allowed and for hours you can use decimals too.)"
 msgstr "(Leer lassen oder 0, um diese Begrenzung zu deaktivieren. Negative Zahlen sind erlaubt, und für Stunden können Sie auch Dezimalzahlen verwenden.)"
 
-#: includes/eme-events.php:9265
+#: includes/eme-events.php:9259
 msgid "Require logged-in user to be a member of one of the selected EME memberships in order to be able to book for this event."
 msgstr "Der eingeloggte Benutzer muss Mitglied einer der ausgewählten EME-Mitgliedschaften sein, um für diese Veranstaltung buchen zu können."
 
-#: includes/eme-events.php:9257
+#: includes/eme-events.php:9251
 msgid "Require logged-in user to be in of one of the selected EME groups in order to be able to book for this event."
 msgstr "Der angemeldete Benutzer muss einer der ausgewählten EME-Gruppen angehören, um für diese Veranstaltung buchen zu können."
 
-#: includes/eme-events.php:9249
+#: includes/eme-events.php:9243
 msgid "If this option is set and the setting \"Min number of seats to book\" is set to a value greater than 0, then the field to choose the number of seats to book will be hidden and the number of seats booked will be forced to 1."
 msgstr "Wenn diese Option aktiviert ist und die Einstellung \"Mindestanzahl der zu buchenden Plätze\" auf einen Wert größer als 0 gesetzt ist, wird das Feld zur Auswahl der Anzahl der zu buchenden Plätze ausgeblendet und die Anzahl der gebuchten Plätze wird auf 1 gesetzt."
 
-#: includes/eme-events.php:9248
+#: includes/eme-events.php:9242
 msgid "If this option is set and the setting \"Min number of seats to book\" is set to 0, then the field to choose the number of seats to book will be turned into a checkbox."
 msgstr "Wenn diese Option aktiviert ist und die Einstellung \"Mindestanzahl der zu buchenden Plätze\" auf 0 gesetzt ist, wird das Feld zur Auswahl der Anzahl der zu buchenden Plätze in ein Kontrollkästchen umgewandelt."
 
-#: includes/eme-events.php:9069
+#: includes/eme-events.php:9063
 msgid "A location maximum capacity is set. If your event maximum surpasses this capacity, the location capacity will take precendence."
 msgstr "Eine maximale Kapazität für den Standort ist festgelegt. Wenn das Maximum Ihres Ereignisses diese Kapazität überschreitet, hat die Standortkapazität Vorrang."
 
-#: includes/eme-events.php:9033
+#: includes/eme-events.php:9027
 msgid "Extra approval settings (also check out the mail templates)"
 msgstr "Zusätzliche Genehmigungseinstellungen (schauen Sie sich auch die E-Mail-Vorlagen an)"
 
-#: includes/eme-events.php:8980
+#: includes/eme-events.php:8974
 msgid "Choose from a template: "
 msgstr "Aus einer Vorlage auswählen: "
 
-#: includes/eme-events.php:8974
+#: includes/eme-events.php:8968
 msgid "When the URL generated by #_ATTENDANCEPROOF_URL is visited, the selected PDF template will be used to generate a PDF for the user that can serve as proof of attendance. All event and RSVP placeholders are allowed."
 msgstr "Wenn die von #_ATTENDANCEPROOF_URL generierte URL besucht wird, wird die ausgewählte PDF-Vorlage verwendet, um ein PDF für den Benutzer zu generieren, das als Teilnahmenachweis dienen kann. Alle Ereignis- und RSVP-Platzhalter sind erlaubt."
 
-#: includes/eme-events.php:8968
-#: includes/eme-events.php:8972
+#: includes/eme-events.php:8962
+#: includes/eme-events.php:8966
 msgid "Attendance PDF proof"
 msgstr "Teilnahme-PDF-Nachweis"
 
-#: includes/eme-events.php:8909
+#: includes/eme-events.php:8903
 msgid "When scanning the URL generated by #_QRCODE or #_ATTENDANCE_URL, you can also decide to use this as entry ticket. This option then allows to define from which point people are allowed to enter."
 msgstr "Beim Scannen der von #_QRCODE oder #_ATTENDANCE_URL generierten URL können Sie auch entscheiden, dies als Eintrittskarte zu verwenden. Diese Option ermöglicht dann die Festlegung, ab welchem Zeitpunkt die Personen eintreten dürfen."
 
-#: includes/eme-events.php:8895
+#: includes/eme-events.php:8889
 msgid "This implies the use of attendance records per user and searches in that table for the number of times a user's qrcode has been scanned. As a result it is more demanding on the database, so use with care."
 msgstr "Dies setzt die Verwendung von Anwesenheitsdaten pro Benutzer voraus und sucht in dieser Tabelle nach der Anzahl der Scans des QR-Codes eines Benutzers. Dadurch wird die Datenbank stärker belastet, daher mit Vorsicht verwenden."
 
-#: includes/eme-events.php:8895
+#: includes/eme-events.php:8889
 msgid "Select this option if you want the scan count to be limited to the number of booked seats per day. If not (the default), the scan count is limited to the number of booked seats for the whole event duration."
 msgstr "Wählen Sie diese Option, wenn die Scan-Anzahl auf die Anzahl der gebuchten Plätze pro Tag beschränkt werden soll. Wenn nicht (Standard), ist die Scan-Anzahl auf die Anzahl der gebuchten Plätze für die gesamte Veranstaltungsdauer beschränkt."
 
-#: includes/eme-events.php:8853
+#: includes/eme-events.php:8847
 msgid "Select a payment method"
 msgstr "Zahlungsmethode auswählen"
 
-#: includes/eme-events.php:8565
+#: includes/eme-events.php:8559
 #: includes/eme-members.php:2266
 #: includes/eme-options.php:1609
 msgid "If this option is checked, the captcha will only be used for logged out users."
 msgstr "Wenn diese Option aktiviert ist, wird das Captcha nur für abgemeldete Benutzer verwendet."
 
-#: includes/eme-events.php:8564
+#: includes/eme-events.php:8558
 #: includes/eme-members.php:2264
 #: includes/eme-options.php:1609
 msgid "Only use captcha for logged out users?"
 msgstr "Captcha nur für abgemeldete Benutzer verwenden?"
 
-#: includes/eme-events.php:8560
+#: includes/eme-events.php:8554
 #: includes/eme-members.php:2261
 #: includes/eme-options.php:3476
 msgid "Select a captcha to use"
 msgstr "Captcha auswählen"
 
-#: includes/eme-events.php:7945
+#: includes/eme-events.php:7939
 #: includes/eme-options.php:2426
 msgid "When this mail is not yet sent (in the queue) and the booking is approved or paid during that time and a mail is planned for that action, this mail gets removed from the queue so people do not get 2 emails at the same time."
 msgstr "Wenn diese E-Mail noch nicht gesendet wurde (in der Warteschlange) und die Buchung in dieser Zeit genehmigt oder bezahlt wird und eine E-Mail für diese Aktion geplant ist, wird diese E-Mail aus der Warteschlange entfernt, damit die Personen nicht gleichzeitig 2 E-Mails erhalten."
 
-#: includes/eme-events.php:7870
-#: includes/eme-events.php:8059
-#: includes/eme-events.php:8423
+#: includes/eme-events.php:7864
+#: includes/eme-events.php:8053
+#: includes/eme-events.php:8417
 #: includes/eme-members.php:2729
 #: includes/eme-members.php:2889
 #: includes/eme-members.php:2976
@@ -2217,9 +2217,9 @@ msgstr "Wenn diese E-Mail noch nicht gesendet wurde (in der Warteschlange) und d
 msgid "No PDF templates defined yet."
 msgstr "Noch keine PDF-Vorlagen definiert."
 
-#: includes/eme-events.php:7769
-#: includes/eme-events.php:7960
-#: includes/eme-events.php:8324
+#: includes/eme-events.php:7763
+#: includes/eme-events.php:7954
+#: includes/eme-events.php:8318
 #: includes/eme-members.php:2724
 #: includes/eme-members.php:2727
 #: includes/eme-members.php:2884
@@ -2233,9 +2233,9 @@ msgstr "Noch keine PDF-Vorlagen definiert."
 msgid "Optionally add PDF templates as attachments to the mail."
 msgstr "PDF-Vorlagen optional als Anhänge zur E-Mail hinzufügen."
 
-#: includes/eme-events.php:7865
-#: includes/eme-events.php:8054
-#: includes/eme-events.php:8418
+#: includes/eme-events.php:7859
+#: includes/eme-events.php:8048
+#: includes/eme-events.php:8412
 #: includes/eme-members.php:2718
 #: includes/eme-members.php:2878
 #: includes/eme-members.php:2965
@@ -2246,66 +2246,66 @@ msgstr "PDF-Vorlagen optional als Anhänge zur E-Mail hinzufügen."
 msgid "PDF templates as attachments"
 msgstr "PDF-Vorlagen als Anhänge"
 
-#: includes/eme-events.php:7752
+#: includes/eme-events.php:7746
 #: includes/eme-options.php:2365
 msgid "Since RSVP notifications after payment are not active, this email will also be sent when a booking is marked as paid."
 msgstr "Da Buchungs-Benachrichtigungen nach Zahlung nicht aktiviert sind, wird diese E-Mail auch gesendet, wenn eine Buchung als bezahlt markiert wird."
 
-#: includes/eme-events.php:7750
+#: includes/eme-events.php:7744
 #: includes/eme-options.php:2363
 msgid "When an event is configured to auto-approve bookings after payment and the total amount to pay is 0, this email will be sent when a pending booking is marked as paid (and not the paid-email, since there was nothing to pay for)."
 msgstr "Wenn eine Veranstaltung so konfiguriert ist, dass Buchungen nach der Zahlung automatisch genehmigt werden und der Gesamtbetrag 0 ist, wird diese E-Mail gesendet, wenn eine ausstehende Buchung als bezahlt markiert wird (und nicht die bezahlte-E-Mail, da nichts zu bezahlen war)."
 
-#: includes/eme-events.php:7538
+#: includes/eme-events.php:7532
 msgid "No events will be created on excluded days."
 msgstr "An ausgeschlossenen Tagen werden keine Ereignisse erstellt."
 
-#: includes/eme-events.php:7534
+#: includes/eme-events.php:7528
 msgid "Excluded days:"
 msgstr "Ausgeschlossene Tage:"
 
-#: includes/eme-events.php:7474
+#: includes/eme-events.php:7468
 msgid "The recurrence beginning and end date (consider it as the day of the first event in the series and the day of the last event in the series). If you leave the end date empty, the recurrence will run forever and the next 10 events will automatically be planned (checked daily) while older events will be removed except the most recent one."
 msgstr "Anfangs- und Enddatum der Wiederholung (betrachten Sie es als den Tag des ersten und letzten Ereignisses in der Serie). Wenn Sie das Enddatum leer lassen, läuft die Wiederholung unbegrenzt und die nächsten 10 Ereignisse werden automatisch geplant (täglich überprüft), während ältere Ereignisse bis auf das neueste entfernt werden."
 
-#: includes/eme-events.php:7471
+#: includes/eme-events.php:7465
 msgid "Recurrence end date"
 msgstr "Enddatum der Wiederholung"
 
-#: includes/eme-events.php:7469
+#: includes/eme-events.php:7463
 msgid "Recurrence start date"
 msgstr "Startdatum der Wiederholung"
 
-#: includes/eme-events.php:7423
+#: includes/eme-events.php:7417
 #: includes/eme-mailer.php:2916
 msgid "Specific months"
 msgstr ""
 
-#: includes/eme-events.php:7248
+#: includes/eme-events.php:7242
 msgid "Please correct the RSVP form format to use #_SEATS{xx} for all price categories."
 msgstr "Bitte korrigieren Sie das RSVP-Formularformat, um #_SEATS{xx} für alle Preiskategorien zu verwenden."
 
-#: includes/eme-events.php:7221
+#: includes/eme-events.php:7215
 msgid "Your event seems to have only one price, so you can't use #_SEATS{xx} in your event RSVP form format. Please correct the RSVP form format to use #_SEATS (or #_SPACES)."
 msgstr "Ihr Ereignis scheint nur einen Preis zu haben, sodass Sie #_SEATS{xx} nicht in Ihrem Ereignis-RSVP-Formularformat verwenden können. Bitte korrigieren Sie das RSVP-Formularformat, um #_SEATS (oder #_SPACES) zu verwenden."
 
 #. translators: %d is the number of tasks
 #: includes/eme-events.php:7022
-#: includes/eme-events.php:10648
+#: includes/eme-events.php:10642
 #: includes/eme-rsvp.php:6458
 msgid "Task Info: %d tasks"
 msgstr "Aufgabeninfo: %d Aufgaben"
 
 #: includes/eme-events.php:6987
-#: includes/eme-events.php:10616
+#: includes/eme-events.php:10610
 #: includes/eme-rsvp.php:6409
 msgid "Max (from location):"
 msgstr "Max (vom Standort):"
 
 #: includes/eme-events.php:6986
 #: includes/eme-events.php:6989
-#: includes/eme-events.php:10615
-#: includes/eme-events.php:10618
+#: includes/eme-events.php:10609
+#: includes/eme-events.php:10612
 #: includes/eme-members.php:7268
 #: includes/eme-recurrence.php:773
 #: includes/eme-rsvp.php:6408
@@ -2537,7 +2537,7 @@ msgid "Manual entry"
 msgstr "Manueller Eintrag"
 
 #: includes/eme-attendances.php:127
-#: includes/eme-events.php:10074
+#: includes/eme-events.php:10068
 #: includes/eme-mailer.php:3696
 #: includes/eme-mailer.php:3877
 #: includes/eme-members.php:1757
@@ -2581,39 +2581,39 @@ msgid "Widgets page"
 msgstr "Widgets-Seite"
 
 #: includes/eme-actions.php:536
-#: includes/eme-events.php:10315
+#: includes/eme-events.php:10309
 msgid "Insert non-breaking space"
 msgstr "Geschütztes Leerzeichen einfügen"
 
 #: includes/eme-actions.php:534
-#: includes/eme-events.php:10313
+#: includes/eme-events.php:10307
 msgid "Visual"
 msgstr "Visuell"
 
 #: includes/eme-actions.php:533
 #: includes/eme-cleanup.php:482
 #: includes/eme-cleanup.php:498
-#: includes/eme-events.php:10312
+#: includes/eme-events.php:10306
 msgid "Preview"
 msgstr "Vorschau"
 
 #: includes/eme-actions.php:532
-#: includes/eme-events.php:10311
+#: includes/eme-events.php:10305
 msgid "Insert from Media Library"
 msgstr "Aus Medienbibliothek einfügen"
 
 #: includes/eme-actions.php:530
-#: includes/eme-events.php:10309
+#: includes/eme-events.php:10303
 msgid "Insert"
 msgstr "Einfügen"
 
 #: includes/eme-actions.php:446
-#: includes/eme-events.php:10051
+#: includes/eme-events.php:10045
 msgid "Make your choice"
 msgstr "Treffen Sie Ihre Auswahl"
 
 #: includes/eme-actions.php:445
-#: includes/eme-events.php:10050
+#: includes/eme-events.php:10044
 msgid "Select country"
 msgstr "Land auswählen"
 
@@ -2740,17 +2740,17 @@ msgstr "Der Standardname in E-Mails, wenn EME emails bezüglich GDPR, Mailing-Ab
 msgid "Mail format settings"
 msgstr "E-Mail-Formateinstellungen"
 
-#: includes/eme-events.php:10278
+#: includes/eme-events.php:10272
 #: includes/eme-mailer.php:3795
 msgid "Sender email"
 msgstr "Absender-E-Mail"
 
-#: includes/eme-events.php:10277
+#: includes/eme-events.php:10271
 #: includes/eme-mailer.php:3791
 msgid "Sender name"
 msgstr "Absender Name"
 
-#: includes/eme-events.php:7256
+#: includes/eme-events.php:7250
 msgid "The min amount of seats to book should not be bigger than the max amount of seats to book."
 msgstr "Die Mindestanzahl der zu buchenden Plätze sollte nicht größer sein als die maximale Anzahl der zu buchenden Plätze."
 
@@ -2844,7 +2844,7 @@ msgstr "Hochladen von Dateien"
 msgid "Anonymous"
 msgstr "Anonym"
 
-#: includes/eme-events.php:8740
+#: includes/eme-events.php:8734
 msgid "If a custom field with name 'performer' exists, it's value here will be used for the google 'performer' header when showing the event in google search results."
 msgstr "Wenn ein benutzerdefiniertes Feld mit dem Namen \"Darsteller\" existiert, wird sein Wert hier für die Google-Überschrift \"Darsteller\" verwendet, wenn das Ereignis in den Google-Suchergebnissen angezeigt wird."
 
@@ -3003,7 +3003,7 @@ msgstr "Storno Grund"
 msgid "This is a hidden field, but in the backend it is shown as text so an admin can see its value and optionally change it"
 msgstr "Dies ist ein verstecktes Feld, aber im Backend wird es als Text angezeigt, so dass ein Administrator seinen Wert sehen und optional ändern kann"
 
-#: includes/eme-events.php:10188
+#: includes/eme-events.php:10182
 #: includes/eme-formfields.php:1666
 #: includes/eme-gdpr.php:463
 #: includes/eme-gdpr.php:607
@@ -3037,11 +3037,11 @@ msgstr "SumUp"
 msgid "Between the time of booking and the payment, all available seats have unfortunately all been taken already"
 msgstr "Zwischen dem Zeitpunkt der Buchung und der Zahlung sind leider alle verfügbaren Plätze bereits vergeben."
 
-#: includes/eme-events.php:9037
+#: includes/eme-events.php:9031
 msgid "In case online payments are possible, pending bookings younger than 5 minutes will count as occupied too, to be able to allow people to finish online payments."
 msgstr "Falls Online-Zahlungen möglich sind, gelten auch Buchungen, die jünger als 5 Minuten sind, als belegt, um den Kunden die Möglichkeit zu geben, die Online-Zahlungen abzuschließen."
 
-#: includes/eme-events.php:9017
+#: includes/eme-events.php:9011
 msgid "If active, don't forget to use #_BOOKING_CONFIRM_URL in the mail being sent to a booker."
 msgstr "Falls aktiv, vergiss nicht, #_BOOKING_CONFIRM_URL in der Mail an den Buchenden zu verwenden."
 
@@ -3148,7 +3148,7 @@ msgstr "Der Betreff der E-Mail, die den Personen an ihrem Geburtstag zugeschickt
 msgid "Birthday Email Subject"
 msgstr "Betreff der Geburtstags-E-Mail"
 
-#: includes/eme-events.php:10217
+#: includes/eme-events.php:10211
 #: includes/eme-options.php:2774
 msgid "Birthday Email"
 msgstr "Geburtstags-E-Mail"
@@ -3217,7 +3217,7 @@ msgstr "Massenmail auf nein setzen"
 msgid "Set GDPR approval to no"
 msgstr "GDPR-Zustimmung auf nein setzen"
 
-#: includes/eme-events.php:10214
+#: includes/eme-events.php:10208
 msgid "GDPR modification date"
 msgstr "GDPR Änderungsdatum"
 
@@ -3264,37 +3264,37 @@ msgstr "Die Buchung für '#_EVENTNAME' erfordert deine Bestätigung"
 msgid "Only approved bookings"
 msgstr "Nur genehmigte Buchungen"
 
-#: includes/eme-events.php:10218
+#: includes/eme-events.php:10212
 msgid "Public group"
 msgstr "Öffentliche Gruppe"
 
-#: includes/eme-events.php:9010
-#: includes/eme-events.php:9015
+#: includes/eme-events.php:9004
+#: includes/eme-events.php:9009
 msgid "Require user confirmation after booking"
 msgstr "Nach der Buchung eine Bestätigung durch den Benutzer verlangen"
 
-#: includes/eme-events.php:7899
+#: includes/eme-events.php:7893
 #: includes/eme-options.php:2431
 msgid "The body of the email that will be sent to the respondent if the booking requires user confirmation."
 msgstr "Der Text der E-Mail, die an den Buchenden gesendet wird, wenn die Buchung eine Benutzerbestätigung erfordert."
 
-#: includes/eme-events.php:7918
+#: includes/eme-events.php:7912
 #: includes/eme-options.php:2431
 msgid "Booking Awaiting User Confirmation Email Body"
 msgstr "Buchung wartet auf Benutzerbestätigung E-Mail Text"
 
-#: includes/eme-events.php:7898
+#: includes/eme-events.php:7892
 #: includes/eme-options.php:2430
 msgid "The subject of the email that will be sent to the respondent if the booking requires user confirmation."
 msgstr "Der Betreff der E-Mail, die an den Buchenden gesendet wird, wenn die Buchung vom Benutzer bestätigt werden muss."
 
-#: includes/eme-events.php:7892
+#: includes/eme-events.php:7886
 #: includes/eme-options.php:2430
 msgid "Booking Awaiting User Confirmation Email Subject"
 msgstr "E-Mail-Betreff für Buchungsbestätigung durch den Benutzer"
 
 #: includes/eme-events.php:6713
-#: includes/eme-events.php:7896
+#: includes/eme-events.php:7890
 msgid "Booking Awaiting User Confirmation Email"
 msgstr "Buchung wartet auf Benutzerbestätigung per E-Mail"
 
@@ -3334,24 +3334,24 @@ msgid "not equal to"
 msgstr "ungleich"
 
 #: includes/eme-events.php:6981
-#: includes/eme-events.php:10608
-#: includes/eme-events.php:10610
+#: includes/eme-events.php:10602
+#: includes/eme-events.php:10604
 #: includes/eme-rsvp.php:6404
 msgid "Absent:"
 msgstr "Abwesend:"
 
 #: includes/eme-events.php:6976
 #: includes/eme-events.php:7024
-#: includes/eme-events.php:10599
-#: includes/eme-events.php:10601
-#: includes/eme-events.php:10651
-#: includes/eme-events.php:10653
+#: includes/eme-events.php:10593
+#: includes/eme-events.php:10595
+#: includes/eme-events.php:10645
+#: includes/eme-events.php:10647
 #: includes/eme-rsvp.php:6399
 #: includes/eme-rsvp.php:6460
 msgid "Pending:"
 msgstr "Ausstehend:"
 
-#: includes/eme-events.php:9281
+#: includes/eme-events.php:9275
 msgid "Allow only bookings done if someone visits the event via the invite url generated by #_INVITEURL."
 msgstr "Erlaubt nur Buchungen, die durchgeführt werden, wenn jemand die Veranstaltung über die mit #_INVITEURL erzeugte Einladungsurl besucht."
 
@@ -3375,21 +3375,21 @@ msgstr "Wenn keine Zahlungsmethode ausgewählt ist, wird die \" Mitteilung über
 msgid "Group does not exist"
 msgstr "Gruppe existiert nicht"
 
-#: includes/eme-events.php:8842
+#: includes/eme-events.php:8836
 msgid "If no payment method is selected, the \"Booking Recorded Message\" (defined in the RSVP Form format settings) will be shown. Otherwise the \"Booking Recorded Message\" will be shown and after some seconds the user gets redirected to the payment page (see the generic EME settings on the redirection timeout and more payment settings)."
 msgstr "Wenn keine Zahlungsmethode ausgewählt ist, wird die \"Aufgezeichnete Buchungsnachricht\" (definiert in den Formateinstellungen des Buchungs-Formulars) angezeigt. Andernfalls wird die \" Aufgezeichnete Buchungsnachricht\" angezeigt und der Benutzer wird nach einigen Sekunden auf die Zahlungsseite weitergeleitet (siehe die allgemeinen EME-Einstellungen zum Zeitlimit für die Weiterleitung und weitere Zahlungseinstellungen)."
 
-#: includes/eme-events.php:9170
-#: includes/eme-events.php:9279
+#: includes/eme-events.php:9164
+#: includes/eme-events.php:9273
 msgid "Invite-only event?"
 msgstr "Veranstaltung nur für geladene Gäste?"
 
-#: includes/eme-events.php:9132
-#: includes/eme-events.php:9246
+#: includes/eme-events.php:9126
+#: includes/eme-events.php:9240
 msgid "Attendance-only event?"
 msgstr "Veranstaltung nur mit Anwesenheitspflicht?"
 
-#: includes/eme-events.php:8554
+#: includes/eme-events.php:8548
 msgid "Captcha settings"
 msgstr "Captcha-Einstellungen"
 
@@ -3406,7 +3406,7 @@ msgstr "WP-Seiten-Template"
 msgid "If you leave this empty, the author will be used as contact person."
 msgstr "Wenn du dieses Feld leer lässt, wird der Autor als Kontaktperson verwendet."
 
-#: includes/eme-events.php:8850
+#: includes/eme-events.php:8844
 #: includes/eme-members.php:2579
 msgid "No payment methods configured yet. Go in the EME payment settings and configure some."
 msgstr "Es sind noch keine Zahlungsarten konfiguriert. Gehen in die EME-Zahlungseinstellungen und konfiguriere einige."
@@ -3501,12 +3501,12 @@ msgstr "Aufpreis für neue Mitglieder"
 msgid "The extra charge for the membership is not a valid price and has been reset to 0"
 msgstr "Der Zusatzbetrag für die Mitgliedschaft ist ungültig und wurde auf 0 zurückgesetzt"
 
-#: includes/eme-events.php:10130
+#: includes/eme-events.php:10124
 #: includes/eme-people.php:1036
 msgid "Task end date"
 msgstr "Enddatum der Aufgabe"
 
-#: includes/eme-events.php:10129
+#: includes/eme-events.php:10123
 #: includes/eme-people.php:1035
 msgid "Task start date"
 msgstr "Startdatum der Aufgabe"
@@ -3576,17 +3576,17 @@ msgstr "Bild entfernen"
 msgid "If your membership uses a discount of type code and you want the dynamic price (using #_DYNAMICPRICE) to be updated taking that discount into account too, then also check this option."
 msgstr "Wenn deine Mitgliedschaft einen Rabatt des Typs Code verwendet und du möchtest, dass der dynamische Preis (mit #_DYNAMICPRICE) auch unter Berücksichtigung dieses Rabatts aktualisiert wird, dann aktiviere diese Option ebenfalls."
 
-#: includes/eme-events.php:10066
+#: includes/eme-events.php:10060
 msgid "Replace image"
 msgstr "Bild ersetzen"
 
-#: includes/eme-events.php:10065
+#: includes/eme-events.php:10059
 #: includes/eme-people.php:2883
 #: includes/eme-people.php:2923
 msgid "Choose image"
 msgstr "Bild auswählen"
 
-#: includes/eme-events.php:7698
+#: includes/eme-events.php:7692
 msgid "If your event uses a discount of type code and you want the dynamic price (using #_DYNAMICPRICE) to be updated taking that discount into account too, then also check this option."
 msgstr "Wenn deine Veranstaltung einen Rabatt des Typs Code verwendet und du möchtest, dass der dynamische Preis (mit #_DYNAMICPRICE) auch unter Berücksichtigung dieses Rabatts aktualisiert wird, dann aktiviere diese Option ebenfalls."
 
@@ -3624,7 +3624,7 @@ msgstr "Initialisierung ..."
 msgid "Dear #_PERSONFULLNAME,<br><br>You have successfully signed up for #_TASKNAME (#_TASKBEGIN) for #_EVENTNAME.<br><br>Yours faithfully,<br>#_CONTACTPERSON"
 msgstr "Liebe/r #_PERSONFULLNAME,<br><br>du hast dich erfolgreich für #_TASKNAME (#_TASKBEGIN) für #_EVENTNAME angemeldet.<br><br>Mit freundlichen Grüßen,<br>#_CONTACTPERSON"
 
-#: includes/eme-events.php:10138
+#: includes/eme-events.php:10132
 #: includes/eme-people.php:1033
 msgid "Signup date"
 msgstr "Anmeldedatum"
@@ -3764,63 +3764,63 @@ msgstr "Liebe/r #_PERSONFULLNAME,<br><br> hiermit möchten wir dich daran erinne
 msgid "Reminder: pending booking for event '#_EVENTNAME'"
 msgstr "Erinnerung: ausstehende Buchung für Veranstaltung '#_EVENTNAME'"
 
-#: includes/eme-events.php:10128
+#: includes/eme-events.php:10122
 #: includes/eme-people.php:1034
 #: includes/eme-tasks.php:644
 msgid "Task name"
 msgstr "Name der Aufgabe"
 
 #: events-manager.php:376
-#: includes/eme-events.php:10127
+#: includes/eme-events.php:10121
 msgid "Task signups"
 msgstr "Aufgabenanmeldungen"
 
-#: includes/eme-events.php:9044
+#: includes/eme-events.php:9038
 #: includes/eme-options.php:2038
 msgid "Set the number of days before reminder emails will be sent for approved bookings (counting from the start date of the event). If you want to send out multiple reminders, seperate the days here by commas. Leave empty for no reminder emails."
 msgstr "Lege die Anzahl der Tage fest, bevor Erinnerungs-E-Mails für genehmigte Buchungen verschickt werden sollen (vom Startdatum der Veranstaltung an gerechnet). Wenn mehrere Erinnerungen verschickt werden sollen, trenne die Tage hier durch Kommas. Lasse das Feld leer, um keine Erinnerungs-E-Mails zu versenden."
 
-#: includes/eme-events.php:9040
+#: includes/eme-events.php:9034
 #: includes/eme-options.php:2037
 msgid "Set the number of days before reminder emails will be sent for pending bookings (counting from the start date of the event). If you want to send out multiple reminders, seperate the days here by commas. Leave empty for no reminder emails."
 msgstr "Lege die Anzahl der Tage fest, bevor Erinnerungs-E-Mails für ausstehende Buchungen verschickt werden sollen (vom Startdatum der Veranstaltung an gerechnet). Wenn mehrere Erinnerungen verschickt werden sollen, trenne die Tage hier durch Kommas. Lasse das Feld leer, um keine Erinnerungs-E-Mails zu versenden."
 
-#: includes/eme-events.php:8136
+#: includes/eme-events.php:8130
 #: includes/eme-options.php:2503
 msgid "The body of the email that will be sent to the respondent as a reminder of an approved booking."
 msgstr "Der Text der E-Mail, die an den Buchenden als Erinnerung an eine genehmigte Buchung gesendet wird."
 
-#: includes/eme-events.php:8189
+#: includes/eme-events.php:8183
 #: includes/eme-options.php:2503
 msgid "Accepted Booking Reminder Email Body"
 msgstr "Erinnerungs-E-Mail für akzeptierte Buchungen E-Mail-Haupttext"
 
-#: includes/eme-events.php:8135
+#: includes/eme-events.php:8129
 #: includes/eme-options.php:2502
 msgid "The subject of the email that will be sent to the respondent as a reminder of an approved booking."
 msgstr "Der Betreff der E-Mail, die an den Buchenden als Erinnerung an eine genehmigte Buchung gesendet wird."
 
-#: includes/eme-events.php:8171
+#: includes/eme-events.php:8165
 #: includes/eme-options.php:2502
 msgid "Accepted Booking Reminder Email Subject"
 msgstr "Erinnerungs-E-Mail für akzeptierte Buchungen Betreff"
 
-#: includes/eme-events.php:8134
+#: includes/eme-events.php:8128
 #: includes/eme-options.php:2501
 msgid "The body of the email that will be sent to the respondent as a reminder of a pending booking."
 msgstr "Der Text der E-Mail, die an den Buchenden als Erinnerung an eine ausstehende Buchung gesendet wird."
 
-#: includes/eme-events.php:8156
+#: includes/eme-events.php:8150
 #: includes/eme-options.php:2501
 msgid "Pending Booking Reminder Email Body"
 msgstr "E-Mail-Erinnerung für ausstehende Buchungen"
 
-#: includes/eme-events.php:8133
+#: includes/eme-events.php:8127
 #: includes/eme-options.php:2500
 msgid "The subject of the email that will be sent to the respondent as a reminder of a pending booking."
 msgstr "Der Betreff der E-Mail, die an den Buchenden als Erinnerung für eine ausstehende Buchung gesendet wird."
 
-#: includes/eme-events.php:8127
+#: includes/eme-events.php:8121
 #: includes/eme-options.php:2500
 msgid "Pending Booking Reminder Email Subject"
 msgstr "Erinnerungs-E-Mail für ausstehende Buchungen Betreff"
@@ -3871,9 +3871,9 @@ msgstr "Sofort zum Zahlungsgateway umleiten?"
 msgid "Subscription failed."
 msgstr "Abonnement fehlgeschlagen."
 
-#: includes/eme-events.php:7622
-#: includes/eme-events.php:8677
-#: includes/eme-events.php:8745
+#: includes/eme-events.php:7616
+#: includes/eme-events.php:8671
+#: includes/eme-events.php:8739
 #: includes/eme-locations.php:743
 #: includes/eme-locations.php:857
 #: includes/eme-mailer.php:3641
@@ -4053,12 +4053,12 @@ msgstr "Sollte mindestens den Platzhalter #_SUB_CONFIRM_URL enthalten (wenn dies
 msgid "No membership with ID %d found"
 msgstr "Keine Mitgliedschaft mit ID %d gefunden"
 
-#: includes/eme-events.php:9121
+#: includes/eme-events.php:9115
 #: includes/eme-options.php:2110
 msgid "Automatically take a booking from the waiting list when seats become available again"
 msgstr "Automatisch eine Buchung von der Warteliste nehmen, wenn wieder Plätze frei werden"
 
-#: includes/eme-events.php:9119
+#: includes/eme-events.php:9113
 #: includes/eme-options.php:2110
 msgid "Check waitinglist when seats become available"
 msgstr "Prüfen der Warteliste, wenn Plätze frei werden"
@@ -4160,7 +4160,7 @@ msgstr "Chilenischer Peso"
 msgid "Burundian Franc"
 msgstr "Burundi-Franc"
 
-#: includes/eme-events.php:10242
+#: includes/eme-events.php:10236
 msgid "Used discount codes"
 msgstr "Benutzte Rabattcodes"
 
@@ -4265,7 +4265,7 @@ msgstr "Mitglieder CSV"
 msgid "Duplicate this recurrence"
 msgstr "Diese Wiederholung duplizieren"
 
-#: includes/eme-events.php:10244
+#: includes/eme-events.php:10238
 msgid "Membership price"
 msgstr "Mitgliedschaftspreis"
 
@@ -4316,11 +4316,11 @@ msgstr "Das zugehörige Familienmitglied, das du einzustellen versuchst, gehört
 msgid "Event contact"
 msgstr "Veranstaltung Kontakt"
 
-#: includes/eme-events.php:10206
+#: includes/eme-events.php:10200
 msgid "Birth place"
 msgstr "Geburtsort"
 
-#: includes/eme-events.php:10205
+#: includes/eme-events.php:10199
 msgid "Birth date"
 msgstr "Geburtsdatum"
 
@@ -4374,34 +4374,34 @@ msgstr "Im Backend kannst du keine Informationen zu Familienmitgliedern hinzufü
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME and #_FIRSTNAME placeholders."
 msgstr "Es sind nicht alle Pflichtfelder im Formular vorhanden. Wir benötigen mindestens die Platzhalter #_LASTNAME und #_FIRSTNAME."
 
-#: includes/eme-events.php:10728
+#: includes/eme-events.php:10722
 #: includes/eme-recurrence.php:775
 msgid "Free"
 msgstr "Kostenlos"
 
-#: includes/eme-events.php:10222
+#: includes/eme-events.php:10216
 msgid "No matching member found"
 msgstr "Kein passendes Mitglied gefunden"
 
-#: includes/eme-events.php:10215
+#: includes/eme-events.php:10209
 msgid "Related to"
 msgstr "Verwandt mit"
 
-#: includes/eme-events.php:8948
+#: includes/eme-events.php:8942
 msgid "When the URL generated by #_QRCODE or #_ATTENDANCE_URL is scanned by a authorized user, only info concerning the payment status is shown, next to attendance count info if configured to do so. If you want to show extra info (like the event name or some booking info), you can define that in this template. All event and RSVP placeholders are allowed."
 msgstr "Wenn die mit #_QRCODE oder #_ATTENDANCE_URL generierte URL von einem autorisierten Benutzer gescannt wird, werden nur Informationen zum Zahlungsstatus angezeigt, falls dies so konfiguriert ist, neben Informationen zur Teilnehmerzahl. Falls du zusätzliche Informationen anzeigen möchtest (z. B. den Veranstaltungsnamen oder einige Buchungsinformationen), kannst du dies in dieser Vorlage definieren. Alle Veranstaltungs- und Buchungs-Platzhalter sind erlaubt."
 
-#: includes/eme-events.php:8942
-#: includes/eme-events.php:8946
+#: includes/eme-events.php:8936
+#: includes/eme-events.php:8940
 msgid "Extra attendance info for authorized users"
 msgstr "Zusätzliche Anwesenheitsinformationen für autorisierte Benutzer"
 
-#: includes/eme-events.php:8922
+#: includes/eme-events.php:8916
 msgid "When the URL generated by #_QRCODE or #_ATTENDANCE_URL is scanned by a not authorized user, only info concerning the payment status is shown. If you want to show extra info (like the event name or some booking info), you can define that in this template. All event and RSVP placeholders are allowed."
 msgstr "Wenn die mit #_QRCODE oder #_ATTENDANCE_URL erzeugte URL von einem nicht autorisierten Benutzer gescannt wird, werden nur Informationen zum Zahlungsstatus angezeigt. Falls du zusätzliche Informationen anzeigen möchtest (z. B. den Veranstaltungsnamen oder einige Buchungsinformationen), kannst du dies in dieser Vorlage definieren. Alle Veranstaltungs- und Buchungs-Platzhalter sind erlaubt."
 
-#: includes/eme-events.php:8916
-#: includes/eme-events.php:8920
+#: includes/eme-events.php:8910
+#: includes/eme-events.php:8914
 msgid "Extra attendance info for not authorized users"
 msgstr "Zusätzliche Anwesenheitsinformationen für nicht autorisierte Benutzer"
 
@@ -4836,7 +4836,7 @@ msgstr "Wähle diese Option falls du zusätzliche Informationen für jedes Famil
 msgid "Ask for family member info when someone signs up"
 msgstr "Frage nach Informationen über Familienmitglieder, wenn sich jemand anmeldet"
 
-#: includes/eme-events.php:9090
+#: includes/eme-events.php:9084
 #: includes/eme-members.php:2285
 #: includes/eme-members.php:2291
 #: includes/eme-options.php:2859
@@ -4869,12 +4869,12 @@ msgstr "Keine entsprechende Person gefunden"
 msgid "Linking to yourself is not allowed."
 msgstr "Das Verlinken auf sich selbst ist nicht erlaubt."
 
-#: includes/eme-events.php:8667
+#: includes/eme-events.php:8661
 msgid "The event description. This is also used in html meta tags and google tags to show the event info."
 msgstr "Die Veranstaltungsbeschreibung. Diese wird auch in HTML-Meta-Tags und Google-Tags verwendet, um die Veranstaltungsinformationen anzuzeigen."
 
-#: includes/eme-events.php:8662
-#: includes/eme-events.php:8665
+#: includes/eme-events.php:8656
+#: includes/eme-events.php:8659
 msgid "Event description"
 msgstr "Veranstaltungsbeschreibung"
 
@@ -4896,19 +4896,19 @@ msgstr "Index"
 msgid "The price you indicate for memberships is VAT included, special placeholders are foreseen to indicate the price without VAT."
 msgstr "Der von dir angegebene Preis für Mitgliedschaften ist inklusive Mehrwertsteuer, für die Angabe des Preises ohne Mehrwertsteuer sind spezielle Platzhalter vorgesehen."
 
-#: includes/eme-events.php:9221
+#: includes/eme-events.php:9215
 msgid "The price you indicate for events is VAT included, special placeholders are foreseen to indicate the price without VAT."
 msgstr "Der Preis, den du für Veranstaltungen angeben hast, ist inklusive Mehrwertsteuer, spezielle Platzhalter sind vorgesehen, um den Preis ohne Mehrwertsteuer anzugeben."
 
-#: includes/eme-events.php:9102
-#: includes/eme-events.php:9103
-#: includes/eme-events.php:9219
+#: includes/eme-events.php:9096
+#: includes/eme-events.php:9097
+#: includes/eme-events.php:9213
 #: includes/eme-members.php:2299
 #: includes/eme-members.php:2304
 msgid "VAT percentage"
 msgstr "MwSt.-Prozentsatz"
 
-#: includes/eme-events.php:9102
+#: includes/eme-events.php:9096
 msgid "VAT percentage: "
 msgstr "Prozentsatz der MwSt:"
 
@@ -4968,7 +4968,7 @@ msgstr "Sowohl EME-Personen als auch WP-Benutzer"
 msgid "EME people"
 msgstr "EME-Personen"
 
-#: includes/eme-events.php:9240
+#: includes/eme-events.php:9234
 msgid "If the min and max number of seats to book are identical, then the field to choose the number of seats to book will be hidden."
 msgstr "Falls die minimale und maximale Anzahl der zu buchenden Plätze identisch sind, wird das Feld zur Auswahl der Anzahl der zu buchenden Plätze ausgeblendet."
 
@@ -4978,12 +4978,12 @@ msgid "Send booking related email to selected bookings"
 msgstr "Buchungsbezogene E-Mail an ausgewählte Buchungen senden"
 
 #. translators: %s is the location name
-#: includes/eme-events.php:10183
+#: includes/eme-events.php:10177
 #: includes/eme-locations.php:426
 msgid "Edit Location '%s'"
 msgstr "Standort '%s' bearbeiten"
 
-#: includes/eme-events.php:10181
+#: includes/eme-events.php:10175
 #: includes/eme-locations.php:423
 msgid "Insert New Location"
 msgstr "Neuen Standort einfügen"
@@ -4993,7 +4993,7 @@ msgid "No surname"
 msgstr "Kein Familienname"
 
 #: includes/eme-categories.php:697
-#: includes/eme-events.php:10537
+#: includes/eme-events.php:10531
 #: includes/eme-formfields.php:3891
 #: includes/eme-holidays.php:426
 #: includes/eme-locations.php:3377
@@ -5098,12 +5098,12 @@ msgstr "Falls eine oder mehrere Zahlungsarten ausgewählt sind, wird die Person,
 msgid "This person is already a member, but the membership has expired. No updates have been done. Please click <a href=\"%s\">here</a> to complete the payment process and reactivate the membership."
 msgstr "Diese Person ist bereits Mitglied, aber die Mitgliedschaft ist abgelaufen. Es wurden keine Aktualisierungen vorgenommen. Bitte klicken <a href=\"%s\">hier</a>, um den Zahlungsvorgang abzuschließen und die Mitgliedschaft zu reaktivieren."
 
-#: includes/eme-events.php:8866
+#: includes/eme-events.php:8860
 msgid "If you want to skip the possibility to pay immediately after booking, select this option. This might be useful if you for example want to approve unpaid bookings and only then send them the payment link using #_PAYMENT_URL in the booked email message."
 msgstr "Falls du die Möglichkeit, sofort nach der Buchung zu bezahlen, überspringen möchtest, wähle diese Option. Dies kann nützlich sein, falls du z. B. unbezahlte Buchungen genehmigen und erst danach den Zahlungslink mit #_PAYMENT_URL in der gebuchten E-Mail-Nachricht senden möchtest."
 
-#: includes/eme-events.php:8859
-#: includes/eme-events.php:8864
+#: includes/eme-events.php:8853
+#: includes/eme-events.php:8858
 msgid "Skip payment methods after booking"
 msgstr "Zahlungsarten nach der Buchung überspringen"
 
@@ -5111,27 +5111,27 @@ msgstr "Zahlungsarten nach der Buchung überspringen"
 msgid "Can contain all people placeholders and one additional required placeholder, namely #_UNSUB_CONFIRM_URL (which will be replaced with the unsubscribe confirmation url)."
 msgstr "Kann alle Personen-Platzhalter und einen zusätzlichen erforderlichen Platzhalter enthalten, nämlich #_UNSUB_CONFIRM_URL (der durch die Abmeldebestätigungs-URL ersetzt wird)."
 
-#: includes/eme-events.php:8309
+#: includes/eme-events.php:8303
 #: includes/eme-options.php:2548
 msgid "RSVP notifications are not activated for paid bookings, so these emails will not be sent. Go in the Email settings to activate this if wanted."
 msgstr "Buchungs-Benachrichtigungen sind für bezahlte Buchungen nicht aktiviert, sodass diese emails nicht gesendet werden. Gehe in die Mail-Einstellungen, um diese zu aktivieren, falls gewünscht."
 
-#: includes/eme-events.php:7887
-#: includes/eme-events.php:7943
-#: includes/eme-events.php:9028
+#: includes/eme-events.php:7881
+#: includes/eme-events.php:7937
+#: includes/eme-events.php:9022
 #: includes/eme-options.php:2424
 msgid "RSVP notifications are not activated for pending bookings, so these emails will not be sent. Go in the Email settings to activate this if wanted."
 msgstr "Buchungs-Benachrichtigungen sind für ausstehende Buchungen nicht aktiviert, sodass diese emails nicht gesendet werden. Gehe in die Mail-Einstellungen, um dies zu aktivieren, falls gewünscht."
 
-#: includes/eme-events.php:7747
+#: includes/eme-events.php:7741
 #: includes/eme-options.php:2360
 msgid "RSVP notifications are not activated for bookings made or approved, so these emails will not be sent. Go in the Email settings to activate this if wanted."
 msgstr "Buchungs-Benachrichtigungen sind für getätigte oder genehmigte Buchungen nicht aktiviert, sodass diese emails nicht gesendet werden. Gehe in die Mail-Einstellungen, um dies zu aktivieren, falls gewünscht."
 
-#: includes/eme-events.php:7744
-#: includes/eme-events.php:7885
-#: includes/eme-events.php:7941
-#: includes/eme-events.php:8307
+#: includes/eme-events.php:7738
+#: includes/eme-events.php:7879
+#: includes/eme-events.php:7935
+#: includes/eme-events.php:8301
 #: includes/eme-options.php:2357
 #: includes/eme-options.php:2422
 #: includes/eme-options.php:2483
@@ -5220,7 +5220,7 @@ msgstr "Wähle aus, wie du E-Mails verschicken möchtest."
 msgid "Request to change personal info"
 msgstr "Anfrage zum Ändern persönlicher Daten"
 
-#: includes/eme-events.php:10270
+#: includes/eme-events.php:10264
 msgid "Queued on"
 msgstr "Eingestellt am"
 
@@ -5228,11 +5228,11 @@ msgstr "Eingestellt am"
 msgid "Ignored"
 msgstr "Ignoriert"
 
-#: includes/eme-events.php:10273
+#: includes/eme-events.php:10267
 msgid "Last read on"
 msgstr "Zuletzt gelesen am"
 
-#: includes/eme-events.php:10272
+#: includes/eme-events.php:10266
 msgid "First read on"
 msgstr "Zuerst gelesen am"
 
@@ -5349,7 +5349,7 @@ msgid "Member updated, but there were some problems uploading files"
 msgstr "Mitglied aktualisiert, aber es gab einige Probleme beim Hochladen von Dateien"
 
 #: includes/eme-categories.php:134
-#: includes/eme-events.php:7310
+#: includes/eme-events.php:7304
 #: includes/eme-locations.php:569
 msgid "Permalink prefix: "
 msgstr "Permalink-Präfix: "
@@ -5424,7 +5424,7 @@ msgid "Send emails for cancelled bookings too?"
 msgstr "E-Mails für stornierte Buchungen versenden?"
 
 #: includes/eme-cleanup.php:406
-#: includes/eme-events.php:10220
+#: includes/eme-events.php:10214
 msgid "Last seen on"
 msgstr "Zuletzt gesehen am"
 
@@ -5596,24 +5596,24 @@ msgstr "Anwesenheiten filtern"
 msgid "Consult attendances"
 msgstr "Anwesenheiten konsultieren"
 
-#: includes/eme-events.php:10124
+#: includes/eme-events.php:10118
 msgid "Are you sure to delete this record?"
 msgstr "Bist Du sicher, dass Du diese Aufzeichnung gelöscht werden soll?"
 
-#: includes/eme-events.php:10123
+#: includes/eme-events.php:10117
 msgid "Attendance reports"
 msgstr "Anwesenheitsberichte"
 
-#: includes/eme-events.php:10122
-#: includes/eme-events.php:10135
+#: includes/eme-events.php:10116
+#: includes/eme-events.php:10129
 msgid "Person"
 msgstr "Person"
 
-#: includes/eme-events.php:10121
+#: includes/eme-events.php:10115
 msgid "Recorded on"
 msgstr "Aufgezeichnet am"
 
-#: includes/eme-events.php:8891
+#: includes/eme-events.php:8885
 msgid "Select this option if you want an attendance record to be kept every time the RSVP attendance QRCODE is scanned by an authorized user."
 msgstr "Diese Option aktivieren, wenn ein Teilnahmeprotokoll geführt werden soll, wenn der RSVP-Teilnahme-QR-Code von einem autorisierten Benutzer gescannt wird."
 
@@ -5747,7 +5747,7 @@ msgstr "CSV-Liste enthält nicht"
 
 #. translators: %d is the number of waiting list seats
 #: includes/eme-events.php:6994
-#: includes/eme-events.php:10623
+#: includes/eme-events.php:10617
 #: includes/eme-rsvp.php:6417
 msgid "(%d waiting list seats included)"
 msgstr "(%d Wartelistenplätze eingeschlossen)"
@@ -5808,21 +5808,21 @@ msgstr "Mercado Pago"
 msgid "Argentine Peso"
 msgstr "Argentinische Peso"
 
-#: includes/eme-events.php:10261
+#: includes/eme-events.php:10255
 msgid "Please select only one record in order to do partial payments"
 msgstr "Bitte wähle nur einen Eintrag aus, um Teilzahlungen vorzunehmen"
 
-#: includes/eme-events.php:10257
+#: includes/eme-events.php:10251
 #: includes/eme-people.php:1251
 msgid "Received"
 msgstr "Erhalten"
 
-#: includes/eme-events.php:10256
+#: includes/eme-events.php:10250
 #: includes/eme-people.php:1252
 msgid "Remaining"
 msgstr "Verbleibend"
 
-#: includes/eme-events.php:10192
+#: includes/eme-events.php:10186
 msgid "Online only"
 msgstr "Nur online"
 
@@ -5857,8 +5857,6 @@ msgid "Partial payment"
 msgstr "Teilzahlung"
 
 #. translators: %s is the name of the required field
-#: includes/eme-events.php:7161
-#: includes/eme-events.php:7165
 #: includes/eme-locations.php:1495
 #: includes/eme-locations.php:1500
 #: includes/eme-locations.php:1504
@@ -5870,9 +5868,9 @@ msgstr "%s fehlt!"
 msgid "Only online location"
 msgstr "Nur Online-Veranstaltungsort"
 
-#: includes/eme-events.php:8808
-#: includes/eme-events.php:8815
-#: includes/eme-events.php:10191
+#: includes/eme-events.php:8802
+#: includes/eme-events.php:8809
+#: includes/eme-events.php:10185
 #: includes/eme-locations.php:806
 msgid "External URL"
 msgstr "Externe URL"
@@ -5973,11 +5971,11 @@ msgstr "Deine Mitgliedschaft ist abgelaufen, eine Verlängerung ist nicht mögli
 msgid "By default the dynamic data check only happens for the fields mentioned in your dynamic data condition if those are present in your membership form definition. Using this option, you can use all membership placeholders, even if not defined in your membership form. The small disadvantage is that more requests will be made to the backend, so use only when absolutely needed."
 msgstr "Standardmäßig erfolgt die dynamische Datenprüfung nur für die in Ihrer dynamischen Datenbedingung genannten Felder, wenn diese in Ihrer Definition des Mitgliedschaftsformulars vorhanden sind. Mit dieser Option kannst Du alle Mitgliedschaftsplatzhalter verwenden, auch wenn diese nicht in Deiner Definition des Mitgliedschaftsformulars definiert sind. Der kleine Nachteil ist, dass mehr Anfragen an das Backend gestellt werden, also nur dann verwenden, wenn es unbedingt notwendig ist."
 
-#: includes/eme-events.php:9099
+#: includes/eme-events.php:9093
 msgid "Add an optional description for each price category (one price description per line)."
 msgstr "Füge eine optionale Beschreibung für jede Preiskategorie hinzu (eine Preisbeschreibung pro Zeile)."
 
-#: includes/eme-events.php:9213
+#: includes/eme-events.php:9207
 msgid "The max available seats for this event. Enter 0 for no limit. For multiseat events, separate the values by '||'"
 msgstr "Die maximal verfügbaren Plätze für diese Veranstaltung. Gib 0 für kein Limit ein. Bei Veranstaltungen mit mehreren Sitzplätzen trenne die Werte durch '||'."
 
@@ -6039,7 +6037,7 @@ msgstr "Buchungsformular Login erforderlich Text"
 msgid "Check this option if you want to check on the server-side if all required fields have been completed upon RSVP form submit. You might want to disable this if your form uses eme_if to show/hide certain form fields, otherwise your form might not get submitted if the hidden fields are marked as required."
 msgstr "Aktiviere diese Option, wenn Du serverseitig überprüfen möchtest, ob alle Pflichtfelder beim Absenden des Buchungsformulars ausgefüllt wurden. Du kannst diese Option deaktivieren, wenn Dein Formular eme_if verwendet, um bestimmte Formularfelder ein-/auszublenden. Andernfalls wird Dein Formular möglicherweise nicht abgeschickt, wenn die ausgeblendeten Felder als erforderlich markiert wurden."
 
-#: includes/eme-events.php:10209
+#: includes/eme-events.php:10203
 msgid "Member of"
 msgstr "Mitglied von"
 
@@ -6066,16 +6064,16 @@ msgstr "Hierdurch wird nach Abschluss der Mitgliederregistrierung ein WP-Benutze
 msgid "Create WP user after signup"
 msgstr "WP-Benutzer nach der Anmeldung anlegen"
 
-#: includes/eme-events.php:10268
+#: includes/eme-events.php:10262
 msgid "Queue email"
 msgstr "E-Mail in die Warteschlange"
 
-#: includes/eme-events.php:10260
+#: includes/eme-events.php:10254
 #: includes/eme-people.php:1259
 msgid "Attendance count"
 msgstr "Teilnehmerzahl"
 
-#: includes/eme-events.php:10109
+#: includes/eme-events.php:10103
 msgid "Selected dates:"
 msgstr "Ausgewählte Termine:"
 
@@ -6093,7 +6091,7 @@ msgstr "Filter auf Zahlungs-GW ID"
 msgid "Filter on payment id"
 msgstr "Filter auf Zahlungs-ID"
 
-#: includes/eme-events.php:10279
+#: includes/eme-events.php:10273
 msgid "Recipient name"
 msgstr "Empfängername"
 
@@ -6102,15 +6100,15 @@ msgstr "Empfängername"
 msgid "(multiple dates can be selected, in which case the mailing will be planned on each selected date and time)"
 msgstr "(mehrere Termine können ausgewählt werden, in diesem Fall wird das Mailing zu jedem ausgewählten Datum und jeder ausgewählten Uhrzeit geplant)."
 
-#: includes/eme-events.php:10107
+#: includes/eme-events.php:10101
 msgid "Single event duration"
 msgstr "Dauer der Einzelveranstaltung"
 
-#: includes/eme-events.php:7385
+#: includes/eme-events.php:7379
 msgid "day(s)"
 msgstr "Tag(e)"
 
-#: includes/eme-events.php:7384
+#: includes/eme-events.php:7378
 msgid "Event duration (in days)"
 msgstr "Veranstaltungsdauer (in Tagen)"
 
@@ -6162,11 +6160,11 @@ msgstr "Weiterleiten zur Zahlungsseite?"
 msgid "You will be redirected to the payment page in a few seconds, or click <a href=\"#_PAYMENT_URL\">here</a> to go there immediately"
 msgstr "Du wirst in wenigen Sekunden auf die Zahlungsseite weitergeleitet, oder klicke <a href=\"#_PAYMENT_URL\">hier</a>, um sofort dorthin zu gelangen."
 
-#: includes/eme-events.php:9095
+#: includes/eme-events.php:9089
 msgid "Add an optional description for the price (which can be used in templates)."
 msgstr "Füge eine optionale Beschreibung für den Preis hinzu (diese kann dann in den Vorlagen verwendet werden)."
 
-#: includes/eme-events.php:9094
+#: includes/eme-events.php:9088
 msgid "Price description"
 msgstr "Preisbeschreibung"
 
@@ -6178,7 +6176,7 @@ msgstr "Platzhalter in Veranstaltungs- oder Veranstaltungsortnotizen aktivieren"
 msgid "Select a daterange"
 msgstr "Einen Datumsbereich auswählen"
 
-#: includes/eme-events.php:9098
+#: includes/eme-events.php:9092
 msgid "Price Categories descriptions"
 msgstr "Beschreibung der Preiskategorien"
 
@@ -6197,7 +6195,7 @@ msgid "An optional coupon expiration date and time, if entered the coupon is not
 msgstr "Ein optionales Verfallsdatum und eine optionale Verfallszeit des Rabatt-Coupons, falls angegeben, ist der Rabatt-Coupon nach diesem Datum und dieser Uhrzeit nicht mehr gültig."
 
 #: includes/eme-discounts.php:674
-#: includes/eme-events.php:10161
+#: includes/eme-events.php:10155
 msgid "Valid until"
 msgstr "Gültig bis"
 
@@ -6206,11 +6204,11 @@ msgid "An optional coupon start date and time, if entered the coupon is not vali
 msgstr "Ein optionales Start-Datum und eine optionale Start-Zeit des Rabatt-Coupons, falls angegeben, ist der Rabatt-Coupon vor diesem Datum und dieser Uhrzeit nicht gültig."
 
 #: includes/eme-discounts.php:667
-#: includes/eme-events.php:10160
+#: includes/eme-events.php:10154
 msgid "Valid from"
 msgstr "Gültig von"
 
-#: includes/eme-events.php:10288
+#: includes/eme-events.php:10282
 msgid "Mails"
 msgstr "E-Mails"
 
@@ -6478,11 +6476,11 @@ msgstr "Ausstehende Buchungen verwalten für %s "
 msgid "Approved Bookings"
 msgstr "Genehmigte Buchungen"
 
-#: includes/eme-events.php:10905
+#: includes/eme-events.php:10899
 msgid "Restored selected events to draft status"
 msgstr "Wiederherstellen ausgewählter Ereignisse auf Entwurf"
 
-#: includes/eme-events.php:10198
+#: includes/eme-events.php:10192
 msgid "Group ID"
 msgstr "Gruppen-ID"
 
@@ -6506,34 +6504,34 @@ msgstr "Markierte Personen löschen (in den Papierkorb verschieben)"
 msgid "Permanently delete selected persons"
 msgstr "Ausgewählte Personen dauerhaft löschen"
 
-#: includes/eme-events.php:7693
+#: includes/eme-events.php:7687
 msgid "By default the dynamic data check only happens for the fields mentioned in your dynamic data condition if those are present in your RSVP form definition. Using this option, you can use all booking placeholders, even if not defined in your RSVP form. The small disadvantage is that more requests will be made to the backend, so use only when absolutely needed."
 msgstr "Standardmäßig findet die dynamische Datenprüfung nur für die in Deiner dynamischen Datenbedingung genannten Felder statt, wenn diese in Deiner Buchungsformulardefinition vorhanden sind. Mit dieser Option kannst Du alle Buchungsplatzhalter verwenden, auch wenn sie nicht in Deinem Buchungsformular definiert sind. Der kleine Nachteil ist, dass mehr Anfragen an das Backend gestellt werden, also nur bei dringendem Bedarf verwenden."
 
-#: includes/eme-events.php:7686
-#: includes/eme-events.php:7691
+#: includes/eme-events.php:7680
+#: includes/eme-events.php:7685
 #: includes/eme-members.php:2641
 #: includes/eme-members.php:2646
 msgid "Dynamic data check on every field"
 msgstr "Dynamische Datenprüfung für alle Felder"
 
-#: includes/eme-events.php:7252
+#: includes/eme-events.php:7246
 msgid "You have indicated you want to use a password but your event RSVP form format doesn't contain #_PASSWORD. Please correct the RSVP form format to use #_PASSWORD."
 msgstr "Du hast angegeben, dass Du ein Passwort verwenden möchtest, aber Dein  Veranstaltungs-Buchungsformular enthält kein #_PASSWORD. Bitte korrigiere das Format Deines Buchungsformulars, und verwende #_PASSWORD."
 
-#: includes/eme-events.php:7246
+#: includes/eme-events.php:7240
 msgid "Please correct the RSVP form format to use #_SEATS."
 msgstr "Bitte korrigieren Sie das RSVP-Formularformat, um #_SEATS zu verwenden."
 
-#: includes/eme-events.php:7242
+#: includes/eme-events.php:7236
 msgid "Please correct the RSVP form format to use #_LASTNAME."
 msgstr "Bitte korrigiere das Format Deines Buchungsformulars und verwende #_LASTNAME."
 
-#: includes/eme-events.php:7239
+#: includes/eme-events.php:7233
 msgid "Please correct the RSVP form format to use #_EMAIL."
 msgstr "Bitte korrigiere das Format Deines Buchungsformulars und verwende #_EMAIL."
 
-#: includes/eme-events.php:7212
+#: includes/eme-events.php:7206
 msgid "Your event seems to have multiple price categories, so you can't use #_SEATS (or #_SPACES) in your event RSVP form format. Please correct the RSVP form format to use the #_SEATS{xx} notation."
 msgstr "Deine Veranstaltung scheint mehrere Preiskategorien zu haben, so dass Du #_SEATS (oder #_SPACES) nicht in Deinem Buchungsformular Format verwenden kannst. Bitte korrigiere das Format Deines Buchungsformulars und verwende #_SEATS{xx}."
 
@@ -6571,31 +6569,31 @@ msgid "Contact Person Paid Email Subject"
 msgstr "Kontaktperson Bezahlt E-Mail Betreff"
 
 #: includes/eme-events.php:6737
-#: includes/eme-events.php:8317
+#: includes/eme-events.php:8311
 #: includes/eme-options.php:2542
 msgid "Booking Paid Email"
 msgstr "Buchung bezahlt E-Mail"
 
 #: includes/eme-events.php:6733
-#: includes/eme-events.php:8443
+#: includes/eme-events.php:8437
 #: includes/eme-options.php:2527
 msgid "Booking Deleted Email"
 msgstr "Buchung gelöscht E-Mail"
 
 #: includes/eme-events.php:6729
-#: includes/eme-events.php:8218
+#: includes/eme-events.php:8212
 #: includes/eme-options.php:2510
 msgid "Booking Cancelled Email"
 msgstr "Buchung storniert E-Mail"
 
 #: includes/eme-events.php:6721
-#: includes/eme-events.php:8079
+#: includes/eme-events.php:8073
 #: includes/eme-options.php:2478
 msgid "Booking Updated Email"
 msgstr "Buchung aktualisiert E-Mail"
 
 #: includes/eme-events.php:6717
-#: includes/eme-events.php:7953
+#: includes/eme-events.php:7947
 #: includes/eme-options.php:2418
 msgid "Booking Pending Email"
 msgstr "Buchung zu bestätigen E-Mail"
@@ -6634,41 +6632,41 @@ msgstr "da es sich um eine Website handelt, die auf localhost läuft, wird kein 
 msgid "Here custom fields of type 'Membership' are shown."
 msgstr "Hier werden benutzerdefinierte Felder vom Typ'Mitgliedschaft' angezeigt."
 
-#: includes/eme-events.php:9054
+#: includes/eme-events.php:9048
 msgid "This will create a WP user after the booking is completed, as if the person registered in WP itself. This will only create a user if the booker was not logged in and the email is not yet taken by another WP user."
 msgstr "Hierdurch wird nach Abschluss der Buchung ein WP-Benutzer angelegt, als ob die Person sich selbst in WP registriert hätte. Ein Benutzer wird nur angelegt, wenn der Bucher nicht angemeldet war und die E-Mail noch nicht von einem anderen WP-Benutzer genutzt wird."
 
-#: includes/eme-events.php:9047
-#: includes/eme-events.php:9052
+#: includes/eme-events.php:9041
+#: includes/eme-events.php:9046
 msgid "Create WP user after succesful booking"
 msgstr "WP-Benutzer nach erfolgreicher Buchung anlegen"
 
-#: includes/eme-events.php:8739
+#: includes/eme-events.php:8733
 msgid "The difference with event attributes is that attributes need to be defined in your format first and can only be text, here you can first create custom fields of any kind which allows more freedom."
 msgstr "Der Unterschied zu Veranstaltungsattributen besteht darin, dass Attribute zuerst im Format definiert werden müssen und nur Text sein können, hier können zunächst benutzerdefinierte Felder jeder Art erstellt werden, die mehr Flexibilität ermöglichen."
 
-#: includes/eme-events.php:8383
+#: includes/eme-events.php:8377
 msgid "Contact Person Booking Paid Email Body"
 msgstr "Kontaktperson Buchung Bezahlt E-Mail Textkörper"
 
-#: includes/eme-events.php:8366
+#: includes/eme-events.php:8360
 msgid "Contact Person Booking Paid Email Subject"
 msgstr "Kontaktperson Buchung Bezahlt E-Mail Betreff"
 
-#: includes/eme-events.php:7666
+#: includes/eme-events.php:7660
 msgid "Contact Person Payment Gateway Notification Email Body"
 msgstr "Kontaktperson Buchung Bezahlt E-Mail Bezahldienst-Nachricht Textkörper"
 
-#: includes/eme-events.php:7640
+#: includes/eme-events.php:7634
 msgid "Contact Person Payment Gateway Notification Email Subject"
 msgstr "Kontaktperson Buchung Bezahlt E-Mail Bezahldienst-Nachricht Betreff"
 
-#: includes/eme-events.php:8322
+#: includes/eme-events.php:8316
 #: includes/eme-options.php:2556
 msgid "The body of the email that will be sent to the contact person when a booking is marked as paid (not via a payment gateway)."
 msgstr "Der Text der E-Mail, die an die Kontaktperson gesendet wird, wenn eine Buchung als bezahlt markiert wurde (nicht über ein Zahlungsportal)."
 
-#: includes/eme-events.php:8321
+#: includes/eme-events.php:8315
 #: includes/eme-options.php:2555
 msgid "The subject of the email that will be sent to the contact person when a booking is marked as paid (not via a payment gateway)."
 msgstr "Der Betreff der E-Mail, die an die Kontaktperson gesendet wird, wenn eine Buchung als bezahlt markiert wurde (nicht über ein Zahlungsportal)."
@@ -6693,20 +6691,20 @@ msgstr "Der Unterschied zu den Veranstaltungsort-Attributen besteht darin, dass 
 msgid "Notice: since you're logged in as a person with the right to edit or author this event, the 'Last name' field is also an autocomplete field so you can select existing people if desired. Or just clear the field and start typing."
 msgstr "Hinweis: Da Du als Person mit der Berechtigung, diese Veranstaltung zu bearbeiten oder zu verfassen, angemeldet bist, ist das Feld \"Nachname\" ein Feld für das die automatische Vervollständigung aktiv ist, so dass Du bei Bedarf vorhandene Personen auswählen kannst. Oder lösche einfach das Feld und beginne mit einer Eingabe."
 
-#: includes/eme-events.php:10125
+#: includes/eme-events.php:10119
 msgid "No matching person found"
 msgstr "Keine passende Person gefunden"
 
 #: includes/eme-actions.php:517
-#: includes/eme-events.php:10090
+#: includes/eme-events.php:10084
 msgid "No matching location found"
 msgstr "Kein passender Ort gefunden"
 
-#: includes/eme-events.php:10247
+#: includes/eme-events.php:10241
 msgid "No matching event found"
 msgstr "Keine passende Veranstaltung gefunden"
 
-#: includes/eme-events.php:9144
+#: includes/eme-events.php:9138
 msgid "This will only show the booking form for logged in users and prefill the form with the personal data from their WordPress profile. That data can't be changed in the form then, so if you don't want this, you can deactivate this option and use #_ADDBOOKINGFORM_IF_LOGGED_IN to show the form to logged in users only."
 msgstr "Dies zeigt das Buchungsformular nur für eingeloggte Benutzer an und füllt das Formular mit den persönlichen Daten aus ihrem WordPress-Profil aus. Diese Daten können dann im Formular nicht mehr geändert werden. Wenn du das nicht möchtest, kannst du diese Option deaktivieren und #_ADDBOOKINGFORM_IF_LOGGED_IN verwenden, um das Formular nur angemeldeten Benutzern anzuzeigen."
 
@@ -6790,15 +6788,15 @@ msgstr "Diese Option ermöglicht es, eine Standardliste von Veranstaltungen auf 
 msgid "Display events in events page?"
 msgstr "Veranstaltungen auf der Veranstaltungsseite anzeigen?"
 
-#: includes/eme-events.php:9199
+#: includes/eme-events.php:9193
 msgid "Configure in which mail you want the optional PDF attachment to be included: when the booking is made, when it is approved or when the booking is paid for."
 msgstr "Lege fest, in welcher Mail der optionale PDF-Anhang enthalten sein soll: bei der Buchung, bei der Genehmigung oder bei der Bezahlung der Buchung."
 
-#: includes/eme-events.php:9193
+#: includes/eme-events.php:9187
 msgid "All of the above"
 msgstr "Alle der oben genannten Punkte"
 
-#: includes/eme-events.php:9193
+#: includes/eme-events.php:9187
 msgid "At booking time"
 msgstr "Bei der Buchung"
 
@@ -6810,7 +6808,7 @@ msgstr "Du musst zu dieser Veranstaltung eingeladen sein, um Dich registrieren z
 msgid "You need to be logged in in order to be able to register for this event."
 msgstr "Um sich für diese Veranstaltung registrieren zu können, musst Du eingeloggt sein."
 
-#: includes/eme-events.php:9171
+#: includes/eme-events.php:9165
 msgid "Require an invitation"
 msgstr "Benötigt eine Einladung"
 
@@ -6846,8 +6844,8 @@ msgstr "Voraussetzung für die Gewährung dieses Rabatts ist, dass der angemelde
 
 #: includes/eme-discounts.php:706
 #: includes/eme-discounts.php:717
-#: includes/eme-events.php:9157
-#: includes/eme-events.php:9263
+#: includes/eme-events.php:9151
+#: includes/eme-events.php:9257
 msgid "Require EME membership"
 msgstr "Erforderliche EME-Mitgliedschaft"
 
@@ -6857,8 +6855,8 @@ msgstr "Voraussetzung für die Gewährung dieses Rabatts ist, dass sich der ange
 
 #: includes/eme-discounts.php:693
 #: includes/eme-discounts.php:698
-#: includes/eme-events.php:9152
-#: includes/eme-events.php:9255
+#: includes/eme-events.php:9146
+#: includes/eme-events.php:9249
 msgid "Require EME groups"
 msgstr "Erforderliche EME-Gruppe"
 
@@ -6888,7 +6886,7 @@ msgstr "URL zur Weiterleitung privater Veranstaltungen an"
 msgid "Send mail to new member?"
 msgstr "E-Mail an neues Mitglied senden?"
 
-#: includes/eme-events.php:8738
+#: includes/eme-events.php:8732
 msgid "Here custom fields of type 'events' are shown."
 msgstr "Hier werden benutzerdefinierte Felder vom Typ 'Veranstaltungen' angezeigt."
 
@@ -6938,34 +6936,34 @@ msgstr "Fügen Sie optional Anhänge zur E-Mail hinzu, wenn sich jemand zu einer
 msgid "Subscribe mail attachments"
 msgstr "Abonnement E-Mail Anhänge"
 
-#: includes/eme-events.php:8323
+#: includes/eme-events.php:8317
 #: includes/eme-options.php:2580
 msgid "Optionally add attachments to the mail when a booking is paid."
 msgstr "Fügen Sie optional Anhänge zur E-Mail hinzu, wenn eine Buchung bezahlt wird."
 
-#: includes/eme-events.php:8397
+#: includes/eme-events.php:8391
 #: includes/eme-options.php:2558
 msgid "Booking paid mail attachments"
 msgstr "Buchung bezahlt E-Mail Anhänge"
 
-#: includes/eme-events.php:7959
+#: includes/eme-events.php:7953
 #: includes/eme-options.php:2460
 msgid "Optionally add attachments to the mail when a booking is pending."
 msgstr "Anhänge optional zur E-Mail hinzufügen, wenn eine Buchung aussteht."
 
-#: includes/eme-events.php:8033
+#: includes/eme-events.php:8027
 #: includes/eme-options.php:2438
 msgid "Pending mail attachments"
 msgstr "Unbestätigte Buchung E-Mail Anhänge"
 
-#: includes/eme-events.php:7768
+#: includes/eme-events.php:7762
 #: includes/eme-options.php:2400
 msgid "Optionally add attachments to the mail when a new booking is made."
 msgstr "Fügen Sie optional Anhänge zur E-Mail hinzu, wenn eine Buchung getätigt wird."
 
-#: includes/eme-events.php:7864
-#: includes/eme-events.php:8053
-#: includes/eme-events.php:8417
+#: includes/eme-events.php:7858
+#: includes/eme-events.php:8047
+#: includes/eme-events.php:8411
 #: includes/eme-mailer.php:3667
 #: includes/eme-mailer.php:3848
 #: includes/eme-members.php:2713
@@ -6979,10 +6977,10 @@ msgstr "Fügen Sie optional Anhänge zur E-Mail hinzu, wenn eine Buchung getäti
 msgid "Remove attachments"
 msgstr "E-Mail Anhänge entfernen"
 
-#: includes/eme-events.php:7863
-#: includes/eme-events.php:8052
-#: includes/eme-events.php:8416
-#: includes/eme-events.php:10077
+#: includes/eme-events.php:7857
+#: includes/eme-events.php:8046
+#: includes/eme-events.php:8410
+#: includes/eme-events.php:10071
 #: includes/eme-mailer.php:3666
 #: includes/eme-mailer.php:3847
 #: includes/eme-members.php:2712
@@ -6996,7 +6994,7 @@ msgstr "E-Mail Anhänge entfernen"
 msgid "Add attachments"
 msgstr "E-Mail Anhänge hinzufügen"
 
-#: includes/eme-events.php:7844
+#: includes/eme-events.php:7838
 #: includes/eme-options.php:2378
 msgid "Booking made mail attachments"
 msgstr "Buchung erfolgt E-Mail Anhänge"
@@ -7029,17 +7027,17 @@ msgstr "Alle Buchungen stornieren Formular Format"
 msgid "Booking form format"
 msgstr "Buchungsformular Format"
 
-#: includes/eme-events.php:9319
+#: includes/eme-events.php:9313
 #: includes/eme-options.php:2085
 msgid "Allow RSVP cancellation until this many days after the booking has been made."
 msgstr "Erlaube die Stornierung von Buchungen bis zu X Tagen nach der Buchung."
 
-#: includes/eme-events.php:9317
+#: includes/eme-events.php:9311
 #: includes/eme-options.php:2085
 msgid "RSVP cancel cutoff booking age"
 msgstr "Abschalten von Stornierungen nach Buchungsalter"
 
-#: includes/eme-events.php:9312
+#: includes/eme-events.php:9306
 #: includes/eme-options.php:2084
 msgid "RSVP cancel cutoff before event starts"
 msgstr "Abschalten von Stornierungen vor Veranstaltungsbeginn"
@@ -7058,24 +7056,24 @@ msgstr "Fehler bei der Erstellung des Upload-Verzeichnisses, bitte überprüfen 
 msgid "WP membership required to continue"
 msgstr "WP-Mitgliedschaft erforderlich, um fortzufahren"
 
-#: includes/eme-events.php:9193
+#: includes/eme-events.php:9187
 msgid "Upon payment"
 msgstr "Bei Bezahlung"
 
-#: includes/eme-events.php:9193
+#: includes/eme-events.php:9187
 msgid "Upon approval"
 msgstr "Bei Bestätigung"
 
-#: includes/eme-events.php:9192
-#: includes/eme-events.php:9197
+#: includes/eme-events.php:9186
+#: includes/eme-events.php:9191
 msgid "Ticket mail preference"
 msgstr "Präferenz für Ticket-Mail"
 
-#: includes/eme-events.php:9183
+#: includes/eme-events.php:9177
 msgid "This optional template is used to send a PDF attachment in the mail when the booking is approved or paid (see the next seting to configure when the attachment should be included)."
 msgstr "Diese optionale Vorlage wird verwendet, um einen PDF-Anhang in der Mail zu versenden, wenn die Buchung genehmigt oder bezahlt wird (siehe die nächste Einstellung zur Konfiguration, wann der Anhang verwendet werden soll)."
 
-#: includes/eme-events.php:8792
+#: includes/eme-events.php:8786
 #: includes/eme-locations.php:901
 #: includes/eme-members.php:3289
 msgid "Custom fields of type 'hidden' are useless here and of course won't be shown."
@@ -7154,7 +7152,7 @@ msgstr "Deaktivieren diese Option, wenn Probleme beim Senden von E-Mails über s
 msgid "Automatically anonimyze old bookings"
 msgstr "Automatische Anonymisierung alter Buchungen"
 
-#: includes/eme-events.php:8081
+#: includes/eme-events.php:8075
 #: includes/eme-options.php:2485
 msgid "The subject of the email that will be sent to the respondent if the booking has been updated by an admin."
 msgstr "Der E-Mail-Betreff der Nachricht, die an den Besteller verschickt wird, wenn der Administrator die Buchung aktualisiert hat."
@@ -7436,223 +7434,223 @@ msgstr "Massenmailing Einstellung ignorieren:"
 msgid "Only pending bookings"
 msgstr "Nur unbestätigte Buchungen"
 
-#: includes/eme-events.php:10718
+#: includes/eme-events.php:10712
 #: includes/eme-rsvp.php:6434
 msgid "Add booking for this event"
 msgstr "Buchung für diese Veranstaltung hinzufügen"
 
-#: includes/eme-events.php:10211
+#: includes/eme-events.php:10205
 msgid "Bookings made"
 msgstr "Buchungen getätigt"
 
-#: includes/eme-events.php:9184
+#: includes/eme-events.php:9178
 msgid "No template shown in the list? Then go in the section Templates and create a PDF template."
 msgstr "Keine Vorlage in der Liste angezeigt? Dann gehe in den Abschnitt Vorlagen und erstelle eine PDF-Vorlage."
 
-#: includes/eme-events.php:9176
-#: includes/eme-events.php:9181
+#: includes/eme-events.php:9170
+#: includes/eme-events.php:9175
 msgid "Ticket PDF template"
 msgstr "Ticket PDF Vorlage"
 
-#: includes/eme-events.php:9060
+#: includes/eme-events.php:9054
 msgid "Allow only 1 booking per unique email address"
 msgstr "Erlaube nur eine Buchung per eindeutiger E-Mail-Adresse"
 
-#: includes/eme-events.php:9137
-#: includes/eme-events.php:9142
+#: includes/eme-events.php:9131
+#: includes/eme-events.php:9136
 msgid "Require WP membership for booking"
 msgstr "Benötigt WP Mitgliedschaft zur Buchung"
 
-#: includes/eme-events.php:9035
+#: includes/eme-events.php:9029
 msgid "Auto-approve booking upon payment"
 msgstr "Automatische Buchungsbestätigung nach Bezahlung"
 
-#: includes/eme-events.php:9024
+#: includes/eme-events.php:9018
 msgid "Require booking approval"
 msgstr "Erfordert Buchungsbestätigung"
 
-#: includes/eme-events.php:8830
+#: includes/eme-events.php:8824
 msgid "Enable bookings for this event"
 msgstr "Aktiviere Buchungen für diese Veranstaltung"
 
-#: includes/eme-events.php:8529
+#: includes/eme-events.php:8523
 msgid "The cancel booking form format."
 msgstr "Das Format für das Formular zur Stornierung."
 
-#: includes/eme-events.php:8523
-#: includes/eme-events.php:8527
+#: includes/eme-events.php:8517
+#: includes/eme-events.php:8521
 msgid "Cancel Booking Form"
 msgstr "Stornierungsformular"
 
-#: includes/eme-events.php:8496
+#: includes/eme-events.php:8490
 msgid "The booking form format."
 msgstr "Das Format für das Formular zu Buchung."
 
-#: includes/eme-events.php:8490
-#: includes/eme-events.php:8494
+#: includes/eme-events.php:8484
+#: includes/eme-events.php:8488
 msgid "Booking Form"
 msgstr "Buchungsformular"
 
-#: includes/eme-events.php:8446
+#: includes/eme-events.php:8440
 #: includes/eme-options.php:2535
 msgid "The body of the email that will be sent to the respondent if the booking is deleted by an admin."
 msgstr "Der Text der E-Mail, die an den Buchenden gesendet wird, wenn die Buchung von einem Admin gelöscht wird."
 
-#: includes/eme-events.php:8466
+#: includes/eme-events.php:8460
 #: includes/eme-options.php:2535
 msgid "Booking Deleted Email Body"
 msgstr "Buchung gelöscht E-Mail Textkörper"
 
-#: includes/eme-events.php:8445
+#: includes/eme-events.php:8439
 #: includes/eme-options.php:2534
 msgid "The subject of the email that will be sent to the respondent if the booking is deleted by an admin."
 msgstr "Der Betreff der E-Mail, die an den Buchenden gesendet wird, wenn die Buchung von einem Admin gelöscht wird."
 
-#: includes/eme-events.php:8439
+#: includes/eme-events.php:8433
 #: includes/eme-options.php:2534
 msgid "Booking Deleted Email Subject"
 msgstr "Buchung gelöscht E-Mail Betreff"
 
-#: includes/eme-events.php:8320
+#: includes/eme-events.php:8314
 #: includes/eme-options.php:2554
 msgid "The body of the email that will be sent to the respondent when a booking is marked as paid."
 msgstr "Der E-Mail-Text der Nachricht, die an den Besteller verschickt wird, sobald eine Buchung als bezahlt gekennzeichnet wurde."
 
-#: includes/eme-events.php:8344
+#: includes/eme-events.php:8338
 #: includes/eme-options.php:2554
 msgid "Booking Paid Email Body"
 msgstr "E-Mail-Text: Buchung bezahlt"
 
-#: includes/eme-events.php:8319
+#: includes/eme-events.php:8313
 #: includes/eme-options.php:2553
 msgid "The subject of the email that will be sent to the respondent when a booking is marked as paid."
 msgstr "Der E-Mail-Betreff der Nachricht, die an den Besteller verschickt wird, sobald die Buchung als bezahlt markiert wurde."
 
-#: includes/eme-events.php:8313
+#: includes/eme-events.php:8307
 #: includes/eme-options.php:2553
 msgid "Booking Paid Email Subject"
 msgstr "E-Mail-Betreff: Buchung bezahlt"
 
-#: includes/eme-events.php:8221
+#: includes/eme-events.php:8215
 #: includes/eme-options.php:2518
 msgid "The body of the email that will be sent to the respondent when he cancels all his bookings for an event."
 msgstr "Der Text der E-Mail, die an den Besteller gesendet wird, wenn er alle seine Buchungen für eine Veranstaltung storniert."
 
-#: includes/eme-events.php:8243
+#: includes/eme-events.php:8237
 #: includes/eme-options.php:2518
 msgid "Booking Cancelled Email Body"
 msgstr "E-Mail-Text: Buchung storniert"
 
-#: includes/eme-events.php:8220
+#: includes/eme-events.php:8214
 #: includes/eme-options.php:2517
 msgid "The subject of the email that will be sent to the respondent when he cancels all his bookings for an event."
 msgstr "Der Betreff der E-Mail, die an den Besteller gesendet wird, wenn er alle seine Buchungen für eine Veranstaltung storniert."
 
-#: includes/eme-events.php:8214
+#: includes/eme-events.php:8208
 #: includes/eme-options.php:2517
 msgid "Booking Cancelled Email Subject"
 msgstr "E-Mail-Betreff: Buchung storniert"
 
-#: includes/eme-events.php:8102
+#: includes/eme-events.php:8096
 #: includes/eme-options.php:2486
 msgid "Booking Updated Email Body"
 msgstr "E-Mail-Text: Buchung aktualisiert"
 
-#: includes/eme-events.php:8075
+#: includes/eme-events.php:8069
 #: includes/eme-options.php:2485
 msgid "Booking Updated Email Subject"
 msgstr "E-Mail-Betreff: Buchung aktualisiert"
 
-#: includes/eme-events.php:7956
+#: includes/eme-events.php:7950
 #: includes/eme-options.php:2433
 msgid "The body of the email that will be sent to the respondent if the booking requires approval."
 msgstr "Der E-Mail-Text der Nachricht, die an die Besteller verschickt wird, falls eine Buchungsbestätigung erforderlich ist."
 
-#: includes/eme-events.php:7979
+#: includes/eme-events.php:7973
 #: includes/eme-options.php:2433
 msgid "Booking Pending Email Body"
 msgstr "E-Mail-Text: unbestätigte Buchung"
 
-#: includes/eme-events.php:7955
+#: includes/eme-events.php:7949
 #: includes/eme-options.php:2432
 msgid "The subject of the email that will be sent to the respondent if the booking requires approval."
 msgstr "Der E-Mail-Betreff der Nachricht, die an die Besteller verschickt wird, falls eine Buchungsbestätigung erforderlich ist."
 
-#: includes/eme-events.php:7949
+#: includes/eme-events.php:7943
 #: includes/eme-options.php:2432
 msgid "Booking Pending Email Subject"
 msgstr "E-Mail-Betreff: unbestätigte Buchung"
 
-#: includes/eme-events.php:7765
+#: includes/eme-events.php:7759
 #: includes/eme-options.php:2373
 msgid "The body of the email sent to the respondent when a booking is made (not pending) or approved."
 msgstr "Der E-Mail-Text der Nachricht, die an den Besteller verschickt wird, wenn eine Buchung getätigt wurde (nicht unbestätigt) oder genehmigt wurde.  "
 
-#: includes/eme-events.php:7789
+#: includes/eme-events.php:7783
 #: includes/eme-options.php:2373
 msgid "Booking Made Email Body"
 msgstr "E-Mail-Text: Buchung erfolgt"
 
-#: includes/eme-events.php:7764
+#: includes/eme-events.php:7758
 #: includes/eme-options.php:2372
 msgid "The subject of the email sent to the respondent when a booking is made (not pending) or approved."
 msgstr "Der E-Mail-Betreff der Nachricht, die an den Besteller verschickt wird, wenn eine Buchung getätigt wurde (nicht unbestätigt) oder genehmigt wurde."
 
-#: includes/eme-events.php:7758
+#: includes/eme-events.php:7752
 #: includes/eme-options.php:2372
 msgid "Booking Made Email Subject"
 msgstr "E-Mail-Betreff: Buchung erfolgt"
 
-#: includes/eme-events.php:7647
+#: includes/eme-events.php:7641
 #: includes/eme-members.php:3228
 #: includes/eme-options.php:2606
 #: includes/eme-options.php:2622
 msgid "The body of the email that will be sent to the contact person when a payment notification is received via a payment gateway."
 msgstr "Der E-Mail-Text der Nachricht, die an die Kontaktperson verschickt wird, wenn eine Zahlungsbestätigung über ein Zahlungsportal empfangen wird."
 
-#: includes/eme-events.php:7646
+#: includes/eme-events.php:7640
 #: includes/eme-members.php:3227
 #: includes/eme-options.php:2605
 #: includes/eme-options.php:2621
 msgid "The subject of the email that will be sent to the contact person when a payment notification is received via a payment gateway."
 msgstr "Der E-Mail-Betreff der Nachricht, die an die Kontaktperson verschickt wird, wenn eine Zahlungsbestätigung über ein Zahlungsportal empfangen wird."
 
-#: includes/eme-events.php:8223
+#: includes/eme-events.php:8217
 #: includes/eme-options.php:2520
 msgid "The body of the email that will be sent to the contact person when a respondent cancels all his bookings for an event."
 msgstr "Der E-Mail-Text der Nachricht, die an die Kontaktperson verschickt wird, wenn der Besteller seine Buchung für eine Veranstaltung storniert."
 
-#: includes/eme-events.php:8283
+#: includes/eme-events.php:8277
 #: includes/eme-options.php:2520
 msgid "Contact Person Cancelled Booking Email Body"
 msgstr "Kontaktperson E-Mail-Text: Buchung storniert"
 
-#: includes/eme-events.php:8222
+#: includes/eme-events.php:8216
 #: includes/eme-options.php:2519
 msgid "The subject of the email that will be sent to the contact person when a respondent cancels all his bookings for an event."
 msgstr "Der E-Mail-Betreff der Nachricht, die an die Kontaktperson verschickt wird, wenn der Besteller seine Buchung für eine Veranstaltung storniert."
 
-#: includes/eme-events.php:8265
+#: includes/eme-events.php:8259
 #: includes/eme-options.php:2519
 msgid "Contact Person Cancelled Booking Email Subject"
 msgstr "Kontaktperson E-Mail-Betreff: Buchung storniert"
 
-#: includes/eme-events.php:7958
+#: includes/eme-events.php:7952
 #: includes/eme-options.php:2435
 msgid "The body of the email that will be sent to the contact person if a booking requires approval."
 msgstr "Der E-Mail-Text der Nachricht, die an den Besteller verschickt wird, wenn eine Buchung eine Buchungsgenehmigung erfordert."
 
-#: includes/eme-events.php:8018
+#: includes/eme-events.php:8012
 #: includes/eme-options.php:2435
 msgid "Contact Person Pending Booking Email Body"
 msgstr "Kontaktperson E-Mail-Text: unbestätigte Buchung"
 
-#: includes/eme-events.php:7957
+#: includes/eme-events.php:7951
 #: includes/eme-options.php:2434
 msgid "The subject of the email that will be sent to the contact person if a booking requires approval."
 msgstr "Der E-Mail-Betreff der Nachricht, die an den Besteller verschickt wird, wenn eine Buchung eine Buchungsgenehmigung erfordert."
 
-#: includes/eme-events.php:8000
+#: includes/eme-events.php:7994
 #: includes/eme-options.php:2434
 msgid "Contact Person Pending Booking Email Subject"
 msgstr "Kontaktperson E-Mail-Betreff: unbestätigte Buchung"
@@ -7661,7 +7659,7 @@ msgstr "Kontaktperson E-Mail-Betreff: unbestätigte Buchung"
 msgid "The body of the email that will be sent to the contact person when a new event is submitted."
 msgstr "Inhalt der E-Mail, die an die Kontaktperson gesendet wird, wenn ein neues Ereignis eingereicht wird."
 
-#: includes/eme-events.php:7829
+#: includes/eme-events.php:7823
 #: includes/eme-options.php:2375
 msgid "Contact Person Booking Made Email Body"
 msgstr "Kontaktperson E-Mail-Text: Buchung getätigt"
@@ -7670,34 +7668,34 @@ msgstr "Kontaktperson E-Mail-Text: Buchung getätigt"
 msgid "The subject of the email that will be sent to the contact person when a new event is submitted."
 msgstr "Betreff der E-Mail, die an die Kontaktperson gesendet wird, wenn ein neues Ereignis eingereicht wird."
 
-#: includes/eme-events.php:7811
+#: includes/eme-events.php:7805
 #: includes/eme-options.php:2374
 msgid "Contact Person Booking Made Email Subject"
 msgstr "Kontaktperson E-Mail-Betreff: Buchung getätigt"
 
-#: includes/eme-events.php:7598
-#: includes/eme-events.php:7599
-#: includes/eme-events.php:7602
+#: includes/eme-events.php:7592
+#: includes/eme-events.php:7593
+#: includes/eme-events.php:7596
 msgid "Single Event"
 msgstr "Einmalige Veranstaltung"
 
-#: includes/eme-events.php:7569
+#: includes/eme-events.php:7563
 msgid "Single Event Title"
 msgstr "Titel einmalige Veranstaltung"
 
-#: includes/eme-events.php:7282
+#: includes/eme-events.php:7276
 msgid "If specified, the min amount of seats to book should be an integer."
 msgstr "Wenn angegeben, sollte die Mindestzahl der zu buchenden Plätze eine ganze Zahl sein."
 
-#: includes/eme-events.php:7276
+#: includes/eme-events.php:7270
 msgid "If specified, the min amount of seats to book should consist of integers only."
 msgstr "Wenn angegeben, sollte die Mindestzahl der zu buchenden Plätze nur aus ganzen Zahlen bestehen."
 
-#: includes/eme-events.php:7269
+#: includes/eme-events.php:7263
 msgid "If specified, the max amount of seats to book should be an integer."
 msgstr "Wenn angegeben, sollte die maximale Anzahl der zu buchenden Plätze eine ganze Zahl sein."
 
-#: includes/eme-events.php:7263
+#: includes/eme-events.php:7257
 msgid "If specified, the max amount of seats to book should consist of integers only."
 msgstr "Wenn angegeben, sollte die maximale Anzahl der zu buchenden Plätze nur aus ganzen Zahlen bestehen."
 
@@ -7722,7 +7720,7 @@ msgid "No issues found"
 msgstr "Keine Probleme gefunden"
 
 #: includes/eme-cleanup.php:403
-#: includes/eme-events.php:10203
+#: includes/eme-events.php:10197
 #: includes/eme-formfields.php:773
 #: includes/eme-formfields.php:1371
 #: includes/eme-formfields.php:1716
@@ -7751,7 +7749,7 @@ msgid "Email"
 msgstr "E-Mail"
 
 #: includes/eme-cleanup.php:402
-#: includes/eme-events.php:10201
+#: includes/eme-events.php:10195
 #: includes/eme-formfields.php:1359
 #: includes/eme-formfields.php:1584
 #: includes/eme-formfields.php:3193
@@ -7799,11 +7797,11 @@ msgstr "Lege die Anzahl an Tagen fest nach denen unbestätigte Mitglieder automa
 msgid "Automatically remove pending members"
 msgstr "Automatische Löschung unbestätigter Mitglieder"
 
-#: includes/eme-events.php:10251
+#: includes/eme-events.php:10245
 msgid "Event info"
 msgstr "Veranstaltungsinformation"
 
-#: includes/eme-events.php:10143
+#: includes/eme-events.php:10137
 msgid "Press the delete button to remove"
 msgstr "Drücke die Entfernen Taste zum Löschen"
 
@@ -7848,7 +7846,7 @@ msgid "Initiate GDPR approval"
 msgstr "DSGVO Genehmigung einleiten"
 
 #: includes/eme-events.php:1723
-#: includes/eme-events.php:10213
+#: includes/eme-events.php:10207
 msgid "GDPR"
 msgstr "DSGVO"
 
@@ -7998,7 +7996,7 @@ msgstr "Rabatt bearbeiten"
 
 #: includes/eme-discounts.php:235
 #: includes/eme-discounts.php:661
-#: includes/eme-events.php:10153
+#: includes/eme-events.php:10147
 msgid "Discount groups"
 msgstr "Rabattgruppen"
 
@@ -8182,7 +8180,7 @@ msgstr "Wenn Du ein benutzerdefiniertes Feld definierst, wird es auch in der Adm
 msgid "If you select 'Events field', 'Locations field' or 'Memberships field', this field will be used in the definition of the event, location or membership. Warning: this is unrelated to the use of custom fields in RSVP forms, so if you don't intend to use this field in the definition of events, locations or memberships, don't select this."
 msgstr "Wenn Du 'Veranstaltungsfeld', 'Veranstaltungsortsfeld' oder 'Mitgliedschaftsfeld' auswählst, wird dieses Feld bei der Definition der Veranstaltung, des Veranstaltungsort oder Mitgliedschaft verwendet. Warnung: Dies hat nichts mit der Verwendung von benutzerdefinierten Feldern in Buchungsformularen zu tun. Wenn Du dieses Feld bei der Definition von Veranstaltung, Veranstaltungsort oder Mitgliedschaft nicht verwenden möchtest, wähle es nicht aus."
 
-#: includes/eme-events.php:10147
+#: includes/eme-events.php:10141
 msgid "Searchable"
 msgstr "Durchsuchbar"
 
@@ -8256,7 +8254,7 @@ msgid "View location"
 msgstr "Veranstaltungsortansicht"
 
 #: includes/eme-events.php:6856
-#: includes/eme-events.php:10184
+#: includes/eme-events.php:10178
 msgid "View"
 msgstr "Ansicht"
 
@@ -8318,7 +8316,7 @@ msgid "Events field"
 msgstr "Veranstaltungsfeld"
 
 #: includes/eme-events.php:6641
-#: includes/eme-events.php:8737
+#: includes/eme-events.php:8731
 #: includes/eme-locations.php:439
 #: includes/eme-locations.php:850
 #: includes/eme-members.php:2071
@@ -8348,7 +8346,7 @@ msgid "Invalid country code"
 msgstr "Ungültiger Länder-Code"
 
 #: events-manager.php:368
-#: includes/eme-events.php:10145
+#: includes/eme-events.php:10139
 msgid "Custom Fields"
 msgstr "Individuelle Felder"
 
@@ -8365,7 +8363,7 @@ msgstr "Füge eine E-Mail-Adresse ein, an die eine Kopie, aller ausgehenden E-Ma
 msgid "The following bookings have been cancelled:"
 msgstr "Die folgende(n) Buchung(en) wurde(n) storniert:"
 
-#: includes/eme-events.php:10720
+#: includes/eme-events.php:10714
 #: includes/eme-rsvp.php:6436
 msgid "Password protected"
 msgstr "Passwortgeschützt"
@@ -8453,7 +8451,7 @@ msgstr "Mailing \"%1$s\" beendet mit %2$d Fehlern, bitte prüfe den Mailingrepor
 msgid "Mailing completed with errors"
 msgstr "Mailing mit Fehlern beendet"
 
-#: includes/eme-events.php:10276
+#: includes/eme-events.php:10270
 msgid "Error message"
 msgstr "Fehlermeldung"
 
@@ -8528,7 +8526,7 @@ msgstr "Für den Typ \"Datei\" kann optional eine maximale Dateigröße in MB an
 msgid "For the type 'File' you can optionally enter a maximum upload size in MB in 'Field values'."
 msgstr "Für den Typ \"Datei\" kann optional eine maximale Dateigröße in MB bei 'Feldwerte' angegeben werden."
 
-#: includes/eme-events.php:9287
+#: includes/eme-events.php:9281
 msgid "Allow RSVP from "
 msgstr "Erlaube Buchungen ab"
 
@@ -8660,12 +8658,12 @@ msgid "Filter on end date"
 msgstr "Filtern nach End-Datum"
 
 #: includes/eme-actions.php:451
-#: includes/eme-events.php:10055
+#: includes/eme-events.php:10049
 msgid "Yes, I'm sure"
 msgstr "Ja, ich bin mir sicher"
 
 #: includes/eme-actions.php:450
-#: includes/eme-events.php:10054
+#: includes/eme-events.php:10048
 msgid "Mailing preferences"
 msgstr "Mailing Präferenzen"
 
@@ -8723,12 +8721,12 @@ msgstr "Abonnement E-Mail-Betreff"
 msgid "Subscription request"
 msgstr "Abonnement Anfrage"
 
-#: includes/eme-events.php:9273
+#: includes/eme-events.php:9267
 msgid "A password required for RSVP submit to succeed. If used, #_PASSWORD is required in the RSVP form too."
 msgstr "Ein Passwort ist erforderlich um das Buchungsformular erfolgreich absenden zu können. Falls #_PASSWORD als Pflichtfeld im Buchungsformular verwendet wird."
 
-#: includes/eme-events.php:9166
-#: includes/eme-events.php:9271
+#: includes/eme-events.php:9160
+#: includes/eme-events.php:9265
 msgid "RSVP Password"
 msgstr "Buchungsformular Passwort"
 
@@ -8756,15 +8754,15 @@ msgstr "Bot erkannt. Falls Du der Meinung bist, dass diese Nachricht fälschlich
 msgid "Scheduled actions"
 msgstr "Geplante Aktionen"
 
-#: includes/eme-events.php:8902
+#: includes/eme-events.php:8896
 msgid "hours after the event ends."
 msgstr "Stunden nach dem Veranstaltungsende."
 
-#: includes/eme-events.php:8900
+#: includes/eme-events.php:8894
 msgid "hours before the event starts until "
 msgstr "Stunden vor dem Veranstaltungsstart bis"
 
-#: includes/eme-events.php:8898
+#: includes/eme-events.php:8892
 msgid "Attendance URL (generated by #_ATTENDANCE_URL) is valid from "
 msgstr "Teilnehmer URL (erzeugt durch #_ATTENDANCE_URL) ist gültig von"
 
@@ -8794,7 +8792,7 @@ msgstr "Teilnehmerkontrolle gilt nur für Veranstaltungen und Buchungen, nicht f
 msgid "All data from the plugin Events Made Easy related to this email has been removed, but don't forget this also cancelled the corresponding memberships!"
 msgstr "Alle Daten des Plugin Events Made Easy in Bezug auf diese E-Mail wurden gelöscht, bitte beachte das ebenfalls die zugehörigen Mitgliedschaften beendet wurden!"
 
-#: includes/eme-events.php:10207
+#: includes/eme-events.php:10201
 #: includes/eme-people.php:1853
 #: includes/eme-people.php:2692
 msgid "Linked WP user"
@@ -8804,7 +8802,7 @@ msgstr "Verlinkte WP Benutzer"
 msgid "Events Made Easy Member Data"
 msgstr "Events Made Easy Mitglied Daten"
 
-#: includes/eme-events.php:10226
+#: includes/eme-events.php:10220
 #: includes/eme-gdpr.php:679
 msgid "Member ID"
 msgstr "Mitglied ID"
@@ -8813,8 +8811,8 @@ msgstr "Mitglied ID"
 msgid "Events Made Easy Personal Data"
 msgstr "Events Made Easy Persönliche Daten"
 
-#: includes/eme-events.php:10197
-#: includes/eme-events.php:10250
+#: includes/eme-events.php:10191
+#: includes/eme-events.php:10244
 #: includes/eme-gdpr.php:579
 #: includes/eme-people.php:1032
 #: includes/eme-people.php:1211
@@ -8850,11 +8848,11 @@ msgstr "beinhaltet nicht"
 msgid "contains"
 msgstr "beinhaltet"
 
-#: includes/eme-events.php:10238
+#: includes/eme-events.php:10232
 msgid "Payment GW ID"
 msgstr "Zahlungsdienst GW ID"
 
-#: includes/eme-events.php:10237
+#: includes/eme-events.php:10231
 msgid "Payment GW"
 msgstr "Zahlungsdienst GW"
 
@@ -8882,7 +8880,7 @@ msgstr "Hinweis: Die untere Liste der Empfänger is nur ein Anhaltspunkt basiere
 msgid "Please select the type of mail to be sent."
 msgstr "Bitte wähle den Typ der E-Mail die gesendet werden soll."
 
-#: includes/eme-events.php:10175
+#: includes/eme-events.php:10169
 msgid "No country associated with this state, it will not show up in dropdown lists. Please edit this state and correct the country info."
 msgstr "Kein Land mit dieser Region verknüpft, die Region wird nicht in Auswahllisten erscheinen. Bitte editiere diese Region und aktualisiere die Landesinformation."
 
@@ -8906,19 +8904,19 @@ msgstr "Land gelöscht!"
 msgid "No corresponding persons found."
 msgstr "Keine entsprechende Person gefunden."
 
-#: includes/eme-events.php:9163
+#: includes/eme-events.php:9157
 #: includes/eme-members.php:2554
 #: includes/eme-tasks.php:1149
 msgid "The group you want people to automatically become a member of when they subscribe."
 msgstr "Die Gruppe, zu der Personen automatisch hinzugefügt werden sollen, wenn diese Mitglied werden oder sich einschreiben."
 
-#: includes/eme-events.php:9162
+#: includes/eme-events.php:9156
 #: includes/eme-members.php:2553
 #: includes/eme-tasks.php:1147
 msgid "Group to add people to"
 msgstr "Gruppe, zu der Personen hinzugefügt werden sollen"
 
-#: includes/eme-events.php:9068
+#: includes/eme-events.php:9062
 #: includes/eme-options.php:2041
 msgid "Enter 0 for no limit"
 msgstr "Gib 0 ein für unbegrenzt"
@@ -9033,43 +9031,43 @@ msgstr "Falls gewünscht, gib einen festen Rabattbetrag ein"
 msgid "Enter a new fixed discount value if wanted, or leave as is to keep the calculated value %s based on the following applied discounts:"
 msgstr "Falls gewünscht, gib einen neuen festen Rabattwert ein, oder belasse den berechneten Wert %s auf Grundlage der folgenden angewandten Rabatte:"
 
-#: includes/eme-events.php:10928
+#: includes/eme-events.php:10922
 msgid "Events added to category"
 msgstr "Veranstaltung der Kategorie hinzugefügt"
 
-#: includes/eme-events.php:10913
+#: includes/eme-events.php:10907
 msgid "Events status updated"
 msgstr "Veranstaltungsstatus aktualisiert"
 
 #: includes/eme-attendances.php:303
-#: includes/eme-events.php:10889
+#: includes/eme-events.php:10883
 msgid "Events deleted"
 msgstr "Veranstaltung gelöscht"
 
 #: includes/eme-countries.php:381
-#: includes/eme-events.php:10178
+#: includes/eme-events.php:10172
 msgid "Num-3"
 msgstr "Num-3"
 
 #: includes/eme-countries.php:377
-#: includes/eme-events.php:10177
+#: includes/eme-events.php:10171
 msgid "Alpha-3"
 msgstr "Alpha-3"
 
 #: includes/eme-countries.php:373
-#: includes/eme-events.php:10176
+#: includes/eme-events.php:10170
 msgid "Alpha-2"
 msgstr "Alpha-2"
 
-#: includes/eme-events.php:10170
+#: includes/eme-events.php:10164
 msgid "Country ID"
 msgstr "Landes ID"
 
-#: includes/eme-events.php:10079
+#: includes/eme-events.php:10073
 msgid "Select a discountgroup"
 msgstr "Wähle eine Rabattgruppe"
 
-#: includes/eme-events.php:10078
+#: includes/eme-events.php:10072
 msgid "Select a discount"
 msgstr "Wähle einen Rabatt"
 
@@ -9107,7 +9105,7 @@ msgid "See <a href=\"%s\">here</a> for more info on state codes"
 msgstr "Siehe <a href=\"%s\">hier</a> für weitere Informationen zu Regionscodes"
 
 #: includes/eme-countries.php:190
-#: includes/eme-events.php:10171
+#: includes/eme-events.php:10165
 msgid "States"
 msgstr "Regionen"
 
@@ -9122,7 +9120,7 @@ msgid "See <a href=\"%s\">here</a> for more info on country codes"
 msgstr "Siehe <a href=\"%s\">hier</a> für weitere Informationen zu Ländercodes"
 
 #: includes/eme-countries.php:189
-#: includes/eme-events.php:10169
+#: includes/eme-events.php:10163
 msgid "Countries"
 msgstr "Länder"
 
@@ -9257,15 +9255,15 @@ msgstr "Aktiviere diese Option, wenn Du möchtest, dass die Buchungsformulare be
 msgid "RSVP check no accents (diacritics)?"
 msgstr "Akzent-Prüfung bei Buchung (diakritische Zeichen)?"
 
-#: includes/eme-events.php:10274
+#: includes/eme-events.php:10268
 msgid "Unique read count"
 msgstr "Eindeutiger Lesezähler"
 
-#: includes/eme-events.php:10156
+#: includes/eme-events.php:10150
 msgid "Track discount usage per booked seat"
 msgstr "Rabattnutzung pro gebuchten Platz zählen"
 
-#: includes/eme-events.php:9063
+#: includes/eme-events.php:9057
 msgid "Allow only 1 booking per person (combo email/last name/first name)"
 msgstr "Erlaube nur eine Buchung pro Person (Kombination E-Mail-Adresse/Nach-/Vorname)"
 
@@ -9313,7 +9311,7 @@ msgstr "Persönliche Informationen"
 msgid "This link is no longer valid, please request a new link."
 msgstr "Dieser Link ist nicht mehr gültig, bitte frage einen neuen Link an."
 
-#: includes/eme-events.php:10275
+#: includes/eme-events.php:10269
 msgid "Read count"
 msgstr "Gelesen Anzahl"
 
@@ -9322,12 +9320,12 @@ msgid "Transfer associated events to (leave empty to delete the location info fo
 msgstr "Übertrage verbundene Veranstaltungen zu (leer lassen um den Veranstaltungsort für diese Veranstaltungen zu löschen):"
 
 #: includes/eme-cleanup.php:405
-#: includes/eme-events.php:10111
+#: includes/eme-events.php:10105
 msgid "Modified on"
 msgstr "Aktualisiert am"
 
 #: includes/eme-cleanup.php:404
-#: includes/eme-events.php:10110
+#: includes/eme-events.php:10104
 msgid "Created on"
 msgstr "Erstellt am"
 
@@ -9418,11 +9416,11 @@ msgstr "E-Mail an unbestätigte Mitglieder erneut versenden"
 msgid "Email to the following persons has not been sent:"
 msgstr "Die E-Mail an die folgenden Personen wurde nicht gesendet:"
 
-#: includes/eme-events.php:10076
+#: includes/eme-events.php:10070
 msgid "Select one or more members"
 msgstr "Wähle ein oder mehrere Mitglieder"
 
-#: includes/eme-events.php:10075
+#: includes/eme-events.php:10069
 msgid "Select one or more persons"
 msgstr "Wähle eine oder mehrere Personen"
 
@@ -9470,11 +9468,11 @@ msgstr "Anfrage zu persönlichen Informationen"
 msgid "Members field"
 msgstr "Mitgliederfeld"
 
-#: includes/eme-events.php:10292
+#: includes/eme-events.php:10286
 msgid "Select one or more events"
 msgstr "Wähle eine oder mehrere Veranstaltungen"
 
-#: includes/eme-events.php:10235
+#: includes/eme-events.php:10229
 msgid "Payment ID"
 msgstr "Zahlungs ID"
 
@@ -9499,12 +9497,12 @@ msgid "Only used in shortcodes"
 msgstr "Nur in Platzhaltern verwendet"
 
 #: includes/eme-actions.php:448
-#: includes/eme-events.php:10053
+#: includes/eme-events.php:10047
 msgid "An error has occurred"
 msgstr "Es ist ein Fehler aufgetreten"
 
 #: includes/eme-actions.php:529
-#: includes/eme-events.php:10308
+#: includes/eme-events.php:10302
 msgid "Insert image"
 msgstr "Bild einfügen"
 
@@ -9513,11 +9511,11 @@ msgstr "Bild einfügen"
 msgid "Person image"
 msgstr "Personen Bild"
 
-#: includes/eme-events.php:10064
+#: includes/eme-events.php:10058
 msgid "Set image"
 msgstr "Bild festlegen"
 
-#: includes/eme-events.php:10063
+#: includes/eme-events.php:10057
 msgid "Select the image to be used as person image"
 msgstr "Wähle das Bild, dass als Personen Bild genutzt werden soll"
 
@@ -9543,7 +9541,7 @@ msgstr "Buchungen nicht länger erlaubt Text"
 msgid "Cancellations no longer allowed on this date."
 msgstr "Stornierungen sind zu diesem Datum nicht mehr erlaubt."
 
-#: includes/eme-events.php:10228
+#: includes/eme-events.php:10222
 msgid "Nbr Active Members"
 msgstr "Anzahl aktive Mitglieder"
 
@@ -9565,7 +9563,7 @@ msgstr "Sende an eine Anzahl von Mitgliedern"
 msgid "Send to a number of people"
 msgstr "Sende an eine Anzahl von Personen"
 
-#: includes/eme-events.php:10267
+#: includes/eme-events.php:10261
 #: includes/eme-mailer.php:3700
 #: includes/eme-mailer.php:3882
 msgid "Send email"
@@ -9656,7 +9654,7 @@ msgstr "Fortlaufend"
 #: includes/eme-actions.php:531
 #: includes/eme-cleanup.php:435
 #: includes/eme-events.php:6873
-#: includes/eme-events.php:10310
+#: includes/eme-events.php:10304
 #: includes/eme-holidays.php:254
 #: includes/eme-mailer.php:2015
 #: includes/eme-mailer.php:2026
@@ -9679,21 +9677,21 @@ msgstr "%d Nachrichten ausstehend"
 msgid "%1$d emails sent, %2$d emails failed, %3$d emails cancelled"
 msgstr "%1$d Nachrichten versendet, %2$d fehlgeschlagen, %3$d abgebrochen"
 
-#: includes/eme-events.php:10283
+#: includes/eme-events.php:10277
 msgid "Action"
 msgstr "Aktion"
 
-#: includes/eme-events.php:10285
+#: includes/eme-events.php:10279
 #: includes/eme-mailer.php:2068
 msgid "Report"
 msgstr "Bericht"
 
-#: includes/eme-events.php:10284
+#: includes/eme-events.php:10278
 #: includes/eme-functions.php:2485
 msgid "Extra info"
 msgstr "Zusatzinformationen"
 
-#: includes/eme-events.php:10269
+#: includes/eme-events.php:10263
 msgid "Planned execution time"
 msgstr "Geplante Ausführungszeit"
 
@@ -9756,7 +9754,7 @@ msgstr "Eigene angeben:"
 msgid "Test email"
 msgstr "Test-E-Mail"
 
-#: includes/eme-events.php:10289
+#: includes/eme-events.php:10283
 #: includes/eme-mailer.php:3474
 msgid "Mailings"
 msgstr "Mailings"
@@ -10197,13 +10195,13 @@ msgstr "Mitgliederstatus"
 msgid "Member status calculated automatically"
 msgstr "Mitgliederstatus automatisch berechnet"
 
-#: includes/eme-events.php:7378
+#: includes/eme-events.php:7372
 #: includes/eme-members.php:1874
 #: includes/eme-members.php:1999
 msgid "End date"
 msgstr "Enddatum"
 
-#: includes/eme-events.php:7376
+#: includes/eme-events.php:7370
 #: includes/eme-members.php:1864
 #: includes/eme-members.php:1998
 #: includes/eme-members.php:2131
@@ -10532,14 +10530,14 @@ msgid "Any"
 msgstr "Alle"
 
 #: includes/eme-discounts.php:710
-#: includes/eme-events.php:9158
+#: includes/eme-events.php:9152
 #: includes/eme-mailer.php:3610
 #: includes/eme-mailer.php:3778
 msgid "Select one or more memberships"
 msgstr "Wähle eine oder mehrere Mitgliedschaften"
 
-#: includes/eme-events.php:9153
-#: includes/eme-events.php:9163
+#: includes/eme-events.php:9147
+#: includes/eme-events.php:9157
 #: includes/eme-mailer.php:3581
 #: includes/eme-mailer.php:3601
 #: includes/eme-mailer.php:3752
@@ -10549,45 +10547,45 @@ msgstr "Wähle eine oder mehrere Mitgliedschaften"
 msgid "Select one or more groups"
 msgstr "Wähle eine oder mehrere Gruppen"
 
-#: includes/eme-events.php:10287
+#: includes/eme-events.php:10281
 #: includes/eme-mailer.php:3919
 msgid "Mailing report"
 msgstr "Mailing Bericht"
 
-#: includes/eme-events.php:10271
+#: includes/eme-events.php:10265
 msgid "Sent on"
 msgstr "Gesendet am"
 
-#: includes/eme-events.php:10240
+#: includes/eme-events.php:10234
 msgid "Reminders sent"
 msgstr "Erinnerungen verschickt"
 
-#: includes/eme-events.php:10233
+#: includes/eme-events.php:10227
 msgid "Paid on"
 msgstr "Bezahlt am"
 
-#: includes/eme-events.php:10232
+#: includes/eme-events.php:10226
 msgid "Registered on"
 msgstr "Registriert am"
 
-#: includes/eme-events.php:10230
+#: includes/eme-events.php:10224
 #: includes/eme-gdpr.php:499
 #: includes/eme-gdpr.php:691
 #: includes/eme-tasks.php:1097
 msgid "End"
 msgstr "Ende"
 
-#: includes/eme-events.php:10229
+#: includes/eme-events.php:10223
 #: includes/eme-gdpr.php:498
 #: includes/eme-gdpr.php:687
 msgid "Start"
 msgstr "Beginn"
 
-#: includes/eme-events.php:10212
+#: includes/eme-events.php:10206
 msgid "Answers"
 msgstr "Antworten"
 
-#: includes/eme-events.php:10225
+#: includes/eme-events.php:10219
 #: includes/eme-gdpr.php:497
 #: includes/eme-gdpr.php:683
 #: includes/eme-members.php:1804
@@ -10596,7 +10594,7 @@ msgstr "Mitgliedschaft"
 
 #: events-manager.php:381
 #: includes/eme-attendances.php:109
-#: includes/eme-events.php:10224
+#: includes/eme-events.php:10218
 #: includes/eme-gdpr.php:491
 #: includes/eme-members.php:3703
 #: includes/eme-options.php:1431
@@ -10605,37 +10603,33 @@ msgid "Memberships"
 msgstr "Mitgliedschaften"
 
 #: events-manager.php:380
-#: includes/eme-events.php:10223
+#: includes/eme-events.php:10217
 #: includes/eme-import.php:97
 msgid "Members"
 msgstr "Mitglieder"
 
-#: includes/eme-events.php:10219
+#: includes/eme-events.php:10213
 msgid "Nbr People"
 msgstr "Anz. Personen"
 
-#: includes/eme-events.php:10200
-#: includes/eme-events.php:10210
+#: includes/eme-events.php:10194
+#: includes/eme-events.php:10204
 #: includes/eme-people.php:2343
 #: includes/eme-people.php:2667
 msgid "Groups"
 msgstr "Gruppen"
 
-#: includes/eme-events.php:10150
+#: includes/eme-events.php:10144
 msgid "Required"
 msgstr "Erforderlich"
 
-#: includes/eme-events.php:10149
+#: includes/eme-events.php:10143
 msgid "Used in replies"
 msgstr "In Antworten verwendet"
 
-#: includes/eme-events.php:10148
+#: includes/eme-events.php:10142
 msgid "Purpose"
 msgstr "Verwendung"
-
-#: includes/eme-events.php:7156
-msgid "The start date"
-msgstr "Das Start-Datum"
 
 #: includes/eme-events.php:6327
 msgid "Add a new event"
@@ -10718,7 +10712,7 @@ msgstr "Test E-Mail Einstellungen"
 msgid "Mark unpaid"
 msgstr "Als Unbezahlt kennzeichnen"
 
-#: includes/eme-events.php:10259
+#: includes/eme-events.php:10253
 #: includes/eme-rsvp.php:5726
 #: includes/eme-rsvp.php:5744
 msgid "Mark paid"
@@ -10746,7 +10740,7 @@ msgid "South African Rand"
 msgstr "Südafrikanischer Rand"
 
 #: includes/eme-actions.php:453
-#: includes/eme-events.php:10112
+#: includes/eme-events.php:10106
 msgid "Please wait"
 msgstr "Bitte warte"
 
@@ -10784,7 +10778,7 @@ msgstr "Gib einen Test-Empfänger an"
 msgid "Massmail"
 msgstr "Massenversand"
 
-#: includes/eme-events.php:10216
+#: includes/eme-events.php:10210
 #: includes/eme-gdpr.php:467
 #: includes/eme-gdpr.php:623
 #: includes/eme-options.php:2238
@@ -10894,7 +10888,7 @@ msgstr "Aktionen"
 msgid "Unsubscription request"
 msgstr "Anfrage zur Abmeldung"
 
-#: includes/eme-events.php:10239
+#: includes/eme-events.php:10233
 msgid "Last reminder"
 msgstr "Letzte Erinnerung"
 
@@ -10990,7 +10984,7 @@ msgstr "Falls ausgewählt, werden alle Preise in der derzeitigen Lokalisierung u
 msgid "Localize price"
 msgstr "Preise Lokalisieren "
 
-#: includes/eme-events.php:10669
+#: includes/eme-events.php:10663
 #: includes/eme-locations.php:3383
 #: includes/eme-recurrence.php:805
 msgid "Location map coordinates are empty! Please edit the location to correct this, otherwise it will not show correctly on your website."
@@ -11006,7 +11000,7 @@ msgstr "Keine Kategorien definiert."
 msgid "Warning: there was a problem sending you the booking mail, please contact the site administrator to sort this out."
 msgstr "Warnung: Es gab ein Problem beim Senden der Buchungsmail, bitte wende Dich an den Site-Administrator, um dies zu klären."
 
-#: includes/eme-events.php:7389
+#: includes/eme-events.php:7383
 msgid "Event time"
 msgstr "Veranstaltungszeit"
 
@@ -11018,11 +11012,11 @@ msgstr "SMTP Zertifikate prüfen?"
 msgid "(On waitinglist)"
 msgstr "(Auf Warteliste)"
 
-#: includes/eme-events.php:9116
+#: includes/eme-events.php:9110
 msgid "The number of seats considered to be a waiting list."
 msgstr "Die Anzahl der Plätze die als Warteliste betrachtet werden."
 
-#: includes/eme-events.php:9115
+#: includes/eme-events.php:9109
 msgid "Waitinglist seats"
 msgstr "Wartelistenplätze"
 
@@ -11058,7 +11052,7 @@ msgstr "Es gab ein Problem beim Hinzufügen des Feldes"
 msgid "There was a problem editing the field"
 msgstr "Es gab ein Problem bei der Bearbeitung des Feldes"
 
-#: includes/eme-events.php:10117
+#: includes/eme-events.php:10111
 msgid "In a recurrence, start and end date can't be identical"
 msgstr "In einer Veranstaltungsserie dürfen Start- und End-Datum nicht identisch sein"
 
@@ -11128,7 +11122,7 @@ msgid "Select one or more countries"
 msgstr "Wähle ein oder mehrere Länder"
 
 #: includes/eme-countries.php:385
-#: includes/eme-events.php:10174
+#: includes/eme-events.php:10168
 #: includes/eme-people.php:2651
 msgid "Language"
 msgstr "Sprache"
@@ -11172,11 +11166,11 @@ msgid "Offline"
 msgstr "Offline"
 
 #: includes/eme-discounts.php:1503
-#: includes/eme-events.php:10164
+#: includes/eme-events.php:10158
 msgid "Fixed per seat"
 msgstr "Fest pro Platz"
 
-#: includes/eme-events.php:10879
+#: includes/eme-events.php:10873
 #: includes/eme-recurrence.php:870
 msgid "No action defined!"
 msgstr "Keine Aktion festgelegt!"
@@ -11189,7 +11183,7 @@ msgstr "Gib einen Empfänger an"
 msgid "Use the below form to send a test mail"
 msgstr "Benutze das unten stehende Formular um eine Test-E-Mail zu senden"
 
-#: includes/eme-events.php:10258
+#: includes/eme-events.php:10252
 msgid "Mark paid and approve"
 msgstr "Als Bezahlt markieren und bestätigen"
 
@@ -11211,20 +11205,20 @@ msgstr "Personen filtern"
 msgid "Contact Person Payment Notification Email Body"
 msgstr "Kontaktperson E-Mail-Text: Zahlungsbenachrichtigung"
 
-#: includes/eme-events.php:10248
+#: includes/eme-events.php:10242
 #: includes/eme-options.php:1776
 msgid "Bookings"
 msgstr "Buchungen"
 
-#: includes/eme-events.php:10072
+#: includes/eme-events.php:10066
 msgid "Are you sure you want to delete the selected records?"
 msgstr "Bist Du sicher, dass Du die ausgewählten Datensätze löschen möchtest?"
 
-#: includes/eme-events.php:10104
+#: includes/eme-events.php:10098
 msgid "Print"
 msgstr "Drucken"
 
-#: includes/eme-events.php:10103
+#: includes/eme-events.php:10097
 msgid "CSV"
 msgstr "CSV"
 
@@ -11265,7 +11259,7 @@ msgid "There were some problems while sending mail."
 msgstr "Es gab Probleme beim versenden von E-Mails."
 
 #: includes/eme-cleanup.php:401
-#: includes/eme-events.php:10202
+#: includes/eme-events.php:10196
 #: includes/eme-formfields.php:1365
 #: includes/eme-formfields.php:1608
 #: includes/eme-formfields.php:3206
@@ -11313,7 +11307,7 @@ msgstr "Buchungen für"
 msgid "Applied discount %d no longer exists"
 msgstr "Angewendeter Rabatt %d ist nicht mehr vorhanden"
 
-#: includes/eme-events.php:10241
+#: includes/eme-events.php:10235
 #: includes/eme-people.php:1255
 #: includes/eme-people.php:1598
 msgid "Discount"
@@ -11414,7 +11408,7 @@ msgstr "Diese Option aktivieren, wenn Du möchtest, dass die gesamten EME Daten 
 msgid "Wordpress users"
 msgstr "WordPress-Benutzer"
 
-#: includes/eme-events.php:8558
+#: includes/eme-events.php:8552
 #: includes/eme-holidays.php:187
 #: includes/eme-members.php:2261
 #: includes/eme-options.php:1614
@@ -11532,29 +11526,29 @@ msgstr ""
 msgid "HTML field attributes"
 msgstr "HTML Feldattribut"
 
-#: includes/eme-events.php:10162
+#: includes/eme-events.php:10156
 msgid "Max Discounts"
 msgstr "Maximale Anzahl"
 
-#: includes/eme-events.php:10159
+#: includes/eme-events.php:10153
 msgid "Usage"
 msgstr "Verwendet"
 
-#: includes/eme-events.php:10158
+#: includes/eme-events.php:10152
 msgid "Max Usage"
 msgstr "Maximale Anzahl"
 
-#: includes/eme-events.php:10155
+#: includes/eme-events.php:10149
 msgid "Case sensitive"
 msgstr "Groß- und Kleinschreibung"
 
-#: includes/eme-events.php:10154
+#: includes/eme-events.php:10148
 msgid "Coupon"
 msgstr "Rabattcode"
 
 #: includes/eme-discounts.php:625
 #: includes/eme-discounts.php:810
-#: includes/eme-events.php:10141
+#: includes/eme-events.php:10135
 #: includes/eme-members.php:2117
 #: includes/eme-people.php:2819
 #: includes/eme-tasks.php:1099
@@ -11568,15 +11562,15 @@ msgstr "Beschreibung"
 msgid "No image set"
 msgstr "Kein Bild zugeordnet"
 
-#: includes/eme-events.php:7549
+#: includes/eme-events.php:7543
 msgid "No events will be created on days matching an entry in the holidays list"
 msgstr "Es werden keine Veranstaltungen angelegt die einen Treffer in der Liste für freie Tage haben"
 
-#: includes/eme-events.php:7544
+#: includes/eme-events.php:7538
 msgid "Holidays: "
 msgstr "Freie Tage:"
 
-#: includes/eme-events.php:7482
+#: includes/eme-events.php:7476
 msgid "Frequency:"
 msgstr "Häufigkeit:"
 
@@ -11590,27 +11584,27 @@ msgstr "Braintree"
 msgid "Stripe"
 msgstr "Stripe"
 
-#: includes/eme-events.php:9230
+#: includes/eme-events.php:9224
 #: includes/eme-members.php:2324
 msgid "The discount group name you want applied (overrides the discount)."
 msgstr "Den Rabattgruppen-Namen, den Du verwenden möchtest (überschreibt den Rabatt)."
 
-#: includes/eme-events.php:9111
+#: includes/eme-events.php:9105
 #: includes/eme-members.php:2316
 msgid "Discount group to apply"
 msgstr "Rabattgruppe anwenden"
 
-#: includes/eme-events.php:9229
+#: includes/eme-events.php:9223
 #: includes/eme-members.php:2323
 msgid "The discount name you want to apply (is overridden by discount group if used)."
 msgstr "Der Rabatt-Name, den Du verwenden möchtest (wird bei Verwendung von Rabattgruppen überschrieben)."
 
-#: includes/eme-events.php:9107
+#: includes/eme-events.php:9101
 #: includes/eme-members.php:2312
 msgid "Discount to apply"
 msgstr "Rabatt anwenden"
 
-#: includes/eme-events.php:7409
+#: includes/eme-events.php:7403
 msgid "Bookings found for this event, so not possible to convert to a recurring event."
 msgstr "Buchungen für diese Veranstaltung gefunden, es ist nicht möglich die Veranstaltung in ein wiederkehrendes Ereignis zu konvertieren."
 
@@ -11639,11 +11633,11 @@ msgstr "Aktualisierung fehlgeschlagen: "
 #: includes/eme-countries.php:863
 #: includes/eme-discounts.php:1582
 #: includes/eme-discounts.php:1634
-#: includes/eme-events.php:10418
-#: includes/eme-events.php:10826
-#: includes/eme-events.php:10835
-#: includes/eme-events.php:10843
-#: includes/eme-events.php:11203
+#: includes/eme-events.php:10412
+#: includes/eme-events.php:10820
+#: includes/eme-events.php:10829
+#: includes/eme-events.php:10837
+#: includes/eme-events.php:11197
 #: includes/eme-formfields.php:3855
 #: includes/eme-formfields.php:3910
 #: includes/eme-formfields.php:3921
@@ -11716,17 +11710,17 @@ msgstr "Zugriff verweigert!"
 #: includes/eme-actions.php:535
 #: includes/eme-countries.php:311
 #: includes/eme-discounts.php:1502
-#: includes/eme-events.php:10314
+#: includes/eme-events.php:10308
 msgid "Code"
 msgstr "Code"
 
 #: includes/eme-discounts.php:1501
-#: includes/eme-events.php:10165
+#: includes/eme-events.php:10159
 msgid "Percentage"
 msgstr "Prozentsatz"
 
 #: includes/eme-discounts.php:1500
-#: includes/eme-events.php:10163
+#: includes/eme-events.php:10157
 msgid "Fixed"
 msgstr "Fest"
 
@@ -11740,8 +11734,8 @@ msgstr "Rabatte verwalten"
 
 #: events-manager.php:371
 #: includes/eme-discounts.php:234
-#: includes/eme-events.php:9227
-#: includes/eme-events.php:10152
+#: includes/eme-events.php:9221
+#: includes/eme-events.php:10146
 #: includes/eme-import.php:101
 #: includes/eme-options.php:1729
 msgid "Discounts"
@@ -11888,7 +11882,7 @@ msgstr "Einstellungen"
 msgid "Events Made Easy Settings"
 msgstr "Events Made Easy Einstellungen"
 
-#: includes/eme-events.php:10199
+#: includes/eme-events.php:10193
 #: includes/eme-import.php:95
 #: includes/eme-options.php:1430
 #: includes/eme-people.php:2342
@@ -12012,12 +12006,12 @@ msgstr "Format"
 msgid "Add template"
 msgstr "Vorlage hinzufügen"
 
-#: includes/eme-events.php:10073
+#: includes/eme-events.php:10067
 msgid "Are you sure you want to delete this file?"
 msgstr "Bist Du dir sicher das Du diese Datei(en) löschen möchtest?"
 
 #: events-manager.php:369
-#: includes/eme-events.php:10140
+#: includes/eme-events.php:10134
 #: includes/eme-formfields.php:3713
 #: includes/eme-options.php:1718
 msgid "Templates"
@@ -12072,7 +12066,7 @@ msgstr "Jeder der genannten  Platzhalter kann verwendet werden:"
 msgid "Message"
 msgstr "Mitteilung"
 
-#: includes/eme-events.php:10282
+#: includes/eme-events.php:10276
 #: includes/eme-mailer.php:3617
 #: includes/eme-mailer.php:3802
 msgid "Subject"
@@ -12142,22 +12136,22 @@ msgstr "Klicke den Namen des Buchers um die Details zu sehen und/oder zu bearbei
 #: includes/eme-events.php:6969
 #: includes/eme-events.php:6972
 #: includes/eme-events.php:7026
-#: includes/eme-events.php:10584
-#: includes/eme-events.php:10586
-#: includes/eme-events.php:10591
-#: includes/eme-events.php:10593
-#: includes/eme-events.php:10657
-#: includes/eme-events.php:10659
+#: includes/eme-events.php:10578
+#: includes/eme-events.php:10580
+#: includes/eme-events.php:10585
+#: includes/eme-events.php:10587
+#: includes/eme-events.php:10651
+#: includes/eme-events.php:10653
 #: includes/eme-rsvp.php:6372
 #: includes/eme-rsvp.php:6462
 msgid "Approved:"
 msgstr "Genehmigt:"
 
-#: includes/eme-events.php:10094
+#: includes/eme-events.php:10088
 msgid "Event price"
 msgstr "Veranstaltungspreis"
 
-#: includes/eme-events.php:10252
+#: includes/eme-events.php:10246
 msgid "Booker"
 msgstr "Buchender"
 
@@ -12167,7 +12161,7 @@ msgstr "Soll bei Änderungen eine E-Mail an die Besteller versandt werden?"
 
 #: includes/eme-actions.php:324
 #: includes/eme-events.php:6629
-#: includes/eme-events.php:10132
+#: includes/eme-events.php:10126
 #: includes/eme-templates.php:44
 msgid "Event"
 msgstr "Veranstaltung"
@@ -12359,7 +12353,7 @@ msgstr "Die Telefonnummer, die Events Made Easy verwendet, wenn der Benutzer als
 msgid "Events Made Easy settings"
 msgstr "Veranstaltungseinstellungen"
 
-#: includes/eme-events.php:10208
+#: includes/eme-events.php:10202
 msgid "Show all bookings"
 msgstr "Zeige alle Buchungen"
 
@@ -12375,24 +12369,24 @@ msgstr "Angemeldet"
 msgid "Bookings data"
 msgstr "Buchungsdaten"
 
-#: includes/eme-events.php:10234
+#: includes/eme-events.php:10228
 #: includes/eme-people.php:1258
 msgid "Unique nbr"
 msgstr "Eindeutige Nummer"
 
-#: includes/eme-events.php:10243
+#: includes/eme-events.php:10237
 #: includes/eme-people.php:1254
 #: includes/eme-people.php:1604
 msgid "Total price"
 msgstr "Gesamtpreis"
 
-#: includes/eme-events.php:10253
+#: includes/eme-events.php:10247
 #: includes/eme-people.php:1253
 #: includes/eme-people.php:1592
 msgid "Booking date"
 msgstr "Buchungsdatum"
 
-#: includes/eme-events.php:10236
+#: includes/eme-events.php:10230
 #: includes/eme-people.php:1250
 #: includes/eme-people.php:1586
 msgid "Paid"
@@ -12407,7 +12401,7 @@ msgid "Update person"
 msgstr "Aktualisiere Person"
 
 #: includes/eme-countries.php:320
-#: includes/eme-events.php:10172
+#: includes/eme-events.php:10166
 #: includes/eme-gdpr.php:465
 #: includes/eme-gdpr.php:615
 #: includes/eme-locations.php:644
@@ -12419,7 +12413,7 @@ msgid "Country"
 msgstr "Land"
 
 #. translators: "state" refers to a geographical region (e.g., province, canton, department)
-#: includes/eme-events.php:10173
+#: includes/eme-events.php:10167
 #: includes/eme-gdpr.php:464
 #: includes/eme-gdpr.php:611
 #: includes/eme-locations.php:636
@@ -12430,7 +12424,7 @@ msgstr "Land"
 msgid "State"
 msgstr "Provinz"
 
-#: includes/eme-events.php:10187
+#: includes/eme-events.php:10181
 #: includes/eme-formfields.php:1657
 #: includes/eme-gdpr.php:462
 #: includes/eme-gdpr.php:603
@@ -12817,7 +12811,7 @@ msgstr "Aufpreis 2"
 msgid "Extra charge added to the price. Can either be an absolute number or a percentage. E.g. 2 or 5%"
 msgstr "Aufschlag auf den Preis. Dies kann entweder eine absolute Zahl oder ein Prozentsatz sein zum Beispiel 2 oder 5%."
 
-#: includes/eme-events.php:10146
+#: includes/eme-events.php:10140
 #: includes/eme-formfields.php:420
 #: includes/eme-options.php:2890
 #: includes/eme-options.php:2923
@@ -13008,8 +13002,8 @@ msgstr "Das Layout des Buchungsformular. #_NAME, #_EMAIL und #_SEATS sind Pflich
 msgid "RSVP form format"
 msgstr ""
 
-#: includes/eme-events.php:7713
-#: includes/eme-events.php:7716
+#: includes/eme-events.php:7707
+#: includes/eme-events.php:7710
 #: includes/eme-options.php:2112
 msgid "Booking recorded message"
 msgstr "Mitteilung nach erfolgter Buchung"
@@ -13093,7 +13087,7 @@ msgstr "Wähle diese Option, wenn Du möchtest, dass ausgebuchte Veranstaltungen
 msgid "Hide fully booked events?"
 msgstr "Ausgebuchte Veranstaltungen verstecken?"
 
-#: includes/eme-events.php:9314
+#: includes/eme-events.php:9308
 #: includes/eme-options.php:2084
 msgid "Allow RSVP cancellation until this many days before the event starts."
 msgstr "Erlaube das Stornieren von Buchungen bis zu dieser Anzahl an Tagen vor Veranstaltungsbeginn."
@@ -13821,7 +13815,7 @@ msgstr "Bei Bezahlung über Mollie werden folgende Methoden unterstützt:"
 #: events-manager.php:362
 #: includes/eme-attendances.php:108
 #: includes/eme-events.php:6319
-#: includes/eme-events.php:10091
+#: includes/eme-events.php:10085
 #: includes/eme-functions.php:2178
 #: includes/eme-import.php:94
 #: includes/eme-install.php:2011
@@ -13838,7 +13832,7 @@ msgstr "Veranstaltungen"
 msgid "Pay via %s"
 msgstr "Bezahle per %s"
 
-#: includes/eme-events.php:10131
+#: includes/eme-events.php:10125
 #: includes/eme-formfields.php:2341
 #: includes/eme-formfields.php:3017
 #: includes/eme-formfields.php:3092
@@ -13850,9 +13844,9 @@ msgstr "Bezahle per %s"
 msgid "Comment"
 msgstr "Kommentar"
 
-#: includes/eme-events.php:9067
-#: includes/eme-events.php:9211
-#: includes/eme-events.php:10254
+#: includes/eme-events.php:9061
+#: includes/eme-events.php:9205
+#: includes/eme-events.php:10248
 #: includes/eme-options.php:38
 #: includes/eme-people.php:1247
 #: includes/eme-people.php:1565
@@ -13860,7 +13854,7 @@ msgstr "Kommentar"
 msgid "Seats"
 msgstr "Plätze"
 
-#: includes/eme-events.php:10204
+#: includes/eme-events.php:10198
 #: includes/eme-formfields.php:1730
 #: includes/eme-formfields.php:3412
 #: includes/eme-gdpr.php:466
@@ -13931,7 +13925,7 @@ msgid "Your Street Address"
 msgstr "Anreise planen von"
 
 #: includes/eme-events.php:2437
-#: includes/eme-events.php:10142
+#: includes/eme-events.php:10136
 #: includes/eme-locations.php:2584
 #: includes/eme-mailer.php:2039
 #: includes/eme-rsvp.php:6359
@@ -13951,7 +13945,7 @@ msgid "Duplicate this location"
 msgstr "Kopiere diesen Veranstaltungsort"
 
 #: events-manager.php:363
-#: includes/eme-events.php:10180
+#: includes/eme-events.php:10174
 #: includes/eme-functions.php:2181
 #: includes/eme-import.php:99
 #: includes/eme-options.php:1429
@@ -13987,12 +13981,12 @@ msgstr "Da Übersetzer wie qTranslate oder ähnlich aktiviert sind wird der Tite
 msgid "Location image"
 msgstr "Bild des Veranstaltungsortes"
 
-#: includes/eme-events.php:10190
+#: includes/eme-events.php:10184
 #: includes/eme-locations.php:661
 msgid "Longitude"
 msgstr "Längengrad"
 
-#: includes/eme-events.php:10189
+#: includes/eme-events.php:10183
 #: includes/eme-locations.php:657
 msgid "Latitude"
 msgstr "Breitengrad"
@@ -14009,7 +14003,7 @@ msgstr "Adresse"
 msgid "Location name"
 msgstr "Name"
 
-#: includes/eme-events.php:10667
+#: includes/eme-events.php:10661
 #: includes/eme-locations.php:3381
 #: includes/eme-recurrence.php:803
 msgid "Edit location"
@@ -14315,7 +14309,7 @@ msgid "Add field"
 msgstr "Feld hinzufügen"
 
 #: includes/eme-discounts.php:629
-#: includes/eme-events.php:10120
+#: includes/eme-events.php:10114
 #: includes/eme-members.php:2121
 #: includes/eme-templates.php:264
 msgid "Type"
@@ -14376,11 +14370,11 @@ msgstr "Monat auswählen"
 msgid "Select week"
 msgstr "Woche auswählen"
 
-#: includes/eme-events.php:10116
+#: includes/eme-events.php:10110
 msgid "Since the event is repeated, you must specify an end date"
 msgstr "Da dies eine Veranstaltungsreihe ist, muss ein End-Datum angegeben werden."
 
-#: includes/eme-events.php:10108
+#: includes/eme-events.php:10102
 #: includes/eme-formfields.php:764
 msgid "Date"
 msgstr "Datum"
@@ -14390,100 +14384,100 @@ msgstr "Datum"
 msgid "This page corresponds to <strong>Events Made Easy</strong> events page. Its content will be overriden by <strong>Events Made Easy</strong>. If you want to display your content, you can can assign another page to <strong>Events Made Easy</strong> in the <a href='%s'>Settings</a>. "
 msgstr "Diese Seite ist mit der Veranstaltungsseite von <strong>Events Made Easy</strong> verknüpft. Der Inhalt wird von <strong>Events Made Easy</strong> überschrieben. Wenn ihr Inhalt angezeigt werden soll, kannst Du für <strong>Events Made Easy</strong> eine andere Seite über die <a href='%s'>Einstellungen</a> zuordnen. "
 
-#: includes/eme-events.php:8817
+#: includes/eme-events.php:8811
 msgid "If this is filled in, the single event URL will point to this url instead of the standard event page."
 msgstr "Falls ausgefüllt, wird auf die angegeben URL weitergeleitet anstatt die Standard-Detailseite angezeigt."
 
-#: includes/eme-events.php:10115
-#: includes/eme-events.php:10194
+#: includes/eme-events.php:10109
+#: includes/eme-events.php:10188
 msgid "Set featured image"
 msgstr "Beitragsbild festlegen"
 
-#: includes/eme-events.php:10114
-#: includes/eme-events.php:10193
+#: includes/eme-events.php:10108
+#: includes/eme-events.php:10187
 msgid "Select the image to be used as featured image"
 msgstr "Wähle ein Bild für diese Veranstaltung aus"
 
-#: includes/eme-events.php:8712
+#: includes/eme-events.php:8706
 #: includes/eme-locations.php:790
 msgid "Unset featured image"
 msgstr "Beitragsbild entfernen"
 
-#: includes/eme-events.php:8711
+#: includes/eme-events.php:8705
 #: includes/eme-locations.php:789
 msgid "Set a featured image"
 msgstr "Wähle Beitragsbild"
 
-#: includes/eme-events.php:8082
+#: includes/eme-events.php:8076
 #: includes/eme-options.php:2486
 msgid "The body of the email that will be sent to the respondent if the booking has been updated by an admin."
 msgstr "Der E-Mail-Text der Nachricht, die an den Besteller gesendet wird, falls die Buchung durch einen Administrator aktualisiert wurde."
 
-#: includes/eme-events.php:7718
+#: includes/eme-events.php:7712
 #: includes/eme-options.php:2112
 msgid "The text (html allowed) shown to the user when the booking has been made successfully."
 msgstr "Der Text, der nach erfolgreicher Buchung angezeigt wird (HTML erlaubt)."
 
-#: includes/eme-events.php:7604
+#: includes/eme-events.php:7598
 msgid "The format of the single event page."
 msgstr "Format: Seite Einzelveranstaltung"
 
-#: includes/eme-events.php:7395
+#: includes/eme-events.php:7389
 msgid "The time of the event beginning and end"
 msgstr "Die Uhrzeit für Beginn und Ende der Veranstaltung."
 
-#: includes/eme-events.php:7571
-#: includes/eme-events.php:7605
-#: includes/eme-events.php:7648
-#: includes/eme-events.php:7719
-#: includes/eme-events.php:7770
-#: includes/eme-events.php:7900
-#: includes/eme-events.php:7961
-#: includes/eme-events.php:8083
-#: includes/eme-events.php:8137
-#: includes/eme-events.php:8224
-#: includes/eme-events.php:8325
-#: includes/eme-events.php:8447
-#: includes/eme-events.php:8497
-#: includes/eme-events.php:8530
+#: includes/eme-events.php:7565
+#: includes/eme-events.php:7599
+#: includes/eme-events.php:7642
+#: includes/eme-events.php:7713
+#: includes/eme-events.php:7764
+#: includes/eme-events.php:7894
+#: includes/eme-events.php:7955
+#: includes/eme-events.php:8077
+#: includes/eme-events.php:8131
+#: includes/eme-events.php:8218
+#: includes/eme-events.php:8319
+#: includes/eme-events.php:8441
+#: includes/eme-events.php:8491
+#: includes/eme-events.php:8524
 msgid "Only fill this in if you want to override the default settings."
 msgstr "Bitte nur ausfüllen, wenn Du die Standardeinstellungen überschreiben möchtest."
 
-#: includes/eme-events.php:7578
-#: includes/eme-events.php:7614
-#: includes/eme-events.php:7655
-#: includes/eme-events.php:7671
-#: includes/eme-events.php:7726
-#: includes/eme-events.php:7777
-#: includes/eme-events.php:7795
-#: includes/eme-events.php:7817
-#: includes/eme-events.php:7835
-#: includes/eme-events.php:7907
-#: includes/eme-events.php:7923
-#: includes/eme-events.php:7968
-#: includes/eme-events.php:7984
-#: includes/eme-events.php:8006
-#: includes/eme-events.php:8024
-#: includes/eme-events.php:8090
-#: includes/eme-events.php:8108
-#: includes/eme-events.php:8144
-#: includes/eme-events.php:8162
-#: includes/eme-events.php:8177
-#: includes/eme-events.php:8195
-#: includes/eme-events.php:8231
-#: includes/eme-events.php:8249
-#: includes/eme-events.php:8271
-#: includes/eme-events.php:8289
-#: includes/eme-events.php:8332
-#: includes/eme-events.php:8350
-#: includes/eme-events.php:8372
-#: includes/eme-events.php:8388
-#: includes/eme-events.php:8454
-#: includes/eme-events.php:8472
-#: includes/eme-events.php:8504
-#: includes/eme-events.php:8537
-#: includes/eme-events.php:8932
-#: includes/eme-events.php:8958
+#: includes/eme-events.php:7572
+#: includes/eme-events.php:7608
+#: includes/eme-events.php:7649
+#: includes/eme-events.php:7665
+#: includes/eme-events.php:7720
+#: includes/eme-events.php:7771
+#: includes/eme-events.php:7789
+#: includes/eme-events.php:7811
+#: includes/eme-events.php:7829
+#: includes/eme-events.php:7901
+#: includes/eme-events.php:7917
+#: includes/eme-events.php:7962
+#: includes/eme-events.php:7978
+#: includes/eme-events.php:8000
+#: includes/eme-events.php:8018
+#: includes/eme-events.php:8084
+#: includes/eme-events.php:8102
+#: includes/eme-events.php:8138
+#: includes/eme-events.php:8156
+#: includes/eme-events.php:8171
+#: includes/eme-events.php:8189
+#: includes/eme-events.php:8225
+#: includes/eme-events.php:8243
+#: includes/eme-events.php:8265
+#: includes/eme-events.php:8283
+#: includes/eme-events.php:8326
+#: includes/eme-events.php:8344
+#: includes/eme-events.php:8366
+#: includes/eme-events.php:8382
+#: includes/eme-events.php:8448
+#: includes/eme-events.php:8466
+#: includes/eme-events.php:8498
+#: includes/eme-events.php:8531
+#: includes/eme-events.php:8926
+#: includes/eme-events.php:8952
 #: includes/eme-members.php:2378
 #: includes/eme-members.php:2426
 #: includes/eme-members.php:2454
@@ -14506,41 +14500,41 @@ msgstr "Bitte nur ausfüllen, wenn Du die Standardeinstellungen überschreiben m
 msgid "Or enter your own (if anything is entered here, it takes precedence over the selected template): "
 msgstr "oder gib ein eigenes Format an (diese Eingabe ersetzt die Angaben aus der Vorlage):"
 
-#: includes/eme-events.php:7574
-#: includes/eme-events.php:7610
-#: includes/eme-events.php:7651
-#: includes/eme-events.php:7667
-#: includes/eme-events.php:7722
-#: includes/eme-events.php:7773
-#: includes/eme-events.php:7791
-#: includes/eme-events.php:7813
-#: includes/eme-events.php:7831
-#: includes/eme-events.php:7903
-#: includes/eme-events.php:7919
-#: includes/eme-events.php:7964
-#: includes/eme-events.php:7980
-#: includes/eme-events.php:8002
-#: includes/eme-events.php:8020
-#: includes/eme-events.php:8086
-#: includes/eme-events.php:8104
-#: includes/eme-events.php:8140
-#: includes/eme-events.php:8158
-#: includes/eme-events.php:8173
-#: includes/eme-events.php:8191
-#: includes/eme-events.php:8227
-#: includes/eme-events.php:8245
-#: includes/eme-events.php:8267
-#: includes/eme-events.php:8285
-#: includes/eme-events.php:8328
-#: includes/eme-events.php:8346
-#: includes/eme-events.php:8368
-#: includes/eme-events.php:8384
-#: includes/eme-events.php:8450
-#: includes/eme-events.php:8468
-#: includes/eme-events.php:8500
-#: includes/eme-events.php:8533
-#: includes/eme-events.php:8928
-#: includes/eme-events.php:8954
+#: includes/eme-events.php:7568
+#: includes/eme-events.php:7604
+#: includes/eme-events.php:7645
+#: includes/eme-events.php:7661
+#: includes/eme-events.php:7716
+#: includes/eme-events.php:7767
+#: includes/eme-events.php:7785
+#: includes/eme-events.php:7807
+#: includes/eme-events.php:7825
+#: includes/eme-events.php:7897
+#: includes/eme-events.php:7913
+#: includes/eme-events.php:7958
+#: includes/eme-events.php:7974
+#: includes/eme-events.php:7996
+#: includes/eme-events.php:8014
+#: includes/eme-events.php:8080
+#: includes/eme-events.php:8098
+#: includes/eme-events.php:8134
+#: includes/eme-events.php:8152
+#: includes/eme-events.php:8167
+#: includes/eme-events.php:8185
+#: includes/eme-events.php:8221
+#: includes/eme-events.php:8239
+#: includes/eme-events.php:8261
+#: includes/eme-events.php:8279
+#: includes/eme-events.php:8322
+#: includes/eme-events.php:8340
+#: includes/eme-events.php:8362
+#: includes/eme-events.php:8378
+#: includes/eme-events.php:8444
+#: includes/eme-events.php:8462
+#: includes/eme-events.php:8494
+#: includes/eme-events.php:8527
+#: includes/eme-events.php:8922
+#: includes/eme-events.php:8948
 #: includes/eme-mailer.php:3619
 #: includes/eme-mailer.php:3629
 #: includes/eme-mailer.php:3811
@@ -14548,77 +14542,73 @@ msgstr "oder gib ein eigenes Format an (diese Eingabe ersetzt die Angaben aus de
 msgid "Either choose from a template: "
 msgstr "Wähle entweder aus einer Vorlage:"
 
-#: includes/eme-events.php:7477
+#: includes/eme-events.php:7471
 msgid "Select all the dates you want the event to begin on."
 msgstr "Wähle alle Termine an denen die Veranstaltung beginnen soll."
 
-#: includes/eme-events.php:7399
+#: includes/eme-events.php:7393
 msgid "This event lasts all day"
 msgstr "Diese Veranstaltung dauert den ganzen Tag"
 
-#: includes/eme-events.php:7380
+#: includes/eme-events.php:7374
 msgid "The event beginning and end date."
 msgstr "Erster und letzter Veranstaltunstag"
 
 #: includes/eme-categories.php:127
-#: includes/eme-events.php:7308
+#: includes/eme-events.php:7302
 #: includes/eme-locations.php:567
 msgid "Permalink: "
 msgstr "Permalink: "
 
 #: includes/eme-events.php:6639
-#: includes/eme-events.php:8723
+#: includes/eme-events.php:8717
 #: includes/eme-locations.php:437
 #: includes/eme-locations.php:836
 msgid "Attributes"
 msgstr "Attribute"
 
-#: includes/eme-events.php:8693
-#: includes/eme-events.php:8697
-#: includes/eme-events.php:8701
+#: includes/eme-events.php:8687
+#: includes/eme-events.php:8691
+#: includes/eme-events.php:8695
 msgid "Event image"
 msgstr "Veranstaltungsbild"
 
 #: includes/eme-events.php:6359
 #: includes/eme-events.php:6439
 #: includes/eme-events.php:6480
-#: includes/eme-events.php:7303
+#: includes/eme-events.php:7297
 #: includes/eme-tasks.php:645
 msgid "Event name"
 msgstr "Veranstaltungsname"
 
-#: includes/eme-events.php:7375
+#: includes/eme-events.php:7369
 msgid "Event date"
 msgstr "Datum der Veranstaltung"
 
-#: includes/eme-events.php:7467
+#: includes/eme-events.php:7461
 msgid "Recurrence dates"
 msgstr "Wiederkehrende Termine"
 
-#: includes/eme-events.php:7294
+#: includes/eme-events.php:7288
 #: includes/eme-locations.php:1511
 msgid "Ach, some problems here:"
 msgstr "Ups, hier gibt es ein Problem:"
 
-#: includes/eme-events.php:7279
+#: includes/eme-events.php:7273
 msgid "Since this is a multiprice event and you decided to limit the min amount of seats to book (for one booking) per price category, you must specify the exact same amount of \"min seats to book\" as you did for the prices."
 msgstr "Da dies eine Multiprice-Veranstaltung ist und Du beschlossen hast, die minimale Anzahl der Plätze pro Buchung und pro Preiskategorie vorzugeben, musst Du genau die gleiche Menge der \"minimalen Anzahl buchbarer Plätze\" angeben, wie Du es für die Preise getan hast."
 
-#: includes/eme-events.php:7266
+#: includes/eme-events.php:7260
 msgid "Since this is a multiprice event and you decided to limit the max amount of seats to book (for one booking) per price category, you must specify the exact same amount of \"max seats to book\" as you did for the prices."
 msgstr "Da dies eine Multiprice-Veranstaltung ist und Du beschlossen hast, die maximale Anzahl der Plätze pro Buchung und pro Preiskategorie vorzugeben, musst Du genau die gleiche Menge der \"maximalen Anzahl buchbarer Plätze\" angeben, wie Du es für die Preise getan hast."
 
-#: includes/eme-events.php:7176
+#: includes/eme-events.php:7170
 msgid "Since the event contains multiple seat categories (multiseat), you must specify the exact same amount of prices (multiprice) as well."
 msgstr "Da die Veranstaltung Sitzplätze in mehreren Preiskategorien enthält (multiseat), musst Du ebensoviele Preisgruppen angeben (multiprice)."
 
-#: includes/eme-events.php:7170
+#: includes/eme-events.php:7164
 msgid "Since the event contains multiple seat categories (multiseat), you must specify the price per category (multiprice) as well."
 msgstr "Da die Veranstaltung Sitzplätze in mehreren Preiskategorien enthält (multiseat), musst Du den Preis auch pro Kategorie angeben (multiprice)."
-
-#: includes/eme-events.php:7155
-msgid "The event name"
-msgstr "Name der Veranstaltung"
 
 #: includes/eme-events.php:6868
 msgid "Delete Recurrence"
@@ -14673,78 +14663,78 @@ msgstr "PayPal"
 msgid "Payment methods"
 msgstr "Zahlungsarten"
 
-#: includes/eme-events.php:9293
-#: includes/eme-events.php:9306
+#: includes/eme-events.php:9287
+#: includes/eme-events.php:9300
 #: includes/eme-options.php:2059
 #: includes/eme-options.php:2075
 msgid "ends"
 msgstr "endet"
 
-#: includes/eme-events.php:9293
-#: includes/eme-events.php:9306
+#: includes/eme-events.php:9287
+#: includes/eme-events.php:9300
 #: includes/eme-options.php:2058
 #: includes/eme-options.php:2074
 msgid "starts"
 msgstr "beginnt"
 
-#: includes/eme-events.php:9293
-#: includes/eme-events.php:9306
+#: includes/eme-events.php:9287
+#: includes/eme-events.php:9300
 #: includes/eme-options.php:2061
 #: includes/eme-options.php:2077
 msgid "before the event "
 msgstr "bevor die Veranstaltung"
 
-#: includes/eme-events.php:9291
-#: includes/eme-events.php:9304
+#: includes/eme-events.php:9285
+#: includes/eme-events.php:9298
 #: includes/eme-options.php:2055
 #: includes/eme-options.php:2071
 msgid "hours"
 msgstr "Stunden"
 
-#: includes/eme-events.php:9300
+#: includes/eme-events.php:9294
 msgid "Allow RSVP until "
 msgstr "Buchungen erlauben bis "
 
-#: includes/eme-events.php:9129
-#: includes/eme-events.php:9239
+#: includes/eme-events.php:9123
+#: includes/eme-events.php:9233
 #: includes/eme-options.php:2042
 msgid "The minimum number of seats a person can book in one go (it can be 0, for e.g. just an attendee list)."
 msgstr "Die minimale Anzahl Personen die pro Buchung erlaubt ist (kann 0 sein, z.b. für eine reine Teilnehmerliste)."
 
-#: includes/eme-events.php:9128
+#: includes/eme-events.php:9122
 #: includes/eme-options.php:2042
 msgid "Min number of seats to book"
 msgstr "Minimale Anzahl Plätze pro Buchung"
 
-#: includes/eme-events.php:9125
-#: includes/eme-events.php:9129
-#: includes/eme-events.php:9238
-#: includes/eme-events.php:9239
+#: includes/eme-events.php:9119
+#: includes/eme-events.php:9123
+#: includes/eme-events.php:9232
+#: includes/eme-events.php:9233
 msgid "(is multi-compatible)"
 msgstr "(ist multi-kompatibel)"
 
-#: includes/eme-events.php:9125
-#: includes/eme-events.php:9238
+#: includes/eme-events.php:9119
+#: includes/eme-events.php:9232
 #: includes/eme-options.php:2043
 msgid "The maximum number of seats a person can book in one go."
 msgstr "Die maximale Anzahl Personen die pro Buchung erlaubt ist."
 
-#: includes/eme-events.php:9124
+#: includes/eme-events.php:9118
 #: includes/eme-options.php:2043
 msgid "Max number of seats to book"
 msgstr "Maximale Anzahl Plätze pro Buchung"
 
-#: includes/eme-events.php:9074
-#: includes/eme-events.php:9089
+#: includes/eme-events.php:9068
+#: includes/eme-events.php:9083
 msgid "For multiprice events, separate the values by '||'"
 msgstr "Für Veranstaltungen mit gestaffelten Preisen werden die Werte durch '||' getrennt"
 
-#: includes/eme-events.php:9073
+#: includes/eme-events.php:9067
 #: includes/eme-people.php:1511
 msgid "Price: "
 msgstr "Preis: "
 
-#: includes/eme-events.php:9068
+#: includes/eme-events.php:9062
 msgid "For multiseat events, separate the values by '||'"
 msgstr "Für Veranstaltungen mit mehreren Preiskategorien werden Werte durch '||' getrennt"
 
@@ -14752,17 +14742,17 @@ msgstr "Für Veranstaltungen mit mehreren Preiskategorien werden Werte durch '||
 msgid "Spaces"
 msgstr "Max. Anzahl Teilnehmer"
 
-#: includes/eme-events.php:9133
+#: includes/eme-events.php:9127
 msgid "Only take attendance (0 or 1 seat) for this event"
 msgstr "Akzeptiere nur Anzahl (0 oder 1 Platz) für diese Veranstaltung"
 
-#: includes/eme-events.php:9037
+#: includes/eme-events.php:9031
 msgid "Consider pending bookings as available seats for new bookings"
 msgstr "Berücksichtige ausstehende Buchungen als freie Plätze für neue Buchungen."
 
 #: includes/eme-events.php:6632
-#: includes/eme-events.php:10093
-#: includes/eme-events.php:10718
+#: includes/eme-events.php:10087
+#: includes/eme-events.php:10712
 #: includes/eme-options.php:1434
 #: includes/eme-rsvp.php:6434
 msgid "RSVP"
@@ -14772,13 +14762,13 @@ msgstr "Buchung"
 msgid "Since the author is undefined for this event, any reference to the contact person (like when using #_CONTACTPERSON when sending emails), will use the admin user info."
 msgstr "Da der Autor für diese Veranstaltung nicht gesetzt wurde, wird jede Referenz zur Kontaktperson (z. Bsp. beim Platzhalter #_CONTACTPERSON in E-Mails) durch die des Administrators ergänzt."
 
-#: includes/eme-events.php:10118
+#: includes/eme-events.php:10112
 #: includes/eme-filters.php:527
 #: includes/eme-options.php:2031
 msgid "Event author"
 msgstr "Veranstaltungsautor"
 
-#: includes/eme-events.php:10227
+#: includes/eme-events.php:10221
 msgid "Contact"
 msgstr "Kontakt"
 
@@ -14796,64 +14786,64 @@ msgstr "Kontaktperson"
 msgid "Author"
 msgstr "Autor"
 
-#: includes/eme-events.php:7405
+#: includes/eme-events.php:7399
 msgid "Check if your event happens more than once."
 msgstr "Auswählen, wenn diese Veranstaltung mehr als ein mal stattfindet."
 
-#: includes/eme-events.php:7515
-#: includes/eme-events.php:7528
+#: includes/eme-events.php:7509
+#: includes/eme-events.php:7522
 msgid "If you use \"Start day\" as day of the month, the recurrence start date will be used as a reference."
 msgstr "Wenn Du \"Start-Tag\" als Tag des Monats benutzt, wird in der Wiederholung das Start-Datum als Referenz genutzt."
 
-#: includes/eme-events.php:7513
-#: includes/eme-events.php:7526
+#: includes/eme-events.php:7507
+#: includes/eme-events.php:7520
 msgid "Day of month"
 msgstr "Tag des Monats"
 
-#: includes/eme-events.php:7503
+#: includes/eme-events.php:7497
 msgid "If you leave this empty, the recurrence start date will be used as a reference."
 msgstr "Wenn Du dieses Feld leer lässt, wird der Veranstaltungsbeginn als Referenz für die anderen benutzt."
 
-#: includes/eme-events.php:7498
+#: includes/eme-events.php:7492
 msgid "months"
 msgstr "Monate"
 
-#: includes/eme-events.php:7497
+#: includes/eme-events.php:7491
 msgid "month"
 msgstr "Monat"
 
-#: includes/eme-events.php:7496
+#: includes/eme-events.php:7490
 msgid "weeks"
 msgstr "Wochen"
 
-#: includes/eme-events.php:7495
+#: includes/eme-events.php:7489
 msgid "week"
 msgstr "Woche"
 
 #: includes/eme-cron.php:514
-#: includes/eme-events.php:7494
-#: includes/eme-events.php:9289
-#: includes/eme-events.php:9302
+#: includes/eme-events.php:7488
+#: includes/eme-events.php:9283
+#: includes/eme-events.php:9296
 #: includes/eme-options.php:2054
 #: includes/eme-options.php:2070
 msgid "days"
 msgstr "Tage"
 
-#: includes/eme-events.php:7493
+#: includes/eme-events.php:7487
 #: includes/eme-recurrence.php:753
 msgid "day"
 msgid_plural "days"
 msgstr[0] "Tag"
 msgstr[1] ""
 
-#: includes/eme-events.php:7488
-#: includes/eme-events.php:7506
-#: includes/eme-events.php:7519
+#: includes/eme-events.php:7482
+#: includes/eme-events.php:7500
+#: includes/eme-events.php:7513
 msgid "Every"
 msgstr "Jeden"
 
 #: includes/eme-events.php:6320
-#: includes/eme-events.php:10092
+#: includes/eme-events.php:10086
 msgid "Recurrences"
 msgstr "Wiederholungen"
 
@@ -14861,90 +14851,90 @@ msgstr "Wiederholungen"
 msgid "WARNING: This is a recurrence."
 msgstr "WARNUNG: Dies ist eine Veranstaltungsreihe."
 
-#: includes/eme-events.php:7455
+#: includes/eme-events.php:7449
 #: includes/eme-mailer.php:2933
 msgid "Start day"
 msgstr "Start-Tag"
 
-#: includes/eme-events.php:7454
+#: includes/eme-events.php:7448
 #: includes/eme-mailer.php:2932
 msgid "last"
 msgstr "letzter"
 
-#: includes/eme-events.php:7453
+#: includes/eme-events.php:7447
 #: includes/eme-mailer.php:2931
 msgid "fifth"
 msgstr "fünfte"
 
-#: includes/eme-events.php:7452
+#: includes/eme-events.php:7446
 #: includes/eme-mailer.php:2930
 msgid "fourth"
 msgstr "vierter"
 
-#: includes/eme-events.php:7451
+#: includes/eme-events.php:7445
 #: includes/eme-mailer.php:2929
 msgid "third"
 msgstr "dritter"
 
-#: includes/eme-events.php:7450
+#: includes/eme-events.php:7444
 #: includes/eme-mailer.php:2928
 msgid "second"
 msgstr "zweiter"
 
-#: includes/eme-events.php:7449
+#: includes/eme-events.php:7443
 #: includes/eme-mailer.php:2927
 msgid "first"
 msgstr "erster"
 
-#: includes/eme-events.php:7422
+#: includes/eme-events.php:7416
 #: includes/eme-mailer.php:2915
 msgid "Specific days"
 msgstr "Bestimmte Tage"
 
-#: includes/eme-events.php:7421
+#: includes/eme-events.php:7415
 #: includes/eme-mailer.php:2914
 #: includes/eme-widgets.php:159
 msgid "Monthly"
 msgstr "Monatlich"
 
-#: includes/eme-events.php:7420
+#: includes/eme-events.php:7414
 #: includes/eme-mailer.php:2913
 msgid "Weekly"
 msgstr "Wöchentlich"
 
-#: includes/eme-events.php:7419
+#: includes/eme-events.php:7413
 #: includes/eme-mailer.php:2912
 #: includes/eme-widgets.php:158
 msgid "Daily"
 msgstr "Täglich"
 
 #: includes/eme-attendances.php:258
-#: includes/eme-events.php:10748
+#: includes/eme-events.php:10742
 #: includes/eme-rsvp.php:6476
 msgid "All day"
 msgstr "Den ganzen Tag"
 
-#: includes/eme-events.php:10706
+#: includes/eme-events.php:10700
 msgid "Duplicate this event"
 msgstr "Kopie der Veranstaltung erstellen"
 
-#: includes/eme-events.php:10699
+#: includes/eme-events.php:10693
 msgid "View event"
 msgstr "Veranstaltungsansicht"
 
-#: includes/eme-events.php:10697
+#: includes/eme-events.php:10691
 msgid "Preview event"
 msgstr "Veranstaltungsvorschau"
 
 #: includes/eme-events.php:7000
-#: includes/eme-events.php:10629
+#: includes/eme-events.php:10623
 #: includes/eme-rsvp.php:6424
 #: includes/eme-tasks.php:2312
 msgid "CSV export"
 msgstr "CSV export"
 
 #: includes/eme-events.php:6999
-#: includes/eme-events.php:10628
+#: includes/eme-events.php:10622
 #: includes/eme-rsvp.php:6423
 msgid "Printable view"
 msgstr "Druckansicht"
@@ -14954,15 +14944,15 @@ msgid "Free:"
 msgstr "Kostenlos:"
 
 #: includes/eme-events.php:6940
-#: includes/eme-events.php:10560
+#: includes/eme-events.php:10554
 #: includes/eme-rsvp.php:6369
 msgid "RSVP Info: "
 msgstr "Buchungsinformation: "
 
 #: includes/eme-events.php:7099
 #: includes/eme-events.php:7104
-#: includes/eme-events.php:10255
-#: includes/eme-events.php:10548
+#: includes/eme-events.php:10249
+#: includes/eme-events.php:10542
 #: includes/eme-locations.php:515
 #: includes/eme-locations.php:520
 #: includes/eme-locations.php:3387
@@ -14972,37 +14962,37 @@ msgstr "Buchungsinformation: "
 msgid "Category"
 msgstr "Kategorie"
 
-#: includes/eme-events.php:10544
+#: includes/eme-events.php:10538
 #: includes/eme-rsvp.php:6362
 #: includes/eme-tasks.php:2310
 msgid "Edit event"
 msgstr "Veranstaltung bearbeiten"
 
-#: includes/eme-events.php:10106
-#: includes/eme-events.php:10286
+#: includes/eme-events.php:10100
+#: includes/eme-events.php:10280
 msgid "Recurrence info"
 msgstr "Wiederholungsinformationen"
 
 #: includes/eme-events.php:6909
-#: includes/eme-events.php:10095
+#: includes/eme-events.php:10089
 msgid "Date and time"
 msgstr "Datum und Uhrzeit"
 
 #: includes/eme-actions.php:333
 #: includes/eme-events.php:6630
-#: includes/eme-events.php:8607
-#: includes/eme-events.php:10105
+#: includes/eme-events.php:8601
+#: includes/eme-events.php:10099
 #: includes/eme-locations.php:435
 msgid "Location"
 msgstr "Veranstaltungsort"
 
-#: includes/eme-events.php:10102
+#: includes/eme-events.php:10096
 #: includes/eme-formfields.php:3902
 msgid "Copy"
 msgstr "Kopie"
 
-#: includes/eme-events.php:10101
-#: includes/eme-events.php:10137
+#: includes/eme-events.php:10095
+#: includes/eme-events.php:10131
 #: includes/eme-members.php:2000
 #: includes/eme-members.php:2125
 #: includes/eme-options.php:3510
@@ -15123,11 +15113,13 @@ msgstr "Nächstes Jahr"
 msgid "Previous year"
 msgstr "Vorjahr"
 
+#: includes/eme-calendar.php:631
 #: includes/eme-events.php:4417
 #: includes/eme-locations.php:1918
 msgid "Next month"
 msgstr "Nächster Monat"
 
+#: includes/eme-calendar.php:630
 #: includes/eme-events.php:4416
 #: includes/eme-locations.php:1917
 msgid "Previous month"
@@ -15152,7 +15144,7 @@ msgstr "Bitte wähle eine Seite"
 #: includes/eme-events.php:756
 #: includes/eme-events.php:914
 #: includes/eme-events.php:6613
-#: includes/eme-events.php:10768
+#: includes/eme-events.php:10762
 msgid "Edit Recurrence"
 msgstr "Veranstaltungsserie bearbeiten"
 
@@ -15231,7 +15223,7 @@ msgid "You have no right to delete events!"
 msgstr "Keine Berechtigung zum Löschen von Veranstaltungen!"
 
 #: includes/eme-events.php:817
-#: includes/eme-events.php:10098
+#: includes/eme-events.php:10092
 msgid "Insert New Event"
 msgstr "Neue Veranstaltung erfassen"
 
@@ -15254,7 +15246,7 @@ msgstr "Neue Veranstaltung erfassen"
 #: includes/eme-events.php:6407
 #: includes/eme-events.php:6459
 #: includes/eme-events.php:6495
-#: includes/eme-events.php:10113
+#: includes/eme-events.php:10107
 #: includes/eme-formfields.php:248
 #: includes/eme-holidays.php:111
 #: includes/eme-locations.php:972
@@ -15331,8 +15323,8 @@ msgstr "Kategoriename"
 msgid "Add category"
 msgstr "Kategorie hinzufügen"
 
-#: includes/eme-events.php:10097
-#: includes/eme-events.php:10281
+#: includes/eme-events.php:10091
+#: includes/eme-events.php:10275
 #: includes/eme-members.php:2113
 #: includes/eme-people.php:2815
 #: includes/eme-tasks.php:1095
@@ -15342,7 +15334,7 @@ msgid "Name"
 msgstr "Name"
 
 #: includes/eme-cleanup.php:400
-#: includes/eme-events.php:10096
+#: includes/eme-events.php:10090
 #: includes/eme-gdpr.php:456
 #: includes/eme-gdpr.php:496
 #: includes/eme-people.php:1031
@@ -15355,7 +15347,7 @@ msgid "ID"
 msgstr "ID"
 
 #: events-manager.php:365
-#: includes/eme-events.php:10263
+#: includes/eme-events.php:10257
 #: includes/eme-options.php:1696
 msgid "Categories"
 msgstr "Kategorien"
@@ -15402,7 +15394,7 @@ msgid "Add new tag"
 msgstr "Füge neuen Tag hinzu"
 
 #: includes/eme-attributes.php:98
-#: includes/eme-events.php:10157
+#: includes/eme-events.php:10151
 msgid "Value"
 msgstr "Wert"
 
@@ -15845,33 +15837,33 @@ msgstr ""
 msgid "Categories can be used in templates and placeholders."
 msgstr ""
 
-#: includes/eme-events.php:7606
+#: includes/eme-events.php:7600
 msgid "This defines the layout of your event (where the event description goes, the RSVP form, the map, ...)."
 msgstr ""
 
-#: includes/eme-events.php:7644
+#: includes/eme-events.php:7638
 msgid "Contact Person Payment Gateway Notification Email"
 msgstr ""
 
-#: includes/eme-events.php:7762
+#: includes/eme-events.php:7756
 msgid "Booking Made Email"
 msgstr ""
 
-#: includes/eme-events.php:8131
+#: includes/eme-events.php:8125
 msgid "Booking Reminder Emails"
 msgstr ""
 
-#: includes/eme-events.php:8898
-#: includes/eme-events.php:8907
+#: includes/eme-events.php:8892
+#: includes/eme-events.php:8901
 msgid "Attendance URL"
 msgstr ""
 
-#: includes/eme-events.php:9236
+#: includes/eme-events.php:9230
 msgid "Seats to book"
 msgstr ""
 
 #. translators: %1$s is the new event status, %2$s is the date for the scheduled status change
-#: includes/eme-events.php:10690
+#: includes/eme-events.php:10684
 msgid "Scheduled change to %1$s on %2$s"
 msgstr ""
 
@@ -16039,4 +16031,12 @@ msgstr ""
 
 #: includes/eme-payments.php:93
 msgid "A current payment is pending or you returned here after cancelling a payment. Please verify any outstanding payments and continue with caution."
+msgstr ""
+
+#: includes/eme-events.php:7156
+msgid "The start date is missing!"
+msgstr ""
+
+#: includes/eme-events.php:7159
+msgid "The event name is missing!"
 msgstr ""

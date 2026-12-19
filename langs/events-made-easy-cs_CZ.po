@@ -7,11 +7,527 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-26T07:59:36+00:00\n"
-"PO-Revision-Date: 2026-09-24 10:31:48+0000\n"
+"POT-Creation-Date: 2026-12-19T11:04:12+00:00\n"
+"PO-Revision-Date: 2026-12-16 15:05:05+0000\n"
 "Language: cs_CZ\n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : 2);\n"
 "X-Generator: GlotPress/4.1.0\n"
+
+#: includes/eme-payments.php:93
+msgid "A current payment is pending or you returned here after cancelling a payment. Please verify any outstanding payments and continue with caution."
+msgstr ""
+
+#: includes/eme-events.php:1321
+msgid "Your payment is being processed. You will be notified as soon as it has been received."
+msgstr ""
+
+#: includes/eme-events.php:1298
+msgid "Your payment for your event submission is being processed"
+msgstr ""
+
+#: includes/eme-events.php:1285
+msgid "Your payment for your membership signup for #_MEMBERSHIPNAME is being processed. You will be notified as soon as it has been received."
+msgstr ""
+
+#: includes/eme-members.php:738
+msgid "Reactivated"
+msgstr ""
+
+#: includes/eme-options.php:1962
+msgid "The format used as title of a location in the search results."
+msgstr ""
+
+#: includes/eme-options.php:1962
+msgid "Location title format in search results"
+msgstr ""
+
+#: includes/eme-options.php:1911
+msgid "The format used as title of an event in the search results."
+msgstr ""
+
+#: includes/eme-options.php:1911
+msgid "Event title format in search results"
+msgstr ""
+
+#: includes/eme-members.php:2174
+msgid "Set to 0 to always grant the extra free period. Set to e.g. 92 for a 1-year membership to only grant the extra free period to people subscribing in the last month of the current period."
+msgstr ""
+
+#: includes/eme-members.php:2173
+msgid "The percentage of the current period that must have passed before the extra free period is granted."
+msgstr ""
+
+#: includes/eme-members.php:2166
+#: includes/eme-members.php:2171
+msgid "Extra free period: minimum passed percentage"
+msgstr ""
+
+#: includes/eme-members.php:2158
+msgid "This option is only available for memberships with a fixed start date."
+msgstr ""
+
+#: includes/eme-options.php:1963
+msgid "The format used as content/excerpt of a location in the search results. Use <code>#_LOCATIONEXCERPT</code> for a short piece of the location description."
+msgstr ""
+
+#: includes/eme-options.php:1963
+msgid "Location format in search results"
+msgstr ""
+
+#: includes/eme-options.php:1961
+msgid "Same as for events, but for locations matching the search term (in the name or the description)."
+msgstr ""
+
+#: includes/eme-options.php:1961
+msgid "Show locations in the WordPress search results?"
+msgstr ""
+
+#: includes/eme-options.php:1958
+msgid "Locations in WordPress search results"
+msgstr ""
+
+#: includes/eme-options.php:1912
+msgid "The format used as content/excerpt of an event in the search results. Keep it simple, most themes show this inside their own excerpt markup. Use <code>#_EXCERPT</code> for a short piece of the event notes."
+msgstr ""
+
+#: includes/eme-options.php:1912
+msgid "Event format in search results"
+msgstr ""
+
+#: includes/eme-options.php:1910
+msgid "Events are not WordPress posts, so they are not found by the WordPress search by default. When enabled, future events matching the search term are added to the first page of the search results (only public events, and private events for logged-in users). The event name and link are shown by your theme, like for any other result."
+msgstr ""
+
+#: includes/eme-options.php:1910
+msgid "Show events in the WordPress search results?"
+msgstr ""
+
+#: includes/eme-options.php:1907
+msgid "Events in WordPress search results"
+msgstr ""
+
+#: includes/eme-ui-helpers.php:699
+msgid "Close"
+msgstr ""
+
+#. translators: %s is the aria label for the help button
+#: includes/eme-ui-helpers.php:683
+msgid "Help: %s"
+msgstr ""
+
+#: includes/eme-ui-helpers.php:680
+msgid "Help"
+msgstr ""
+
+#: includes/eme-ui-helpers.php:114
+msgid "Enter a value"
+msgstr ""
+
+#: includes/eme-ui-helpers.php:114
+msgid "New value (optional)"
+msgstr ""
+
+#: includes/eme-ui-helpers.php:112
+msgid "Leave the field below empty to keep the current value."
+msgstr ""
+
+#: includes/eme-ui-helpers.php:108
+msgid "Check this to clear the existing value on save"
+msgstr ""
+
+#: includes/eme-tasks.php:909
+msgid "Contact Person Task Signup Cancelled Email"
+msgstr ""
+
+#: includes/eme-tasks.php:820
+msgid "Contact Person Task Signup Pending Email"
+msgstr ""
+
+#: includes/eme-tasks.php:762
+msgid "Contact Person Task Signup Made Email"
+msgstr ""
+
+#: includes/eme-seatlayouts.php:508
+msgid "Seats that are part of a booking can never be removed."
+msgstr ""
+
+#: includes/eme-seatlayouts.php:507
+msgid "Define a seat layout for this event and add #_SEATMAP to the booking form (it replaces #_SEATS)."
+msgstr ""
+
+#: includes/eme-members.php:2321
+msgid "Discount precedence"
+msgstr ""
+
+#: includes/eme-locations.php:821
+msgid "Check if this location is purely virtual (like a meeting URL)."
+msgstr ""
+
+#: includes/eme-locations.php:522
+msgid "Categories group locations and can be used to filter them."
+msgstr ""
+
+#: includes/eme-locations.php:499
+msgid "For a new location, the author defaults to the current user."
+msgstr ""
+
+#: includes/eme-locations.php:498
+msgid "The author is the WordPress user who owns the location."
+msgstr ""
+
+#. translators: %1$s is the new event status, %2$s is the date for the scheduled status change
+#: includes/eme-events.php:10684
+msgid "Scheduled change to %1$s on %2$s"
+msgstr ""
+
+#: includes/eme-events.php:9230
+msgid "Seats to book"
+msgstr ""
+
+#: includes/eme-events.php:8892
+#: includes/eme-events.php:8901
+msgid "Attendance URL"
+msgstr ""
+
+#: includes/eme-events.php:8125
+msgid "Booking Reminder Emails"
+msgstr ""
+
+#: includes/eme-events.php:7756
+msgid "Booking Made Email"
+msgstr ""
+
+#: includes/eme-events.php:7638
+msgid "Contact Person Payment Gateway Notification Email"
+msgstr ""
+
+#: includes/eme-events.php:7107
+#: includes/eme-locations.php:523
+msgid "Categories can be used in templates and placeholders."
+msgstr ""
+
+#: includes/eme-events.php:7106
+msgid "Categories group events and can be used to filter them."
+msgstr ""
+
+#: includes/eme-events.php:7077
+msgid "The contact person receives booking-related emails for this event."
+msgstr ""
+
+#: includes/eme-events.php:7052
+msgid "When no contact person is selected, the author is used as contact person."
+msgstr ""
+
+#: includes/eme-events.php:7051
+msgid "The author is the WordPress user who owns the event."
+msgstr ""
+
+#: includes/eme-events.php:6918
+msgid "At the chosen date and time the event status will change to the selected status. The time can only be chosen in 5-minute steps and depends on WordPress cron running at least every 5 minutes. Leave both fields empty to cancel a scheduled change."
+msgstr ""
+
+#: includes/eme-events.php:6910
+msgid "No scheduled status change"
+msgstr ""
+
+#: includes/eme-events.php:6908
+#: includes/eme-events.php:6916
+msgid "Change status on"
+msgstr ""
+
+#: includes/eme-seatlayouts.php:577
+#: includes/eme-seatlayouts.php:595
+msgid "Taken"
+msgstr ""
+
+#: includes/eme-seatlayouts.php:574
+#: includes/eme-seatlayouts.php:598
+msgid "Unavailable"
+msgstr ""
+
+#: includes/eme-seatlayouts.php:528
+msgid "Warning: the number of seats in the layout differs from the number of seats set for this event in the RSVP settings."
+msgstr ""
+
+#: includes/eme-seatlayouts.php:527
+msgid "Number of seats that can be booked:"
+msgstr ""
+
+#: includes/eme-seatlayouts.php:525
+msgid "Pick a tool, then click or drag over the grid. A seat that is disabled cannot be booked."
+msgstr ""
+
+#: includes/eme-seatlayouts.php:522
+msgid "Rename"
+msgstr ""
+
+#: includes/eme-seatlayouts.php:521
+msgid "Toggle disabled"
+msgstr ""
+
+#: includes/eme-seatlayouts.php:515
+msgid "Columns"
+msgstr ""
+
+#: includes/eme-seatlayouts.php:514
+msgid "Rows"
+msgstr ""
+
+#: includes/eme-seatlayouts.php:499
+msgid "This seat is part of a booking and cannot be removed or get another price category."
+msgstr ""
+
+#: includes/eme-seatlayouts.php:496
+msgid "Seat label"
+msgstr ""
+
+#: includes/eme-seatlayouts.php:393
+msgid "The seat layout cannot be removed because bookings use its seats; all seats have been disabled instead."
+msgstr ""
+
+#: includes/eme-seatlayouts.php:356
+msgid "The seat layout was not reduced completely: seats that are part of a booking cannot be removed."
+msgstr ""
+
+#: includes/eme-seatlayouts.php:192
+msgid "One or more of the selected seats are no longer available. Please choose other seats."
+msgstr ""
+
+#: includes/eme-seatlayouts.php:123
+msgid "Standard"
+msgstr ""
+
+#. translators: %s is the price of a category
+#: includes/eme-seatlayouts.php:118
+msgid "Price %s"
+msgstr ""
+
+#: includes/eme-rsvp.php:5394
+msgid "The seats could not be updated, please try again."
+msgstr ""
+
+#: includes/eme-rsvp.php:5246
+msgid "A booking with selected seats cannot be transferred to another event."
+msgstr ""
+
+#: includes/eme-rsvp.php:1343
+msgid "Seat selection is not available when booking multiple events at once."
+msgstr ""
+
+#: includes/eme-formfields.php:2351
+msgid "The seat layout for this event has not been defined."
+msgstr ""
+
+#: includes/eme-events.php:6695
+#: includes/eme-seatlayouts.php:501
+#: includes/eme-seatlayouts.php:505
+msgid "Seat layout"
+msgstr ""
+
+#: includes/eme-payments.php:2633
+#: includes/eme-payments.php:2740
+#: includes/eme-payments.php:2816
+msgid "Pay"
+msgstr ""
+
+#: includes/eme-countries.php:29
+msgid "You have no right to manage countries!"
+msgstr ""
+
+#: includes/eme-payments.php:1071
+#: includes/eme-payments.php:1074
+msgid "The SumUp payment could not be initialized."
+msgstr ""
+
+#: includes/eme-payments.php:623
+msgid "The bookings linked to this payment have been cancelled, payment is no longer possible."
+msgstr ""
+
+#: includes/eme-payments.php:617
+msgid "Bookings for this event are disabled, payment is no longer possible."
+msgstr ""
+
+#: includes/eme-payments.php:608
+msgid "The event linked to this payment has been cancelled, payment is no longer possible."
+msgstr ""
+
+#: includes/eme-payments.php:594
+msgid "No bookings found"
+msgstr ""
+
+#: includes/eme-payments.php:574
+msgid "No event found"
+msgstr ""
+
+#: includes/eme-payments.php:567
+#: includes/eme-payments.php:580
+#: includes/eme-payments.php:614
+msgid "Payment method not allowed"
+msgstr ""
+
+#: includes/eme-payments.php:564
+#: includes/eme-payments.php:577
+#: includes/eme-payments.php:611
+msgid "No payment method allowed"
+msgstr ""
+
+#: includes/eme-payments.php:561
+msgid "No membership found"
+msgstr ""
+
+#: includes/eme-payments.php:557
+msgid "No member found"
+msgstr ""
+
+#: includes/eme-payments.php:90
+msgid "The payment method you selected is no longer available, please choose another one."
+msgstr ""
+
+#: includes/eme-options.php:3501
+msgid "For more info on extensions, see "
+msgstr ""
+
+#: includes/eme-options.php:2850
+msgid "Want to create your own payment gateway? Then create an extension, see "
+msgstr ""
+
+#. translators: %1$s is the saved mail queue schedule, %2$s is the active WP-Cron schedule
+#: includes/eme-options.php:2219
+msgid "WARNING: the saved mail queue schedule (%1$s) does not match the active WP-Cron schedule (%2$s). Save these settings or repair the schedule on the Scheduled actions page."
+msgstr ""
+
+#. translators: %s is the name of the unknown schedule
+#: includes/eme-options.php:2200
+msgid "Unknown schedule (%s)"
+msgstr ""
+
+#: includes/eme-cron.php:489
+msgid "Repair mail queue schedule"
+msgstr ""
+
+#: includes/eme-cron.php:480
+msgid "WARNING: the desired mail queue schedule does not match the currently planned schedule. Press the repair button to fix this."
+msgstr ""
+
+#: includes/eme-cron.php:478
+msgid "Live WP-Cron schedule:"
+msgstr ""
+
+#: includes/eme-cron.php:477
+msgid "Stored mail queue schedule:"
+msgstr ""
+
+#: includes/eme-cron.php:475
+#: includes/eme-cron.php:476
+#: includes/eme-options.php:2215
+#: includes/eme-options.php:2216
+msgid "not scheduled"
+msgstr ""
+
+#: includes/eme-cron.php:472
+msgid "The mail queue is intentionally not scheduled in WordPress. Use the REST API from system cron to process it, or choose a schedule in the Email settings."
+msgstr ""
+
+#: includes/eme-cron.php:451
+msgid "WARNING: messages found in the queue and a mail queue schedule is configured, but it is not planned in WP-Cron, so they will not be sent out. Press the repair button below to fix this."
+msgstr ""
+
+#: includes/eme-cron.php:342
+msgid "The mail queue schedule could not be repaired. Check the schedule in the Email settings."
+msgstr ""
+
+#: includes/eme-cron.php:340
+msgid "The mail queue schedule has been repaired."
+msgstr ""
+
+#: includes/eme-cron.php:335
+msgid "No mail queue schedule is stored. Set one in the Email settings; an empty value means the queue is intentionally not scheduled (for example when using the REST API)."
+msgstr ""
+
+#: includes/eme-cron.php:333
+msgid "The live WP-Cron schedule has been stored as the mail queue schedule."
+msgstr ""
+
+#: includes/eme-holidays.php:189
+msgid "These recurrences might get changed: events happening on a day matching the holidays will get cancelled together with their bookings (with an optional cancel mail to the booker)."
+msgstr ""
+
+#: includes/eme-options.php:3219
+msgid "Make sure the API key has the rights needed to create and read checkouts."
+msgstr ""
+
+#: includes/eme-options.php:3219
+msgid "SumUp API Key"
+msgstr ""
+
+#: includes/eme-holidays.php:237
+msgid "task signups"
+msgstr ""
+
+#: includes/eme-holidays.php:237
+msgid "bookings"
+msgstr ""
+
+#: includes/eme-holidays.php:232
+msgid "The events below are part of a recurrence using this list, fall on a holiday of the new list and have bookings or task signups. If you continue they will be moved to the trash bin, together with their bookings."
+msgstr ""
+
+#: includes/eme-holidays.php:231
+msgid "Confirm update of holidays list"
+msgstr ""
+
+#: includes/eme-holidays.php:185
+msgid "Recurrences using this list of holidays"
+msgstr ""
+
+#: includes/eme-holidays.php:63
+msgid "%d event(s) added to recurrences"
+msgstr ""
+
+#: includes/eme-holidays.php:60
+msgid "%d event(s) removed from recurrences"
+msgstr ""
+
+#: includes/eme-rsvp.php:1608
+msgid "An invitation is required to use the discount you entered"
+msgstr ""
+
+#: includes/eme-people.php:4684
+msgid "These details belong to a registered user. Please log in first."
+msgstr ""
+
+#: includes/eme-people.php:4683
+msgid "These details belong to another registered user."
+msgstr ""
+
+#: includes/eme-members.php:1318
+#: includes/eme-members.php:1344
+#: includes/eme-rsvp.php:1435
+#: includes/eme-tasks.php:2043
+msgid "The name and email address you entered do not match your account."
+msgstr ""
+
+#: includes/eme-events.php:4462
+#: includes/eme-members.php:5311
+#: includes/eme-people.php:271
+msgid "The shortcode parameters are not correct."
+msgstr ""
+
+#: includes/eme-members.php:3777
+msgid "Show statistics"
+msgstr ""
+
+#: includes/eme-members.php:3770
+msgid "There are no memberships yet."
+msgstr ""
+
+#: includes/eme-members.php:3767
+msgid "Membership statistics"
+msgstr ""
+
+#: includes/eme-members.php:3705
+msgid "Statistics"
+msgstr ""
 
 #: includes/eme-import.php:203
 msgid "Imported locations without valid coordinates in the CSV are saved without them; use the button below to resolve them afterwards via the public nominatim.openstreetmap.org geocoding service (throttled to 1 request/second, so this can take a while for many locations. The resolving stops if you leave this page, when you come back and want to continue press the button again."
@@ -169,7 +685,7 @@ msgid "Select one or more states"
 msgstr "Vyberte jeden nebo více států"
 
 #: includes/eme-actions.php:444
-#: includes/eme-events.php:10049
+#: includes/eme-events.php:10043
 msgid "Select state"
 msgstr "Vyberte stát"
 
@@ -197,11 +713,11 @@ msgstr "Následující nastavení se použije pouze v případě, že je v syst�
 msgid "Locations deleted"
 msgstr "Odstraněná místa"
 
-#: includes/eme-events.php:10134
+#: includes/eme-events.php:10128
 msgid "First select an event"
 msgstr "Nejprve vyberte událost"
 
-#: includes/eme-events.php:10133
+#: includes/eme-events.php:10127
 msgid "Select a task"
 msgstr "Vyberte úkol"
 
@@ -637,7 +1153,7 @@ msgid "e.g. 123 Main St, City"
 msgstr "např. Hlavní ulice 123, Město"
 
 #. translators: %s is the event name
-#: includes/eme-events.php:10100
+#: includes/eme-events.php:10094
 msgid "Edit Event"
 msgstr "Upravit událost"
 
@@ -747,7 +1263,7 @@ msgstr "Konfliktní stránku lze upravit <a href=\"%s\" target=\"_blank\" rel=\"
 msgid "Select"
 msgstr "Vybrat"
 
-#: includes/eme-events.php:10071
+#: includes/eme-events.php:10065
 msgid "Confirm delete"
 msgstr "Potvrdit smazání"
 
@@ -769,7 +1285,7 @@ msgstr "Bez oprávnění"
 msgid "Delete this group"
 msgstr "Smazat tuto skupinu"
 
-#: includes/eme-events.php:10245
+#: includes/eme-events.php:10239
 msgid "Are you sure you want to delete this group? This cannot be undone."
 msgstr "Opravdu chcete smazat tuto skupinu? Tuto akci nelze vrátit zpět."
 
@@ -805,12 +1321,12 @@ msgstr "Odesílat e-maily členům při provedení změn?"
 msgid "Invalid column name!"
 msgstr "Neplatný název sloupce!"
 
-#: includes/eme-events.php:7767
+#: includes/eme-events.php:7761
 #: includes/eme-options.php:2375
 msgid "The body of the email that will be sent to the contact person when a booking is made."
 msgstr "Tělo e-mailu, který bude odeslán kontaktní osobě při vytvoření rezervace."
 
-#: includes/eme-events.php:7766
+#: includes/eme-events.php:7760
 #: includes/eme-options.php:2374
 msgid "The subject of the email that will be sent to the contact person when a booking is made."
 msgstr "Předmět e-mailu, který bude odeslán kontaktní osobě při vytvoření rezervace."
@@ -965,7 +1481,7 @@ msgstr "Přidat vybrané osoby do skupiny"
 msgid "Send the configured reminder mail for pending bookings"
 msgstr "Odeslat nastavený e-mail s připomenutím pro čekající rezervace"
 
-#: includes/eme-events.php:10291
+#: includes/eme-events.php:10285
 #: includes/eme-rsvp.php:5193
 msgid "Select an event"
 msgstr "Vyberte událost"
@@ -2104,115 +2620,115 @@ msgstr "Přidat vlastní pole"
 msgid "Error: the field values need to be unique for this type of field."
 msgstr "Chyba: hodnoty pole musí být pro tento typ pole jedinečné."
 
-#: includes/eme-events.php:10897
+#: includes/eme-events.php:10891
 msgid "Events moved to the trash bin"
 msgstr "Události přesunuty do koše"
 
-#: includes/eme-events.php:10290
+#: includes/eme-events.php:10284
 #: includes/eme-mailer.php:4053
 msgid "Archived mailings"
 msgstr "Archivované zásilky"
 
-#: includes/eme-events.php:10280
+#: includes/eme-events.php:10274
 msgid "Recipient email"
 msgstr "E-mail příjemce"
 
-#: includes/eme-events.php:10265
+#: includes/eme-events.php:10259
 msgid "Holiday lists"
 msgstr "Seznamy svátků"
 
-#: includes/eme-events.php:10249
+#: includes/eme-events.php:10243
 msgid "Event ID"
 msgstr "ID události"
 
-#: includes/eme-events.php:10231
+#: includes/eme-events.php:10225
 #: includes/eme-members.php:1886
 msgid "Usage count"
 msgstr "Počet použití"
 
-#: includes/eme-events.php:9296
+#: includes/eme-events.php:9290
 msgid "(Leave empty or 0 to disable this limit. Negative numbers are allowed and for hours you can use decimals too.)"
 msgstr "(Ponechte prázdné nebo 0 pro zrušení tohoto omezení. Záporná čísla jsou povolena a u hodin lze použít i desetinná čísla.)"
 
-#: includes/eme-events.php:9265
+#: includes/eme-events.php:9259
 msgid "Require logged-in user to be a member of one of the selected EME memberships in order to be able to book for this event."
 msgstr "Vyžadovat, aby přihlášený uživatel byl členem jednoho z vybraných členství EME, aby mohl rezervovat na tuto událost."
 
-#: includes/eme-events.php:9257
+#: includes/eme-events.php:9251
 msgid "Require logged-in user to be in of one of the selected EME groups in order to be able to book for this event."
 msgstr "Vyžadovat, aby přihlášený uživatel byl v jedné z vybraných skupin EME, aby mohl rezervovat na tuto událost."
 
-#: includes/eme-events.php:9249
+#: includes/eme-events.php:9243
 msgid "If this option is set and the setting \"Min number of seats to book\" is set to a value greater than 0, then the field to choose the number of seats to book will be hidden and the number of seats booked will be forced to 1."
 msgstr "Pokud je tato možnost nastavena a nastavení „Min. počet míst k rezervaci“ je nastaveno na hodnotu vyšší než 0, pole pro výběr počtu rezervovaných míst bude skryto a počet rezervovaných míst bude vynucen na 1."
 
-#: includes/eme-events.php:9248
+#: includes/eme-events.php:9242
 msgid "If this option is set and the setting \"Min number of seats to book\" is set to 0, then the field to choose the number of seats to book will be turned into a checkbox."
 msgstr "Pokud je tato možnost nastavena a nastavení „Min. počet míst k rezervaci“ je nastaveno na 0, pole pro výběr počtu rezervovaných míst se změní na zaškrtávací políčko."
 
-#: includes/eme-events.php:9069
+#: includes/eme-events.php:9063
 msgid "A location maximum capacity is set. If your event maximum surpasses this capacity, the location capacity will take precendence."
 msgstr "Je nastavena maximální kapacita umístění. Pokud maximum vaší události tuto kapacitu překročí, má přednost kapacita umístění."
 
-#: includes/eme-events.php:9033
+#: includes/eme-events.php:9027
 msgid "Extra approval settings (also check out the mail templates)"
 msgstr "Další nastavení schvalování (podívejte se také na šablony e-mailů)"
 
-#: includes/eme-events.php:8980
+#: includes/eme-events.php:8974
 msgid "Choose from a template: "
 msgstr "Vybrat ze šablony: "
 
-#: includes/eme-events.php:8974
+#: includes/eme-events.php:8968
 msgid "When the URL generated by #_ATTENDANCEPROOF_URL is visited, the selected PDF template will be used to generate a PDF for the user that can serve as proof of attendance. All event and RSVP placeholders are allowed."
 msgstr "Při návštěvě URL adresy generované pomocí #_ATTENDANCEPROOF_URL bude použita vybraná šablona PDF k vygenerování PDF pro uživatele, které může sloužit jako doklad o účasti. Jsou povoleny všechny zástupné symboly události a RSVP."
 
-#: includes/eme-events.php:8968
-#: includes/eme-events.php:8972
+#: includes/eme-events.php:8962
+#: includes/eme-events.php:8966
 msgid "Attendance PDF proof"
 msgstr "Doklad o účasti PDF"
 
-#: includes/eme-events.php:8909
+#: includes/eme-events.php:8903
 msgid "When scanning the URL generated by #_QRCODE or #_ATTENDANCE_URL, you can also decide to use this as entry ticket. This option then allows to define from which point people are allowed to enter."
 msgstr "Při skenování URL adresy generované pomocí #_QRCODE nebo #_ATTENDANCE_URL se můžete rozhodnout ji použít i jako vstupenku. Tato možnost pak umožňuje definovat, od kterého okamžiku mohou lidé vstoupit."
 
-#: includes/eme-events.php:8895
+#: includes/eme-events.php:8889
 msgid "This implies the use of attendance records per user and searches in that table for the number of times a user's qrcode has been scanned. As a result it is more demanding on the database, so use with care."
 msgstr "Toto znamená použití záznamů o účasti podle uživatele a vyhledávání v této tabulce počtu, kolikrát byl uživatelův QR kód naskenován. Výsledkem je vyšší zátěž databáze, používejte proto s rozvahou."
 
-#: includes/eme-events.php:8895
+#: includes/eme-events.php:8889
 msgid "Select this option if you want the scan count to be limited to the number of booked seats per day. If not (the default), the scan count is limited to the number of booked seats for the whole event duration."
 msgstr "Vyberte tuto možnost, pokud chcete, aby byl počet skenování omezen na počet rezervovaných míst za den. Pokud ne (výchozí), počet skenování je omezen na počet rezervovaných míst pro celou dobu trvání události."
 
-#: includes/eme-events.php:8853
+#: includes/eme-events.php:8847
 msgid "Select a payment method"
 msgstr "Vyberte platební metodu"
 
-#: includes/eme-events.php:8565
+#: includes/eme-events.php:8559
 #: includes/eme-members.php:2266
 #: includes/eme-options.php:1609
 msgid "If this option is checked, the captcha will only be used for logged out users."
 msgstr "Pokud je tato možnost zaškrtnuta, captcha bude použita pouze pro odhlášené uživatele."
 
-#: includes/eme-events.php:8564
+#: includes/eme-events.php:8558
 #: includes/eme-members.php:2264
 #: includes/eme-options.php:1609
 msgid "Only use captcha for logged out users?"
 msgstr "Použít captcha pouze pro odhlášené uživatele?"
 
-#: includes/eme-events.php:8560
+#: includes/eme-events.php:8554
 #: includes/eme-members.php:2261
 #: includes/eme-options.php:3476
 msgid "Select a captcha to use"
 msgstr "Vyberte captchu k použití"
 
-#: includes/eme-events.php:7945
+#: includes/eme-events.php:7939
 #: includes/eme-options.php:2426
 msgid "When this mail is not yet sent (in the queue) and the booking is approved or paid during that time and a mail is planned for that action, this mail gets removed from the queue so people do not get 2 emails at the same time."
 msgstr "Pokud tento e-mail ještě nebyl odeslán (je ve frontě) a rezervace je v té době schválena nebo zaplacena a je pro tuto akci naplánován e-mail, je tento e-mail odstraněn z fronty, aby lidé nedostali 2 e-maily současně."
 
-#: includes/eme-events.php:7870
-#: includes/eme-events.php:8059
-#: includes/eme-events.php:8423
+#: includes/eme-events.php:7864
+#: includes/eme-events.php:8053
+#: includes/eme-events.php:8417
 #: includes/eme-members.php:2729
 #: includes/eme-members.php:2889
 #: includes/eme-members.php:2976
@@ -2223,9 +2739,9 @@ msgstr "Pokud tento e-mail ještě nebyl odeslán (je ve frontě) a rezervace je
 msgid "No PDF templates defined yet."
 msgstr "Zatím nebyly definovány žádné šablony PDF."
 
-#: includes/eme-events.php:7769
-#: includes/eme-events.php:7960
-#: includes/eme-events.php:8324
+#: includes/eme-events.php:7763
+#: includes/eme-events.php:7954
+#: includes/eme-events.php:8318
 #: includes/eme-members.php:2724
 #: includes/eme-members.php:2727
 #: includes/eme-members.php:2884
@@ -2239,9 +2755,9 @@ msgstr "Zatím nebyly definovány žádné šablony PDF."
 msgid "Optionally add PDF templates as attachments to the mail."
 msgstr "Volitelně přidejte šablony PDF jako přílohy k e-mailu."
 
-#: includes/eme-events.php:7865
-#: includes/eme-events.php:8054
-#: includes/eme-events.php:8418
+#: includes/eme-events.php:7859
+#: includes/eme-events.php:8048
+#: includes/eme-events.php:8412
 #: includes/eme-members.php:2718
 #: includes/eme-members.php:2878
 #: includes/eme-members.php:2965
@@ -2252,66 +2768,66 @@ msgstr "Volitelně přidejte šablony PDF jako přílohy k e-mailu."
 msgid "PDF templates as attachments"
 msgstr "Šablony PDF jako přílohy"
 
-#: includes/eme-events.php:7752
+#: includes/eme-events.php:7746
 #: includes/eme-options.php:2365
 msgid "Since RSVP notifications after payment are not active, this email will also be sent when a booking is marked as paid."
 msgstr "Jelikož oznámení RSVP po platbě nejsou aktivní, tento e-mail bude odeslán i tehdy, když je rezervace označena jako zaplacená."
 
-#: includes/eme-events.php:7750
+#: includes/eme-events.php:7744
 #: includes/eme-options.php:2363
 msgid "When an event is configured to auto-approve bookings after payment and the total amount to pay is 0, this email will be sent when a pending booking is marked as paid (and not the paid-email, since there was nothing to pay for)."
 msgstr "Pokud je událost nastavena tak, aby po platbě automaticky schvalovala rezervace a celková částka k zaplacení je 0, tento e-mail bude odeslán, když je čekající rezervace označena jako zaplacená (a ne e-mail o zaplacení, protože nebylo co platit)."
 
-#: includes/eme-events.php:7538
+#: includes/eme-events.php:7532
 msgid "No events will be created on excluded days."
 msgstr "Ve vyloučených dnech nebudou vytvořeny žádné události."
 
-#: includes/eme-events.php:7534
+#: includes/eme-events.php:7528
 msgid "Excluded days:"
 msgstr "Vyloučené dny:"
 
-#: includes/eme-events.php:7474
+#: includes/eme-events.php:7468
 msgid "The recurrence beginning and end date (consider it as the day of the first event in the series and the day of the last event in the series). If you leave the end date empty, the recurrence will run forever and the next 10 events will automatically be planned (checked daily) while older events will be removed except the most recent one."
 msgstr "Počáteční a koncové datum opakování (považujte je za den první události v sérii a den poslední události v sérii). Pokud ponecháte koncové datum prázdné, opakování poběží navždy a automaticky se naplánuje dalších 10 událostí (kontrolováno denně), zatímco starší události budou odstraněny kromě té nejnovější."
 
-#: includes/eme-events.php:7471
+#: includes/eme-events.php:7465
 msgid "Recurrence end date"
 msgstr "Koncové datum opakování"
 
-#: includes/eme-events.php:7469
+#: includes/eme-events.php:7463
 msgid "Recurrence start date"
 msgstr "Počáteční datum opakování"
 
-#: includes/eme-events.php:7423
+#: includes/eme-events.php:7417
 #: includes/eme-mailer.php:2916
 msgid "Specific months"
 msgstr "Konkrétní měsíce"
 
-#: includes/eme-events.php:7248
+#: includes/eme-events.php:7242
 msgid "Please correct the RSVP form format to use #_SEATS{xx} for all price categories."
 msgstr "Opravte prosím formát RSVP formuláře tak, aby pro všechny cenové kategorie používal #_SEATS{xx}."
 
-#: includes/eme-events.php:7221
+#: includes/eme-events.php:7215
 msgid "Your event seems to have only one price, so you can't use #_SEATS{xx} in your event RSVP form format. Please correct the RSVP form format to use #_SEATS (or #_SPACES)."
 msgstr "Vaše událost má zřejmě pouze jednu cenu, takže nemůžete použít #_SEATS{xx} ve formátu RSVP formuláře vaší události. Opravte prosím formát RSVP formuláře tak, aby používal #_SEATS (nebo #_SPACES)."
 
 #. translators: %d is the number of tasks
 #: includes/eme-events.php:7022
-#: includes/eme-events.php:10648
+#: includes/eme-events.php:10642
 #: includes/eme-rsvp.php:6458
 msgid "Task Info: %d tasks"
 msgstr "Informace o úkolech: %d úkolů"
 
 #: includes/eme-events.php:6987
-#: includes/eme-events.php:10616
+#: includes/eme-events.php:10610
 #: includes/eme-rsvp.php:6409
 msgid "Max (from location):"
 msgstr "Max (z umístění):"
 
 #: includes/eme-events.php:6986
 #: includes/eme-events.php:6989
-#: includes/eme-events.php:10615
-#: includes/eme-events.php:10618
+#: includes/eme-events.php:10609
+#: includes/eme-events.php:10612
 #: includes/eme-members.php:7268
 #: includes/eme-recurrence.php:773
 #: includes/eme-rsvp.php:6408
@@ -2543,7 +3059,7 @@ msgid "Manual entry"
 msgstr "Ruční zadání"
 
 #: includes/eme-attendances.php:127
-#: includes/eme-events.php:10074
+#: includes/eme-events.php:10068
 #: includes/eme-mailer.php:3696
 #: includes/eme-mailer.php:3877
 #: includes/eme-members.php:1757
@@ -2587,39 +3103,39 @@ msgid "Widgets page"
 msgstr "Stránka widgetů"
 
 #: includes/eme-actions.php:536
-#: includes/eme-events.php:10315
+#: includes/eme-events.php:10309
 msgid "Insert non-breaking space"
 msgstr "Vložit nedělitelnou mezeru"
 
 #: includes/eme-actions.php:534
-#: includes/eme-events.php:10313
+#: includes/eme-events.php:10307
 msgid "Visual"
 msgstr "Vizuální"
 
 #: includes/eme-actions.php:533
 #: includes/eme-cleanup.php:482
 #: includes/eme-cleanup.php:498
-#: includes/eme-events.php:10312
+#: includes/eme-events.php:10306
 msgid "Preview"
 msgstr "Náhled"
 
 #: includes/eme-actions.php:532
-#: includes/eme-events.php:10311
+#: includes/eme-events.php:10305
 msgid "Insert from Media Library"
 msgstr "Vložit z knihovny médií"
 
 #: includes/eme-actions.php:530
-#: includes/eme-events.php:10309
+#: includes/eme-events.php:10303
 msgid "Insert"
 msgstr "Vložit"
 
 #: includes/eme-actions.php:446
-#: includes/eme-events.php:10051
+#: includes/eme-events.php:10045
 msgid "Make your choice"
 msgstr "Proveďte svou volbu"
 
 #: includes/eme-actions.php:445
-#: includes/eme-events.php:10050
+#: includes/eme-events.php:10044
 msgid "Select country"
 msgstr "Vyberte zemi"
 
@@ -2747,17 +3263,17 @@ msgstr "Výchozí jméno u e-mailů, když EME odesílá e-maily týkající se 
 msgid "Mail format settings"
 msgstr "Nastavení formátu e-mailů"
 
-#: includes/eme-events.php:10278
+#: includes/eme-events.php:10272
 #: includes/eme-mailer.php:3795
 msgid "Sender email"
 msgstr "E-mail odesílatele"
 
-#: includes/eme-events.php:10277
+#: includes/eme-events.php:10271
 #: includes/eme-mailer.php:3791
 msgid "Sender name"
 msgstr "Jméno odesílatele"
 
-#: includes/eme-events.php:7256
+#: includes/eme-events.php:7250
 msgid "The min amount of seats to book should not be bigger than the max amount of seats to book."
 msgstr "Minimální počet míst k rezervaci by neměl být větší než maximální počet míst k rezervaci."
 
@@ -2851,7 +3367,7 @@ msgstr "Nahrání souboru"
 msgid "Anonymous"
 msgstr "Anonymní"
 
-#: includes/eme-events.php:8740
+#: includes/eme-events.php:8734
 msgid "If a custom field with name 'performer' exists, it's value here will be used for the google 'performer' header when showing the event in google search results."
 msgstr "Pokud existuje vlastní pole s názvem „performer“, jeho hodnota zde bude použita pro hlavičku Google „performer“ při zobrazení události ve výsledcích vyhledávání Google."
 
@@ -3010,7 +3526,7 @@ msgstr "Důvod zrušení"
 msgid "This is a hidden field, but in the backend it is shown as text so an admin can see its value and optionally change it"
 msgstr "Toto je skryté pole, ale v administraci se zobrazuje jako text, takže správce může vidět jeho hodnotu a případně ji změnit"
 
-#: includes/eme-events.php:10188
+#: includes/eme-events.php:10182
 #: includes/eme-formfields.php:1666
 #: includes/eme-gdpr.php:463
 #: includes/eme-gdpr.php:607
@@ -3044,11 +3560,11 @@ msgstr "SumUp"
 msgid "Between the time of booking and the payment, all available seats have unfortunately all been taken already"
 msgstr "Mezi okamžikem rezervace a platbou byla bohužel všechna dostupná místa již obsazena"
 
-#: includes/eme-events.php:9037
+#: includes/eme-events.php:9031
 msgid "In case online payments are possible, pending bookings younger than 5 minutes will count as occupied too, to be able to allow people to finish online payments."
 msgstr "V případě, že jsou možné online platby, budou čekající rezervace mladší než 5 minut počítány jako obsazené, aby bylo možné lidem umožnit dokončit online platby."
 
-#: includes/eme-events.php:9017
+#: includes/eme-events.php:9011
 msgid "If active, don't forget to use #_BOOKING_CONFIRM_URL in the mail being sent to a booker."
 msgstr "Pokud je aktivní, nezapomeňte v e-mailu odesílaném osobě provádějící rezervaci použít #_BOOKING_CONFIRM_URL."
 
@@ -3155,7 +3671,7 @@ msgstr "Předmět e-mailu, který bude lidem odeslán v den jejich narozenin (po
 msgid "Birthday Email Subject"
 msgstr "Předmět e-mailu k narozeninám"
 
-#: includes/eme-events.php:10217
+#: includes/eme-events.php:10211
 #: includes/eme-options.php:2774
 msgid "Birthday Email"
 msgstr "E-mail k narozeninám"
@@ -3224,7 +3740,7 @@ msgstr "Nastavit hromadnou poštu na ne"
 msgid "Set GDPR approval to no"
 msgstr "Nastavit souhlas s GDPR na ne"
 
-#: includes/eme-events.php:10214
+#: includes/eme-events.php:10208
 msgid "GDPR modification date"
 msgstr "Datum úpravy GDPR"
 
@@ -3271,37 +3787,37 @@ msgstr "Rezervace pro '#_EVENTNAME' vyžaduje vaše potvrzení"
 msgid "Only approved bookings"
 msgstr "Pouze schválené rezervace"
 
-#: includes/eme-events.php:10218
+#: includes/eme-events.php:10212
 msgid "Public group"
 msgstr "Veřejná skupina"
 
-#: includes/eme-events.php:9010
-#: includes/eme-events.php:9015
+#: includes/eme-events.php:9004
+#: includes/eme-events.php:9009
 msgid "Require user confirmation after booking"
 msgstr "Vyžadovat potvrzení uživatele po rezervaci"
 
-#: includes/eme-events.php:7899
+#: includes/eme-events.php:7893
 #: includes/eme-options.php:2431
 msgid "The body of the email that will be sent to the respondent if the booking requires user confirmation."
 msgstr "Tělo e-mailu, který bude respondentovi odeslán, pokud rezervace vyžaduje potvrzení uživatele."
 
-#: includes/eme-events.php:7918
+#: includes/eme-events.php:7912
 #: includes/eme-options.php:2431
 msgid "Booking Awaiting User Confirmation Email Body"
 msgstr "Tělo e-mailu o čekání rezervace na potvrzení uživatele"
 
-#: includes/eme-events.php:7898
+#: includes/eme-events.php:7892
 #: includes/eme-options.php:2430
 msgid "The subject of the email that will be sent to the respondent if the booking requires user confirmation."
 msgstr "Předmět e-mailu, který bude respondentovi odeslán, pokud rezervace vyžaduje potvrzení uživatele."
 
-#: includes/eme-events.php:7892
+#: includes/eme-events.php:7886
 #: includes/eme-options.php:2430
 msgid "Booking Awaiting User Confirmation Email Subject"
 msgstr "Předmět e-mailu o čekání rezervace na potvrzení uživatele"
 
 #: includes/eme-events.php:6713
-#: includes/eme-events.php:7896
+#: includes/eme-events.php:7890
 msgid "Booking Awaiting User Confirmation Email"
 msgstr "E-mail o čekání rezervace na potvrzení uživatele"
 
@@ -3341,24 +3857,24 @@ msgid "not equal to"
 msgstr "nerovná se"
 
 #: includes/eme-events.php:6981
-#: includes/eme-events.php:10608
-#: includes/eme-events.php:10610
+#: includes/eme-events.php:10602
+#: includes/eme-events.php:10604
 #: includes/eme-rsvp.php:6404
 msgid "Absent:"
 msgstr "Nepřítomných:"
 
 #: includes/eme-events.php:6976
 #: includes/eme-events.php:7024
-#: includes/eme-events.php:10599
-#: includes/eme-events.php:10601
-#: includes/eme-events.php:10651
-#: includes/eme-events.php:10653
+#: includes/eme-events.php:10593
+#: includes/eme-events.php:10595
+#: includes/eme-events.php:10645
+#: includes/eme-events.php:10647
 #: includes/eme-rsvp.php:6399
 #: includes/eme-rsvp.php:6460
 msgid "Pending:"
 msgstr "Čekajících:"
 
-#: includes/eme-events.php:9281
+#: includes/eme-events.php:9275
 msgid "Allow only bookings done if someone visits the event via the invite url generated by #_INVITEURL."
 msgstr "Povolit rezervace pouze v případě, že někdo na událost přijde přes pozvánkovou URL adresu vygenerovanou pomocí #_INVITEURL."
 
@@ -3382,21 +3898,21 @@ msgstr "Pokud není vybrána žádná platební metoda, zobrazí se „Zpráva o
 msgid "Group does not exist"
 msgstr "Skupina neexistuje"
 
-#: includes/eme-events.php:8842
+#: includes/eme-events.php:8836
 msgid "If no payment method is selected, the \"Booking Recorded Message\" (defined in the RSVP Form format settings) will be shown. Otherwise the \"Booking Recorded Message\" will be shown and after some seconds the user gets redirected to the payment page (see the generic EME settings on the redirection timeout and more payment settings)."
 msgstr "Pokud není vybrána žádná platební metoda, zobrazí se „Zpráva o zaznamenání rezervace“ (definovaná v nastavení formátu RSVP formuláře). V opačném případě se zobrazí „Zpráva o zaznamenání rezervace“ a po několika sekundách bude uživatel přesměrován na platební stránku (viz obecná nastavení EME pro časový limit přesměrování a další nastavení plateb)."
 
-#: includes/eme-events.php:9170
-#: includes/eme-events.php:9279
+#: includes/eme-events.php:9164
+#: includes/eme-events.php:9273
 msgid "Invite-only event?"
 msgstr "Událost pouze na pozvání?"
 
-#: includes/eme-events.php:9132
-#: includes/eme-events.php:9246
+#: includes/eme-events.php:9126
+#: includes/eme-events.php:9240
 msgid "Attendance-only event?"
 msgstr "Událost pouze pro účast?"
 
-#: includes/eme-events.php:8554
+#: includes/eme-events.php:8548
 msgid "Captcha settings"
 msgstr "Nastavení captcha"
 
@@ -3413,7 +3929,7 @@ msgstr "Šablona stránky WP"
 msgid "If you leave this empty, the author will be used as contact person."
 msgstr "Pokud toto ponecháte prázdné, jako kontaktní osoba bude použit autor."
 
-#: includes/eme-events.php:8850
+#: includes/eme-events.php:8844
 #: includes/eme-members.php:2579
 msgid "No payment methods configured yet. Go in the EME payment settings and configure some."
 msgstr "Zatím nejsou nastaveny žádné platební metody. Přejděte do nastavení plateb EME a nějaké nastavte."
@@ -3508,12 +4024,12 @@ msgstr "Příplatek pro nové členy"
 msgid "The extra charge for the membership is not a valid price and has been reset to 0"
 msgstr "Příplatek za členství není platná cena a byl nastaven zpět na 0"
 
-#: includes/eme-events.php:10130
+#: includes/eme-events.php:10124
 #: includes/eme-people.php:1036
 msgid "Task end date"
 msgstr "Datum konce úkolu"
 
-#: includes/eme-events.php:10129
+#: includes/eme-events.php:10123
 #: includes/eme-people.php:1035
 msgid "Task start date"
 msgstr "Datum začátku úkolu"
@@ -3583,17 +4099,17 @@ msgstr "Odstranit obrázek"
 msgid "If your membership uses a discount of type code and you want the dynamic price (using #_DYNAMICPRICE) to be updated taking that discount into account too, then also check this option."
 msgstr "Pokud vaše členství používá slevu typu kód a chcete, aby byla dynamická cena (pomocí #_DYNAMICPRICE) aktualizována i s ohledem na tuto slevu, zaškrtněte také tuto možnost."
 
-#: includes/eme-events.php:10066
+#: includes/eme-events.php:10060
 msgid "Replace image"
 msgstr "Nahradit obrázek"
 
-#: includes/eme-events.php:10065
+#: includes/eme-events.php:10059
 #: includes/eme-people.php:2883
 #: includes/eme-people.php:2923
 msgid "Choose image"
 msgstr "Vybrat obrázek"
 
-#: includes/eme-events.php:7698
+#: includes/eme-events.php:7692
 msgid "If your event uses a discount of type code and you want the dynamic price (using #_DYNAMICPRICE) to be updated taking that discount into account too, then also check this option."
 msgstr "Pokud vaše událost používá slevu typu kód a chcete, aby byla dynamická cena (pomocí #_DYNAMICPRICE) aktualizována i s ohledem na tuto slevu, zaškrtněte také tuto možnost."
 
@@ -3631,7 +4147,7 @@ msgstr "Inicializace..."
 msgid "Dear #_PERSONFULLNAME,<br><br>You have successfully signed up for #_TASKNAME (#_TASKBEGIN) for #_EVENTNAME.<br><br>Yours faithfully,<br>#_CONTACTPERSON"
 msgstr "Vážený/á #_PERSONFULLNAME,<br><br>Úspěšně jste se přihlásili k úkolu #_TASKNAME (#_TASKBEGIN) pro událost #_EVENTNAME.<br><br>S pozdravem,<br>#_CONTACTPERSON"
 
-#: includes/eme-events.php:10138
+#: includes/eme-events.php:10132
 #: includes/eme-people.php:1033
 msgid "Signup date"
 msgstr "Datum přihlášení"
@@ -3771,63 +4287,63 @@ msgstr "Vážený/á #_PERSONFULLNAME,<br><br>Toto je připomenutí, že vaše �
 msgid "Reminder: pending booking for event '#_EVENTNAME'"
 msgstr "Připomenutí: čekající rezervace na událost „#_EVENTNAME“"
 
-#: includes/eme-events.php:10128
+#: includes/eme-events.php:10122
 #: includes/eme-people.php:1034
 #: includes/eme-tasks.php:644
 msgid "Task name"
 msgstr "Název úkolu"
 
 #: events-manager.php:376
-#: includes/eme-events.php:10127
+#: includes/eme-events.php:10121
 msgid "Task signups"
 msgstr "Přihlášení k úkolům"
 
-#: includes/eme-events.php:9044
+#: includes/eme-events.php:9038
 #: includes/eme-options.php:2038
 msgid "Set the number of days before reminder emails will be sent for approved bookings (counting from the start date of the event). If you want to send out multiple reminders, seperate the days here by commas. Leave empty for no reminder emails."
 msgstr "Nastavte počet dní před odesláním e-mailů s připomenutím pro schválené rezervace (počítáno od data začátku události). Pokud chcete odesílat více připomenutí, oddělte dny čárkami. Ponechte prázdné pro zákaz e-mailů s připomenutím."
 
-#: includes/eme-events.php:9040
+#: includes/eme-events.php:9034
 #: includes/eme-options.php:2037
 msgid "Set the number of days before reminder emails will be sent for pending bookings (counting from the start date of the event). If you want to send out multiple reminders, seperate the days here by commas. Leave empty for no reminder emails."
 msgstr "Nastavte počet dní před odesláním e-mailů s připomenutím pro čekající rezervace (počítáno od data začátku události). Pokud chcete odesílat více připomenutí, oddělte dny čárkami. Ponechte prázdné pro zákaz e-mailů s připomenutím."
 
-#: includes/eme-events.php:8136
+#: includes/eme-events.php:8130
 #: includes/eme-options.php:2503
 msgid "The body of the email that will be sent to the respondent as a reminder of an approved booking."
 msgstr "Tělo e-mailu, který bude respondentovi odeslán jako připomenutí schválené rezervace."
 
-#: includes/eme-events.php:8189
+#: includes/eme-events.php:8183
 #: includes/eme-options.php:2503
 msgid "Accepted Booking Reminder Email Body"
 msgstr "Tělo e-mailu s připomenutím schválené rezervace"
 
-#: includes/eme-events.php:8135
+#: includes/eme-events.php:8129
 #: includes/eme-options.php:2502
 msgid "The subject of the email that will be sent to the respondent as a reminder of an approved booking."
 msgstr "Předmět e-mailu, který bude respondentovi odeslán jako připomenutí schválené rezervace."
 
-#: includes/eme-events.php:8171
+#: includes/eme-events.php:8165
 #: includes/eme-options.php:2502
 msgid "Accepted Booking Reminder Email Subject"
 msgstr "Předmět e-mailu s připomenutím schválené rezervace"
 
-#: includes/eme-events.php:8134
+#: includes/eme-events.php:8128
 #: includes/eme-options.php:2501
 msgid "The body of the email that will be sent to the respondent as a reminder of a pending booking."
 msgstr "Tělo e-mailu, který bude respondentovi odeslán jako připomenutí čekající rezervace."
 
-#: includes/eme-events.php:8156
+#: includes/eme-events.php:8150
 #: includes/eme-options.php:2501
 msgid "Pending Booking Reminder Email Body"
 msgstr "Tělo e-mailu s připomenutím čekající rezervace"
 
-#: includes/eme-events.php:8133
+#: includes/eme-events.php:8127
 #: includes/eme-options.php:2500
 msgid "The subject of the email that will be sent to the respondent as a reminder of a pending booking."
 msgstr "Předmět e-mailu, který bude respondentovi odeslán jako připomenutí čekající rezervace."
 
-#: includes/eme-events.php:8127
+#: includes/eme-events.php:8121
 #: includes/eme-options.php:2500
 msgid "Pending Booking Reminder Email Subject"
 msgstr "Předmět e-mailu s připomenutím čekající rezervace"
@@ -3878,9 +4394,9 @@ msgstr "Okamžitě přesměrovat na platební bránu?"
 msgid "Subscription failed."
 msgstr "Přihlášení se nezdařilo."
 
-#: includes/eme-events.php:7622
-#: includes/eme-events.php:8677
-#: includes/eme-events.php:8745
+#: includes/eme-events.php:7616
+#: includes/eme-events.php:8671
+#: includes/eme-events.php:8739
 #: includes/eme-locations.php:743
 #: includes/eme-locations.php:857
 #: includes/eme-mailer.php:3641
@@ -4060,12 +4576,12 @@ msgstr "Měl by obsahovat alespoň zástupný symbol #_SUB_CONFIRM_URL (pokud te
 msgid "No membership with ID %d found"
 msgstr "Nebylo nalezeno žádné členství s ID %d"
 
-#: includes/eme-events.php:9121
+#: includes/eme-events.php:9115
 #: includes/eme-options.php:2110
 msgid "Automatically take a booking from the waiting list when seats become available again"
 msgstr "Automaticky vzít rezervaci z čekací listiny, jakmile se opět uvolní místa"
 
-#: includes/eme-events.php:9119
+#: includes/eme-events.php:9113
 #: includes/eme-options.php:2110
 msgid "Check waitinglist when seats become available"
 msgstr "Kontrolovat čekací listinu, jakmile se uvolní místa"
@@ -4167,7 +4683,7 @@ msgstr "Chilské peso"
 msgid "Burundian Franc"
 msgstr "Burundský frank"
 
-#: includes/eme-events.php:10242
+#: includes/eme-events.php:10236
 msgid "Used discount codes"
 msgstr "Použité slevové kódy"
 
@@ -4274,7 +4790,7 @@ msgstr "CSV členů"
 msgid "Duplicate this recurrence"
 msgstr "Duplikovat toto opakování"
 
-#: includes/eme-events.php:10244
+#: includes/eme-events.php:10238
 msgid "Membership price"
 msgstr "Cena členství"
 
@@ -4325,11 +4841,11 @@ msgstr "Příbuzný člen rodiny, kterého se pokoušíte nastavit, již patří
 msgid "Event contact"
 msgstr "Kontaktní osoba události"
 
-#: includes/eme-events.php:10206
+#: includes/eme-events.php:10200
 msgid "Birth place"
 msgstr "Místo narození"
 
-#: includes/eme-events.php:10205
+#: includes/eme-events.php:10199
 msgid "Birth date"
 msgstr "Datum narození"
 
@@ -4383,34 +4899,34 @@ msgstr "V administraci nelze přidat ani upravit údaje rodinného příslušní
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME and #_FIRSTNAME placeholders."
 msgstr "Ve formuláři nejsou přítomna všechna povinná pole. Potřebujeme alespoň zástupné symboly #_LASTNAME a #_FIRSTNAME."
 
-#: includes/eme-events.php:10728
+#: includes/eme-events.php:10722
 #: includes/eme-recurrence.php:775
 msgid "Free"
 msgstr "Volný"
 
-#: includes/eme-events.php:10222
+#: includes/eme-events.php:10216
 msgid "No matching member found"
 msgstr "Nebyl nalezen žádný odpovídající člen"
 
-#: includes/eme-events.php:10215
+#: includes/eme-events.php:10209
 msgid "Related to"
 msgstr "Souvisí s"
 
-#: includes/eme-events.php:8948
+#: includes/eme-events.php:8942
 msgid "When the URL generated by #_QRCODE or #_ATTENDANCE_URL is scanned by a authorized user, only info concerning the payment status is shown, next to attendance count info if configured to do so. If you want to show extra info (like the event name or some booking info), you can define that in this template. All event and RSVP placeholders are allowed."
 msgstr "Když je URL adresa generovaná pomocí #_QRCODE nebo #_ATTENDANCE_URL naskenována autorizovaným uživatelem, zobrazí se pouze informace o stavu platby, případně vedle informace o počtu účastí, pokud je tak nastaveno. Pokud chcete zobrazit další informace (například název události nebo informace o rezervaci), můžete je definovat v této šabloně. Jsou povoleny všechny zástupné symboly události a RSVP."
 
-#: includes/eme-events.php:8942
-#: includes/eme-events.php:8946
+#: includes/eme-events.php:8936
+#: includes/eme-events.php:8940
 msgid "Extra attendance info for authorized users"
 msgstr "Doplňující informace o účasti pro autorizované uživatele"
 
-#: includes/eme-events.php:8922
+#: includes/eme-events.php:8916
 msgid "When the URL generated by #_QRCODE or #_ATTENDANCE_URL is scanned by a not authorized user, only info concerning the payment status is shown. If you want to show extra info (like the event name or some booking info), you can define that in this template. All event and RSVP placeholders are allowed."
 msgstr "Když je URL adresa generovaná pomocí #_QRCODE nebo #_ATTENDANCE_URL naskenována neautorizovaným uživatelem, zobrazí se pouze informace o stavu platby. Pokud chcete zobrazit další informace (například název události nebo informace o rezervaci), můžete je definovat v této šabloně. Jsou povoleny všechny zástupné symboly události a RSVP."
 
-#: includes/eme-events.php:8916
-#: includes/eme-events.php:8920
+#: includes/eme-events.php:8910
+#: includes/eme-events.php:8914
 msgid "Extra attendance info for not authorized users"
 msgstr "Doplňující informace o účasti pro neautorizované uživatele"
 
@@ -4577,6 +5093,10 @@ msgstr "Předmět e-mailu, který bude respondentovi odeslán, pokud administrá
 #: includes/eme-tasks.php:847
 msgid "Task Signup Updated Email Subject"
 msgstr "Předmět e-mailu o aktualizaci přihlášení k úkolu"
+
+#: includes/eme-tasks.php:851
+msgid "Task Signup Updated Email"
+msgstr "Přihlášení k úkolu Aktualizovaný e-mail"
 
 #: includes/eme-options.php:2713
 #: includes/eme-tasks.php:834
@@ -4845,7 +5365,7 @@ msgstr "Vyberte tuto možnost, pokud chcete žádat o další informace pro kaž
 msgid "Ask for family member info when someone signs up"
 msgstr "Žádat o informace o rodinných příslušnících při přihlášení"
 
-#: includes/eme-events.php:9090
+#: includes/eme-events.php:9084
 #: includes/eme-members.php:2285
 #: includes/eme-members.php:2291
 #: includes/eme-options.php:2859
@@ -4878,14 +5398,18 @@ msgstr "Taková osoba nebyla nalezena"
 msgid "Linking to yourself is not allowed."
 msgstr "Propojení sama se sebou není povoleno."
 
-#: includes/eme-events.php:8667
+#: includes/eme-events.php:8661
 msgid "The event description. This is also used in html meta tags and google tags to show the event info."
 msgstr "Popis události. Používá se také v HTML meta tagách a Google tagách k zobrazení informací o události."
 
-#: includes/eme-events.php:8662
-#: includes/eme-events.php:8665
+#: includes/eme-events.php:8656
+#: includes/eme-events.php:8659
 msgid "Event description"
 msgstr "Popis události"
+
+#: includes/eme-events.php:7600
+msgid "This defines the layout of your event (where the event description goes, the RSVP form, the map, ...)."
+msgstr "Toto definuje rozvržení vaší události (kam patří popis události, formulář RSVP, mapa, ...)."
 
 #: includes/eme-formfields.php:3694
 msgid "Warning: there are already answers entered based on this condition, changing or removing this condition might lead to unwanted side effects."
@@ -4905,19 +5429,19 @@ msgstr "Index"
 msgid "The price you indicate for memberships is VAT included, special placeholders are foreseen to indicate the price without VAT."
 msgstr "Cena, kterou uvádíte u členství, je včetně DPH, speciální zástupné symboly slouží k uvedení ceny bez DPH."
 
-#: includes/eme-events.php:9221
+#: includes/eme-events.php:9215
 msgid "The price you indicate for events is VAT included, special placeholders are foreseen to indicate the price without VAT."
 msgstr "Cena, kterou uvádíte u událostí, je včetně DPH, speciální zástupné symboly slouží k uvedení ceny bez DPH."
 
-#: includes/eme-events.php:9102
-#: includes/eme-events.php:9103
-#: includes/eme-events.php:9219
+#: includes/eme-events.php:9096
+#: includes/eme-events.php:9097
+#: includes/eme-events.php:9213
 #: includes/eme-members.php:2299
 #: includes/eme-members.php:2304
 msgid "VAT percentage"
 msgstr "Procento DPH"
 
-#: includes/eme-events.php:9102
+#: includes/eme-events.php:9096
 msgid "VAT percentage: "
 msgstr "Procento DPH: "
 
@@ -4983,7 +5507,7 @@ msgstr "Osoby EME i uživatelé WP"
 msgid "EME people"
 msgstr "Osoby EME"
 
-#: includes/eme-events.php:9240
+#: includes/eme-events.php:9234
 msgid "If the min and max number of seats to book are identical, then the field to choose the number of seats to book will be hidden."
 msgstr "Pokud je minimální a maximální počet míst k rezervaci stejný, pole pro výběr počtu rezervovaných míst bude skryto."
 
@@ -4993,12 +5517,12 @@ msgid "Send booking related email to selected bookings"
 msgstr "Odeslat e-mail týkající se rezervace na vybrané rezervace"
 
 #. translators: %s is the location name
-#: includes/eme-events.php:10183
+#: includes/eme-events.php:10177
 #: includes/eme-locations.php:426
 msgid "Edit Location '%s'"
 msgstr "Upravit umístění „%s“"
 
-#: includes/eme-events.php:10181
+#: includes/eme-events.php:10175
 #: includes/eme-locations.php:423
 msgid "Insert New Location"
 msgstr "Vložit nové umístění"
@@ -5008,7 +5532,7 @@ msgid "No surname"
 msgstr "Bez příjmení"
 
 #: includes/eme-categories.php:697
-#: includes/eme-events.php:10537
+#: includes/eme-events.php:10531
 #: includes/eme-formfields.php:3891
 #: includes/eme-holidays.php:426
 #: includes/eme-locations.php:3377
@@ -5115,12 +5639,12 @@ msgstr "Pokud je vybrána jedna nebo více platebních metod, osoba přihlašuj�
 msgid "This person is already a member, but the membership has expired. No updates have been done. Please click <a href=\"%s\">here</a> to complete the payment process and reactivate the membership."
 msgstr "Tato osoba je již členem, ale členství vypršelo. Nebyly provedeny žádné aktualizace. Klikněte prosím <a href=\"%s\">zde</a> pro dokončení platebního procesu a opětovnou aktivaci členství."
 
-#: includes/eme-events.php:8866
+#: includes/eme-events.php:8860
 msgid "If you want to skip the possibility to pay immediately after booking, select this option. This might be useful if you for example want to approve unpaid bookings and only then send them the payment link using #_PAYMENT_URL in the booked email message."
 msgstr "Pokud chcete přeskočit možnost platby ihned po rezervaci, vyberte tuto možnost. To se může hodit, pokud například chcete schvalovat nezaplacené rezervace a teprve poté jim poslat platební odkaz pomocí #_PAYMENT_URL v e-mailu o rezervaci."
 
-#: includes/eme-events.php:8859
-#: includes/eme-events.php:8864
+#: includes/eme-events.php:8853
+#: includes/eme-events.php:8858
 msgid "Skip payment methods after booking"
 msgstr "Přeskočit platební metody po rezervaci"
 
@@ -5128,27 +5652,27 @@ msgstr "Přeskočit platební metody po rezervaci"
 msgid "Can contain all people placeholders and one additional required placeholder, namely #_UNSUB_CONFIRM_URL (which will be replaced with the unsubscribe confirmation url)."
 msgstr "Může obsahovat všechny zástupné symboly osoby a jeden další povinný zástupný symbol, konkrétně #_UNSUB_CONFIRM_URL (který bude nahrazen URL adresou pro potvrzení odhlášení)."
 
-#: includes/eme-events.php:8309
+#: includes/eme-events.php:8303
 #: includes/eme-options.php:2548
 msgid "RSVP notifications are not activated for paid bookings, so these emails will not be sent. Go in the Email settings to activate this if wanted."
 msgstr "Oznámení RSVP nejsou aktivována pro zaplacené rezervace, takže tyto e-maily nebudou odeslány. Aktivujte to v nastavení e-mailů, pokud chcete."
 
-#: includes/eme-events.php:7887
-#: includes/eme-events.php:7943
-#: includes/eme-events.php:9028
+#: includes/eme-events.php:7881
+#: includes/eme-events.php:7937
+#: includes/eme-events.php:9022
 #: includes/eme-options.php:2424
 msgid "RSVP notifications are not activated for pending bookings, so these emails will not be sent. Go in the Email settings to activate this if wanted."
 msgstr "Oznámení RSVP nejsou aktivována pro čekající rezervace, takže tyto e-maily nebudou odeslány. Aktivujte to v nastavení e-mailů, pokud chcete."
 
-#: includes/eme-events.php:7747
+#: includes/eme-events.php:7741
 #: includes/eme-options.php:2360
 msgid "RSVP notifications are not activated for bookings made or approved, so these emails will not be sent. Go in the Email settings to activate this if wanted."
 msgstr "Oznámení RSVP nejsou aktivována pro provedené nebo schválené rezervace, takže tyto e-maily nebudou odeslány. Aktivujte to v nastavení e-mailů, pokud chcete."
 
-#: includes/eme-events.php:7744
-#: includes/eme-events.php:7885
-#: includes/eme-events.php:7941
-#: includes/eme-events.php:8307
+#: includes/eme-events.php:7738
+#: includes/eme-events.php:7879
+#: includes/eme-events.php:7935
+#: includes/eme-events.php:8301
 #: includes/eme-options.php:2357
 #: includes/eme-options.php:2422
 #: includes/eme-options.php:2483
@@ -5237,7 +5761,7 @@ msgstr "Vyberte, jak chcete odesílat e-maily."
 msgid "Request to change personal info"
 msgstr "Žádost o změnu osobních údajů"
 
-#: includes/eme-events.php:10270
+#: includes/eme-events.php:10264
 msgid "Queued on"
 msgstr "Zařazeno do fronty dne"
 
@@ -5245,11 +5769,11 @@ msgstr "Zařazeno do fronty dne"
 msgid "Ignored"
 msgstr "Ignorováno"
 
-#: includes/eme-events.php:10273
+#: includes/eme-events.php:10267
 msgid "Last read on"
 msgstr "Naposledy čteno dne"
 
-#: includes/eme-events.php:10272
+#: includes/eme-events.php:10266
 msgid "First read on"
 msgstr "První čtení na"
 
@@ -5366,7 +5890,7 @@ msgid "Member updated, but there were some problems uploading files"
 msgstr "Člen aktualizován, ale při nahrávání souborů nastaly nějaké problémy"
 
 #: includes/eme-categories.php:134
-#: includes/eme-events.php:7310
+#: includes/eme-events.php:7304
 #: includes/eme-locations.php:569
 msgid "Permalink prefix: "
 msgstr "Prefix trvalého odkazu: "
@@ -5441,7 +5965,7 @@ msgid "Send emails for cancelled bookings too?"
 msgstr "Odesílat e-maily i pro zrušené rezervace?"
 
 #: includes/eme-cleanup.php:406
-#: includes/eme-events.php:10220
+#: includes/eme-events.php:10214
 msgid "Last seen on"
 msgstr "Naposledy viděno dne"
 
@@ -5613,24 +6137,24 @@ msgstr "Filtrovat záznamy o účasti"
 msgid "Consult attendances"
 msgstr "Prohlížet záznamy o účasti"
 
-#: includes/eme-events.php:10124
+#: includes/eme-events.php:10118
 msgid "Are you sure to delete this record?"
 msgstr "Opravdu chcete smazat tento záznam?"
 
-#: includes/eme-events.php:10123
+#: includes/eme-events.php:10117
 msgid "Attendance reports"
 msgstr "Reporty o účasti"
 
-#: includes/eme-events.php:10122
-#: includes/eme-events.php:10135
+#: includes/eme-events.php:10116
+#: includes/eme-events.php:10129
 msgid "Person"
 msgstr "Osoba"
 
-#: includes/eme-events.php:10121
+#: includes/eme-events.php:10115
 msgid "Recorded on"
 msgstr "Zaznamenáno na"
 
-#: includes/eme-events.php:8891
+#: includes/eme-events.php:8885
 msgid "Select this option if you want an attendance record to be kept every time the RSVP attendance QRCODE is scanned by an authorized user."
 msgstr "Vyberte tuto možnost, pokud chcete, aby byl uchováván záznam o účasti pokaždé, když autorizovaný uživatel naskenuje QR kód účasti RSVP."
 
@@ -5764,7 +6288,7 @@ msgstr "Seznam CSV neobsahuje"
 
 #. translators: %d is the number of waiting list seats
 #: includes/eme-events.php:6994
-#: includes/eme-events.php:10623
+#: includes/eme-events.php:10617
 #: includes/eme-rsvp.php:6417
 msgid "(%d waiting list seats included)"
 msgstr "(včetně %d míst na čekacím seznamu)"
@@ -5825,21 +6349,21 @@ msgstr "Mercado Pago"
 msgid "Argentine Peso"
 msgstr "Argentinské peso"
 
-#: includes/eme-events.php:10261
+#: includes/eme-events.php:10255
 msgid "Please select only one record in order to do partial payments"
 msgstr "Pro provedení částečných plateb vyberte prosím pouze jeden záznam"
 
-#: includes/eme-events.php:10257
+#: includes/eme-events.php:10251
 #: includes/eme-people.php:1251
 msgid "Received"
 msgstr "Přijato"
 
-#: includes/eme-events.php:10256
+#: includes/eme-events.php:10250
 #: includes/eme-people.php:1252
 msgid "Remaining"
 msgstr "Zbývá"
 
-#: includes/eme-events.php:10192
+#: includes/eme-events.php:10186
 msgid "Online only"
 msgstr "Pouze online"
 
@@ -5874,8 +6398,6 @@ msgid "Partial payment"
 msgstr "Částečná platba"
 
 #. translators: %s is the name of the required field
-#: includes/eme-events.php:7161
-#: includes/eme-events.php:7165
 #: includes/eme-locations.php:1495
 #: includes/eme-locations.php:1500
 #: includes/eme-locations.php:1504
@@ -5887,9 +6409,9 @@ msgstr "%s chybí!"
 msgid "Only online location"
 msgstr "Pouze online umístění"
 
-#: includes/eme-events.php:8808
-#: includes/eme-events.php:8815
-#: includes/eme-events.php:10191
+#: includes/eme-events.php:8802
+#: includes/eme-events.php:8809
+#: includes/eme-events.php:10185
 #: includes/eme-locations.php:806
 msgid "External URL"
 msgstr "Externí URL adresa"
@@ -5990,11 +6512,11 @@ msgstr "Vaše členství vypršelo, ale obnovení není povoleno, kontaktujte pr
 msgid "By default the dynamic data check only happens for the fields mentioned in your dynamic data condition if those are present in your membership form definition. Using this option, you can use all membership placeholders, even if not defined in your membership form. The small disadvantage is that more requests will be made to the backend, so use only when absolutely needed."
 msgstr "Ve výchozím nastavení kontrola dynamických dat probíhá pouze u polí uvedených ve vaší podmínce dynamických dat, pokud jsou přítomna v definici vašeho formuláře členství. Pomocí této možnosti můžete použít všechny zástupné symboly členství, i když nejsou definovány ve vašem formuláři členství. Malou nevýhodou je, že bude na backend zasláno více požadavků, používejte tedy pouze v případě absolutní nutnosti."
 
-#: includes/eme-events.php:9099
+#: includes/eme-events.php:9093
 msgid "Add an optional description for each price category (one price description per line)."
 msgstr "Přidejte volitelný popis pro každou cenovou kategorii (jeden popis ceny na řádek)."
 
-#: includes/eme-events.php:9213
+#: includes/eme-events.php:9207
 msgid "The max available seats for this event. Enter 0 for no limit. For multiseat events, separate the values by '||'"
 msgstr "Maximální počet dostupných míst pro tuto událost. Zadejte 0 pro neomezeno. U vícemístných událostí oddělte hodnoty pomocí „||“"
 
@@ -6056,7 +6578,7 @@ msgstr "Text vyžadující přihlášení v rezervačním formuláři"
 msgid "Check this option if you want to check on the server-side if all required fields have been completed upon RSVP form submit. You might want to disable this if your form uses eme_if to show/hide certain form fields, otherwise your form might not get submitted if the hidden fields are marked as required."
 msgstr "Zaškrtněte tuto možnost, pokud chcete na straně serveru kontrolovat, zda byla při odeslání formuláře RSVP vyplněna všechna povinná pole. Toto možná budete chtít zakázat, pokud váš formulář používá eme_if k zobrazení/skrytí určitých polí formuláře, jinak se váš formulář nemusí odeslat, pokud jsou skrytá pole označena jako povinná."
 
-#: includes/eme-events.php:10209
+#: includes/eme-events.php:10203
 msgid "Member of"
 msgstr "Člen"
 
@@ -6083,16 +6605,16 @@ msgstr "Toto vytvoří uživatele WP po dokončení přihlášení k členství,
 msgid "Create WP user after signup"
 msgstr "Vytvořit uživatele WP po přihlášení"
 
-#: includes/eme-events.php:10268
+#: includes/eme-events.php:10262
 msgid "Queue email"
 msgstr "Zařadit e-mail do fronty"
 
-#: includes/eme-events.php:10260
+#: includes/eme-events.php:10254
 #: includes/eme-people.php:1259
 msgid "Attendance count"
 msgstr "Počet účastí"
 
-#: includes/eme-events.php:10109
+#: includes/eme-events.php:10103
 msgid "Selected dates:"
 msgstr "Vybrané termíny:"
 
@@ -6110,7 +6632,7 @@ msgstr "Filtrovat podle ID platební brány"
 msgid "Filter on payment id"
 msgstr "Filtrovat podle ID platby"
 
-#: includes/eme-events.php:10279
+#: includes/eme-events.php:10273
 msgid "Recipient name"
 msgstr "Jméno příjemce"
 
@@ -6119,15 +6641,15 @@ msgstr "Jméno příjemce"
 msgid "(multiple dates can be selected, in which case the mailing will be planned on each selected date and time)"
 msgstr "(lze vybrat více dat, v takovém případě bude zásilka naplánována na každé vybrané datum a čas)"
 
-#: includes/eme-events.php:10107
+#: includes/eme-events.php:10101
 msgid "Single event duration"
 msgstr "Doba trvání jednotlivé události"
 
-#: includes/eme-events.php:7385
+#: includes/eme-events.php:7379
 msgid "day(s)"
 msgstr "den (dny)"
 
-#: includes/eme-events.php:7384
+#: includes/eme-events.php:7378
 msgid "Event duration (in days)"
 msgstr "Doba trvání události (ve dnech)"
 
@@ -6179,11 +6701,11 @@ msgstr "Přesměrovat na platební stránku?"
 msgid "You will be redirected to the payment page in a few seconds, or click <a href=\"#_PAYMENT_URL\">here</a> to go there immediately"
 msgstr "Za několik sekund budete přesměrováni na platební stránku, nebo klikněte <a href=\"#_PAYMENT_URL\">zde</a> pro okamžité přesměrování"
 
-#: includes/eme-events.php:9095
+#: includes/eme-events.php:9089
 msgid "Add an optional description for the price (which can be used in templates)."
 msgstr "Přidejte volitelný popis ceny (který lze použít v šablonách)."
 
-#: includes/eme-events.php:9094
+#: includes/eme-events.php:9088
 msgid "Price description"
 msgstr "Popis ceny"
 
@@ -6195,7 +6717,7 @@ msgstr "Povolit zástupné symboly v poznámkách k události nebo umístění"
 msgid "Select a daterange"
 msgstr "Vyberte rozsah dat"
 
-#: includes/eme-events.php:9098
+#: includes/eme-events.php:9092
 msgid "Price Categories descriptions"
 msgstr "Popisy cenových kategorií"
 
@@ -6214,7 +6736,7 @@ msgid "An optional coupon expiration date and time, if entered the coupon is not
 msgstr "Volitelné datum a čas vypršení kupónu, pokud je zadáno, kupón po tomto datu a čase již neplatí."
 
 #: includes/eme-discounts.php:674
-#: includes/eme-events.php:10161
+#: includes/eme-events.php:10155
 msgid "Valid until"
 msgstr "Platné do"
 
@@ -6223,11 +6745,11 @@ msgid "An optional coupon start date and time, if entered the coupon is not vali
 msgstr "Volitelné počáteční datum a čas kupónu, pokud je zadáno, kupón před tímto datem a časem neplatí."
 
 #: includes/eme-discounts.php:667
-#: includes/eme-events.php:10160
+#: includes/eme-events.php:10154
 msgid "Valid from"
 msgstr "Platné od"
 
-#: includes/eme-events.php:10288
+#: includes/eme-events.php:10282
 msgid "Mails"
 msgstr "E-Maily"
 
@@ -6495,11 +7017,11 @@ msgstr "Spravovat čekající rezervace pro %s"
 msgid "Approved Bookings"
 msgstr "Schválené rezervace"
 
-#: includes/eme-events.php:10905
+#: includes/eme-events.php:10899
 msgid "Restored selected events to draft status"
 msgstr "Vybrané události obnoveny do stavu koncept"
 
-#: includes/eme-events.php:10198
+#: includes/eme-events.php:10192
 msgid "Group ID"
 msgstr "ID skupiny"
 
@@ -6523,34 +7045,34 @@ msgstr "Smazat vybrané osoby (přesunout do koše)"
 msgid "Permanently delete selected persons"
 msgstr "Trvale smazat vybrané osoby"
 
-#: includes/eme-events.php:7693
+#: includes/eme-events.php:7687
 msgid "By default the dynamic data check only happens for the fields mentioned in your dynamic data condition if those are present in your RSVP form definition. Using this option, you can use all booking placeholders, even if not defined in your RSVP form. The small disadvantage is that more requests will be made to the backend, so use only when absolutely needed."
 msgstr "Ve výchozím nastavení kontrola dynamických dat probíhá pouze u polí uvedených ve vaší podmínce dynamických dat, pokud jsou přítomna v definici vašeho formuláře RSVP. Pomocí této možnosti můžete použít všechny zástupné symboly rezervace, i když nejsou definovány ve vašem formuláři RSVP. Malou nevýhodou je, že bude na backend zasláno více požadavků, používejte tedy pouze v případě absolutní nutnosti."
 
-#: includes/eme-events.php:7686
-#: includes/eme-events.php:7691
+#: includes/eme-events.php:7680
+#: includes/eme-events.php:7685
 #: includes/eme-members.php:2641
 #: includes/eme-members.php:2646
 msgid "Dynamic data check on every field"
 msgstr "Kontrola dynamických dat u každého pole"
 
-#: includes/eme-events.php:7252
+#: includes/eme-events.php:7246
 msgid "You have indicated you want to use a password but your event RSVP form format doesn't contain #_PASSWORD. Please correct the RSVP form format to use #_PASSWORD."
 msgstr "Uvedli jste, že chcete použít heslo, ale formát RSVP formuláře vaší události neobsahuje #_PASSWORD. Opravte prosím formát RSVP formuláře tak, aby používal #_PASSWORD."
 
-#: includes/eme-events.php:7246
+#: includes/eme-events.php:7240
 msgid "Please correct the RSVP form format to use #_SEATS."
 msgstr "Opravte prosím formát RSVP formuláře tak, aby používal #_SEATS."
 
-#: includes/eme-events.php:7242
+#: includes/eme-events.php:7236
 msgid "Please correct the RSVP form format to use #_LASTNAME."
 msgstr "Opravte prosím formát RSVP formuláře tak, aby používal #_LASTNAME."
 
-#: includes/eme-events.php:7239
+#: includes/eme-events.php:7233
 msgid "Please correct the RSVP form format to use #_EMAIL."
 msgstr "Opravte prosím formát RSVP formuláře tak, aby používal #_EMAIL."
 
-#: includes/eme-events.php:7212
+#: includes/eme-events.php:7206
 msgid "Your event seems to have multiple price categories, so you can't use #_SEATS (or #_SPACES) in your event RSVP form format. Please correct the RSVP form format to use the #_SEATS{xx} notation."
 msgstr "Vaše událost má zřejmě více cenových kategorií, takže nemůžete použít #_SEATS (nebo #_SPACES) ve formátu RSVP formuláře vaší události. Opravte prosím formát RSVP formuláře tak, aby používal notaci #_SEATS{xx}."
 
@@ -6588,31 +7110,31 @@ msgid "Contact Person Paid Email Subject"
 msgstr "Předmět e-mailu kontaktní osobě o zaplacení"
 
 #: includes/eme-events.php:6737
-#: includes/eme-events.php:8317
+#: includes/eme-events.php:8311
 #: includes/eme-options.php:2542
 msgid "Booking Paid Email"
 msgstr "E-mail o zaplacené rezervaci"
 
 #: includes/eme-events.php:6733
-#: includes/eme-events.php:8443
+#: includes/eme-events.php:8437
 #: includes/eme-options.php:2527
 msgid "Booking Deleted Email"
 msgstr "E-mail o smazané rezervaci"
 
 #: includes/eme-events.php:6729
-#: includes/eme-events.php:8218
+#: includes/eme-events.php:8212
 #: includes/eme-options.php:2510
 msgid "Booking Cancelled Email"
 msgstr "E-mail o zrušené rezervaci"
 
 #: includes/eme-events.php:6721
-#: includes/eme-events.php:8079
+#: includes/eme-events.php:8073
 #: includes/eme-options.php:2478
 msgid "Booking Updated Email"
 msgstr "E-mail aktualizované rezervace"
 
 #: includes/eme-events.php:6717
-#: includes/eme-events.php:7953
+#: includes/eme-events.php:7947
 #: includes/eme-options.php:2418
 msgid "Booking Pending Email"
 msgstr "E-mail o čekající rezervaci"
@@ -6651,41 +7173,41 @@ msgstr "jelikož tento web běží na localhost, nebude vytvořen žádný webho
 msgid "Here custom fields of type 'Membership' are shown."
 msgstr "Zde jsou zobrazena vlastní pole typu „Členství“."
 
-#: includes/eme-events.php:9054
+#: includes/eme-events.php:9048
 msgid "This will create a WP user after the booking is completed, as if the person registered in WP itself. This will only create a user if the booker was not logged in and the email is not yet taken by another WP user."
 msgstr "Toto vytvoří uživatele WP po dokončení rezervace, jako by se osoba zaregistrovala přímo ve WordPressu. Uživatel bude vytvořen pouze v případě, že osoba provádějící rezervaci nebyla přihlášena a e-mail ještě nepoužívá jiný uživatel WP."
 
-#: includes/eme-events.php:9047
-#: includes/eme-events.php:9052
+#: includes/eme-events.php:9041
+#: includes/eme-events.php:9046
 msgid "Create WP user after succesful booking"
 msgstr "Vytvořit uživatele WP po úspěšné rezervaci"
 
-#: includes/eme-events.php:8739
+#: includes/eme-events.php:8733
 msgid "The difference with event attributes is that attributes need to be defined in your format first and can only be text, here you can first create custom fields of any kind which allows more freedom."
 msgstr "Rozdíl oproti atributům události je v tom, že atributy musí být nejprve definovány ve vašem formátu a mohou být pouze textové, zde můžete nejprve vytvořit vlastní pole jakéhokoli typu, což umožňuje větší volnost."
 
-#: includes/eme-events.php:8383
+#: includes/eme-events.php:8377
 msgid "Contact Person Booking Paid Email Body"
 msgstr "Tělo e-mailu kontaktní osobě o zaplacené rezervaci"
 
-#: includes/eme-events.php:8366
+#: includes/eme-events.php:8360
 msgid "Contact Person Booking Paid Email Subject"
 msgstr "Předmět e-mailu kontaktní osobě o zaplacené rezervaci"
 
-#: includes/eme-events.php:7666
+#: includes/eme-events.php:7660
 msgid "Contact Person Payment Gateway Notification Email Body"
 msgstr "Tělo e-mailu kontaktní osobě s oznámením platební brány"
 
-#: includes/eme-events.php:7640
+#: includes/eme-events.php:7634
 msgid "Contact Person Payment Gateway Notification Email Subject"
 msgstr "Předmět e-mailu kontaktní osobě s oznámením platební brány"
 
-#: includes/eme-events.php:8322
+#: includes/eme-events.php:8316
 #: includes/eme-options.php:2556
 msgid "The body of the email that will be sent to the contact person when a booking is marked as paid (not via a payment gateway)."
 msgstr "Tělo e-mailu, který bude odeslán kontaktní osobě, když je rezervace označena jako zaplacená (nikoli přes platební bránu)."
 
-#: includes/eme-events.php:8321
+#: includes/eme-events.php:8315
 #: includes/eme-options.php:2555
 msgid "The subject of the email that will be sent to the contact person when a booking is marked as paid (not via a payment gateway)."
 msgstr "Předmět e-mailu, který bude odeslán kontaktní osobě, když je rezervace označena jako zaplacená (nikoli přes platební bránu)."
@@ -6710,20 +7232,20 @@ msgstr "Rozdíl oproti atributům umístění je v tom, že atributy musí být 
 msgid "Notice: since you're logged in as a person with the right to edit or author this event, the 'Last name' field is also an autocomplete field so you can select existing people if desired. Or just clear the field and start typing."
 msgstr "Upozornění: jelikož jste přihlášeni jako osoba s oprávněním upravovat tuto událost nebo být jejím autorem, pole „Příjmení“ je také polem s automatickým dokončováním, takže si můžete v případě zájmu vybrat existující osoby. Nebo pole jednoduše vymažte a začněte psát."
 
-#: includes/eme-events.php:10125
+#: includes/eme-events.php:10119
 msgid "No matching person found"
 msgstr "Nebyla nalezena žádná odpovídající osoba"
 
 #: includes/eme-actions.php:517
-#: includes/eme-events.php:10090
+#: includes/eme-events.php:10084
 msgid "No matching location found"
 msgstr "Nebylo nalezeno žádné odpovídající umístění"
 
-#: includes/eme-events.php:10247
+#: includes/eme-events.php:10241
 msgid "No matching event found"
 msgstr "Nebyla nalezena žádná odpovídající událost"
 
-#: includes/eme-events.php:9144
+#: includes/eme-events.php:9138
 msgid "This will only show the booking form for logged in users and prefill the form with the personal data from their WordPress profile. That data can't be changed in the form then, so if you don't want this, you can deactivate this option and use #_ADDBOOKINGFORM_IF_LOGGED_IN to show the form to logged in users only."
 msgstr "Toto zobrazí rezervační formulář pouze přihlášeným uživatelům a předvyplní formulář osobními údaji z jejich profilu WordPress. Tyto údaje pak nelze ve formuláři měnit, takže pokud toto nechcete, můžete tuto možnost deaktivovat a použít #_ADDBOOKINGFORM_IF_LOGGED_IN k zobrazení formuláře pouze přihlášeným uživatelům."
 
@@ -6807,15 +7329,15 @@ msgstr "Tato možnost umožňuje zobrazit výchozí seznam událostí na stránc
 msgid "Display events in events page?"
 msgstr "Zobrazit události na stránce událostí?"
 
-#: includes/eme-events.php:9199
+#: includes/eme-events.php:9193
 msgid "Configure in which mail you want the optional PDF attachment to be included: when the booking is made, when it is approved or when the booking is paid for."
 msgstr "Nastavte, ve kterém e-mailu chcete zahrnout volitelnou přílohu PDF: při vytvoření rezervace, při jejím schválení nebo při zaplacení rezervace."
 
-#: includes/eme-events.php:9193
+#: includes/eme-events.php:9187
 msgid "All of the above"
 msgstr "Vše výše uvedené"
 
-#: includes/eme-events.php:9193
+#: includes/eme-events.php:9187
 msgid "At booking time"
 msgstr "V době rezervace"
 
@@ -6827,7 +7349,7 @@ msgstr "Pro tuto událost musíte být pozváni, abyste se mohli zaregistrovat."
 msgid "You need to be logged in in order to be able to register for this event."
 msgstr "Pro registraci k této události musíte být přihlášeni."
 
-#: includes/eme-events.php:9171
+#: includes/eme-events.php:9165
 msgid "Require an invitation"
 msgstr "Vyžadovat pozvánku"
 
@@ -6863,8 +7385,8 @@ msgstr "Vyžadovat, aby přihlášený uživatel byl členem jednoho z vybranýc
 
 #: includes/eme-discounts.php:706
 #: includes/eme-discounts.php:717
-#: includes/eme-events.php:9157
-#: includes/eme-events.php:9263
+#: includes/eme-events.php:9151
+#: includes/eme-events.php:9257
 msgid "Require EME membership"
 msgstr "Vyžadovat členství EME"
 
@@ -6874,8 +7396,8 @@ msgstr "Vyžadovat, aby přihlášený uživatel byl v jedné z vybraných skupi
 
 #: includes/eme-discounts.php:693
 #: includes/eme-discounts.php:698
-#: includes/eme-events.php:9152
-#: includes/eme-events.php:9255
+#: includes/eme-events.php:9146
+#: includes/eme-events.php:9249
 msgid "Require EME groups"
 msgstr "Vyžadovat skupiny EME"
 
@@ -6905,7 +7427,7 @@ msgstr "URL adresa pro přesměrování soukromých událostí"
 msgid "Send mail to new member?"
 msgstr "Odeslat e-mail novému členovi?"
 
-#: includes/eme-events.php:8738
+#: includes/eme-events.php:8732
 msgid "Here custom fields of type 'events' are shown."
 msgstr "Zde jsou zobrazena vlastní pole typu „události“."
 
@@ -6955,34 +7477,34 @@ msgstr "Volitelně přidejte přílohy k e-mailu, když se někdo přihlásí ke
 msgid "Subscribe mail attachments"
 msgstr "Přílohy e-mailu o přihlášení k odběru"
 
-#: includes/eme-events.php:8323
+#: includes/eme-events.php:8317
 #: includes/eme-options.php:2580
 msgid "Optionally add attachments to the mail when a booking is paid."
 msgstr "Volitelně přidejte přílohy k e-mailu, když je rezervace zaplacena."
 
-#: includes/eme-events.php:8397
+#: includes/eme-events.php:8391
 #: includes/eme-options.php:2558
 msgid "Booking paid mail attachments"
 msgstr "Přílohy e-mailu o zaplacené rezervaci"
 
-#: includes/eme-events.php:7959
+#: includes/eme-events.php:7953
 #: includes/eme-options.php:2460
 msgid "Optionally add attachments to the mail when a booking is pending."
 msgstr "Volitelně přidejte přílohy k e-mailu, když je rezervace čekající."
 
-#: includes/eme-events.php:8033
+#: includes/eme-events.php:8027
 #: includes/eme-options.php:2438
 msgid "Pending mail attachments"
 msgstr "Přílohy e-mailu o čekající rezervaci"
 
-#: includes/eme-events.php:7768
+#: includes/eme-events.php:7762
 #: includes/eme-options.php:2400
 msgid "Optionally add attachments to the mail when a new booking is made."
 msgstr "Volitelně přidejte přílohy k e-mailu, když je vytvořena nová rezervace."
 
-#: includes/eme-events.php:7864
-#: includes/eme-events.php:8053
-#: includes/eme-events.php:8417
+#: includes/eme-events.php:7858
+#: includes/eme-events.php:8047
+#: includes/eme-events.php:8411
 #: includes/eme-mailer.php:3667
 #: includes/eme-mailer.php:3848
 #: includes/eme-members.php:2713
@@ -6996,10 +7518,10 @@ msgstr "Volitelně přidejte přílohy k e-mailu, když je vytvořena nová reze
 msgid "Remove attachments"
 msgstr "Odstranit přílohy"
 
-#: includes/eme-events.php:7863
-#: includes/eme-events.php:8052
-#: includes/eme-events.php:8416
-#: includes/eme-events.php:10077
+#: includes/eme-events.php:7857
+#: includes/eme-events.php:8046
+#: includes/eme-events.php:8410
+#: includes/eme-events.php:10071
 #: includes/eme-mailer.php:3666
 #: includes/eme-mailer.php:3847
 #: includes/eme-members.php:2712
@@ -7013,7 +7535,7 @@ msgstr "Odstranit přílohy"
 msgid "Add attachments"
 msgstr "Přidat přílohy"
 
-#: includes/eme-events.php:7844
+#: includes/eme-events.php:7838
 #: includes/eme-options.php:2378
 msgid "Booking made mail attachments"
 msgstr "Přílohy e-mailu o provedené rezervaci"
@@ -7046,17 +7568,17 @@ msgstr "Formát formuláře pro zrušení všech rezervací"
 msgid "Booking form format"
 msgstr "Formát rezervačního formuláře"
 
-#: includes/eme-events.php:9319
+#: includes/eme-events.php:9313
 #: includes/eme-options.php:2085
 msgid "Allow RSVP cancellation until this many days after the booking has been made."
 msgstr "Povolit zrušení RSVP do tohoto počtu dní po vytvoření rezervace."
 
-#: includes/eme-events.php:9317
+#: includes/eme-events.php:9311
 #: includes/eme-options.php:2085
 msgid "RSVP cancel cutoff booking age"
 msgstr "Mezní stáří rezervace pro zrušení RSVP"
 
-#: includes/eme-events.php:9312
+#: includes/eme-events.php:9306
 #: includes/eme-options.php:2084
 msgid "RSVP cancel cutoff before event starts"
 msgstr "Mezní doba pro zrušení RSVP před začátkem události"
@@ -7075,24 +7597,24 @@ msgstr "Nepodařilo se vytvořit adresář pro nahrávání, zkontrolujte prosí
 msgid "WP membership required to continue"
 msgstr "Pro pokračování je vyžadováno členství WP"
 
-#: includes/eme-events.php:9193
+#: includes/eme-events.php:9187
 msgid "Upon payment"
 msgstr "Při platbě"
 
-#: includes/eme-events.php:9193
+#: includes/eme-events.php:9187
 msgid "Upon approval"
 msgstr "Po schválení"
 
-#: includes/eme-events.php:9192
-#: includes/eme-events.php:9197
+#: includes/eme-events.php:9186
+#: includes/eme-events.php:9191
 msgid "Ticket mail preference"
 msgstr "Preference e-mailu se vstupenkou"
 
-#: includes/eme-events.php:9183
+#: includes/eme-events.php:9177
 msgid "This optional template is used to send a PDF attachment in the mail when the booking is approved or paid (see the next seting to configure when the attachment should be included)."
 msgstr "Tato volitelná šablona se používá k odeslání přílohy PDF v e-mailu, když je rezervace schválena nebo zaplacena (viz další nastavení pro konfiguraci, kdy má být příloha zahrnuta)."
 
-#: includes/eme-events.php:8792
+#: includes/eme-events.php:8786
 #: includes/eme-locations.php:901
 #: includes/eme-members.php:3289
 msgid "Custom fields of type 'hidden' are useless here and of course won't be shown."
@@ -7171,7 +7693,7 @@ msgstr "Zrušte zaškrtnutí této možnosti, pokud máte problémy s odesílán
 msgid "Automatically anonimyze old bookings"
 msgstr "Automaticky anonymizovat staré rezervace"
 
-#: includes/eme-events.php:8081
+#: includes/eme-events.php:8075
 #: includes/eme-options.php:2485
 msgid "The subject of the email that will be sent to the respondent if the booking has been updated by an admin."
 msgstr "Předmět e-mailu, který bude respondentovi odeslán, pokud administrátor aktualizoval rezervaci."
@@ -7453,223 +7975,223 @@ msgstr "Ignorovat nastavení hromadné pošty:"
 msgid "Only pending bookings"
 msgstr "Pouze čekající rezervace"
 
-#: includes/eme-events.php:10718
+#: includes/eme-events.php:10712
 #: includes/eme-rsvp.php:6434
 msgid "Add booking for this event"
 msgstr "Přidat rezervaci pro tuto událost"
 
-#: includes/eme-events.php:10211
+#: includes/eme-events.php:10205
 msgid "Bookings made"
 msgstr "Provedené rezervace"
 
-#: includes/eme-events.php:9184
+#: includes/eme-events.php:9178
 msgid "No template shown in the list? Then go in the section Templates and create a PDF template."
 msgstr "V seznamu se nezobrazuje žádná šablona? Přejděte do sekce Šablony a vytvořte šablonu PDF."
 
-#: includes/eme-events.php:9176
-#: includes/eme-events.php:9181
+#: includes/eme-events.php:9170
+#: includes/eme-events.php:9175
 msgid "Ticket PDF template"
 msgstr "Šablona PDF vstupenky"
 
-#: includes/eme-events.php:9060
+#: includes/eme-events.php:9054
 msgid "Allow only 1 booking per unique email address"
 msgstr "Povolit pouze 1 rezervaci na jedinečnou e-mailovou adresu"
 
-#: includes/eme-events.php:9137
-#: includes/eme-events.php:9142
+#: includes/eme-events.php:9131
+#: includes/eme-events.php:9136
 msgid "Require WP membership for booking"
 msgstr "Vyžadovat členství WP pro rezervaci"
 
-#: includes/eme-events.php:9035
+#: includes/eme-events.php:9029
 msgid "Auto-approve booking upon payment"
 msgstr "Automaticky schválit rezervaci po zaplacení"
 
-#: includes/eme-events.php:9024
+#: includes/eme-events.php:9018
 msgid "Require booking approval"
 msgstr "Vyžadovat schválení rezervace"
 
-#: includes/eme-events.php:8830
+#: includes/eme-events.php:8824
 msgid "Enable bookings for this event"
 msgstr "Povolit rezervace pro tuto událost"
 
-#: includes/eme-events.php:8529
+#: includes/eme-events.php:8523
 msgid "The cancel booking form format."
 msgstr "Formát formuláře pro zrušení rezervace."
 
-#: includes/eme-events.php:8523
-#: includes/eme-events.php:8527
+#: includes/eme-events.php:8517
+#: includes/eme-events.php:8521
 msgid "Cancel Booking Form"
 msgstr "Formulář pro zrušení rezervace"
 
-#: includes/eme-events.php:8496
+#: includes/eme-events.php:8490
 msgid "The booking form format."
 msgstr "Formát rezervačního formuláře."
 
-#: includes/eme-events.php:8490
-#: includes/eme-events.php:8494
+#: includes/eme-events.php:8484
+#: includes/eme-events.php:8488
 msgid "Booking Form"
 msgstr "Rezervační formulář"
 
-#: includes/eme-events.php:8446
+#: includes/eme-events.php:8440
 #: includes/eme-options.php:2535
 msgid "The body of the email that will be sent to the respondent if the booking is deleted by an admin."
 msgstr "Tělo e-mailu, který bude respondentovi odeslán, pokud administrátor smaže rezervaci."
 
-#: includes/eme-events.php:8466
+#: includes/eme-events.php:8460
 #: includes/eme-options.php:2535
 msgid "Booking Deleted Email Body"
 msgstr "Text smazaného e-mailu s rezervací"
 
-#: includes/eme-events.php:8445
+#: includes/eme-events.php:8439
 #: includes/eme-options.php:2534
 msgid "The subject of the email that will be sent to the respondent if the booking is deleted by an admin."
 msgstr "Předmět e-mailu, který bude respondentovi odeslán, pokud administrátor smaže rezervaci."
 
-#: includes/eme-events.php:8439
+#: includes/eme-events.php:8433
 #: includes/eme-options.php:2534
 msgid "Booking Deleted Email Subject"
 msgstr "Předmět e-mailu o smazané rezervaci"
 
-#: includes/eme-events.php:8320
+#: includes/eme-events.php:8314
 #: includes/eme-options.php:2554
 msgid "The body of the email that will be sent to the respondent when a booking is marked as paid."
 msgstr "Tělo e-mailu, který bude respondentovi odeslán, když je rezervace označena jako zaplacená."
 
-#: includes/eme-events.php:8344
+#: includes/eme-events.php:8338
 #: includes/eme-options.php:2554
 msgid "Booking Paid Email Body"
 msgstr "Tělo e-mailu o zaplacené rezervaci"
 
-#: includes/eme-events.php:8319
+#: includes/eme-events.php:8313
 #: includes/eme-options.php:2553
 msgid "The subject of the email that will be sent to the respondent when a booking is marked as paid."
 msgstr "Předmět e-mailu, který bude respondentovi odeslán, když je rezervace označena jako zaplacená."
 
-#: includes/eme-events.php:8313
+#: includes/eme-events.php:8307
 #: includes/eme-options.php:2553
 msgid "Booking Paid Email Subject"
 msgstr "Předmět e-mailu o zaplacené rezervaci"
 
-#: includes/eme-events.php:8221
+#: includes/eme-events.php:8215
 #: includes/eme-options.php:2518
 msgid "The body of the email that will be sent to the respondent when he cancels all his bookings for an event."
 msgstr "Tělo e-mailu, který bude respondentovi odeslán, když zruší všechny své rezervace na událost."
 
-#: includes/eme-events.php:8243
+#: includes/eme-events.php:8237
 #: includes/eme-options.php:2518
 msgid "Booking Cancelled Email Body"
 msgstr "Tělo e-mailu o zrušené rezervaci"
 
-#: includes/eme-events.php:8220
+#: includes/eme-events.php:8214
 #: includes/eme-options.php:2517
 msgid "The subject of the email that will be sent to the respondent when he cancels all his bookings for an event."
 msgstr "Předmět e-mailu, který bude respondentovi odeslán, když zruší všechny své rezervace na událost."
 
-#: includes/eme-events.php:8214
+#: includes/eme-events.php:8208
 #: includes/eme-options.php:2517
 msgid "Booking Cancelled Email Subject"
 msgstr "Předmět e-mailu o zrušené rezervaci"
 
-#: includes/eme-events.php:8102
+#: includes/eme-events.php:8096
 #: includes/eme-options.php:2486
 msgid "Booking Updated Email Body"
 msgstr "Text e-mailu aktualizované rezervace"
 
-#: includes/eme-events.php:8075
+#: includes/eme-events.php:8069
 #: includes/eme-options.php:2485
 msgid "Booking Updated Email Subject"
 msgstr "Předmět e-mailu o aktualizaci rezervace"
 
-#: includes/eme-events.php:7956
+#: includes/eme-events.php:7950
 #: includes/eme-options.php:2433
 msgid "The body of the email that will be sent to the respondent if the booking requires approval."
 msgstr "Tělo e-mailu, který bude respondentovi odeslán, pokud rezervace vyžaduje schválení."
 
-#: includes/eme-events.php:7979
+#: includes/eme-events.php:7973
 #: includes/eme-options.php:2433
 msgid "Booking Pending Email Body"
 msgstr "Tělo e-mailu o čekající rezervaci"
 
-#: includes/eme-events.php:7955
+#: includes/eme-events.php:7949
 #: includes/eme-options.php:2432
 msgid "The subject of the email that will be sent to the respondent if the booking requires approval."
 msgstr "Předmět e-mailu, který bude respondentovi odeslán, pokud rezervace vyžaduje schválení."
 
-#: includes/eme-events.php:7949
+#: includes/eme-events.php:7943
 #: includes/eme-options.php:2432
 msgid "Booking Pending Email Subject"
 msgstr "Předmět e-mailu o čekající rezervaci"
 
-#: includes/eme-events.php:7765
+#: includes/eme-events.php:7759
 #: includes/eme-options.php:2373
 msgid "The body of the email sent to the respondent when a booking is made (not pending) or approved."
 msgstr "Tělo e-mailu odeslaného respondentovi, když je rezervace provedena (nikoli čekající) nebo schválena."
 
-#: includes/eme-events.php:7789
+#: includes/eme-events.php:7783
 #: includes/eme-options.php:2373
 msgid "Booking Made Email Body"
 msgstr "Tělo e-mailu o provedené rezervaci"
 
-#: includes/eme-events.php:7764
+#: includes/eme-events.php:7758
 #: includes/eme-options.php:2372
 msgid "The subject of the email sent to the respondent when a booking is made (not pending) or approved."
 msgstr "Předmět e-mailu odeslaného respondentovi, když je rezervace provedena (nikoli čekající) nebo schválena."
 
-#: includes/eme-events.php:7758
+#: includes/eme-events.php:7752
 #: includes/eme-options.php:2372
 msgid "Booking Made Email Subject"
 msgstr "Předmět e-mailu o provedené rezervaci"
 
-#: includes/eme-events.php:7647
+#: includes/eme-events.php:7641
 #: includes/eme-members.php:3228
 #: includes/eme-options.php:2606
 #: includes/eme-options.php:2622
 msgid "The body of the email that will be sent to the contact person when a payment notification is received via a payment gateway."
 msgstr "Tělo e-mailu, který bude odeslán kontaktní osobě, když je přes platební bránu přijato oznámení o platbě."
 
-#: includes/eme-events.php:7646
+#: includes/eme-events.php:7640
 #: includes/eme-members.php:3227
 #: includes/eme-options.php:2605
 #: includes/eme-options.php:2621
 msgid "The subject of the email that will be sent to the contact person when a payment notification is received via a payment gateway."
 msgstr "Předmět e-mailu, který bude odeslán kontaktní osobě, když je přes platební bránu přijato oznámení o platbě."
 
-#: includes/eme-events.php:8223
+#: includes/eme-events.php:8217
 #: includes/eme-options.php:2520
 msgid "The body of the email that will be sent to the contact person when a respondent cancels all his bookings for an event."
 msgstr "Tělo e-mailu, který bude odeslán kontaktní osobě, když respondent zruší všechny své rezervace na událost."
 
-#: includes/eme-events.php:8283
+#: includes/eme-events.php:8277
 #: includes/eme-options.php:2520
 msgid "Contact Person Cancelled Booking Email Body"
 msgstr "Tělo e-mailu kontaktní osobě o zrušené rezervaci"
 
-#: includes/eme-events.php:8222
+#: includes/eme-events.php:8216
 #: includes/eme-options.php:2519
 msgid "The subject of the email that will be sent to the contact person when a respondent cancels all his bookings for an event."
 msgstr "Předmět e-mailu, který bude odeslán kontaktní osobě, když respondent zruší všechny své rezervace na událost."
 
-#: includes/eme-events.php:8265
+#: includes/eme-events.php:8259
 #: includes/eme-options.php:2519
 msgid "Contact Person Cancelled Booking Email Subject"
 msgstr "Předmět e-mailu kontaktní osobě o zrušené rezervaci"
 
-#: includes/eme-events.php:7958
+#: includes/eme-events.php:7952
 #: includes/eme-options.php:2435
 msgid "The body of the email that will be sent to the contact person if a booking requires approval."
 msgstr "Tělo e-mailu, který bude odeslán kontaktní osobě, pokud rezervace vyžaduje schválení."
 
-#: includes/eme-events.php:8018
+#: includes/eme-events.php:8012
 #: includes/eme-options.php:2435
 msgid "Contact Person Pending Booking Email Body"
 msgstr "Tělo e-mailu kontaktní osobě o čekající rezervaci"
 
-#: includes/eme-events.php:7957
+#: includes/eme-events.php:7951
 #: includes/eme-options.php:2434
 msgid "The subject of the email that will be sent to the contact person if a booking requires approval."
 msgstr "Předmět e-mailu, který bude odeslán kontaktní osobě, pokud rezervace vyžaduje schválení."
 
-#: includes/eme-events.php:8000
+#: includes/eme-events.php:7994
 #: includes/eme-options.php:2434
 msgid "Contact Person Pending Booking Email Subject"
 msgstr "Předmět e-mailu kontaktní osobě o čekající rezervaci"
@@ -7678,7 +8200,7 @@ msgstr "Předmět e-mailu kontaktní osobě o čekající rezervaci"
 msgid "The body of the email that will be sent to the contact person when a new event is submitted."
 msgstr "Tělo e-mailu, který bude odeslán kontaktní osobě, když je odeslána nová událost."
 
-#: includes/eme-events.php:7829
+#: includes/eme-events.php:7823
 #: includes/eme-options.php:2375
 msgid "Contact Person Booking Made Email Body"
 msgstr "Tělo e-mailu kontaktní osobě o provedené rezervaci"
@@ -7687,34 +8209,34 @@ msgstr "Tělo e-mailu kontaktní osobě o provedené rezervaci"
 msgid "The subject of the email that will be sent to the contact person when a new event is submitted."
 msgstr "Předmět e-mailu, který bude odeslán kontaktní osobě, když je odeslána nová událost."
 
-#: includes/eme-events.php:7811
+#: includes/eme-events.php:7805
 #: includes/eme-options.php:2374
 msgid "Contact Person Booking Made Email Subject"
 msgstr "Předmět e-mailu kontaktní osobě o provedené rezervaci"
 
-#: includes/eme-events.php:7598
-#: includes/eme-events.php:7599
-#: includes/eme-events.php:7602
+#: includes/eme-events.php:7592
+#: includes/eme-events.php:7593
+#: includes/eme-events.php:7596
 msgid "Single Event"
 msgstr "Jednotlivá událost"
 
-#: includes/eme-events.php:7569
+#: includes/eme-events.php:7563
 msgid "Single Event Title"
 msgstr "Název jednotlivé události"
 
-#: includes/eme-events.php:7282
+#: includes/eme-events.php:7276
 msgid "If specified, the min amount of seats to book should be an integer."
 msgstr "Pokud je zadán, minimální počet míst k rezervaci by měl být celé číslo."
 
-#: includes/eme-events.php:7276
+#: includes/eme-events.php:7270
 msgid "If specified, the min amount of seats to book should consist of integers only."
 msgstr "Pokud je zadán, minimální počet míst k rezervaci by měl sestávat pouze z číslic."
 
-#: includes/eme-events.php:7269
+#: includes/eme-events.php:7263
 msgid "If specified, the max amount of seats to book should be an integer."
 msgstr "Pokud je zadán, maximální počet míst k rezervaci by měl být celé číslo."
 
-#: includes/eme-events.php:7263
+#: includes/eme-events.php:7257
 msgid "If specified, the max amount of seats to book should consist of integers only."
 msgstr "Pokud je zadán, maximální počet míst k rezervaci by měl sestávat pouze z číslic."
 
@@ -7739,7 +8261,7 @@ msgid "No issues found"
 msgstr "Nebyly nalezeny žádné problémy"
 
 #: includes/eme-cleanup.php:403
-#: includes/eme-events.php:10203
+#: includes/eme-events.php:10197
 #: includes/eme-formfields.php:773
 #: includes/eme-formfields.php:1371
 #: includes/eme-formfields.php:1716
@@ -7768,7 +8290,7 @@ msgid "Email"
 msgstr "Email"
 
 #: includes/eme-cleanup.php:402
-#: includes/eme-events.php:10201
+#: includes/eme-events.php:10195
 #: includes/eme-formfields.php:1359
 #: includes/eme-formfields.php:1584
 #: includes/eme-formfields.php:3193
@@ -7816,11 +8338,11 @@ msgstr "Nastavte počet dní, po kterých budou čekající členové automatick
 msgid "Automatically remove pending members"
 msgstr "Automaticky odstraňovat čekající členy"
 
-#: includes/eme-events.php:10251
+#: includes/eme-events.php:10245
 msgid "Event info"
 msgstr "Informace o události"
 
-#: includes/eme-events.php:10143
+#: includes/eme-events.php:10137
 msgid "Press the delete button to remove"
 msgstr "Stisknutím tlačítka smazat odstraníte"
 
@@ -7865,7 +8387,7 @@ msgid "Initiate GDPR approval"
 msgstr "Zahájit schvalování GDPR"
 
 #: includes/eme-events.php:1723
-#: includes/eme-events.php:10213
+#: includes/eme-events.php:10207
 msgid "GDPR"
 msgstr "GDPR"
 
@@ -8015,7 +8537,7 @@ msgstr "Upravit slevu"
 
 #: includes/eme-discounts.php:235
 #: includes/eme-discounts.php:661
-#: includes/eme-events.php:10153
+#: includes/eme-events.php:10147
 msgid "Discount groups"
 msgstr "Skupiny slev"
 
@@ -8199,7 +8721,7 @@ msgstr "Při definování vlastního pole se toto pole také používá v admini
 msgid "If you select 'Events field', 'Locations field' or 'Memberships field', this field will be used in the definition of the event, location or membership. Warning: this is unrelated to the use of custom fields in RSVP forms, so if you don't intend to use this field in the definition of events, locations or memberships, don't select this."
 msgstr "Pokud vyberete „Pole události“, „Pole umístění“ nebo „Pole členství“, toto pole bude použito v definici události, umístění nebo členství. Upozornění: toto nesouvisí s použitím vlastních polí ve formulářích RSVP, takže pokud nezamýšlíte toto pole použít v definici událostí, umístění nebo členství, nevybírejte tuto možnost."
 
-#: includes/eme-events.php:10147
+#: includes/eme-events.php:10141
 msgid "Searchable"
 msgstr "Prohledávatelné"
 
@@ -8273,7 +8795,7 @@ msgid "View location"
 msgstr "Zobrazit umístění"
 
 #: includes/eme-events.php:6856
-#: includes/eme-events.php:10184
+#: includes/eme-events.php:10178
 msgid "View"
 msgstr "Zobrazit"
 
@@ -8335,7 +8857,7 @@ msgid "Events field"
 msgstr "Pole událostí"
 
 #: includes/eme-events.php:6641
-#: includes/eme-events.php:8737
+#: includes/eme-events.php:8731
 #: includes/eme-locations.php:439
 #: includes/eme-locations.php:850
 #: includes/eme-members.php:2071
@@ -8365,7 +8887,7 @@ msgid "Invalid country code"
 msgstr "Chyba ve státu"
 
 #: events-manager.php:368
-#: includes/eme-events.php:10145
+#: includes/eme-events.php:10139
 msgid "Custom Fields"
 msgstr "Uživatelská pole"
 
@@ -8382,7 +8904,7 @@ msgstr "Zadejte e-mailovou adresu, která bude přidána jako skrytá kopie do v
 msgid "The following bookings have been cancelled:"
 msgstr "Tato rezervace byla zrušena:"
 
-#: includes/eme-events.php:10720
+#: includes/eme-events.php:10714
 #: includes/eme-rsvp.php:6436
 msgid "Password protected"
 msgstr "Chráněno heslem"
@@ -8470,7 +8992,7 @@ msgstr "Odeslání zpráv \"%1$s\" dokončeno s %2$d chybami, podrobnosti v repo
 msgid "Mailing completed with errors"
 msgstr "Odeslání zpráv dokončeno s chybami"
 
-#: includes/eme-events.php:10276
+#: includes/eme-events.php:10270
 msgid "Error message"
 msgstr "Chybová zpráva"
 
@@ -8545,7 +9067,7 @@ msgstr "Pro typ souboru můžete zadat maximální velikost v MB."
 msgid "For the type 'File' you can optionally enter a maximum upload size in MB in 'Field values'."
 msgstr "Pro typ souboru můžete zadat maximální velikost v MB do políčka 'hodnota'."
 
-#: includes/eme-events.php:9287
+#: includes/eme-events.php:9281
 msgid "Allow RSVP from "
 msgstr "Povolit přihlášky od "
 
@@ -8677,12 +9199,12 @@ msgid "Filter on end date"
 msgstr "Filtrovat podle data konce"
 
 #: includes/eme-actions.php:451
-#: includes/eme-events.php:10055
+#: includes/eme-events.php:10049
 msgid "Yes, I'm sure"
 msgstr "Ano, jsem si jist"
 
 #: includes/eme-actions.php:450
-#: includes/eme-events.php:10054
+#: includes/eme-events.php:10048
 msgid "Mailing preferences"
 msgstr "Předvolba zasílání mailů"
 
@@ -8740,12 +9262,12 @@ msgstr "Předmět hromadného mailu"
 msgid "Subscription request"
 msgstr "Požadavek na přihlášení"
 
-#: includes/eme-events.php:9273
+#: includes/eme-events.php:9267
 msgid "A password required for RSVP submit to succeed. If used, #_PASSWORD is required in the RSVP form too."
 msgstr "Heslo požadované pro odeslání RSVP je úspěšné. Může být požadováno #_PASSWORD i ve formuláři RSVP."
 
-#: includes/eme-events.php:9166
-#: includes/eme-events.php:9271
+#: includes/eme-events.php:9160
+#: includes/eme-events.php:9265
 msgid "RSVP Password"
 msgstr "Heslo pro RSVP"
 
@@ -8773,15 +9295,15 @@ msgstr "Odhalování robotů. Pokud se domníváte, že jste obdrželi tuto zpr�
 msgid "Scheduled actions"
 msgstr "Plánované akce"
 
-#: includes/eme-events.php:8902
+#: includes/eme-events.php:8896
 msgid "hours after the event ends."
 msgstr "hodin po skončení události."
 
-#: includes/eme-events.php:8900
+#: includes/eme-events.php:8894
 msgid "hours before the event starts until "
 msgstr "hodin před začátkem události do "
 
-#: includes/eme-events.php:8898
+#: includes/eme-events.php:8892
 msgid "Attendance URL (generated by #_ATTENDANCE_URL) is valid from "
 msgstr "URL účasti (vytvořená pomocí #_ATTENDANCE_URL) je platná od "
 
@@ -8811,7 +9333,7 @@ msgstr "Kontrola návštěvnosti je možná jen u událostí a rezervací, ne u 
 msgid "All data from the plugin Events Made Easy related to this email has been removed, but don't forget this also cancelled the corresponding memberships!"
 msgstr "Všechna data z pluginu Events Made Easy související s tímto e-mailem byla odstraněna, ale nezapomeňte tím jste zrušili i odpovídající členství!"
 
-#: includes/eme-events.php:10207
+#: includes/eme-events.php:10201
 #: includes/eme-people.php:1853
 #: includes/eme-people.php:2692
 msgid "Linked WP user"
@@ -8821,7 +9343,7 @@ msgstr "Propojený uživatel WP"
 msgid "Events Made Easy Member Data"
 msgstr "Events Made Easy údaje členů"
 
-#: includes/eme-events.php:10226
+#: includes/eme-events.php:10220
 #: includes/eme-gdpr.php:679
 msgid "Member ID"
 msgstr "ID člena"
@@ -8830,8 +9352,8 @@ msgstr "ID člena"
 msgid "Events Made Easy Personal Data"
 msgstr "Events Made Easy - Osobní údaje"
 
-#: includes/eme-events.php:10197
-#: includes/eme-events.php:10250
+#: includes/eme-events.php:10191
+#: includes/eme-events.php:10244
 #: includes/eme-gdpr.php:579
 #: includes/eme-people.php:1032
 #: includes/eme-people.php:1211
@@ -8867,11 +9389,11 @@ msgstr "neobsahuje"
 msgid "contains"
 msgstr "obsahuje"
 
-#: includes/eme-events.php:10238
+#: includes/eme-events.php:10232
 msgid "Payment GW ID"
 msgstr "ID  plat. brány"
 
-#: includes/eme-events.php:10237
+#: includes/eme-events.php:10231
 msgid "Payment GW"
 msgstr "Platební brána"
 
@@ -8899,7 +9421,7 @@ msgstr "Poznámka: níže uvedený seznam příjemců je pouze orientační na z
 msgid "Please select the type of mail to be sent."
 msgstr "Vyberte prosím typ e-mailu, který má být odeslán."
 
-#: includes/eme-events.php:10175
+#: includes/eme-events.php:10169
 msgid "No country associated with this state, it will not show up in dropdown lists. Please edit this state and correct the country info."
 msgstr "S tímto státem není spojena žádná země, nezobrazí se v rozbalovacích seznamech. Upravte prosím tento stát a opravte informace o zemi."
 
@@ -8923,19 +9445,19 @@ msgstr "Země smazána!"
 msgid "No corresponding persons found."
 msgstr "Nebyly nalezeny žádné odpovídající osoby."
 
-#: includes/eme-events.php:9163
+#: includes/eme-events.php:9157
 #: includes/eme-members.php:2554
 #: includes/eme-tasks.php:1149
 msgid "The group you want people to automatically become a member of when they subscribe."
 msgstr "Skupina, jejímiž členy se lidé automaticky stanou po přihlášení k odběru."
 
-#: includes/eme-events.php:9162
+#: includes/eme-events.php:9156
 #: includes/eme-members.php:2553
 #: includes/eme-tasks.php:1147
 msgid "Group to add people to"
 msgstr "Skupina, do které se mají lidé přidat"
 
-#: includes/eme-events.php:9068
+#: includes/eme-events.php:9062
 #: includes/eme-options.php:2041
 msgid "Enter 0 for no limit"
 msgstr "Zadejte 0 pro žádný limit"
@@ -9050,43 +9572,43 @@ msgstr "Pokud chcete, zadejte pevnou hodnotu slevy"
 msgid "Enter a new fixed discount value if wanted, or leave as is to keep the calculated value %s based on the following applied discounts:"
 msgstr "Pokud chcete, zadejte novou pevnou hodnotu slevy, nebo ponechte beze změny a zachovejte vypočítanou hodnotu %s na základě následujících uplatněných slev:"
 
-#: includes/eme-events.php:10928
+#: includes/eme-events.php:10922
 msgid "Events added to category"
 msgstr "Události přidány do kategorie"
 
-#: includes/eme-events.php:10913
+#: includes/eme-events.php:10907
 msgid "Events status updated"
 msgstr "Stav událostí aktualizován"
 
 #: includes/eme-attendances.php:303
-#: includes/eme-events.php:10889
+#: includes/eme-events.php:10883
 msgid "Events deleted"
 msgstr "Události smazány"
 
 #: includes/eme-countries.php:381
-#: includes/eme-events.php:10178
+#: includes/eme-events.php:10172
 msgid "Num-3"
 msgstr "Num-3"
 
 #: includes/eme-countries.php:377
-#: includes/eme-events.php:10177
+#: includes/eme-events.php:10171
 msgid "Alpha-3"
 msgstr "Alpha-3"
 
 #: includes/eme-countries.php:373
-#: includes/eme-events.php:10176
+#: includes/eme-events.php:10170
 msgid "Alpha-2"
 msgstr "Alpha-2"
 
-#: includes/eme-events.php:10170
+#: includes/eme-events.php:10164
 msgid "Country ID"
 msgstr "ID země"
 
-#: includes/eme-events.php:10079
+#: includes/eme-events.php:10073
 msgid "Select a discountgroup"
 msgstr "Vyberte skupinu slev"
 
-#: includes/eme-events.php:10078
+#: includes/eme-events.php:10072
 msgid "Select a discount"
 msgstr "Vyberte slevu"
 
@@ -9124,7 +9646,7 @@ msgid "See <a href=\"%s\">here</a> for more info on state codes"
 msgstr "Další informace o kódech států najdete <a href=\"%s\">zde</a>"
 
 #: includes/eme-countries.php:190
-#: includes/eme-events.php:10171
+#: includes/eme-events.php:10165
 msgid "States"
 msgstr "Státy"
 
@@ -9139,7 +9661,7 @@ msgid "See <a href=\"%s\">here</a> for more info on country codes"
 msgstr "Další informace o kódech zemí najdete <a href=\"%s\">zde</a>"
 
 #: includes/eme-countries.php:189
-#: includes/eme-events.php:10169
+#: includes/eme-events.php:10163
 msgid "Countries"
 msgstr "Země"
 
@@ -9274,15 +9796,15 @@ msgstr "Zaškrtněte tuto možnost, pokud chcete, aby formuláře RSVP v přípa
 msgid "RSVP check no accents (diacritics)?"
 msgstr "RSVP kontrola bez diakritiky?"
 
-#: includes/eme-events.php:10274
+#: includes/eme-events.php:10268
 msgid "Unique read count"
 msgstr "Počet jedinečných přečtení"
 
-#: includes/eme-events.php:10156
+#: includes/eme-events.php:10150
 msgid "Track discount usage per booked seat"
 msgstr "Sledovat využití slevy na rezervované místo"
 
-#: includes/eme-events.php:9063
+#: includes/eme-events.php:9057
 msgid "Allow only 1 booking per person (combo email/last name/first name)"
 msgstr "Povolit pouze 1 rezervaci na osobu (kombinace e-mail/příjmení/jméno)"
 
@@ -9330,7 +9852,7 @@ msgstr "Osobní údaje"
 msgid "This link is no longer valid, please request a new link."
 msgstr "Tento odkaz již není platný, vyžádejte si prosím nový odkaz."
 
-#: includes/eme-events.php:10275
+#: includes/eme-events.php:10269
 msgid "Read count"
 msgstr "Počet přečtení"
 
@@ -9339,12 +9861,12 @@ msgid "Transfer associated events to (leave empty to delete the location info fo
 msgstr "Přesunout přidružené události na (ponechte prázdné pro smazání informací o umístění u těchto událostí):"
 
 #: includes/eme-cleanup.php:405
-#: includes/eme-events.php:10111
+#: includes/eme-events.php:10105
 msgid "Modified on"
 msgstr "Upraveno dne"
 
 #: includes/eme-cleanup.php:404
-#: includes/eme-events.php:10110
+#: includes/eme-events.php:10104
 msgid "Created on"
 msgstr "Vytvořeno dne"
 
@@ -9435,11 +9957,11 @@ msgstr "Znovu odeslat e-mail pro čekající členy"
 msgid "Email to the following persons has not been sent:"
 msgstr "E-mail následujícím osobám nebyl odeslán:"
 
-#: includes/eme-events.php:10076
+#: includes/eme-events.php:10070
 msgid "Select one or more members"
 msgstr "Vybrat jednoho nebo více členů"
 
-#: includes/eme-events.php:10075
+#: includes/eme-events.php:10069
 msgid "Select one or more persons"
 msgstr "Vybrat jednu nebo více osob"
 
@@ -9487,11 +10009,11 @@ msgstr "Žádost o osobní informace"
 msgid "Members field"
 msgstr "Pole člena"
 
-#: includes/eme-events.php:10292
+#: includes/eme-events.php:10286
 msgid "Select one or more events"
 msgstr "Vybrat jednu nebo více událostí"
 
-#: includes/eme-events.php:10235
+#: includes/eme-events.php:10229
 msgid "Payment ID"
 msgstr "ID platby"
 
@@ -9516,12 +10038,12 @@ msgid "Only used in shortcodes"
 msgstr "Používá se pouze ve shortcodech"
 
 #: includes/eme-actions.php:448
-#: includes/eme-events.php:10053
+#: includes/eme-events.php:10047
 msgid "An error has occurred"
 msgstr "Došlo k chybě"
 
 #: includes/eme-actions.php:529
-#: includes/eme-events.php:10308
+#: includes/eme-events.php:10302
 msgid "Insert image"
 msgstr "Vložit obrázek"
 
@@ -9530,11 +10052,11 @@ msgstr "Vložit obrázek"
 msgid "Person image"
 msgstr "Obrázek osoby"
 
-#: includes/eme-events.php:10064
+#: includes/eme-events.php:10058
 msgid "Set image"
 msgstr "Nastavit obrázek"
 
-#: includes/eme-events.php:10063
+#: includes/eme-events.php:10057
 msgid "Select the image to be used as person image"
 msgstr "Vyberte obrázek, který se má použít jako obrázek osoby"
 
@@ -9560,7 +10082,7 @@ msgstr "Text pro již nepovolené RSVP"
 msgid "Cancellations no longer allowed on this date."
 msgstr "K tomuto datu již nejsou zrušení povolena."
 
-#: includes/eme-events.php:10228
+#: includes/eme-events.php:10222
 msgid "Nbr Active Members"
 msgstr "Počet aktivních členů"
 
@@ -9582,7 +10104,7 @@ msgstr "Odeslat několika členům"
 msgid "Send to a number of people"
 msgstr "Odeslat několika osobám"
 
-#: includes/eme-events.php:10267
+#: includes/eme-events.php:10261
 #: includes/eme-mailer.php:3700
 #: includes/eme-mailer.php:3882
 msgid "Send email"
@@ -9673,7 +10195,7 @@ msgstr "Probíhá"
 #: includes/eme-actions.php:531
 #: includes/eme-cleanup.php:435
 #: includes/eme-events.php:6873
-#: includes/eme-events.php:10310
+#: includes/eme-events.php:10304
 #: includes/eme-holidays.php:254
 #: includes/eme-mailer.php:2015
 #: includes/eme-mailer.php:2026
@@ -9696,21 +10218,21 @@ msgstr "%d e-mailů zbývá"
 msgid "%1$d emails sent, %2$d emails failed, %3$d emails cancelled"
 msgstr "%1$d e-mailů odesláno, %2$d e-mailů se nezdařilo, %3$d e-mailů zrušeno"
 
-#: includes/eme-events.php:10283
+#: includes/eme-events.php:10277
 msgid "Action"
 msgstr "Akce"
 
-#: includes/eme-events.php:10285
+#: includes/eme-events.php:10279
 #: includes/eme-mailer.php:2068
 msgid "Report"
 msgstr "Report"
 
-#: includes/eme-events.php:10284
+#: includes/eme-events.php:10278
 #: includes/eme-functions.php:2485
 msgid "Extra info"
 msgstr "Doplňující informace"
 
-#: includes/eme-events.php:10269
+#: includes/eme-events.php:10263
 msgid "Planned execution time"
 msgstr "Plánovaný čas provedení"
 
@@ -9773,7 +10295,7 @@ msgstr "Nebo zadejte vlastní: "
 msgid "Test email"
 msgstr "Testovací e-mail"
 
-#: includes/eme-events.php:10289
+#: includes/eme-events.php:10283
 #: includes/eme-mailer.php:3474
 msgid "Mailings"
 msgstr "Zásilky"
@@ -10222,13 +10744,13 @@ msgstr "Stav člena"
 msgid "Member status calculated automatically"
 msgstr "Stav člena vypočítán automaticky"
 
-#: includes/eme-events.php:7378
+#: includes/eme-events.php:7372
 #: includes/eme-members.php:1874
 #: includes/eme-members.php:1999
 msgid "End date"
 msgstr "Datum konce"
 
-#: includes/eme-events.php:7376
+#: includes/eme-events.php:7370
 #: includes/eme-members.php:1864
 #: includes/eme-members.php:1998
 #: includes/eme-members.php:2131
@@ -10557,14 +11079,14 @@ msgid "Any"
 msgstr "Jakékoli"
 
 #: includes/eme-discounts.php:710
-#: includes/eme-events.php:9158
+#: includes/eme-events.php:9152
 #: includes/eme-mailer.php:3610
 #: includes/eme-mailer.php:3778
 msgid "Select one or more memberships"
 msgstr "Vybrat jedno nebo více členství"
 
-#: includes/eme-events.php:9153
-#: includes/eme-events.php:9163
+#: includes/eme-events.php:9147
+#: includes/eme-events.php:9157
 #: includes/eme-mailer.php:3581
 #: includes/eme-mailer.php:3601
 #: includes/eme-mailer.php:3752
@@ -10574,45 +11096,45 @@ msgstr "Vybrat jedno nebo více členství"
 msgid "Select one or more groups"
 msgstr "Vybrat jednu nebo více skupin"
 
-#: includes/eme-events.php:10287
+#: includes/eme-events.php:10281
 #: includes/eme-mailer.php:3919
 msgid "Mailing report"
 msgstr "Report zásilky"
 
-#: includes/eme-events.php:10271
+#: includes/eme-events.php:10265
 msgid "Sent on"
 msgstr "Odesláno dne"
 
-#: includes/eme-events.php:10240
+#: includes/eme-events.php:10234
 msgid "Reminders sent"
 msgstr "Připomenutí odesláno"
 
-#: includes/eme-events.php:10233
+#: includes/eme-events.php:10227
 msgid "Paid on"
 msgstr "Zaplaceno dne"
 
-#: includes/eme-events.php:10232
+#: includes/eme-events.php:10226
 msgid "Registered on"
 msgstr "Registrováno dne"
 
-#: includes/eme-events.php:10230
+#: includes/eme-events.php:10224
 #: includes/eme-gdpr.php:499
 #: includes/eme-gdpr.php:691
 #: includes/eme-tasks.php:1097
 msgid "End"
 msgstr "Konec"
 
-#: includes/eme-events.php:10229
+#: includes/eme-events.php:10223
 #: includes/eme-gdpr.php:498
 #: includes/eme-gdpr.php:687
 msgid "Start"
 msgstr "Začátek"
 
-#: includes/eme-events.php:10212
+#: includes/eme-events.php:10206
 msgid "Answers"
 msgstr "Odpovědi"
 
-#: includes/eme-events.php:10225
+#: includes/eme-events.php:10219
 #: includes/eme-gdpr.php:497
 #: includes/eme-gdpr.php:683
 #: includes/eme-members.php:1804
@@ -10621,7 +11143,7 @@ msgstr "Členství"
 
 #: events-manager.php:381
 #: includes/eme-attendances.php:109
-#: includes/eme-events.php:10224
+#: includes/eme-events.php:10218
 #: includes/eme-gdpr.php:491
 #: includes/eme-members.php:3703
 #: includes/eme-options.php:1431
@@ -10630,37 +11152,33 @@ msgid "Memberships"
 msgstr "Členství"
 
 #: events-manager.php:380
-#: includes/eme-events.php:10223
+#: includes/eme-events.php:10217
 #: includes/eme-import.php:97
 msgid "Members"
 msgstr "Členové"
 
-#: includes/eme-events.php:10219
+#: includes/eme-events.php:10213
 msgid "Nbr People"
 msgstr "Počet osob"
 
-#: includes/eme-events.php:10200
-#: includes/eme-events.php:10210
+#: includes/eme-events.php:10194
+#: includes/eme-events.php:10204
 #: includes/eme-people.php:2343
 #: includes/eme-people.php:2667
 msgid "Groups"
 msgstr "Skupiny"
 
-#: includes/eme-events.php:10150
+#: includes/eme-events.php:10144
 msgid "Required"
 msgstr "Požadováno"
 
-#: includes/eme-events.php:10149
+#: includes/eme-events.php:10143
 msgid "Used in replies"
 msgstr "Použito v odpovědích"
 
-#: includes/eme-events.php:10148
+#: includes/eme-events.php:10142
 msgid "Purpose"
 msgstr "Účel"
-
-#: includes/eme-events.php:7156
-msgid "The start date"
-msgstr "Datum začátku"
 
 #: includes/eme-events.php:6327
 msgid "Add a new event"
@@ -10743,7 +11261,7 @@ msgstr "Testovat nastavení pošty"
 msgid "Mark unpaid"
 msgstr "Označit jako nezaplaceno"
 
-#: includes/eme-events.php:10259
+#: includes/eme-events.php:10253
 #: includes/eme-rsvp.php:5726
 #: includes/eme-rsvp.php:5744
 msgid "Mark paid"
@@ -10771,7 +11289,7 @@ msgid "South African Rand"
 msgstr "Jihoafrický rand"
 
 #: includes/eme-actions.php:453
-#: includes/eme-events.php:10112
+#: includes/eme-events.php:10106
 msgid "Please wait"
 msgstr "Čekejte prosím"
 
@@ -10809,7 +11327,7 @@ msgstr "Zadejte testovacího příjemce"
 msgid "Massmail"
 msgstr "Hromadná pošta"
 
-#: includes/eme-events.php:10216
+#: includes/eme-events.php:10210
 #: includes/eme-gdpr.php:467
 #: includes/eme-gdpr.php:623
 #: includes/eme-options.php:2238
@@ -10919,7 +11437,7 @@ msgstr "Akce"
 msgid "Unsubscription request"
 msgstr "Žádost o odhlášení"
 
-#: includes/eme-events.php:10239
+#: includes/eme-events.php:10233
 msgid "Last reminder"
 msgstr "Poslední připomenutí"
 
@@ -11015,7 +11533,7 @@ msgstr "Pokud je vybráno, všechny ceny se zobrazí v aktuálním jazykovém pr
 msgid "Localize price"
 msgstr "Lokalizovat cenu"
 
-#: includes/eme-events.php:10669
+#: includes/eme-events.php:10663
 #: includes/eme-locations.php:3383
 #: includes/eme-recurrence.php:805
 msgid "Location map coordinates are empty! Please edit the location to correct this, otherwise it will not show correctly on your website."
@@ -11031,7 +11549,7 @@ msgstr "Nejsou definovány žádné kategorie."
 msgid "Warning: there was a problem sending you the booking mail, please contact the site administrator to sort this out."
 msgstr "Upozornění: nastal problém při odesílání e-mailu o rezervaci, kontaktujte prosím správce webu, aby to vyřešil."
 
-#: includes/eme-events.php:7389
+#: includes/eme-events.php:7383
 msgid "Event time"
 msgstr "Čas události"
 
@@ -11043,11 +11561,11 @@ msgstr "Ověřovat certifikáty SMTP?"
 msgid "(On waitinglist)"
 msgstr "(Na čekacím seznamu)"
 
-#: includes/eme-events.php:9116
+#: includes/eme-events.php:9110
 msgid "The number of seats considered to be a waiting list."
 msgstr "Počet míst považovaných za čekací listinu."
 
-#: includes/eme-events.php:9115
+#: includes/eme-events.php:9109
 msgid "Waitinglist seats"
 msgstr "Míst na čekací listině"
 
@@ -11083,7 +11601,7 @@ msgstr "Při přidávání pole nastal problém"
 msgid "There was a problem editing the field"
 msgstr "Při úpravě pole nastal problém"
 
-#: includes/eme-events.php:10117
+#: includes/eme-events.php:10111
 msgid "In a recurrence, start and end date can't be identical"
 msgstr "V opakování nemůže být datum začátku a konce totožné"
 
@@ -11153,7 +11671,7 @@ msgid "Select one or more countries"
 msgstr "Vybrat jednu nebo více zemí"
 
 #: includes/eme-countries.php:385
-#: includes/eme-events.php:10174
+#: includes/eme-events.php:10168
 #: includes/eme-people.php:2651
 msgid "Language"
 msgstr "Jazyk"
@@ -11197,11 +11715,11 @@ msgid "Offline"
 msgstr "Offline"
 
 #: includes/eme-discounts.php:1503
-#: includes/eme-events.php:10164
+#: includes/eme-events.php:10158
 msgid "Fixed per seat"
 msgstr "Pevná za místo"
 
-#: includes/eme-events.php:10879
+#: includes/eme-events.php:10873
 #: includes/eme-recurrence.php:870
 msgid "No action defined!"
 msgstr "Nebyla definována žádná akce!"
@@ -11214,7 +11732,7 @@ msgstr "Zadejte příjemce"
 msgid "Use the below form to send a test mail"
 msgstr "Pomocí níže uvedeného formuláře odešlete testovací e-mail"
 
-#: includes/eme-events.php:10258
+#: includes/eme-events.php:10252
 msgid "Mark paid and approve"
 msgstr "Označit jako zaplaceno a schválit"
 
@@ -11236,20 +11754,20 @@ msgstr "Filtrovat podle osoby"
 msgid "Contact Person Payment Notification Email Body"
 msgstr "Tělo e-mailu s oznámením o platbě pro kontaktní osobu"
 
-#: includes/eme-events.php:10248
+#: includes/eme-events.php:10242
 #: includes/eme-options.php:1776
 msgid "Bookings"
 msgstr "Rezervace"
 
-#: includes/eme-events.php:10072
+#: includes/eme-events.php:10066
 msgid "Are you sure you want to delete the selected records?"
 msgstr "Opravdu chcete smazat vybrané záznamy?"
 
-#: includes/eme-events.php:10104
+#: includes/eme-events.php:10098
 msgid "Print"
 msgstr "Tisk"
 
-#: includes/eme-events.php:10103
+#: includes/eme-events.php:10097
 msgid "CSV"
 msgstr "CSV"
 
@@ -11290,7 +11808,7 @@ msgid "There were some problems while sending mail."
 msgstr "Při odesílání e-mailu nastaly nějaké problémy."
 
 #: includes/eme-cleanup.php:401
-#: includes/eme-events.php:10202
+#: includes/eme-events.php:10196
 #: includes/eme-formfields.php:1365
 #: includes/eme-formfields.php:1608
 #: includes/eme-formfields.php:3206
@@ -11338,7 +11856,7 @@ msgstr "Rezervace pro"
 msgid "Applied discount %d no longer exists"
 msgstr "Uplatněná sleva %d již neexistuje"
 
-#: includes/eme-events.php:10241
+#: includes/eme-events.php:10235
 #: includes/eme-people.php:1255
 #: includes/eme-people.php:1598
 msgid "Discount"
@@ -11439,7 +11957,7 @@ msgstr "Zaškrtněte tuto možnost, pokud chcete při aktualizaci nebo deaktivac
 msgid "Wordpress users"
 msgstr "Uživatelé WordPress"
 
-#: includes/eme-events.php:8558
+#: includes/eme-events.php:8552
 #: includes/eme-holidays.php:187
 #: includes/eme-members.php:2261
 #: includes/eme-options.php:1614
@@ -11557,29 +12075,29 @@ msgstr "Zde můžete zadat další HTML atributy pro své pole (jako size, maxle
 msgid "HTML field attributes"
 msgstr "HTML atributy pole"
 
-#: includes/eme-events.php:10162
+#: includes/eme-events.php:10156
 msgid "Max Discounts"
 msgstr "Max. slev"
 
-#: includes/eme-events.php:10159
+#: includes/eme-events.php:10153
 msgid "Usage"
 msgstr "Použití"
 
-#: includes/eme-events.php:10158
+#: includes/eme-events.php:10152
 msgid "Max Usage"
 msgstr "Max. použití"
 
-#: includes/eme-events.php:10155
+#: includes/eme-events.php:10149
 msgid "Case sensitive"
 msgstr "Rozlišovat velká/malá písmena"
 
-#: includes/eme-events.php:10154
+#: includes/eme-events.php:10148
 msgid "Coupon"
 msgstr "Kupón"
 
 #: includes/eme-discounts.php:625
 #: includes/eme-discounts.php:810
-#: includes/eme-events.php:10141
+#: includes/eme-events.php:10135
 #: includes/eme-members.php:2117
 #: includes/eme-people.php:2819
 #: includes/eme-tasks.php:1099
@@ -11593,15 +12111,15 @@ msgstr "Popis"
 msgid "No image set"
 msgstr "Není nastaven žádný obrázek"
 
-#: includes/eme-events.php:7549
+#: includes/eme-events.php:7543
 msgid "No events will be created on days matching an entry in the holidays list"
 msgstr "Nebudou vytvořeny žádné události ve dnech odpovídajících položce v seznamu svátků"
 
-#: includes/eme-events.php:7544
+#: includes/eme-events.php:7538
 msgid "Holidays: "
 msgstr "Svátky: "
 
-#: includes/eme-events.php:7482
+#: includes/eme-events.php:7476
 msgid "Frequency:"
 msgstr "Frekvence:"
 
@@ -11615,27 +12133,27 @@ msgstr "Braintree"
 msgid "Stripe"
 msgstr "Stripe"
 
-#: includes/eme-events.php:9230
+#: includes/eme-events.php:9224
 #: includes/eme-members.php:2324
 msgid "The discount group name you want applied (overrides the discount)."
 msgstr "Název skupiny slev, kterou chcete uplatnit (přepisuje slevu)."
 
-#: includes/eme-events.php:9111
+#: includes/eme-events.php:9105
 #: includes/eme-members.php:2316
 msgid "Discount group to apply"
 msgstr "Skupina slev k uplatnění"
 
-#: includes/eme-events.php:9229
+#: includes/eme-events.php:9223
 #: includes/eme-members.php:2323
 msgid "The discount name you want to apply (is overridden by discount group if used)."
 msgstr "Název slevy, kterou chcete uplatnit (je přepsána skupinou slev, pokud je použita)."
 
-#: includes/eme-events.php:9107
+#: includes/eme-events.php:9101
 #: includes/eme-members.php:2312
 msgid "Discount to apply"
 msgstr "Sleva k uplatnění"
 
-#: includes/eme-events.php:7409
+#: includes/eme-events.php:7403
 msgid "Bookings found for this event, so not possible to convert to a recurring event."
 msgstr "Pro tuto událost byly nalezeny rezervace, proto ji nelze převést na opakující se událost."
 
@@ -11664,11 +12182,11 @@ msgstr "Aktualizace se nezdařila: "
 #: includes/eme-countries.php:863
 #: includes/eme-discounts.php:1582
 #: includes/eme-discounts.php:1634
-#: includes/eme-events.php:10418
-#: includes/eme-events.php:10826
-#: includes/eme-events.php:10835
-#: includes/eme-events.php:10843
-#: includes/eme-events.php:11203
+#: includes/eme-events.php:10412
+#: includes/eme-events.php:10820
+#: includes/eme-events.php:10829
+#: includes/eme-events.php:10837
+#: includes/eme-events.php:11197
 #: includes/eme-formfields.php:3855
 #: includes/eme-formfields.php:3910
 #: includes/eme-formfields.php:3921
@@ -11741,17 +12259,17 @@ msgstr "Přístup odepřen!"
 #: includes/eme-actions.php:535
 #: includes/eme-countries.php:311
 #: includes/eme-discounts.php:1502
-#: includes/eme-events.php:10314
+#: includes/eme-events.php:10308
 msgid "Code"
 msgstr "Kód"
 
 #: includes/eme-discounts.php:1501
-#: includes/eme-events.php:10165
+#: includes/eme-events.php:10159
 msgid "Percentage"
 msgstr "Procenta"
 
 #: includes/eme-discounts.php:1500
-#: includes/eme-events.php:10163
+#: includes/eme-events.php:10157
 msgid "Fixed"
 msgstr "Pevná"
 
@@ -11765,8 +12283,8 @@ msgstr "Spravovat slevy"
 
 #: events-manager.php:371
 #: includes/eme-discounts.php:234
-#: includes/eme-events.php:9227
-#: includes/eme-events.php:10152
+#: includes/eme-events.php:9221
+#: includes/eme-events.php:10146
 #: includes/eme-import.php:101
 #: includes/eme-options.php:1729
 msgid "Discounts"
@@ -11913,7 +12431,7 @@ msgstr "Nastavení"
 msgid "Events Made Easy Settings"
 msgstr "Nastavení Events Made Easy"
 
-#: includes/eme-events.php:10199
+#: includes/eme-events.php:10193
 #: includes/eme-import.php:95
 #: includes/eme-options.php:1430
 #: includes/eme-people.php:2342
@@ -12037,12 +12555,12 @@ msgstr "Formát"
 msgid "Add template"
 msgstr "Přidat šablonu"
 
-#: includes/eme-events.php:10073
+#: includes/eme-events.php:10067
 msgid "Are you sure you want to delete this file?"
 msgstr "Opravdu chcete smazat tento soubor?"
 
 #: events-manager.php:369
-#: includes/eme-events.php:10140
+#: includes/eme-events.php:10134
 #: includes/eme-formfields.php:3713
 #: includes/eme-options.php:1718
 msgid "Templates"
@@ -12097,7 +12615,7 @@ msgstr "Můžete použít kterýkoli z zástupných symbolů uvedených zde:"
 msgid "Message"
 msgstr "Zpráva"
 
-#: includes/eme-events.php:10282
+#: includes/eme-events.php:10276
 #: includes/eme-mailer.php:3617
 #: includes/eme-mailer.php:3802
 msgid "Subject"
@@ -12167,22 +12685,22 @@ msgstr "Kliknutím na jméno osoby provádějící rezervaci zobrazíte a/nebo u
 #: includes/eme-events.php:6969
 #: includes/eme-events.php:6972
 #: includes/eme-events.php:7026
-#: includes/eme-events.php:10584
-#: includes/eme-events.php:10586
-#: includes/eme-events.php:10591
-#: includes/eme-events.php:10593
-#: includes/eme-events.php:10657
-#: includes/eme-events.php:10659
+#: includes/eme-events.php:10578
+#: includes/eme-events.php:10580
+#: includes/eme-events.php:10585
+#: includes/eme-events.php:10587
+#: includes/eme-events.php:10651
+#: includes/eme-events.php:10653
 #: includes/eme-rsvp.php:6372
 #: includes/eme-rsvp.php:6462
 msgid "Approved:"
 msgstr "Schváleno:"
 
-#: includes/eme-events.php:10094
+#: includes/eme-events.php:10088
 msgid "Event price"
 msgstr "Vstupné"
 
-#: includes/eme-events.php:10252
+#: includes/eme-events.php:10246
 msgid "Booker"
 msgstr "Registrující"
 
@@ -12192,7 +12710,7 @@ msgstr "Odesílat e-maily účastníkům při provedení změn?"
 
 #: includes/eme-actions.php:324
 #: includes/eme-events.php:6629
-#: includes/eme-events.php:10132
+#: includes/eme-events.php:10126
 #: includes/eme-templates.php:44
 msgid "Event"
 msgstr "Událost"
@@ -12384,7 +12902,7 @@ msgstr "Telefonní číslo používané pluginem Events Made Easy, když je uži
 msgid "Events Made Easy settings"
 msgstr "Nastavení Events Made Easy"
 
-#: includes/eme-events.php:10208
+#: includes/eme-events.php:10202
 msgid "Show all bookings"
 msgstr "Zobrazit všechny rezervace"
 
@@ -12400,24 +12918,24 @@ msgstr "Rezervováno"
 msgid "Bookings data"
 msgstr "Údaje o rezervacích"
 
-#: includes/eme-events.php:10234
+#: includes/eme-events.php:10228
 #: includes/eme-people.php:1258
 msgid "Unique nbr"
 msgstr "Unikátní ID"
 
-#: includes/eme-events.php:10243
+#: includes/eme-events.php:10237
 #: includes/eme-people.php:1254
 #: includes/eme-people.php:1604
 msgid "Total price"
 msgstr "Celková cena"
 
-#: includes/eme-events.php:10253
+#: includes/eme-events.php:10247
 #: includes/eme-people.php:1253
 #: includes/eme-people.php:1592
 msgid "Booking date"
 msgstr "Datum rezervace"
 
-#: includes/eme-events.php:10236
+#: includes/eme-events.php:10230
 #: includes/eme-people.php:1250
 #: includes/eme-people.php:1586
 msgid "Paid"
@@ -12432,7 +12950,7 @@ msgid "Update person"
 msgstr "Aktualizovat osobu"
 
 #: includes/eme-countries.php:320
-#: includes/eme-events.php:10172
+#: includes/eme-events.php:10166
 #: includes/eme-gdpr.php:465
 #: includes/eme-gdpr.php:615
 #: includes/eme-locations.php:644
@@ -12444,7 +12962,7 @@ msgid "Country"
 msgstr "Země"
 
 #. translators: "state" refers to a geographical region (e.g., province, canton, department)
-#: includes/eme-events.php:10173
+#: includes/eme-events.php:10167
 #: includes/eme-gdpr.php:464
 #: includes/eme-gdpr.php:611
 #: includes/eme-locations.php:636
@@ -12455,7 +12973,7 @@ msgstr "Země"
 msgid "State"
 msgstr "Stát"
 
-#: includes/eme-events.php:10187
+#: includes/eme-events.php:10181
 #: includes/eme-formfields.php:1657
 #: includes/eme-gdpr.php:462
 #: includes/eme-gdpr.php:603
@@ -12842,7 +13360,7 @@ msgstr "Příplatek 2"
 msgid "Extra charge added to the price. Can either be an absolute number or a percentage. E.g. 2 or 5%"
 msgstr "Příplatek přidaný k ceně. Může to být buď absolutní číslo, nebo procento. Např. 2 nebo 5%"
 
-#: includes/eme-events.php:10146
+#: includes/eme-events.php:10140
 #: includes/eme-formfields.php:420
 #: includes/eme-options.php:2890
 #: includes/eme-options.php:2923
@@ -13041,8 +13559,8 @@ msgstr "Tuto možnost zrušte, pokud nechcete, aby se po úspěšné rezervaci z
 msgid "Show booking form again after booking?"
 msgstr "Zobrazit rezervační formulář znovu po provedení rezervace?"
 
-#: includes/eme-events.php:7713
-#: includes/eme-events.php:7716
+#: includes/eme-events.php:7707
+#: includes/eme-events.php:7710
 #: includes/eme-options.php:2112
 msgid "Booking recorded message"
 msgstr "Zpráva o zaznamenání rezervace"
@@ -13126,7 +13644,7 @@ msgstr "Zatrhněte tuto možnost, pokud chcete skrýt plně obsazené události 
 msgid "Hide fully booked events?"
 msgstr "Skrýt plně obsazené události?"
 
-#: includes/eme-events.php:9314
+#: includes/eme-events.php:9308
 #: includes/eme-options.php:2084
 msgid "Allow RSVP cancellation until this many days before the event starts."
 msgstr "Povolit zrušení RSVP do tohoto počtu dní před začátkem události."
@@ -13854,7 +14372,7 @@ msgstr "Při použití Mollie můžete platit jednou z následujících metod:"
 #: events-manager.php:362
 #: includes/eme-attendances.php:108
 #: includes/eme-events.php:6319
-#: includes/eme-events.php:10091
+#: includes/eme-events.php:10085
 #: includes/eme-functions.php:2178
 #: includes/eme-import.php:94
 #: includes/eme-install.php:2011
@@ -13871,7 +14389,7 @@ msgstr "Události"
 msgid "Pay via %s"
 msgstr "Zaplatit přes %s"
 
-#: includes/eme-events.php:10131
+#: includes/eme-events.php:10125
 #: includes/eme-formfields.php:2341
 #: includes/eme-formfields.php:3017
 #: includes/eme-formfields.php:3092
@@ -13883,9 +14401,9 @@ msgstr "Zaplatit přes %s"
 msgid "Comment"
 msgstr "Komentář"
 
-#: includes/eme-events.php:9067
-#: includes/eme-events.php:9211
-#: includes/eme-events.php:10254
+#: includes/eme-events.php:9061
+#: includes/eme-events.php:9205
+#: includes/eme-events.php:10248
 #: includes/eme-options.php:38
 #: includes/eme-people.php:1247
 #: includes/eme-people.php:1565
@@ -13893,7 +14411,7 @@ msgstr "Komentář"
 msgid "Seats"
 msgstr "Místa"
 
-#: includes/eme-events.php:10204
+#: includes/eme-events.php:10198
 #: includes/eme-formfields.php:1730
 #: includes/eme-formfields.php:3412
 #: includes/eme-gdpr.php:466
@@ -13964,7 +14482,7 @@ msgid "Your Street Address"
 msgstr "Ulice"
 
 #: includes/eme-events.php:2437
-#: includes/eme-events.php:10142
+#: includes/eme-events.php:10136
 #: includes/eme-locations.php:2584
 #: includes/eme-mailer.php:2039
 #: includes/eme-rsvp.php:6359
@@ -13984,7 +14502,7 @@ msgid "Duplicate this location"
 msgstr "Duplikovat toto umístění"
 
 #: events-manager.php:363
-#: includes/eme-events.php:10180
+#: includes/eme-events.php:10174
 #: includes/eme-functions.php:2181
 #: includes/eme-import.php:99
 #: includes/eme-options.php:1429
@@ -14020,12 +14538,12 @@ msgstr "Jelikož je aktivní qtranslate nebo jeho derivát, název umístění s
 msgid "Location image"
 msgstr "Obrázek umístění"
 
-#: includes/eme-events.php:10190
+#: includes/eme-events.php:10184
 #: includes/eme-locations.php:661
 msgid "Longitude"
 msgstr "Zeměpisná délka"
 
-#: includes/eme-events.php:10189
+#: includes/eme-events.php:10183
 #: includes/eme-locations.php:657
 msgid "Latitude"
 msgstr "Zeměpisná šířka"
@@ -14042,7 +14560,7 @@ msgstr "Adresa umístění"
 msgid "Location name"
 msgstr "Název umístění"
 
-#: includes/eme-events.php:10667
+#: includes/eme-events.php:10661
 #: includes/eme-locations.php:3381
 #: includes/eme-recurrence.php:803
 msgid "Edit location"
@@ -14348,7 +14866,7 @@ msgid "Add field"
 msgstr "Přidat pole"
 
 #: includes/eme-discounts.php:629
-#: includes/eme-events.php:10120
+#: includes/eme-events.php:10114
 #: includes/eme-members.php:2121
 #: includes/eme-templates.php:264
 msgid "Type"
@@ -14409,11 +14927,11 @@ msgstr "Vyberte měsíc"
 msgid "Select week"
 msgstr "Vyberte týden"
 
-#: includes/eme-events.php:10116
+#: includes/eme-events.php:10110
 msgid "Since the event is repeated, you must specify an end date"
 msgstr "Musíte vybrat datum konce, protože jde o opakující se událost"
 
-#: includes/eme-events.php:10108
+#: includes/eme-events.php:10102
 #: includes/eme-formfields.php:764
 msgid "Date"
 msgstr "Datum"
@@ -14423,100 +14941,100 @@ msgstr "Datum"
 msgid "This page corresponds to <strong>Events Made Easy</strong> events page. Its content will be overriden by <strong>Events Made Easy</strong>. If you want to display your content, you can can assign another page to <strong>Events Made Easy</strong> in the <a href='%s'>Settings</a>. "
 msgstr "Tato stránka odpovídá stránce událostí pluginu <strong>Events Made Easy</strong>. Její obsah bude přepsán pluginem <strong>Events Made Easy</strong>. Pokud chcete zobrazit svůj obsah, můžete pluginu <strong>Events Made Easy</strong> přiřadit jinou stránku v <a href='%s'>Nastavení</a>. "
 
-#: includes/eme-events.php:8817
+#: includes/eme-events.php:8811
 msgid "If this is filled in, the single event URL will point to this url instead of the standard event page."
 msgstr "Pokud je toto vyplněno, URL adresa jednotlivé události bude odkazovat na tuto adresu místo standardní stránky události."
 
-#: includes/eme-events.php:10115
-#: includes/eme-events.php:10194
+#: includes/eme-events.php:10109
+#: includes/eme-events.php:10188
 msgid "Set featured image"
 msgstr "Nastavit hlavní obrázek"
 
-#: includes/eme-events.php:10114
-#: includes/eme-events.php:10193
+#: includes/eme-events.php:10108
+#: includes/eme-events.php:10187
 msgid "Select the image to be used as featured image"
 msgstr "Vyberte obrázek, který se má použít jako hlavní obrázek"
 
-#: includes/eme-events.php:8712
+#: includes/eme-events.php:8706
 #: includes/eme-locations.php:790
 msgid "Unset featured image"
 msgstr "Odebrat hlavní obrázek"
 
-#: includes/eme-events.php:8711
+#: includes/eme-events.php:8705
 #: includes/eme-locations.php:789
 msgid "Set a featured image"
 msgstr "Nastavit hlavní obrázek"
 
-#: includes/eme-events.php:8082
+#: includes/eme-events.php:8076
 #: includes/eme-options.php:2486
 msgid "The body of the email that will be sent to the respondent if the booking has been updated by an admin."
 msgstr "Tělo e-mailu, který bude respondentovi odeslán, pokud administrátor aktualizoval rezervaci."
 
-#: includes/eme-events.php:7718
+#: includes/eme-events.php:7712
 #: includes/eme-options.php:2112
 msgid "The text (html allowed) shown to the user when the booking has been made successfully."
 msgstr "Text (HTML povoleno) zobrazený uživateli po úspěšném provedení rezervace."
 
-#: includes/eme-events.php:7604
+#: includes/eme-events.php:7598
 msgid "The format of the single event page."
 msgstr "Formát stránky s jednou událostí."
 
-#: includes/eme-events.php:7395
+#: includes/eme-events.php:7389
 msgid "The time of the event beginning and end"
 msgstr "Čas začátku a konce události"
 
-#: includes/eme-events.php:7571
-#: includes/eme-events.php:7605
-#: includes/eme-events.php:7648
-#: includes/eme-events.php:7719
-#: includes/eme-events.php:7770
-#: includes/eme-events.php:7900
-#: includes/eme-events.php:7961
-#: includes/eme-events.php:8083
-#: includes/eme-events.php:8137
-#: includes/eme-events.php:8224
-#: includes/eme-events.php:8325
-#: includes/eme-events.php:8447
-#: includes/eme-events.php:8497
-#: includes/eme-events.php:8530
+#: includes/eme-events.php:7565
+#: includes/eme-events.php:7599
+#: includes/eme-events.php:7642
+#: includes/eme-events.php:7713
+#: includes/eme-events.php:7764
+#: includes/eme-events.php:7894
+#: includes/eme-events.php:7955
+#: includes/eme-events.php:8077
+#: includes/eme-events.php:8131
+#: includes/eme-events.php:8218
+#: includes/eme-events.php:8319
+#: includes/eme-events.php:8441
+#: includes/eme-events.php:8491
+#: includes/eme-events.php:8524
 msgid "Only fill this in if you want to override the default settings."
 msgstr "Vyplněte toto pole, pouze pokud chcete přepsat výchozí nastavení."
 
-#: includes/eme-events.php:7578
-#: includes/eme-events.php:7614
-#: includes/eme-events.php:7655
-#: includes/eme-events.php:7671
-#: includes/eme-events.php:7726
-#: includes/eme-events.php:7777
-#: includes/eme-events.php:7795
-#: includes/eme-events.php:7817
-#: includes/eme-events.php:7835
-#: includes/eme-events.php:7907
-#: includes/eme-events.php:7923
-#: includes/eme-events.php:7968
-#: includes/eme-events.php:7984
-#: includes/eme-events.php:8006
-#: includes/eme-events.php:8024
-#: includes/eme-events.php:8090
-#: includes/eme-events.php:8108
-#: includes/eme-events.php:8144
-#: includes/eme-events.php:8162
-#: includes/eme-events.php:8177
-#: includes/eme-events.php:8195
-#: includes/eme-events.php:8231
-#: includes/eme-events.php:8249
-#: includes/eme-events.php:8271
-#: includes/eme-events.php:8289
-#: includes/eme-events.php:8332
-#: includes/eme-events.php:8350
-#: includes/eme-events.php:8372
-#: includes/eme-events.php:8388
-#: includes/eme-events.php:8454
-#: includes/eme-events.php:8472
-#: includes/eme-events.php:8504
-#: includes/eme-events.php:8537
-#: includes/eme-events.php:8932
-#: includes/eme-events.php:8958
+#: includes/eme-events.php:7572
+#: includes/eme-events.php:7608
+#: includes/eme-events.php:7649
+#: includes/eme-events.php:7665
+#: includes/eme-events.php:7720
+#: includes/eme-events.php:7771
+#: includes/eme-events.php:7789
+#: includes/eme-events.php:7811
+#: includes/eme-events.php:7829
+#: includes/eme-events.php:7901
+#: includes/eme-events.php:7917
+#: includes/eme-events.php:7962
+#: includes/eme-events.php:7978
+#: includes/eme-events.php:8000
+#: includes/eme-events.php:8018
+#: includes/eme-events.php:8084
+#: includes/eme-events.php:8102
+#: includes/eme-events.php:8138
+#: includes/eme-events.php:8156
+#: includes/eme-events.php:8171
+#: includes/eme-events.php:8189
+#: includes/eme-events.php:8225
+#: includes/eme-events.php:8243
+#: includes/eme-events.php:8265
+#: includes/eme-events.php:8283
+#: includes/eme-events.php:8326
+#: includes/eme-events.php:8344
+#: includes/eme-events.php:8366
+#: includes/eme-events.php:8382
+#: includes/eme-events.php:8448
+#: includes/eme-events.php:8466
+#: includes/eme-events.php:8498
+#: includes/eme-events.php:8531
+#: includes/eme-events.php:8926
+#: includes/eme-events.php:8952
 #: includes/eme-members.php:2378
 #: includes/eme-members.php:2426
 #: includes/eme-members.php:2454
@@ -14539,41 +15057,41 @@ msgstr "Vyplněte toto pole, pouze pokud chcete přepsat výchozí nastavení."
 msgid "Or enter your own (if anything is entered here, it takes precedence over the selected template): "
 msgstr "Nebo zadejte vlastní (pokud je zde něco zadáno, má to přednost před vybranou šablonou): "
 
-#: includes/eme-events.php:7574
-#: includes/eme-events.php:7610
-#: includes/eme-events.php:7651
-#: includes/eme-events.php:7667
-#: includes/eme-events.php:7722
-#: includes/eme-events.php:7773
-#: includes/eme-events.php:7791
-#: includes/eme-events.php:7813
-#: includes/eme-events.php:7831
-#: includes/eme-events.php:7903
-#: includes/eme-events.php:7919
-#: includes/eme-events.php:7964
-#: includes/eme-events.php:7980
-#: includes/eme-events.php:8002
-#: includes/eme-events.php:8020
-#: includes/eme-events.php:8086
-#: includes/eme-events.php:8104
-#: includes/eme-events.php:8140
-#: includes/eme-events.php:8158
-#: includes/eme-events.php:8173
-#: includes/eme-events.php:8191
-#: includes/eme-events.php:8227
-#: includes/eme-events.php:8245
-#: includes/eme-events.php:8267
-#: includes/eme-events.php:8285
-#: includes/eme-events.php:8328
-#: includes/eme-events.php:8346
-#: includes/eme-events.php:8368
-#: includes/eme-events.php:8384
-#: includes/eme-events.php:8450
-#: includes/eme-events.php:8468
-#: includes/eme-events.php:8500
-#: includes/eme-events.php:8533
-#: includes/eme-events.php:8928
-#: includes/eme-events.php:8954
+#: includes/eme-events.php:7568
+#: includes/eme-events.php:7604
+#: includes/eme-events.php:7645
+#: includes/eme-events.php:7661
+#: includes/eme-events.php:7716
+#: includes/eme-events.php:7767
+#: includes/eme-events.php:7785
+#: includes/eme-events.php:7807
+#: includes/eme-events.php:7825
+#: includes/eme-events.php:7897
+#: includes/eme-events.php:7913
+#: includes/eme-events.php:7958
+#: includes/eme-events.php:7974
+#: includes/eme-events.php:7996
+#: includes/eme-events.php:8014
+#: includes/eme-events.php:8080
+#: includes/eme-events.php:8098
+#: includes/eme-events.php:8134
+#: includes/eme-events.php:8152
+#: includes/eme-events.php:8167
+#: includes/eme-events.php:8185
+#: includes/eme-events.php:8221
+#: includes/eme-events.php:8239
+#: includes/eme-events.php:8261
+#: includes/eme-events.php:8279
+#: includes/eme-events.php:8322
+#: includes/eme-events.php:8340
+#: includes/eme-events.php:8362
+#: includes/eme-events.php:8378
+#: includes/eme-events.php:8444
+#: includes/eme-events.php:8462
+#: includes/eme-events.php:8494
+#: includes/eme-events.php:8527
+#: includes/eme-events.php:8922
+#: includes/eme-events.php:8948
 #: includes/eme-mailer.php:3619
 #: includes/eme-mailer.php:3629
 #: includes/eme-mailer.php:3811
@@ -14581,77 +15099,73 @@ msgstr "Nebo zadejte vlastní (pokud je zde něco zadáno, má to přednost pře
 msgid "Either choose from a template: "
 msgstr "Buď vyberte ze šablony: "
 
-#: includes/eme-events.php:7477
+#: includes/eme-events.php:7471
 msgid "Select all the dates you want the event to begin on."
 msgstr "Vyberte všechna data, ve kterých má událost začínat."
 
-#: includes/eme-events.php:7399
+#: includes/eme-events.php:7393
 msgid "This event lasts all day"
 msgstr "Tato událost trvá celý den"
 
-#: includes/eme-events.php:7380
+#: includes/eme-events.php:7374
 msgid "The event beginning and end date."
 msgstr "Datum začátku a konce události."
 
 #: includes/eme-categories.php:127
-#: includes/eme-events.php:7308
+#: includes/eme-events.php:7302
 #: includes/eme-locations.php:567
 msgid "Permalink: "
 msgstr "Trvalý odkaz: "
 
 #: includes/eme-events.php:6639
-#: includes/eme-events.php:8723
+#: includes/eme-events.php:8717
 #: includes/eme-locations.php:437
 #: includes/eme-locations.php:836
 msgid "Attributes"
 msgstr "Atributy"
 
-#: includes/eme-events.php:8693
-#: includes/eme-events.php:8697
-#: includes/eme-events.php:8701
+#: includes/eme-events.php:8687
+#: includes/eme-events.php:8691
+#: includes/eme-events.php:8695
 msgid "Event image"
 msgstr "Obrázek události"
 
 #: includes/eme-events.php:6359
 #: includes/eme-events.php:6439
 #: includes/eme-events.php:6480
-#: includes/eme-events.php:7303
+#: includes/eme-events.php:7297
 #: includes/eme-tasks.php:645
 msgid "Event name"
 msgstr "Název události"
 
-#: includes/eme-events.php:7375
+#: includes/eme-events.php:7369
 msgid "Event date"
 msgstr "Datum události"
 
-#: includes/eme-events.php:7467
+#: includes/eme-events.php:7461
 msgid "Recurrence dates"
 msgstr "Datumy opakování"
 
-#: includes/eme-events.php:7294
+#: includes/eme-events.php:7288
 #: includes/eme-locations.php:1511
 msgid "Ach, some problems here:"
 msgstr "Problém je zde:"
 
-#: includes/eme-events.php:7279
+#: includes/eme-events.php:7273
 msgid "Since this is a multiprice event and you decided to limit the min amount of seats to book (for one booking) per price category, you must specify the exact same amount of \"min seats to book\" as you did for the prices."
 msgstr "Jelikož se jedná o událost s více cenami a rozhodli jste se omezit minimální počet míst k rezervaci (na jednu rezervaci) na cenovou kategorii, musíte uvést přesně stejný počet hodnot „min. míst k rezervaci“, jako jste uvedli u cen."
 
-#: includes/eme-events.php:7266
+#: includes/eme-events.php:7260
 msgid "Since this is a multiprice event and you decided to limit the max amount of seats to book (for one booking) per price category, you must specify the exact same amount of \"max seats to book\" as you did for the prices."
 msgstr "Jelikož se jedná o událost s více cenami a rozhodli jste se omezit maximální počet míst k rezervaci (na jednu rezervaci) na cenovou kategorii, musíte uvést přesně stejný počet hodnot „max. míst k rezervaci“, jako jste uvedli u cen."
 
-#: includes/eme-events.php:7176
+#: includes/eme-events.php:7170
 msgid "Since the event contains multiple seat categories (multiseat), you must specify the exact same amount of prices (multiprice) as well."
 msgstr "Jelikož událost obsahuje více kategorií míst (vícemístná), musíte uvést i přesně stejný počet cen (vícecenová)."
 
-#: includes/eme-events.php:7170
+#: includes/eme-events.php:7164
 msgid "Since the event contains multiple seat categories (multiseat), you must specify the price per category (multiprice) as well."
 msgstr "Jelikož událost obsahuje více kategorií míst (vícemístná), musíte uvést i cenu za kategorii (vícecenová)."
-
-#: includes/eme-events.php:7155
-msgid "The event name"
-msgstr "Název události"
 
 #: includes/eme-events.php:6868
 msgid "Delete Recurrence"
@@ -14706,78 +15220,78 @@ msgstr "Paypal"
 msgid "Payment methods"
 msgstr "Platební metody"
 
-#: includes/eme-events.php:9293
-#: includes/eme-events.php:9306
+#: includes/eme-events.php:9287
+#: includes/eme-events.php:9300
 #: includes/eme-options.php:2059
 #: includes/eme-options.php:2075
 msgid "ends"
 msgstr "končí"
 
-#: includes/eme-events.php:9293
-#: includes/eme-events.php:9306
+#: includes/eme-events.php:9287
+#: includes/eme-events.php:9300
 #: includes/eme-options.php:2058
 #: includes/eme-options.php:2074
 msgid "starts"
 msgstr "začíná"
 
-#: includes/eme-events.php:9293
-#: includes/eme-events.php:9306
+#: includes/eme-events.php:9287
+#: includes/eme-events.php:9300
 #: includes/eme-options.php:2061
 #: includes/eme-options.php:2077
 msgid "before the event "
 msgstr "před událostí "
 
-#: includes/eme-events.php:9291
-#: includes/eme-events.php:9304
+#: includes/eme-events.php:9285
+#: includes/eme-events.php:9298
 #: includes/eme-options.php:2055
 #: includes/eme-options.php:2071
 msgid "hours"
 msgstr "hodin"
 
-#: includes/eme-events.php:9300
+#: includes/eme-events.php:9294
 msgid "Allow RSVP until "
 msgstr "Povolit přihlášky do "
 
-#: includes/eme-events.php:9129
-#: includes/eme-events.php:9239
+#: includes/eme-events.php:9123
+#: includes/eme-events.php:9233
 #: includes/eme-options.php:2042
 msgid "The minimum number of seats a person can book in one go (it can be 0, for e.g. just an attendee list)."
 msgstr "Minimální počet míst, které uživatel může rezervovat v jedné registraci (může být i 0, např. pro seznam účastníků)."
 
-#: includes/eme-events.php:9128
+#: includes/eme-events.php:9122
 #: includes/eme-options.php:2042
 msgid "Min number of seats to book"
 msgstr "Minimální počet míst v rezervaci"
 
-#: includes/eme-events.php:9125
-#: includes/eme-events.php:9129
-#: includes/eme-events.php:9238
-#: includes/eme-events.php:9239
+#: includes/eme-events.php:9119
+#: includes/eme-events.php:9123
+#: includes/eme-events.php:9232
+#: includes/eme-events.php:9233
 msgid "(is multi-compatible)"
 msgstr "(podporuje vícečetné)"
 
-#: includes/eme-events.php:9125
-#: includes/eme-events.php:9238
+#: includes/eme-events.php:9119
+#: includes/eme-events.php:9232
 #: includes/eme-options.php:2043
 msgid "The maximum number of seats a person can book in one go."
 msgstr "Maximální počet míst, která si může osoba rezervovat najednou."
 
-#: includes/eme-events.php:9124
+#: includes/eme-events.php:9118
 #: includes/eme-options.php:2043
 msgid "Max number of seats to book"
 msgstr "Maximální počet míst v rezervaci"
 
-#: includes/eme-events.php:9074
-#: includes/eme-events.php:9089
+#: includes/eme-events.php:9068
+#: includes/eme-events.php:9083
 msgid "For multiprice events, separate the values by '||'"
 msgstr "Pro více zadání cen, oddělte hodnoty '||'"
 
-#: includes/eme-events.php:9073
+#: includes/eme-events.php:9067
 #: includes/eme-people.php:1511
 msgid "Price: "
 msgstr "Cena: "
 
-#: includes/eme-events.php:9068
+#: includes/eme-events.php:9062
 msgid "For multiseat events, separate the values by '||'"
 msgstr "U vícemístných událostí oddělte hodnoty pomocí „||“"
 
@@ -14785,17 +15299,17 @@ msgstr "U vícemístných událostí oddělte hodnoty pomocí „||“"
 msgid "Spaces"
 msgstr "Místa"
 
-#: includes/eme-events.php:9133
+#: includes/eme-events.php:9127
 msgid "Only take attendance (0 or 1 seat) for this event"
 msgstr "Pro tuto událost zaznamenávat pouze účast (0 nebo 1 místo)"
 
-#: includes/eme-events.php:9037
+#: includes/eme-events.php:9031
 msgid "Consider pending bookings as available seats for new bookings"
 msgstr "Považovat čekající rezervace za dostupná místa pro nové rezervace"
 
 #: includes/eme-events.php:6632
-#: includes/eme-events.php:10093
-#: includes/eme-events.php:10718
+#: includes/eme-events.php:10087
+#: includes/eme-events.php:10712
 #: includes/eme-options.php:1434
 #: includes/eme-rsvp.php:6434
 msgid "RSVP"
@@ -14805,13 +15319,13 @@ msgstr "Přihláška"
 msgid "Since the author is undefined for this event, any reference to the contact person (like when using #_CONTACTPERSON when sending emails), will use the admin user info."
 msgstr "Jelikož autor pro tuto událost není definován, jakýkoli odkaz na kontaktní osobu (jako při použití #_CONTACTPERSON při odesílání e-mailů) použije informace o administrátorovi."
 
-#: includes/eme-events.php:10118
+#: includes/eme-events.php:10112
 #: includes/eme-filters.php:527
 #: includes/eme-options.php:2031
 msgid "Event author"
 msgstr "Autor události"
 
-#: includes/eme-events.php:10227
+#: includes/eme-events.php:10221
 msgid "Contact"
 msgstr "Kontakt"
 
@@ -14829,50 +15343,50 @@ msgstr "Kontaktní osoba"
 msgid "Author"
 msgstr "Autor"
 
-#: includes/eme-events.php:7405
+#: includes/eme-events.php:7399
 msgid "Check if your event happens more than once."
 msgstr "Zaškrtněte, pokud se vaše událost odehrává vícekrát."
 
-#: includes/eme-events.php:7515
-#: includes/eme-events.php:7528
+#: includes/eme-events.php:7509
+#: includes/eme-events.php:7522
 msgid "If you use \"Start day\" as day of the month, the recurrence start date will be used as a reference."
 msgstr "Pokud jako den v měsíci použijete „Den začátku“, jako referenční hodnota se použije datum začátku opakování."
 
-#: includes/eme-events.php:7513
-#: includes/eme-events.php:7526
+#: includes/eme-events.php:7507
+#: includes/eme-events.php:7520
 msgid "Day of month"
 msgstr "Den v měsíci"
 
-#: includes/eme-events.php:7503
+#: includes/eme-events.php:7497
 msgid "If you leave this empty, the recurrence start date will be used as a reference."
 msgstr "Pokud toto ponecháte prázdné, jako referenční hodnota se použije datum začátku opakování."
 
-#: includes/eme-events.php:7498
+#: includes/eme-events.php:7492
 msgid "months"
 msgstr "měsíce"
 
-#: includes/eme-events.php:7497
+#: includes/eme-events.php:7491
 msgid "month"
 msgstr "měsíc"
 
-#: includes/eme-events.php:7496
+#: includes/eme-events.php:7490
 msgid "weeks"
 msgstr "týdny"
 
-#: includes/eme-events.php:7495
+#: includes/eme-events.php:7489
 msgid "week"
 msgstr "týden"
 
 #: includes/eme-cron.php:514
-#: includes/eme-events.php:7494
-#: includes/eme-events.php:9289
-#: includes/eme-events.php:9302
+#: includes/eme-events.php:7488
+#: includes/eme-events.php:9283
+#: includes/eme-events.php:9296
 #: includes/eme-options.php:2054
 #: includes/eme-options.php:2070
 msgid "days"
 msgstr "dny"
 
-#: includes/eme-events.php:7493
+#: includes/eme-events.php:7487
 #: includes/eme-recurrence.php:753
 msgid "day"
 msgid_plural "days"
@@ -14880,14 +15394,14 @@ msgstr[0] "den"
 msgstr[1] ""
 msgstr[2] ""
 
-#: includes/eme-events.php:7488
-#: includes/eme-events.php:7506
-#: includes/eme-events.php:7519
+#: includes/eme-events.php:7482
+#: includes/eme-events.php:7500
+#: includes/eme-events.php:7513
 msgid "Every"
 msgstr "Každý"
 
 #: includes/eme-events.php:6320
-#: includes/eme-events.php:10092
+#: includes/eme-events.php:10086
 msgid "Recurrences"
 msgstr "Opakování"
 
@@ -14895,90 +15409,90 @@ msgstr "Opakování"
 msgid "WARNING: This is a recurrence."
 msgstr "Varování: Toto je opakující se událost."
 
-#: includes/eme-events.php:7455
+#: includes/eme-events.php:7449
 #: includes/eme-mailer.php:2933
 msgid "Start day"
 msgstr "Den začátku"
 
-#: includes/eme-events.php:7454
+#: includes/eme-events.php:7448
 #: includes/eme-mailer.php:2932
 msgid "last"
 msgstr "poslední"
 
-#: includes/eme-events.php:7453
+#: includes/eme-events.php:7447
 #: includes/eme-mailer.php:2931
 msgid "fifth"
 msgstr "pátý"
 
-#: includes/eme-events.php:7452
+#: includes/eme-events.php:7446
 #: includes/eme-mailer.php:2930
 msgid "fourth"
 msgstr "čtvrtý"
 
-#: includes/eme-events.php:7451
+#: includes/eme-events.php:7445
 #: includes/eme-mailer.php:2929
 msgid "third"
 msgstr "třetí"
 
-#: includes/eme-events.php:7450
+#: includes/eme-events.php:7444
 #: includes/eme-mailer.php:2928
 msgid "second"
 msgstr "druhý"
 
-#: includes/eme-events.php:7449
+#: includes/eme-events.php:7443
 #: includes/eme-mailer.php:2927
 msgid "first"
 msgstr "první"
 
-#: includes/eme-events.php:7422
+#: includes/eme-events.php:7416
 #: includes/eme-mailer.php:2915
 msgid "Specific days"
 msgstr "Konkrétní dny"
 
-#: includes/eme-events.php:7421
+#: includes/eme-events.php:7415
 #: includes/eme-mailer.php:2914
 #: includes/eme-widgets.php:159
 msgid "Monthly"
 msgstr "Měsíčně"
 
-#: includes/eme-events.php:7420
+#: includes/eme-events.php:7414
 #: includes/eme-mailer.php:2913
 msgid "Weekly"
 msgstr "Týdně"
 
-#: includes/eme-events.php:7419
+#: includes/eme-events.php:7413
 #: includes/eme-mailer.php:2912
 #: includes/eme-widgets.php:158
 msgid "Daily"
 msgstr "Denně"
 
 #: includes/eme-attendances.php:258
-#: includes/eme-events.php:10748
+#: includes/eme-events.php:10742
 #: includes/eme-rsvp.php:6476
 msgid "All day"
 msgstr "Celodenní"
 
-#: includes/eme-events.php:10706
+#: includes/eme-events.php:10700
 msgid "Duplicate this event"
 msgstr "Duplikovat událost"
 
-#: includes/eme-events.php:10699
+#: includes/eme-events.php:10693
 msgid "View event"
 msgstr "Zobrazit událost"
 
-#: includes/eme-events.php:10697
+#: includes/eme-events.php:10691
 msgid "Preview event"
 msgstr "Náhled události"
 
 #: includes/eme-events.php:7000
-#: includes/eme-events.php:10629
+#: includes/eme-events.php:10623
 #: includes/eme-rsvp.php:6424
 #: includes/eme-tasks.php:2312
 msgid "CSV export"
 msgstr "CSV export"
 
 #: includes/eme-events.php:6999
-#: includes/eme-events.php:10628
+#: includes/eme-events.php:10622
 #: includes/eme-rsvp.php:6423
 msgid "Printable view"
 msgstr "Tisknutelný pohled"
@@ -14988,15 +15502,15 @@ msgid "Free:"
 msgstr "Volných:"
 
 #: includes/eme-events.php:6940
-#: includes/eme-events.php:10560
+#: includes/eme-events.php:10554
 #: includes/eme-rsvp.php:6369
 msgid "RSVP Info: "
 msgstr "Info přihlášky: "
 
 #: includes/eme-events.php:7099
 #: includes/eme-events.php:7104
-#: includes/eme-events.php:10255
-#: includes/eme-events.php:10548
+#: includes/eme-events.php:10249
+#: includes/eme-events.php:10542
 #: includes/eme-locations.php:515
 #: includes/eme-locations.php:520
 #: includes/eme-locations.php:3387
@@ -15006,37 +15520,37 @@ msgstr "Info přihlášky: "
 msgid "Category"
 msgstr "Kategorie"
 
-#: includes/eme-events.php:10544
+#: includes/eme-events.php:10538
 #: includes/eme-rsvp.php:6362
 #: includes/eme-tasks.php:2310
 msgid "Edit event"
 msgstr "Upravit událost"
 
-#: includes/eme-events.php:10106
-#: includes/eme-events.php:10286
+#: includes/eme-events.php:10100
+#: includes/eme-events.php:10280
 msgid "Recurrence info"
 msgstr "Opakování události"
 
 #: includes/eme-events.php:6909
-#: includes/eme-events.php:10095
+#: includes/eme-events.php:10089
 msgid "Date and time"
 msgstr "Datum a čas"
 
 #: includes/eme-actions.php:333
 #: includes/eme-events.php:6630
-#: includes/eme-events.php:8607
-#: includes/eme-events.php:10105
+#: includes/eme-events.php:8601
+#: includes/eme-events.php:10099
 #: includes/eme-locations.php:435
 msgid "Location"
 msgstr "Umístění"
 
-#: includes/eme-events.php:10102
+#: includes/eme-events.php:10096
 #: includes/eme-formfields.php:3902
 msgid "Copy"
 msgstr "Kopírovat"
 
-#: includes/eme-events.php:10101
-#: includes/eme-events.php:10137
+#: includes/eme-events.php:10095
+#: includes/eme-events.php:10131
 #: includes/eme-members.php:2000
 #: includes/eme-members.php:2125
 #: includes/eme-options.php:3510
@@ -15157,11 +15671,13 @@ msgstr "Další rok"
 msgid "Previous year"
 msgstr "Předchozí rok"
 
+#: includes/eme-calendar.php:631
 #: includes/eme-events.php:4417
 #: includes/eme-locations.php:1918
 msgid "Next month"
 msgstr "Další měsíc"
 
+#: includes/eme-calendar.php:630
 #: includes/eme-events.php:4416
 #: includes/eme-locations.php:1917
 msgid "Previous month"
@@ -15186,7 +15702,7 @@ msgstr "Prosím vyberte stránku"
 #: includes/eme-events.php:756
 #: includes/eme-events.php:914
 #: includes/eme-events.php:6613
-#: includes/eme-events.php:10768
+#: includes/eme-events.php:10762
 msgid "Edit Recurrence"
 msgstr "Upravit opakování"
 
@@ -15265,7 +15781,7 @@ msgid "You have no right to delete events!"
 msgstr "Nemáte oprávnění mazat události!"
 
 #: includes/eme-events.php:817
-#: includes/eme-events.php:10098
+#: includes/eme-events.php:10092
 msgid "Insert New Event"
 msgstr "Vložit novou událost"
 
@@ -15288,7 +15804,7 @@ msgstr "Vložit novou událost"
 #: includes/eme-events.php:6407
 #: includes/eme-events.php:6459
 #: includes/eme-events.php:6495
-#: includes/eme-events.php:10113
+#: includes/eme-events.php:10107
 #: includes/eme-formfields.php:248
 #: includes/eme-holidays.php:111
 #: includes/eme-locations.php:972
@@ -15365,8 +15881,8 @@ msgstr "Jméno kategorie"
 msgid "Add category"
 msgstr "Přidat kategorii"
 
-#: includes/eme-events.php:10097
-#: includes/eme-events.php:10281
+#: includes/eme-events.php:10091
+#: includes/eme-events.php:10275
 #: includes/eme-members.php:2113
 #: includes/eme-people.php:2815
 #: includes/eme-tasks.php:1095
@@ -15376,7 +15892,7 @@ msgid "Name"
 msgstr "Jméno"
 
 #: includes/eme-cleanup.php:400
-#: includes/eme-events.php:10096
+#: includes/eme-events.php:10090
 #: includes/eme-gdpr.php:456
 #: includes/eme-gdpr.php:496
 #: includes/eme-people.php:1031
@@ -15389,7 +15905,7 @@ msgid "ID"
 msgstr "ID"
 
 #: events-manager.php:365
-#: includes/eme-events.php:10263
+#: includes/eme-events.php:10257
 #: includes/eme-options.php:1696
 msgid "Categories"
 msgstr "Kategorie"
@@ -15436,7 +15952,7 @@ msgid "Add new tag"
 msgstr "Přidat štítek"
 
 #: includes/eme-attributes.php:98
-#: includes/eme-events.php:10157
+#: includes/eme-events.php:10151
 msgid "Value"
 msgstr "Hodnota"
 
@@ -15530,526 +16046,10 @@ msgstr "Ne"
 msgid "Yes"
 msgstr "Ano"
 
-#: includes/eme-members.php:3705
-msgid "Statistics"
+#: includes/eme-events.php:7156
+msgid "The start date is missing!"
 msgstr ""
 
-#: includes/eme-members.php:3767
-msgid "Membership statistics"
-msgstr ""
-
-#: includes/eme-members.php:3770
-msgid "There are no memberships yet."
-msgstr ""
-
-#: includes/eme-members.php:3777
-msgid "Show statistics"
-msgstr ""
-
-#: includes/eme-rsvp.php:1608
-msgid "An invitation is required to use the discount you entered"
-msgstr ""
-
-#: includes/eme-members.php:1318
-#: includes/eme-members.php:1344
-#: includes/eme-rsvp.php:1435
-#: includes/eme-tasks.php:2043
-msgid "The name and email address you entered do not match your account."
-msgstr ""
-
-#: includes/eme-events.php:4462
-#: includes/eme-members.php:5311
-#: includes/eme-people.php:271
-msgid "The shortcode parameters are not correct."
-msgstr ""
-
-#: includes/eme-people.php:4683
-msgid "These details belong to another registered user."
-msgstr ""
-
-#: includes/eme-people.php:4684
-msgid "These details belong to a registered user. Please log in first."
-msgstr ""
-
-#: includes/eme-holidays.php:60
-msgid "%d event(s) removed from recurrences"
-msgstr ""
-
-#: includes/eme-holidays.php:63
-msgid "%d event(s) added to recurrences"
-msgstr ""
-
-#: includes/eme-holidays.php:185
-msgid "Recurrences using this list of holidays"
-msgstr ""
-
-#: includes/eme-holidays.php:231
-msgid "Confirm update of holidays list"
-msgstr ""
-
-#: includes/eme-holidays.php:232
-msgid "The events below are part of a recurrence using this list, fall on a holiday of the new list and have bookings or task signups. If you continue they will be moved to the trash bin, together with their bookings."
-msgstr ""
-
-#: includes/eme-holidays.php:237
-msgid "bookings"
-msgstr ""
-
-#: includes/eme-holidays.php:237
-msgid "task signups"
-msgstr ""
-
-#: includes/eme-options.php:3219
-msgid "SumUp API Key"
-msgstr ""
-
-#: includes/eme-options.php:3219
-msgid "Make sure the API key has the rights needed to create and read checkouts."
-msgstr ""
-
-#: includes/eme-holidays.php:189
-msgid "These recurrences might get changed: events happening on a day matching the holidays will get cancelled together with their bookings (with an optional cancel mail to the booker)."
-msgstr ""
-
-#: includes/eme-cron.php:340
-msgid "The mail queue schedule has been repaired."
-msgstr ""
-
-#: includes/eme-cron.php:342
-msgid "The mail queue schedule could not be repaired. Check the schedule in the Email settings."
-msgstr ""
-
-#: includes/eme-cron.php:472
-msgid "The mail queue is intentionally not scheduled in WordPress. Use the REST API from system cron to process it, or choose a schedule in the Email settings."
-msgstr ""
-
-#: includes/eme-cron.php:475
-#: includes/eme-cron.php:476
-#: includes/eme-options.php:2215
-#: includes/eme-options.php:2216
-msgid "not scheduled"
-msgstr ""
-
-#: includes/eme-cron.php:478
-msgid "Live WP-Cron schedule:"
-msgstr ""
-
-#. translators: %s is the name of the unknown schedule
-#: includes/eme-options.php:2200
-msgid "Unknown schedule (%s)"
-msgstr ""
-
-#: includes/eme-cron.php:333
-msgid "The live WP-Cron schedule has been stored as the mail queue schedule."
-msgstr ""
-
-#: includes/eme-cron.php:335
-msgid "No mail queue schedule is stored. Set one in the Email settings; an empty value means the queue is intentionally not scheduled (for example when using the REST API)."
-msgstr ""
-
-#: includes/eme-cron.php:451
-msgid "WARNING: messages found in the queue and a mail queue schedule is configured, but it is not planned in WP-Cron, so they will not be sent out. Press the repair button below to fix this."
-msgstr ""
-
-#: includes/eme-cron.php:477
-msgid "Stored mail queue schedule:"
-msgstr ""
-
-#: includes/eme-cron.php:480
-msgid "WARNING: the desired mail queue schedule does not match the currently planned schedule. Press the repair button to fix this."
-msgstr ""
-
-#: includes/eme-cron.php:489
-msgid "Repair mail queue schedule"
-msgstr ""
-
-#. translators: %1$s is the saved mail queue schedule, %2$s is the active WP-Cron schedule
-#: includes/eme-options.php:2219
-msgid "WARNING: the saved mail queue schedule (%1$s) does not match the active WP-Cron schedule (%2$s). Save these settings or repair the schedule on the Scheduled actions page."
-msgstr ""
-
-#: includes/eme-options.php:2850
-msgid "Want to create your own payment gateway? Then create an extension, see "
-msgstr ""
-
-#: includes/eme-options.php:3501
-msgid "For more info on extensions, see "
-msgstr ""
-
-#: includes/eme-payments.php:90
-msgid "The payment method you selected is no longer available, please choose another one."
-msgstr ""
-
-#: includes/eme-payments.php:557
-msgid "No member found"
-msgstr ""
-
-#: includes/eme-payments.php:561
-msgid "No membership found"
-msgstr ""
-
-#: includes/eme-payments.php:564
-#: includes/eme-payments.php:577
-#: includes/eme-payments.php:611
-msgid "No payment method allowed"
-msgstr ""
-
-#: includes/eme-payments.php:567
-#: includes/eme-payments.php:580
-#: includes/eme-payments.php:614
-msgid "Payment method not allowed"
-msgstr ""
-
-#: includes/eme-payments.php:574
-msgid "No event found"
-msgstr ""
-
-#: includes/eme-payments.php:594
-msgid "No bookings found"
-msgstr ""
-
-#: includes/eme-payments.php:608
-msgid "The event linked to this payment has been cancelled, payment is no longer possible."
-msgstr ""
-
-#: includes/eme-payments.php:617
-msgid "Bookings for this event are disabled, payment is no longer possible."
-msgstr ""
-
-#: includes/eme-payments.php:623
-msgid "The bookings linked to this payment have been cancelled, payment is no longer possible."
-msgstr ""
-
-#: includes/eme-payments.php:1071
-#: includes/eme-payments.php:1074
-msgid "The SumUp payment could not be initialized."
-msgstr ""
-
-#: includes/eme-countries.php:29
-msgid "You have no right to manage countries!"
-msgstr ""
-
-#: includes/eme-payments.php:2633
-#: includes/eme-payments.php:2740
-#: includes/eme-payments.php:2816
-msgid "Pay"
-msgstr ""
-
-#: includes/eme-events.php:6695
-#: includes/eme-seatlayouts.php:501
-#: includes/eme-seatlayouts.php:505
-msgid "Seat layout"
-msgstr ""
-
-#: includes/eme-formfields.php:2351
-msgid "The seat layout for this event has not been defined."
-msgstr ""
-
-#: includes/eme-rsvp.php:1343
-msgid "Seat selection is not available when booking multiple events at once."
-msgstr ""
-
-#: includes/eme-rsvp.php:5246
-msgid "A booking with selected seats cannot be transferred to another event."
-msgstr ""
-
-#: includes/eme-rsvp.php:5394
-msgid "The seats could not be updated, please try again."
-msgstr ""
-
-#. translators: %s is the price of a category
-#: includes/eme-seatlayouts.php:118
-msgid "Price %s"
-msgstr ""
-
-#: includes/eme-seatlayouts.php:123
-msgid "Standard"
-msgstr ""
-
-#: includes/eme-seatlayouts.php:192
-msgid "One or more of the selected seats are no longer available. Please choose other seats."
-msgstr ""
-
-#: includes/eme-seatlayouts.php:356
-msgid "The seat layout was not reduced completely: seats that are part of a booking cannot be removed."
-msgstr ""
-
-#: includes/eme-seatlayouts.php:393
-msgid "The seat layout cannot be removed because bookings use its seats; all seats have been disabled instead."
-msgstr ""
-
-#: includes/eme-seatlayouts.php:496
-msgid "Seat label"
-msgstr ""
-
-#: includes/eme-seatlayouts.php:499
-msgid "This seat is part of a booking and cannot be removed or get another price category."
-msgstr ""
-
-#: includes/eme-seatlayouts.php:514
-msgid "Rows"
-msgstr ""
-
-#: includes/eme-seatlayouts.php:515
-msgid "Columns"
-msgstr ""
-
-#: includes/eme-seatlayouts.php:521
-msgid "Toggle disabled"
-msgstr ""
-
-#: includes/eme-seatlayouts.php:522
-msgid "Rename"
-msgstr ""
-
-#: includes/eme-seatlayouts.php:525
-msgid "Pick a tool, then click or drag over the grid. A seat that is disabled cannot be booked."
-msgstr ""
-
-#: includes/eme-seatlayouts.php:527
-msgid "Number of seats that can be booked:"
-msgstr ""
-
-#: includes/eme-seatlayouts.php:528
-msgid "Warning: the number of seats in the layout differs from the number of seats set for this event in the RSVP settings."
-msgstr ""
-
-#: includes/eme-seatlayouts.php:574
-#: includes/eme-seatlayouts.php:598
-msgid "Unavailable"
-msgstr ""
-
-#: includes/eme-seatlayouts.php:577
-#: includes/eme-seatlayouts.php:595
-msgid "Taken"
-msgstr ""
-
-#: includes/eme-events.php:6908
-#: includes/eme-events.php:6916
-msgid "Change status on"
-msgstr ""
-
-#: includes/eme-events.php:6910
-msgid "No scheduled status change"
-msgstr ""
-
-#: includes/eme-events.php:6918
-msgid "At the chosen date and time the event status will change to the selected status. The time can only be chosen in 5-minute steps and depends on WordPress cron running at least every 5 minutes. Leave both fields empty to cancel a scheduled change."
-msgstr ""
-
-#: includes/eme-events.php:7051
-msgid "The author is the WordPress user who owns the event."
-msgstr ""
-
-#: includes/eme-events.php:7052
-msgid "When no contact person is selected, the author is used as contact person."
-msgstr ""
-
-#: includes/eme-events.php:7077
-msgid "The contact person receives booking-related emails for this event."
-msgstr ""
-
-#: includes/eme-events.php:7106
-msgid "Categories group events and can be used to filter them."
-msgstr ""
-
-#: includes/eme-events.php:7107
-#: includes/eme-locations.php:523
-msgid "Categories can be used in templates and placeholders."
-msgstr ""
-
-#: includes/eme-events.php:7606
-msgid "This defines the layout of your event (where the event description goes, the RSVP form, the map, ...)."
-msgstr ""
-
-#: includes/eme-events.php:7644
-msgid "Contact Person Payment Gateway Notification Email"
-msgstr ""
-
-#: includes/eme-events.php:7762
-msgid "Booking Made Email"
-msgstr ""
-
-#: includes/eme-events.php:8131
-msgid "Booking Reminder Emails"
-msgstr ""
-
-#: includes/eme-events.php:8898
-#: includes/eme-events.php:8907
-msgid "Attendance URL"
-msgstr ""
-
-#: includes/eme-events.php:9236
-msgid "Seats to book"
-msgstr ""
-
-#. translators: %1$s is the new event status, %2$s is the date for the scheduled status change
-#: includes/eme-events.php:10690
-msgid "Scheduled change to %1$s on %2$s"
-msgstr ""
-
-#: includes/eme-locations.php:498
-msgid "The author is the WordPress user who owns the location."
-msgstr ""
-
-#: includes/eme-locations.php:499
-msgid "For a new location, the author defaults to the current user."
-msgstr ""
-
-#: includes/eme-locations.php:522
-msgid "Categories group locations and can be used to filter them."
-msgstr ""
-
-#: includes/eme-locations.php:821
-msgid "Check if this location is purely virtual (like a meeting URL)."
-msgstr ""
-
-#: includes/eme-members.php:2321
-msgid "Discount precedence"
-msgstr ""
-
-#: includes/eme-seatlayouts.php:507
-msgid "Define a seat layout for this event and add #_SEATMAP to the booking form (it replaces #_SEATS)."
-msgstr ""
-
-#: includes/eme-seatlayouts.php:508
-msgid "Seats that are part of a booking can never be removed."
-msgstr ""
-
-#: includes/eme-tasks.php:762
-msgid "Contact Person Task Signup Made Email"
-msgstr ""
-
-#: includes/eme-tasks.php:820
-msgid "Contact Person Task Signup Pending Email"
-msgstr ""
-
-#: includes/eme-tasks.php:851
-msgid "Task Signup Updated Email"
-msgstr "Přihlášení k úkolu Aktualizovaný e-mail"
-
-#: includes/eme-tasks.php:909
-msgid "Contact Person Task Signup Cancelled Email"
-msgstr ""
-
-#: includes/eme-ui-helpers.php:108
-msgid "Check this to clear the existing value on save"
-msgstr ""
-
-#: includes/eme-ui-helpers.php:112
-msgid "Leave the field below empty to keep the current value."
-msgstr ""
-
-#: includes/eme-ui-helpers.php:114
-msgid "New value (optional)"
-msgstr ""
-
-#: includes/eme-ui-helpers.php:114
-msgid "Enter a value"
-msgstr ""
-
-#: includes/eme-ui-helpers.php:680
-msgid "Help"
-msgstr ""
-
-#. translators: %s is the aria label for the help button
-#: includes/eme-ui-helpers.php:683
-msgid "Help: %s"
-msgstr ""
-
-#: includes/eme-ui-helpers.php:699
-msgid "Close"
-msgstr ""
-
-#: includes/eme-options.php:1907
-msgid "Events in WordPress search results"
-msgstr ""
-
-#: includes/eme-options.php:1910
-msgid "Show events in the WordPress search results?"
-msgstr ""
-
-#: includes/eme-options.php:1910
-msgid "Events are not WordPress posts, so they are not found by the WordPress search by default. When enabled, future events matching the search term are added to the first page of the search results (only public events, and private events for logged-in users). The event name and link are shown by your theme, like for any other result."
-msgstr ""
-
-#: includes/eme-options.php:1912
-msgid "Event format in search results"
-msgstr ""
-
-#: includes/eme-options.php:1912
-msgid "The format used as content/excerpt of an event in the search results. Keep it simple, most themes show this inside their own excerpt markup. Use <code>#_EXCERPT</code> for a short piece of the event notes."
-msgstr ""
-
-#: includes/eme-options.php:1958
-msgid "Locations in WordPress search results"
-msgstr ""
-
-#: includes/eme-options.php:1961
-msgid "Show locations in the WordPress search results?"
-msgstr ""
-
-#: includes/eme-options.php:1961
-msgid "Same as for events, but for locations matching the search term (in the name or the description)."
-msgstr ""
-
-#: includes/eme-options.php:1963
-msgid "Location format in search results"
-msgstr ""
-
-#: includes/eme-options.php:1963
-msgid "The format used as content/excerpt of a location in the search results. Use <code>#_LOCATIONEXCERPT</code> for a short piece of the location description."
-msgstr ""
-
-#: includes/eme-members.php:2158
-msgid "This option is only available for memberships with a fixed start date."
-msgstr ""
-
-#: includes/eme-members.php:2166
-#: includes/eme-members.php:2171
-msgid "Extra free period: minimum passed percentage"
-msgstr ""
-
-#: includes/eme-members.php:2173
-msgid "The percentage of the current period that must have passed before the extra free period is granted."
-msgstr ""
-
-#: includes/eme-members.php:2174
-msgid "Set to 0 to always grant the extra free period. Set to e.g. 92 for a 1-year membership to only grant the extra free period to people subscribing in the last month of the current period."
-msgstr ""
-
-#: includes/eme-options.php:1911
-msgid "Event title format in search results"
-msgstr ""
-
-#: includes/eme-options.php:1911
-msgid "The format used as title of an event in the search results."
-msgstr ""
-
-#: includes/eme-options.php:1962
-msgid "Location title format in search results"
-msgstr ""
-
-#: includes/eme-options.php:1962
-msgid "The format used as title of a location in the search results."
-msgstr ""
-
-#: includes/eme-members.php:738
-msgid "Reactivated"
-msgstr ""
-
-#: includes/eme-events.php:1285
-msgid "Your payment for your membership signup for #_MEMBERSHIPNAME is being processed. You will be notified as soon as it has been received."
-msgstr ""
-
-#: includes/eme-events.php:1298
-msgid "Your payment for your event submission is being processed"
-msgstr ""
-
-#: includes/eme-events.php:1321
-msgid "Your payment is being processed. You will be notified as soon as it has been received."
-msgstr ""
-
-#: includes/eme-payments.php:93
-msgid "A current payment is pending or you returned here after cancelling a payment. Please verify any outstanding payments and continue with caution."
+#: includes/eme-events.php:7159
+msgid "The event name is missing!"
 msgstr ""

@@ -103,8 +103,9 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
-= 3.3.17 (2026/12/) =
+= 3.3.17 (2026/12/19) =
 * RTL fixes in the calendar, ftable, snapselect and fdatepicker
+* Small CSS fixes for the div-layout of the calendar
 
 = 3.3.16 (2026/12/15) =
 * Braintree payments are now submitted for settlement; refunds follow transaction status.

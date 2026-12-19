@@ -168,19 +168,19 @@ msgstr ""
 msgid "Select state"
 msgstr "Vybrať kraj/región"
 
-#: includes/eme-rsvp.php:5199
+#: includes/eme-rsvp.php:5246
 msgid "Transfer this booking to this person"
 msgstr ""
 
-#: includes/eme-rsvp.php:5197
+#: includes/eme-rsvp.php:5244
 msgid "Transfer booking to person"
 msgstr ""
 
-#: includes/eme-rsvp.php:5195
+#: includes/eme-rsvp.php:5242
 msgid "Transfer this booking to this event"
 msgstr ""
 
-#: includes/eme-rsvp.php:5190
+#: includes/eme-rsvp.php:5237
 msgid "Transfer booking to event"
 msgstr ""
 
@@ -477,7 +477,7 @@ msgid "Filter trash"
 msgstr ""
 
 #: includes/eme-events.php:6362
-#: includes/eme-rsvp.php:5687
+#: includes/eme-rsvp.php:5734
 msgid "Extra filters"
 msgstr ""
 
@@ -495,7 +495,7 @@ msgstr ""
 #: includes/eme-members.php:6564
 #: includes/eme-members.php:6787
 #: includes/eme-people.php:834
-#: includes/eme-rsvp.php:5443
+#: includes/eme-rsvp.php:5490
 msgid "Invalid file type. Please upload a CSV file."
 msgstr ""
 
@@ -768,7 +768,7 @@ msgstr "Vymazať túto skupinu"
 msgid "Are you sure you want to delete this group? This cannot be undone."
 msgstr "Naozaj chcete vymazať túto skupinu? Toto sa nedá vrátiť späť."
 
-#: includes/eme-rsvp.php:5815
+#: includes/eme-rsvp.php:5862
 msgid "RSVP and generic fields"
 msgstr "Rezervačné a všeobecné polia"
 
@@ -919,53 +919,53 @@ msgstr "Schváliť vybrané prihlásenia na úlohy"
 msgid "Send reminders for task signups"
 msgstr "Odoslať pripomenutia pre prihlásenie sa na úlohu"
 
-#: includes/eme-rsvp.php:7181
+#: includes/eme-rsvp.php:7228
 msgid "Attendance noted."
 msgstr "Účasť zaznamenaná."
 
-#: includes/eme-rsvp.php:6680
-#: includes/eme-rsvp.php:6693
-#: includes/eme-rsvp.php:6706
+#: includes/eme-rsvp.php:6727
+#: includes/eme-rsvp.php:6740
+#: includes/eme-rsvp.php:6753
 msgid "Nothing done."
 msgstr "Nič nevykonané."
 
 #: includes/eme-events.php:6293
-#: includes/eme-rsvp.php:5828
+#: includes/eme-rsvp.php:5875
 msgid "Event fields"
 msgstr "Polia podujatí"
 
-#: includes/eme-rsvp.php:5759
+#: includes/eme-rsvp.php:5806
 msgid "Send emails to contact person too?"
 msgstr "Odoslať e-maily aj kontaktnej osobe?"
 
-#: includes/eme-rsvp.php:5747
+#: includes/eme-rsvp.php:5794
 msgid "Mark person as present (attendance record)"
 msgstr "Označiť osobu ako prítomnú (záznam o účasti)"
 
-#: includes/eme-rsvp.php:5742
+#: includes/eme-rsvp.php:5789
 msgid "Send the configured reminder mail for approved bookings"
 msgstr "Odoslať nakonfigurovaný pripomínací e-mail pre schválené rezervácie"
 
-#: includes/eme-rsvp.php:5734
-#: includes/eme-rsvp.php:5752
+#: includes/eme-rsvp.php:5781
+#: includes/eme-rsvp.php:5799
 msgid "Remove selected persons from group"
 msgstr "Odstrániť vybrané osoby zo skupiny"
 
-#: includes/eme-rsvp.php:5733
-#: includes/eme-rsvp.php:5751
+#: includes/eme-rsvp.php:5780
+#: includes/eme-rsvp.php:5798
 msgid "Add selected persons to group"
 msgstr "Pridať vybrané osoby do skupiny"
 
-#: includes/eme-rsvp.php:5724
+#: includes/eme-rsvp.php:5771
 msgid "Send the configured reminder mail for pending bookings"
 msgstr "Odoslať nakonfigurovaný pripomínací e-mail pre čakajúce rezervácie"
 
 #: includes/eme-events.php:10285
-#: includes/eme-rsvp.php:5193
+#: includes/eme-rsvp.php:5240
 msgid "Select an event"
 msgstr "Vybrať podujatie"
 
-#: includes/eme-rsvp.php:1692
+#: includes/eme-rsvp.php:1739
 msgid "The location does not allow this many people to be present at the same time."
 msgstr "Miesto neumožňuje súčasnú prítomnosť toľkých ľudí."
 
@@ -975,7 +975,8 @@ msgstr "Žiadne platné členstvo nebolo nájdené."
 
 #: includes/eme-rsvp.php:105
 #: includes/eme-rsvp.php:800
-#: includes/eme-rsvp.php:1396
+#: includes/eme-rsvp.php:1242
+#: includes/eme-rsvp.php:1443
 msgid "Not allowed"
 msgstr "Nepovolené"
 
@@ -1635,7 +1636,7 @@ msgid "There was a problem adding the group"
 msgstr "Nastal problém s pridaním skupiny"
 
 #: includes/eme-members.php:7299
-#: includes/eme-rsvp.php:6528
+#: includes/eme-rsvp.php:6575
 msgid "Get IBAN"
 msgstr "Získať IBAN"
 
@@ -2293,13 +2294,13 @@ msgstr "Vaše podujatie má iba jednu cenu, takže nemôžete použiť #_SEATS{x
 #. translators: %d is the number of tasks
 #: includes/eme-events.php:7022
 #: includes/eme-events.php:10642
-#: includes/eme-rsvp.php:6458
+#: includes/eme-rsvp.php:6505
 msgid "Task Info: %d tasks"
 msgstr "Informácie o úlohe: %d úloh"
 
 #: includes/eme-events.php:6987
 #: includes/eme-events.php:10610
-#: includes/eme-rsvp.php:6409
+#: includes/eme-rsvp.php:6456
 msgid "Max (from location):"
 msgstr "Max (z miesta):"
 
@@ -2309,8 +2310,8 @@ msgstr "Max (z miesta):"
 #: includes/eme-events.php:10612
 #: includes/eme-members.php:7268
 #: includes/eme-recurrence.php:773
-#: includes/eme-rsvp.php:6408
-#: includes/eme-rsvp.php:6411
+#: includes/eme-rsvp.php:6455
+#: includes/eme-rsvp.php:6458
 msgid "Max:"
 msgstr "Max:"
 
@@ -2545,7 +2546,7 @@ msgstr "Ručné zadanie"
 #: includes/eme-members.php:1782
 #: includes/eme-people.php:2038
 #: includes/eme-people.php:2567
-#: includes/eme-rsvp.php:5198
+#: includes/eme-rsvp.php:5245
 msgid "Select a person"
 msgstr "Vybrať osobu"
 
@@ -2761,37 +2762,37 @@ msgstr "Minimálny počet miest na rezerváciu by nemal byť väčší ako maxim
 msgid "on behalf of %s"
 msgstr "v mene %s"
 
-#: includes/eme-rsvp.php:5564
+#: includes/eme-rsvp.php:5611
 msgid "Erronous entries"
 msgstr "Chybné záznamy"
 
-#: includes/eme-rsvp.php:5561
+#: includes/eme-rsvp.php:5608
 msgid "Ignored entries"
 msgstr "Ignorované záznamy"
 
 #. translators: %1$d is the number of entries marked as paid, %2$d is the number ignored, %3$d is the number of errors
-#: includes/eme-rsvp.php:5559
+#: includes/eme-rsvp.php:5606
 msgid "Import finished: %1$d entries marked as paid, %2$d ignored, %3$d errors"
 msgstr "Import dokončený: %1$d záznamov označených ako zaplatené, %2$d ignorovaných, %3$d chýb"
 
 #. translators: %1$s is the amount paid, %2$s is the expected amount, %3$s is the CSV row data
-#: includes/eme-rsvp.php:5554
+#: includes/eme-rsvp.php:5601
 msgid "Amount paid (%1$s) is not equal to the expected amount (%2$s): %3$s"
 msgstr "Zaplatená suma (%1$s) sa nerovná očakávanej sume (%2$s): %3$s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-rsvp.php:5547
+#: includes/eme-rsvp.php:5594
 msgid "Already paid in full: %s"
 msgstr "Už zaplatené v plnej výške: %s"
 
 #. translators: %1$s is the field name, %2$s is the CSV row data
-#: includes/eme-rsvp.php:5537
-#: includes/eme-rsvp.php:5541
+#: includes/eme-rsvp.php:5584
+#: includes/eme-rsvp.php:5588
 msgid "Field %1$s not valid: %2$s"
 msgstr "Pole %1$s nie je platné: %2$s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-rsvp.php:5533
+#: includes/eme-rsvp.php:5580
 msgid "No linked payment found: %s"
 msgstr "Nenašla sa žiadna prepojená platba: %s"
 
@@ -2816,7 +2817,7 @@ msgstr "Zmeniť"
 msgid "Change the date of the listed tasks by this many days"
 msgstr "Zmeniť dátum uvedených úloh o tento počet dní"
 
-#: includes/eme-rsvp.php:5623
+#: includes/eme-rsvp.php:5670
 msgid "Manage trashed bookings"
 msgstr "Spravovať vyhodené rezervácie"
 
@@ -2842,7 +2843,7 @@ msgstr "Nahrať viacero súborov"
 msgid "File upload"
 msgstr "Nahrávanie súborov"
 
-#: includes/eme-rsvp.php:6320
+#: includes/eme-rsvp.php:6367
 msgid "Anonymous"
 msgstr "Anonymné"
 
@@ -3013,7 +3014,7 @@ msgstr "Toto pole je skryté, ale v administrácii sa zobrazuje ako text, takže
 #: includes/eme-people.php:1042
 #: includes/eme-people.php:1217
 #: includes/eme-people.php:2613
-#: includes/eme-rsvp.php:1527
+#: includes/eme-rsvp.php:1574
 msgid "Postal code"
 msgstr "PSČ"
 
@@ -3223,11 +3224,11 @@ msgstr "Nastaviť súhlas s GDPR na nie"
 msgid "GDPR modification date"
 msgstr "Dátum úpravy GDPR"
 
-#: includes/eme-rsvp.php:5715
+#: includes/eme-rsvp.php:5762
 msgid "Restore booking and mark pending and awaiting user confirmation"
 msgstr "Obnoviť rezerváciu a označiť ju ako čakajúcu na potvrdenie používateľom"
 
-#: includes/eme-rsvp.php:6500
+#: includes/eme-rsvp.php:6547
 msgid "(Awaiting user confirmation)"
 msgstr "(Čaká sa na potvrdenie používateľa)"
 
@@ -3338,7 +3339,7 @@ msgstr "nerovná sa"
 #: includes/eme-events.php:6981
 #: includes/eme-events.php:10602
 #: includes/eme-events.php:10604
-#: includes/eme-rsvp.php:6404
+#: includes/eme-rsvp.php:6451
 msgid "Absent:"
 msgstr "Neprítomní:"
 
@@ -3348,8 +3349,8 @@ msgstr "Neprítomní:"
 #: includes/eme-events.php:10595
 #: includes/eme-events.php:10645
 #: includes/eme-events.php:10647
-#: includes/eme-rsvp.php:6399
-#: includes/eme-rsvp.php:6460
+#: includes/eme-rsvp.php:6446
+#: includes/eme-rsvp.php:6507
 msgid "Pending:"
 msgstr "Čakajúce:"
 
@@ -3979,7 +3980,7 @@ msgstr "Žiadne takéto miesto"
 #: includes/eme-events.php:4886
 #: includes/eme-mailer.php:2449
 #: includes/eme-payments.php:167
-#: includes/eme-rsvp.php:5607
+#: includes/eme-rsvp.php:5654
 msgid "No such event"
 msgstr "Žiadne takéto podujatie"
 
@@ -4166,7 +4167,7 @@ msgstr "Burundský frank"
 msgid "Used discount codes"
 msgstr "Použité zľavové kódy"
 
-#: includes/eme-rsvp.php:5201
+#: includes/eme-rsvp.php:5248
 msgid "Has the booking been paid?"
 msgstr "Bola už rezervácia zaplatená?"
 
@@ -4241,7 +4242,7 @@ msgstr "Ak chcete, vyberte existujúcu osobu, na ktorú chcete tohto člena pren
 #: includes/eme-people.php:4746
 #: includes/eme-people.php:5040
 #: includes/eme-people.php:5125
-#: includes/eme-rsvp.php:1452
+#: includes/eme-rsvp.php:1499
 msgid "Please enter a valid email address"
 msgstr "Vložte prosím platnú e-mailovú adresu"
 
@@ -4777,7 +4778,7 @@ msgstr "Konflikt s informáciami od inej osoby, použite iné priezvisko, meno a
 #: includes/eme-people.php:1049
 #: includes/eme-people.php:1224
 #: includes/eme-people.php:2647
-#: includes/eme-rsvp.php:1533
+#: includes/eme-rsvp.php:1580
 msgid "Place of birth"
 msgstr "Miesto narodenia"
 
@@ -4786,7 +4787,7 @@ msgstr "Miesto narodenia"
 #: includes/eme-people.php:1048
 #: includes/eme-people.php:1223
 #: includes/eme-people.php:2633
-#: includes/eme-rsvp.php:1530
+#: includes/eme-rsvp.php:1577
 msgid "Date of birth"
 msgstr "Deň narodenia"
 
@@ -4982,8 +4983,8 @@ msgstr "EME ľudia"
 msgid "If the min and max number of seats to book are identical, then the field to choose the number of seats to book will be hidden."
 msgstr "Ak je minimálny a maximálny počet miest na sedenie rovnaký, bude pole na výber počtu miest pri rezervácii skryté."
 
-#: includes/eme-rsvp.php:5732
-#: includes/eme-rsvp.php:5750
+#: includes/eme-rsvp.php:5779
+#: includes/eme-rsvp.php:5797
 msgid "Send booking related email to selected bookings"
 msgstr "Poslať vybraným rezerváciám e-mail súvisiaci s rezerváciou"
 
@@ -5014,12 +5015,12 @@ msgid "No name"
 msgstr "Žiadne meno"
 
 #: includes/eme-members.php:3368
-#: includes/eme-rsvp.php:5786
+#: includes/eme-rsvp.php:5833
 msgid "Please select a body template"
 msgstr "Prosím vyberte šablónu tela emailu"
 
 #: includes/eme-members.php:3367
-#: includes/eme-rsvp.php:5785
+#: includes/eme-rsvp.php:5832
 msgid "Select a subject template"
 msgstr "Prosím vyberte šablónu predmetu emailu"
 
@@ -5030,9 +5031,9 @@ msgstr "Poslať vybraným členom e-mail súvisiaci s členstvom"
 #: includes/eme-mailer.php:3978
 #: includes/eme-members.php:3348
 #: includes/eme-people.php:2012
-#: includes/eme-rsvp.php:5718
-#: includes/eme-rsvp.php:5731
-#: includes/eme-rsvp.php:5749
+#: includes/eme-rsvp.php:5765
+#: includes/eme-rsvp.php:5778
+#: includes/eme-rsvp.php:5796
 #: includes/eme-tasks.php:693
 msgid "Send generic email to selected persons"
 msgstr "Poslať vybraným členom všeobecný email"
@@ -5457,7 +5458,7 @@ msgid "no end date"
 msgstr "žiadny dátum ukončenia"
 
 #: includes/eme-mailer.php:3503
-#: includes/eme-rsvp.php:5194
+#: includes/eme-rsvp.php:5241
 msgid "Check this box to search through all events and not just future ones."
 msgstr "Označte toto políčko, ak chcete prehľadávať všetky podujatia, nielen budúce."
 
@@ -5760,7 +5761,7 @@ msgstr "Zoznam CSV neobsahuje"
 #. translators: %d is the number of waiting list seats
 #: includes/eme-events.php:6994
 #: includes/eme-events.php:10617
-#: includes/eme-rsvp.php:6417
+#: includes/eme-rsvp.php:6464
 msgid "(%d waiting list seats included)"
 msgstr "(%d vrátanie miest na čakacej listine)"
 
@@ -5838,33 +5839,33 @@ msgstr "Zostáva"
 msgid "Online only"
 msgstr "Iba virtuálne"
 
-#: includes/eme-rsvp.php:7095
+#: includes/eme-rsvp.php:7142
 msgid "There was a problem refunding the payment, please check your logs."
 msgstr "Pri vrátení platby sa vyskytol problém. Skontrolujte si prosím svoje záznamy."
 
-#: includes/eme-rsvp.php:6855
-#: includes/eme-rsvp.php:6960
-#: includes/eme-rsvp.php:7226
+#: includes/eme-rsvp.php:6902
+#: includes/eme-rsvp.php:7007
+#: includes/eme-rsvp.php:7273
 msgid "The action has been executed successfully but there were some problems sending mail and refunding the payment."
 msgstr "Akcia bola úspešne vykonaná, vyskytli sa však nejaké problémy s odosielaním pošty a vrátením platby."
 
-#: includes/eme-rsvp.php:6852
-#: includes/eme-rsvp.php:6957
-#: includes/eme-rsvp.php:7223
+#: includes/eme-rsvp.php:6899
+#: includes/eme-rsvp.php:7004
+#: includes/eme-rsvp.php:7270
 msgid "The action has been executed successfully but there were some problems refunding the payment."
 msgstr "Akcia bola úspešne vykonaná, ale vyskytli sa nejaké problémy s vrátením platby."
 
-#: includes/eme-rsvp.php:5779
-#: includes/eme-rsvp.php:5780
+#: includes/eme-rsvp.php:5826
+#: includes/eme-rsvp.php:5827
 msgid "Partial payment amount"
 msgstr "Suma čiastočnej platby"
 
-#: includes/eme-rsvp.php:5772
+#: includes/eme-rsvp.php:5819
 msgid "Refund if possible?"
 msgstr "Vrátiť platbu, ak je to možné?"
 
-#: includes/eme-rsvp.php:5728
-#: includes/eme-rsvp.php:5746
+#: includes/eme-rsvp.php:5775
+#: includes/eme-rsvp.php:5793
 msgid "Partial payment"
 msgstr "Čiastočná platba"
 
@@ -5995,8 +5996,8 @@ msgstr "Maximálny počet dostupných miest pre toto podujatie. Vložte 0 pre ž
 #: includes/eme-members.php:3378
 #: includes/eme-people.php:2051
 #: includes/eme-people.php:2056
-#: includes/eme-rsvp.php:5791
-#: includes/eme-rsvp.php:5796
+#: includes/eme-rsvp.php:5838
+#: includes/eme-rsvp.php:5843
 msgid "Select an optional footer template"
 msgstr "Vyberte voliteľnú šablónu pätičky"
 
@@ -6004,8 +6005,8 @@ msgstr "Vyberte voliteľnú šablónu pätičky"
 #: includes/eme-members.php:3376
 #: includes/eme-people.php:2049
 #: includes/eme-people.php:2054
-#: includes/eme-rsvp.php:5789
-#: includes/eme-rsvp.php:5794
+#: includes/eme-rsvp.php:5836
+#: includes/eme-rsvp.php:5841
 msgid "Select an optional header template"
 msgstr "Vyberte voliteľnú šablónu hlavičky"
 
@@ -6094,12 +6095,12 @@ msgid "Payment failed for your booking for #_EVENTNAME, please try again."
 msgstr "Platba za vašu rezerváciu na #_EVENTNAME zlyhala, prosím skúste to znova."
 
 #: includes/eme-members.php:3476
-#: includes/eme-rsvp.php:5698
+#: includes/eme-rsvp.php:5745
 msgid "Filter on payment GW id"
 msgstr "Filtrovať na platbu GW id"
 
 #: includes/eme-members.php:3475
-#: includes/eme-rsvp.php:5697
+#: includes/eme-rsvp.php:5744
 msgid "Filter on payment id"
 msgstr "Filtrovať na ID platby"
 
@@ -6466,21 +6467,21 @@ msgstr "Nemáte oprávnenie spravovať skupiny!"
 msgid "You have no right to update this person!"
 msgstr "Nemáte oprávnenie aktualizovať túto osobu!"
 
-#: includes/eme-rsvp.php:5627
+#: includes/eme-rsvp.php:5674
 msgid "Manage approved bookings"
 msgstr "Spravovať schválené rezervácie"
 
-#: includes/eme-rsvp.php:5625
+#: includes/eme-rsvp.php:5672
 msgid "Manage pending bookings"
 msgstr "Spravovať nevybavené rezervácie"
 
 #. translators: %s is the event name
-#: includes/eme-rsvp.php:5616
+#: includes/eme-rsvp.php:5663
 msgid "Manage approved bookings for %s"
 msgstr "Spravovať schválené rezervácie pre %s"
 
 #. translators: %s is the event name
-#: includes/eme-rsvp.php:5613
+#: includes/eme-rsvp.php:5660
 msgid "Manage pending bookings for %s"
 msgstr "Spravovať čakajúce rezervácie pre %s"
 
@@ -6615,8 +6616,8 @@ msgstr "Email nevybavenej rezervácie"
 msgid "Booking Made or Approved Email"
 msgstr "Email rezervácie alebo schválenia"
 
-#: includes/eme-rsvp.php:5721
-#: includes/eme-rsvp.php:5739
+#: includes/eme-rsvp.php:5768
+#: includes/eme-rsvp.php:5786
 msgid "Delete booking (move to trash)"
 msgstr "Vymazať rezerváciu (presunúť do koša)"
 
@@ -7063,8 +7064,8 @@ msgstr "Môžete zaplatiť cez %s. Ak to chcete urobiť, kliknite na tlačidlo n
 msgid "Failure creating upload dir, please check your permissions."
 msgstr "Zlyhalo vytvorenie adresára pre nahrávanie, skontrolujte svoje povolenia."
 
-#: includes/eme-rsvp.php:1401
-#: includes/eme-rsvp.php:1409
+#: includes/eme-rsvp.php:1448
+#: includes/eme-rsvp.php:1456
 msgid "WP membership required to continue"
 msgstr "WP členstvo je potrebné pre pokračovanie"
 
@@ -7367,44 +7368,44 @@ msgstr "Táto voliteľná šablóna sa používa na odoslanie prílohy PDF v ema
 msgid "Membership card PDF template"
 msgstr "PDF šablóna členskej karty"
 
-#: includes/eme-rsvp.php:5741
+#: includes/eme-rsvp.php:5788
 msgid "Resend the mail for approved bookings"
 msgstr "Znovu odoslať e-mail pre schválené rezervácie"
 
-#: includes/eme-rsvp.php:5738
+#: includes/eme-rsvp.php:5785
 msgid "Make booking pending"
 msgstr "Označiť rezerváciu za čakajúcu na vybavenie"
 
-#: includes/eme-rsvp.php:5730
-#: includes/eme-rsvp.php:5748
+#: includes/eme-rsvp.php:5777
+#: includes/eme-rsvp.php:5795
 msgid "Put booking on the waitinglist"
 msgstr "Presunúť rezerváciu na čakací zoznam"
 
-#: includes/eme-rsvp.php:5729
+#: includes/eme-rsvp.php:5776
 msgid "Move booking off the waitinglist"
 msgstr "Presunúť rezerváciu z čakacieho zoznamu"
 
-#: includes/eme-rsvp.php:5723
+#: includes/eme-rsvp.php:5770
 msgid "Resend the mail for pending bookings"
 msgstr "Znovu odoslať e-mail pre čakajúce rezervácie"
 
-#: includes/eme-rsvp.php:5720
+#: includes/eme-rsvp.php:5767
 msgid "Approve booking"
 msgstr "Schváliť rezerváciu"
 
-#: includes/eme-rsvp.php:5717
+#: includes/eme-rsvp.php:5764
 msgid "Restore booking and mark approved"
 msgstr "Obnoviť rezerváciu a označiť ako schválené"
 
-#: includes/eme-rsvp.php:5716
+#: includes/eme-rsvp.php:5763
 msgid "Restore booking and mark pending"
 msgstr "Obnoviť rezerváciu a označiť ako nevybavené"
 
-#: includes/eme-rsvp.php:5714
+#: includes/eme-rsvp.php:5761
 msgid "Permanently delete booking"
 msgstr "Vymazať rezerváciu navždy"
 
-#: includes/eme-rsvp.php:5706
+#: includes/eme-rsvp.php:5753
 msgid "Filter bookings"
 msgstr "Filtrovať rezervácie"
 
@@ -7412,23 +7413,23 @@ msgstr "Filtrovať rezervácie"
 msgid "Pending Bookings"
 msgstr "Nevybavené rezervácie"
 
-#: includes/eme-rsvp.php:5204
+#: includes/eme-rsvp.php:5251
 msgid "Warning: the event related to this booking has been removed, editing is no longer allowed!"
 msgstr "Varovanie: podujatie súvisiace s touto rezerváciou bolo odstránené, úpravy už nie sú povolené!"
 
-#: includes/eme-rsvp.php:5189
+#: includes/eme-rsvp.php:5236
 msgid "Send emails for changed booking?"
 msgstr "Odoslať maily na zmenu rezervácie?"
 
-#: includes/eme-rsvp.php:5180
+#: includes/eme-rsvp.php:5227
 msgid "Edit booking"
 msgstr "Upraviť rezerváciu"
 
-#: includes/eme-rsvp.php:5147
+#: includes/eme-rsvp.php:5194
 msgid "Send emails for new booking?"
 msgstr "Poslať email novej rezervácii?"
 
-#: includes/eme-rsvp.php:5141
+#: includes/eme-rsvp.php:5188
 msgid "Add booking"
 msgstr "Pridať rezerváciu"
 
@@ -7447,7 +7448,7 @@ msgid "Only pending bookings"
 msgstr "Iba čakajúce rezervácie"
 
 #: includes/eme-events.php:10712
-#: includes/eme-rsvp.php:6434
+#: includes/eme-rsvp.php:6481
 msgid "Add booking for this event"
 msgstr "Pridať rezerváciu pre toto podujatie"
 
@@ -8363,7 +8364,7 @@ msgid "Custom Fields"
 msgstr "Vlastné polia"
 
 #: includes/eme-members.php:5610
-#: includes/eme-rsvp.php:1593
+#: includes/eme-rsvp.php:1640
 msgid "You did not enter a valid discount code"
 msgstr "Nezadali ste platný zľavový kód"
 
@@ -8376,7 +8377,7 @@ msgid "The following bookings have been cancelled:"
 msgstr "Nasledujúce rezervácie boli zrušené:"
 
 #: includes/eme-events.php:10714
-#: includes/eme-rsvp.php:6436
+#: includes/eme-rsvp.php:6483
 msgid "Password protected"
 msgstr "Chránené heslom"
 
@@ -8385,8 +8386,8 @@ msgstr "Chránené heslom"
 msgid "Filter on member status"
 msgstr "Filtrovať stav člena"
 
-#: includes/eme-rsvp.php:6774
-#: includes/eme-rsvp.php:6893
+#: includes/eme-rsvp.php:6821
+#: includes/eme-rsvp.php:6940
 msgid "Hint: for a booking on the waiting list, the only allowed action is to move it off the waiting list."
 msgstr "Pomôcka: pre rezerváciu v čakacej listine je jedinou povolenou akciou jej presunutie z čakacej listiny."
 
@@ -8472,7 +8473,7 @@ msgstr "Chybová správa"
 msgid "Empty email"
 msgstr "Prázdny email"
 
-#: includes/eme-rsvp.php:5206
+#: includes/eme-rsvp.php:5253
 msgid "Warning: the price of the event has changed compared to this booking, the new price will be taken into account for changes!"
 msgstr "Upozornenie: cena podujatia sa v porovnaní s touto rezerváciou zmenila, pri zmenách sa uplatní nová cena!"
 
@@ -8600,7 +8601,7 @@ msgstr "Ak vyberiete možnosť „Pole ľudia“ a použijete toto pole v rezerv
 #: includes/eme-members.php:6576
 #: includes/eme-members.php:6798
 #: includes/eme-people.php:847
-#: includes/eme-rsvp.php:5456
+#: includes/eme-rsvp.php:5503
 msgid "Problem accessing the uploaded the file, maybe some security issue?"
 msgstr "Problém s prístupom k nahranému súboru, možno nejaký problém so zabezpečením?"
 
@@ -8620,11 +8621,11 @@ msgstr "Odstrániť osobné údaje (a presunúť do koša)"
 msgid "Restore selected persons"
 msgstr "Obnoviť vybrané osoby"
 
-#: includes/eme-rsvp.php:5641
+#: includes/eme-rsvp.php:5688
 msgid "Show trash content"
 msgstr "Zobraziť obsah koša"
 
-#: includes/eme-rsvp.php:5639
+#: includes/eme-rsvp.php:5686
 msgid "Show regular content"
 msgstr "Zobraziť zoznam rezervácií"
 
@@ -8664,7 +8665,7 @@ msgstr "Rozhodli ste sa, že od nás nechcete dostávať emaily. Ste si istý?"
 #: includes/eme-events.php:6361
 #: includes/eme-events.php:6441
 #: includes/eme-events.php:6482
-#: includes/eme-rsvp.php:5683
+#: includes/eme-rsvp.php:5730
 #: includes/eme-tasks.php:677
 msgid "Filter on end date"
 msgstr "Filtrovať podľa dátumu ukončenia"
@@ -8684,7 +8685,7 @@ msgstr "Nastavenia emailov"
 msgid "Member of group(s)"
 msgstr "Člen skupiny (skupín)"
 
-#: includes/eme-rsvp.php:1316
+#: includes/eme-rsvp.php:1363
 msgid "Incorrect password given"
 msgstr "Zadané nesprávne heslo"
 
@@ -8756,7 +8757,7 @@ msgstr "Boli ste prihlásený."
 #: includes/eme-people.php:4996
 #: includes/eme-people.php:5082
 #: includes/eme-rsvp.php:857
-#: includes/eme-rsvp.php:1169
+#: includes/eme-rsvp.php:1180
 #: includes/eme-tasks.php:1950
 msgid "Bot detected. If you believe you've received this message in error please contact the site owner."
 msgstr "Bola zistený robot. Ak sa domnievate, že ste túto správu dostali omylom, kontaktujte vlastníka stránok."
@@ -9000,8 +9001,8 @@ msgstr "Ľudia vymazaní."
 #: includes/eme-discounts.php:266
 #: includes/eme-people.php:2043
 #: includes/eme-people.php:2046
-#: includes/eme-rsvp.php:5799
-#: includes/eme-rsvp.php:5802
+#: includes/eme-rsvp.php:5846
+#: includes/eme-rsvp.php:5849
 msgid "Select a group"
 msgstr "Vybrať skupinu"
 
@@ -9012,8 +9013,8 @@ msgstr "Pridať do skupiny"
 
 #: includes/eme-members.php:3352
 #: includes/eme-people.php:2029
-#: includes/eme-rsvp.php:5736
-#: includes/eme-rsvp.php:5754
+#: includes/eme-rsvp.php:5783
+#: includes/eme-rsvp.php:5801
 msgid "HTML output"
 msgstr "HTML výstup"
 
@@ -9092,7 +9093,7 @@ msgid "Add selected events to category"
 msgstr "Pridať vybrané podujatia do kategórie"
 
 #: includes/eme-events.php:6352
-#: includes/eme-rsvp.php:5674
+#: includes/eme-rsvp.php:5721
 msgid "Events without category"
 msgstr "Podujatia bez kategórie"
 
@@ -9797,7 +9798,7 @@ msgstr "Vyberte osobu, ktorej sa pošle náhľad emailu."
 msgid "Please enter a name for the event"
 msgstr "Zadajte prosím názov podujatia"
 
-#: includes/eme-rsvp.php:5426
+#: includes/eme-rsvp.php:5473
 msgid "During the time of your change, some free seats were taken leaving not enough free seats available anymore"
 msgstr "V čase vašej zmeny sa využili niektoré voľné miesta, takže už nie je k dispozícii dostatok voľných miest"
 
@@ -9932,16 +9933,16 @@ msgstr "Použiť EME captcha pre formuláre?"
 
 #: includes/eme-members.php:7619
 #: includes/eme-members.php:7781
-#: includes/eme-rsvp.php:6774
-#: includes/eme-rsvp.php:6808
-#: includes/eme-rsvp.php:6843
-#: includes/eme-rsvp.php:6893
-#: includes/eme-rsvp.php:6912
-#: includes/eme-rsvp.php:6948
-#: includes/eme-rsvp.php:7019
-#: includes/eme-rsvp.php:7061
-#: includes/eme-rsvp.php:7097
-#: includes/eme-rsvp.php:7214
+#: includes/eme-rsvp.php:6821
+#: includes/eme-rsvp.php:6855
+#: includes/eme-rsvp.php:6890
+#: includes/eme-rsvp.php:6940
+#: includes/eme-rsvp.php:6959
+#: includes/eme-rsvp.php:6995
+#: includes/eme-rsvp.php:7066
+#: includes/eme-rsvp.php:7108
+#: includes/eme-rsvp.php:7144
+#: includes/eme-rsvp.php:7261
 #: includes/eme-tasks.php:2395
 #: includes/eme-tasks.php:2421
 #: includes/eme-tasks.php:2445
@@ -9950,15 +9951,15 @@ msgstr "Pri vykonávaní požadovanej akcie sa vyskytol problém. Skontrolujte p
 
 #: includes/eme-members.php:7616
 #: includes/eme-members.php:7778
-#: includes/eme-rsvp.php:6771
-#: includes/eme-rsvp.php:6805
-#: includes/eme-rsvp.php:6849
-#: includes/eme-rsvp.php:6890
-#: includes/eme-rsvp.php:6954
-#: includes/eme-rsvp.php:7016
-#: includes/eme-rsvp.php:7058
-#: includes/eme-rsvp.php:7101
-#: includes/eme-rsvp.php:7220
+#: includes/eme-rsvp.php:6818
+#: includes/eme-rsvp.php:6852
+#: includes/eme-rsvp.php:6896
+#: includes/eme-rsvp.php:6937
+#: includes/eme-rsvp.php:7001
+#: includes/eme-rsvp.php:7063
+#: includes/eme-rsvp.php:7105
+#: includes/eme-rsvp.php:7148
+#: includes/eme-rsvp.php:7267
 msgid "The action has been executed successfully but there were some problems while sending mail."
 msgstr "Akcia bola úspešne vykonaná, ale pri odosielaní pošty sa vyskytli problémy."
 
@@ -9968,17 +9969,17 @@ msgstr "Akcia bola úspešne vykonaná, ale pri odosielaní pošty sa vyskytli p
 #: includes/eme-members.php:7775
 #: includes/eme-members.php:7800
 #: includes/eme-members.php:7817
-#: includes/eme-rsvp.php:6768
-#: includes/eme-rsvp.php:6802
-#: includes/eme-rsvp.php:6846
-#: includes/eme-rsvp.php:6887
-#: includes/eme-rsvp.php:6909
-#: includes/eme-rsvp.php:6951
-#: includes/eme-rsvp.php:7013
-#: includes/eme-rsvp.php:7055
-#: includes/eme-rsvp.php:7104
-#: includes/eme-rsvp.php:7166
-#: includes/eme-rsvp.php:7217
+#: includes/eme-rsvp.php:6815
+#: includes/eme-rsvp.php:6849
+#: includes/eme-rsvp.php:6893
+#: includes/eme-rsvp.php:6934
+#: includes/eme-rsvp.php:6956
+#: includes/eme-rsvp.php:6998
+#: includes/eme-rsvp.php:7060
+#: includes/eme-rsvp.php:7102
+#: includes/eme-rsvp.php:7151
+#: includes/eme-rsvp.php:7213
+#: includes/eme-rsvp.php:7264
 #: includes/eme-tasks.php:2392
 #: includes/eme-tasks.php:2418
 #: includes/eme-tasks.php:2442
@@ -10015,8 +10016,8 @@ msgstr "Poslať členom správy po vykonaní zmien?"
 
 #: includes/eme-members.php:3351
 #: includes/eme-people.php:2028
-#: includes/eme-rsvp.php:5735
-#: includes/eme-rsvp.php:5753
+#: includes/eme-rsvp.php:5782
+#: includes/eme-rsvp.php:5800
 msgid "PDF output"
 msgstr "PDF výstup"
 
@@ -10148,8 +10149,8 @@ msgstr "Formát textu zobrazeného po prihlásení na odber. Ak zostane prázdne
 #: includes/eme-members.php:3377
 #: includes/eme-people.php:2050
 #: includes/eme-people.php:2055
-#: includes/eme-rsvp.php:5790
-#: includes/eme-rsvp.php:5795
+#: includes/eme-rsvp.php:5837
+#: includes/eme-rsvp.php:5842
 msgid "Please select a template"
 msgstr "Prosím vyberte šablónu"
 
@@ -10225,7 +10226,7 @@ msgid "If you want, select an existing person to become a member"
 msgstr "Ak chcete, vyberte existujúcu osobu, ktorá sa stane členom"
 
 #: includes/eme-members.php:1719
-#: includes/eme-rsvp.php:5181
+#: includes/eme-rsvp.php:5228
 msgid "Click on this link to edit the corresponding person info"
 msgstr "Kliknite na tento odkaz pre úpravu informácií o zodpovedajúcej osobe"
 
@@ -10675,7 +10676,7 @@ msgstr "Vytvoriť kategóriu"
 msgid "Clear"
 msgstr "Vyčistiť"
 
-#: includes/eme-rsvp.php:5143
+#: includes/eme-rsvp.php:5190
 msgid "Be aware: the overbooking option is set."
 msgstr "Uvedomte si, že je nastavená možnosť nadpočetnej rezervácie."
 
@@ -10719,19 +10720,19 @@ msgstr "Import dokončený: %1$d vložených, %2$d chýb"
 msgid "Test mail settings"
 msgstr "Otestovať nastavenia emailu"
 
-#: includes/eme-rsvp.php:5727
-#: includes/eme-rsvp.php:5745
+#: includes/eme-rsvp.php:5774
+#: includes/eme-rsvp.php:5792
 msgid "Mark unpaid"
 msgstr "Označiť ako nezaplatené"
 
 #: includes/eme-events.php:10253
-#: includes/eme-rsvp.php:5726
-#: includes/eme-rsvp.php:5744
+#: includes/eme-rsvp.php:5773
+#: includes/eme-rsvp.php:5791
 msgid "Mark paid"
 msgstr "Označiť ako zaplatené"
 
-#: includes/eme-rsvp.php:1194
-#: includes/eme-rsvp.php:1207
+#: includes/eme-rsvp.php:1205
+#: includes/eme-rsvp.php:1218
 msgid "No event id detected"
 msgstr "Nezistilo sa id podujatia"
 
@@ -10786,7 +10787,7 @@ msgstr "Odoslať náhľad emailu"
 msgid "Enter a test recipient"
 msgstr "Vložiť testovacieho príjemcu"
 
-#: includes/eme-rsvp.php:1552
+#: includes/eme-rsvp.php:1599
 msgid "Massmail"
 msgstr "Hromadný email"
 
@@ -10806,7 +10807,7 @@ msgstr "Pretože poradovník emailov nie je aktivovaný, funkcia noviniek nie je
 
 #: includes/eme-members.php:5802
 #: includes/eme-people.php:463
-#: includes/eme-rsvp.php:6505
+#: includes/eme-rsvp.php:6552
 msgid "Never"
 msgstr "Nikdy"
 
@@ -10852,7 +10853,7 @@ msgstr "Importovať"
 #: includes/eme-members.php:6567
 #: includes/eme-members.php:6790
 #: includes/eme-people.php:837
-#: includes/eme-rsvp.php:5446
+#: includes/eme-rsvp.php:5493
 msgid "Problem detected while uploading the file"
 msgstr "Pri nahrávaní súboru sa vyskytol problém"
 
@@ -11007,8 +11008,8 @@ msgstr "Súradnice mapy polohy sú prázdne! Upravte toto miesto, aby ste to opr
 msgid "No categories defined."
 msgstr "Žiadne kategórie neboli definované."
 
-#: includes/eme-rsvp.php:1777
-#: includes/eme-rsvp.php:1804
+#: includes/eme-rsvp.php:1824
+#: includes/eme-rsvp.php:1851
 msgid "Warning: there was a problem sending you the booking mail, please contact the site administrator to sort this out."
 msgstr "Varovanie: pri odosielaní rezervačného e-mailu sa vyskytol problém. Pre vyriešenie problému, kontaktujte prosím správcu webu."
 
@@ -11020,7 +11021,7 @@ msgstr "Čas podujatia"
 msgid "Verify SMTP certificates?"
 msgstr "Overiť SMTP certifikáty?"
 
-#: includes/eme-rsvp.php:6497
+#: includes/eme-rsvp.php:6544
 msgid "(On waitinglist)"
 msgstr "(Čakajúce)"
 
@@ -11032,7 +11033,7 @@ msgstr "Počet miest, ktoré budú považované za čakaciu listinu."
 msgid "Waitinglist seats"
 msgstr "Miesta na čakacej listine"
 
-#: includes/eme-rsvp.php:1373
+#: includes/eme-rsvp.php:1420
 msgid "Please select at least one seat."
 msgstr "Prosím vyberte aspoň jedno miesto."
 
@@ -11090,7 +11091,7 @@ msgstr "Bola vložená nové opakovanie obsahujúce %d podujatí"
 #: includes/eme-events.php:6360
 #: includes/eme-events.php:6440
 #: includes/eme-events.php:6481
-#: includes/eme-rsvp.php:5682
+#: includes/eme-rsvp.php:5729
 #: includes/eme-tasks.php:676
 msgid "Filter on start date"
 msgstr "Filtrovať podľa dátumu začiatku"
@@ -11199,7 +11200,7 @@ msgstr "Použite formulár na odoslanie testovacieho emailu"
 msgid "Mark paid and approve"
 msgstr "Označiť ako zaplatené a schválené"
 
-#: includes/eme-rsvp.php:5696
+#: includes/eme-rsvp.php:5743
 msgid "Filter on unique nbr"
 msgstr "Filtrovať na unikátne číslo"
 
@@ -11208,7 +11209,7 @@ msgstr "Filtrovať na unikátne číslo"
 #: includes/eme-people.php:2105
 #: includes/eme-people.php:2112
 #: includes/eme-people.php:2370
-#: includes/eme-rsvp.php:5685
+#: includes/eme-rsvp.php:5732
 msgid "Filter on person"
 msgstr "Filtrovať na osobu"
 
@@ -11263,10 +11264,10 @@ msgstr "Chcete pri aktualizácii alebo deaktivácii odstrániť všetky uložen�
 #: includes/eme-members.php:7563
 #: includes/eme-members.php:7642
 #: includes/eme-members.php:7803
-#: includes/eme-rsvp.php:1262
-#: includes/eme-rsvp.php:5422
-#: includes/eme-rsvp.php:7137
-#: includes/eme-rsvp.php:7157
+#: includes/eme-rsvp.php:1309
+#: includes/eme-rsvp.php:5469
+#: includes/eme-rsvp.php:7184
+#: includes/eme-rsvp.php:7204
 msgid "There were some problems while sending mail."
 msgstr "Pri odosielaní pošty sa vyskytli problémy."
 
@@ -11292,7 +11293,7 @@ msgstr "Pri odosielaní pošty sa vyskytli problémy."
 #: includes/eme-people.php:1943
 #: includes/eme-people.php:2522
 #: includes/eme-rsvp.php:85
-#: includes/eme-rsvp.php:1510
+#: includes/eme-rsvp.php:1557
 msgid "First name"
 msgstr "Krstné meno"
 
@@ -11315,7 +11316,7 @@ msgstr "Rezervácie na"
 #: includes/eme-members.php:5753
 #: includes/eme-people.php:1380
 #: includes/eme-people.php:1700
-#: includes/eme-rsvp.php:3814
+#: includes/eme-rsvp.php:3861
 msgid "Applied discount %d no longer exists"
 msgstr "Použitá zľava %d už neexistuje"
 
@@ -11701,15 +11702,15 @@ msgstr "Aktualizácia zlyhala: "
 #: includes/eme-people.php:5904
 #: includes/eme-recurrence.php:676
 #: includes/eme-recurrence.php:846
-#: includes/eme-rsvp.php:1303
-#: includes/eme-rsvp.php:1391
-#: includes/eme-rsvp.php:5128
-#: includes/eme-rsvp.php:5135
-#: includes/eme-rsvp.php:5166
-#: includes/eme-rsvp.php:5173
-#: includes/eme-rsvp.php:5227
-#: includes/eme-rsvp.php:6078
-#: includes/eme-rsvp.php:6102
+#: includes/eme-rsvp.php:1350
+#: includes/eme-rsvp.php:1438
+#: includes/eme-rsvp.php:5175
+#: includes/eme-rsvp.php:5182
+#: includes/eme-rsvp.php:5213
+#: includes/eme-rsvp.php:5220
+#: includes/eme-rsvp.php:5274
+#: includes/eme-rsvp.php:6125
+#: includes/eme-rsvp.php:6149
 #: includes/eme-tasks.php:2194
 #: includes/eme-tasks.php:2347
 #: includes/eme-tasks.php:2358
@@ -11762,7 +11763,7 @@ msgstr "Zľavy"
 #: includes/eme-members.php:6605
 #: includes/eme-members.php:6827
 #: includes/eme-people.php:877
-#: includes/eme-rsvp.php:5486
+#: includes/eme-rsvp.php:5533
 msgid "Not all required fields present."
 msgstr "Nie sú uvedené všetky povinné polia."
 
@@ -12126,8 +12127,8 @@ msgstr "Vybrať podujatie(a)"
 #: includes/eme-mailer.php:2717
 #: includes/eme-mailer.php:2890
 #: includes/eme-members.php:7560
-#: includes/eme-rsvp.php:7134
-#: includes/eme-rsvp.php:7154
+#: includes/eme-rsvp.php:7181
+#: includes/eme-rsvp.php:7201
 msgid "The mail has been sent."
 msgstr "Email bol odoslaný."
 
@@ -12137,11 +12138,11 @@ msgid "Please enter both subject and message for the mail to be sent."
 msgstr "Zadajte prosím aj predmet aj správu pre email, ktorý sa má odoslať."
 
 #. translators: %d is the payment ID of the booking
-#: includes/eme-rsvp.php:6513
+#: includes/eme-rsvp.php:6560
 msgid "This is based on the payment ID of the booking: %d"
 msgstr "Toto je založené na platobnom ID rezervácie: %d"
 
-#: includes/eme-rsvp.php:6317
+#: includes/eme-rsvp.php:6364
 msgid "Click the name of the booker in order to see and/or edit the details of the booker."
 msgstr "Kliknutím na meno účastníka zobrazíte a/alebo upravíte jeho podrobnosti."
 
@@ -12154,8 +12155,8 @@ msgstr "Kliknutím na meno účastníka zobrazíte a/alebo upravíte jeho podrob
 #: includes/eme-events.php:10587
 #: includes/eme-events.php:10651
 #: includes/eme-events.php:10653
-#: includes/eme-rsvp.php:6372
-#: includes/eme-rsvp.php:6462
+#: includes/eme-rsvp.php:6419
+#: includes/eme-rsvp.php:6509
 msgid "Approved:"
 msgstr "Schválené:"
 
@@ -12167,7 +12168,7 @@ msgstr "Cena podujatia"
 msgid "Booker"
 msgstr "Meno rezervujúceho"
 
-#: includes/eme-rsvp.php:5765
+#: includes/eme-rsvp.php:5812
 msgid "Send emails to attendees upon changes being made?"
 msgstr "Posielať účastníkom email po vykonaní zmien?"
 
@@ -12178,23 +12179,23 @@ msgstr "Posielať účastníkom email po vykonaní zmien?"
 msgid "Event"
 msgstr "Podujatie"
 
-#: includes/eme-rsvp.php:5411
+#: includes/eme-rsvp.php:5458
 msgid "Booking updated"
 msgstr "Rezervácia aktualizovaná"
 
 #: includes/eme-events.php:1624
 #: includes/eme-events.php:1727
-#: includes/eme-rsvp.php:4050
-#: includes/eme-rsvp.php:4076
+#: includes/eme-rsvp.php:4097
+#: includes/eme-rsvp.php:4123
 msgid "Cancel booking"
 msgstr "Zrušiť rezerváciu"
 
-#: includes/eme-rsvp.php:3637
+#: includes/eme-rsvp.php:3684
 msgid "No bookings found."
 msgstr "Žiadne rezervácie nenájdené."
 
-#: includes/eme-rsvp.php:3539
-#: includes/eme-rsvp.php:3590
+#: includes/eme-rsvp.php:3586
+#: includes/eme-rsvp.php:3637
 msgid "No responses yet!"
 msgstr "Zatiaľ žiadna odpoveď!"
 
@@ -12217,31 +12218,31 @@ msgstr "Nevybavené"
 msgid "Approved"
 msgstr "Schválené"
 
-#: includes/eme-rsvp.php:1650
+#: includes/eme-rsvp.php:1697
 msgid "Booking cannot be made: not enough seats available!"
 msgstr "Rezervácia už nie je možná: všetky miesta sú obsadené!"
 
-#: includes/eme-rsvp.php:1626
-#: includes/eme-rsvp.php:1628
-#: includes/eme-rsvp.php:1631
-#: includes/eme-rsvp.php:1635
+#: includes/eme-rsvp.php:1673
+#: includes/eme-rsvp.php:1675
+#: includes/eme-rsvp.php:1678
+#: includes/eme-rsvp.php:1682
 msgid "Please enter a correct number of seats to reserve"
 msgstr "Prosím vložte správny počet miest pre rezerváciu"
 
 #. translators: %s is the list of missing required field names
-#: includes/eme-rsvp.php:1583
+#: includes/eme-rsvp.php:1630
 msgid "Please make sure all of the following required fields are filled out: %s"
 msgstr "Skontrolujte prosím, či sú vyplnené všetky nasledujúce povinné polia: %s"
 
-#: includes/eme-rsvp.php:1423
+#: includes/eme-rsvp.php:1470
 msgid "Please fill out your last name"
 msgstr "Prosím, vyplňte vaše priezvisko"
 
-#: includes/eme-rsvp.php:1265
+#: includes/eme-rsvp.php:1312
 msgid "There are no bookings associated to this name and email"
 msgstr "Nie sú žiadne rezervácie na toto meno a email"
 
-#: includes/eme-rsvp.php:1260
+#: includes/eme-rsvp.php:1307
 msgid "Booking deleted"
 msgstr "Rezervácia vymazaná"
 
@@ -12261,7 +12262,7 @@ msgstr "Rezervácia vymazaná"
 #: includes/eme-people.php:5006
 #: includes/eme-people.php:5093
 #: includes/eme-rsvp.php:869
-#: includes/eme-rsvp.php:1181
+#: includes/eme-rsvp.php:1192
 #: includes/eme-tasks.php:1962
 msgid "Form tampering detected. If you believe you've received this message in error please contact the site owner."
 msgstr "Zistila sa manipulácia s formulárom. Ak sa domnievate, že ste túto správu dostali omylom, kontaktujte vlastníka stránok."
@@ -12420,7 +12421,7 @@ msgstr "Aktualizovať osobu"
 #: includes/eme-people.php:1045
 #: includes/eme-people.php:1220
 #: includes/eme-people.php:2623
-#: includes/eme-rsvp.php:1543
+#: includes/eme-rsvp.php:1590
 msgid "Country"
 msgstr "Krajina"
 
@@ -12432,7 +12433,7 @@ msgstr "Krajina"
 #: includes/eme-people.php:1044
 #: includes/eme-people.php:1219
 #: includes/eme-people.php:2628
-#: includes/eme-rsvp.php:1538
+#: includes/eme-rsvp.php:1585
 msgid "State"
 msgstr "Štát"
 
@@ -12444,7 +12445,7 @@ msgstr "Štát"
 #: includes/eme-people.php:1041
 #: includes/eme-people.php:1216
 #: includes/eme-people.php:2618
-#: includes/eme-rsvp.php:1524
+#: includes/eme-rsvp.php:1571
 msgid "City"
 msgstr "Mesto"
 
@@ -13852,7 +13853,7 @@ msgstr "Zaplatiť cez %s"
 #: includes/eme-people.php:1060
 #: includes/eme-people.php:1260
 #: includes/eme-people.php:1610
-#: includes/eme-rsvp.php:1547
+#: includes/eme-rsvp.php:1594
 msgid "Comment"
 msgstr "Komentár"
 
@@ -13876,7 +13877,7 @@ msgstr "Miesta"
 #: includes/eme-people.php:1222
 #: includes/eme-people.php:1557
 #: includes/eme-people.php:4787
-#: includes/eme-rsvp.php:1503
+#: includes/eme-rsvp.php:1550
 msgid "Phone number"
 msgstr "Telefón"
 
@@ -13940,7 +13941,7 @@ msgstr "Vaša ulica"
 #: includes/eme-events.php:10136
 #: includes/eme-locations.php:2584
 #: includes/eme-mailer.php:2039
-#: includes/eme-rsvp.php:6359
+#: includes/eme-rsvp.php:6406
 msgid "Edit"
 msgstr "(Upraviť)"
 
@@ -14766,7 +14767,7 @@ msgstr "Zvážte nevybavené rezervácie ako voľné miesta pre nové rezerváci
 #: includes/eme-events.php:10087
 #: includes/eme-events.php:10712
 #: includes/eme-options.php:1434
-#: includes/eme-rsvp.php:6434
+#: includes/eme-rsvp.php:6481
 msgid "RSVP"
 msgstr "Rezervácie"
 
@@ -14923,7 +14924,7 @@ msgstr "Denne"
 
 #: includes/eme-attendances.php:258
 #: includes/eme-events.php:10742
-#: includes/eme-rsvp.php:6476
+#: includes/eme-rsvp.php:6523
 msgid "All day"
 msgstr "Celý deň"
 
@@ -14941,14 +14942,14 @@ msgstr "Náhľad podujatia"
 
 #: includes/eme-events.php:7000
 #: includes/eme-events.php:10623
-#: includes/eme-rsvp.php:6424
+#: includes/eme-rsvp.php:6471
 #: includes/eme-tasks.php:2312
 msgid "CSV export"
 msgstr "CSV export"
 
 #: includes/eme-events.php:6999
 #: includes/eme-events.php:10622
-#: includes/eme-rsvp.php:6423
+#: includes/eme-rsvp.php:6470
 msgid "Printable view"
 msgstr "Tlačiteľné zobrazenie"
 
@@ -14958,7 +14959,7 @@ msgstr "Zadarmo:"
 
 #: includes/eme-events.php:6940
 #: includes/eme-events.php:10554
-#: includes/eme-rsvp.php:6369
+#: includes/eme-rsvp.php:6416
 msgid "RSVP Info: "
 msgstr "Rezervácie: "
 
@@ -14976,7 +14977,7 @@ msgid "Category"
 msgstr "Kategória"
 
 #: includes/eme-events.php:10538
-#: includes/eme-rsvp.php:6362
+#: includes/eme-rsvp.php:6409
 #: includes/eme-tasks.php:2310
 msgid "Edit event"
 msgstr "Upraviť podujatie"
@@ -15050,7 +15051,7 @@ msgstr "Vymazať vybrané e-maily"
 #: includes/eme-people.php:2011
 #: includes/eme-people.php:2378
 #: includes/eme-people.php:2411
-#: includes/eme-rsvp.php:5712
+#: includes/eme-rsvp.php:5759
 #: includes/eme-tasks.php:692
 #: includes/eme-templates.php:182
 msgid "Bulk Actions"
@@ -15063,7 +15064,7 @@ msgid "Filter"
 msgstr "Filtrovať"
 
 #: includes/eme-events.php:6351
-#: includes/eme-rsvp.php:5673
+#: includes/eme-rsvp.php:5720
 msgid "All categories"
 msgstr "Všetky kategórie"
 
@@ -15076,20 +15077,20 @@ msgid "Event Status"
 msgstr "Stav podujatia"
 
 #: includes/eme-events.php:6271
-#: includes/eme-rsvp.php:5578
+#: includes/eme-rsvp.php:5625
 #: includes/eme-tasks.php:652
 msgid "Future events"
 msgstr "Budúce podujatia"
 
 #: events-manager.php:362
 #: includes/eme-events.php:6270
-#: includes/eme-rsvp.php:5577
+#: includes/eme-rsvp.php:5624
 #: includes/eme-tasks.php:651
 msgid "All events"
 msgstr "Všetky podujatia"
 
 #: includes/eme-events.php:6269
-#: includes/eme-rsvp.php:5576
+#: includes/eme-rsvp.php:5623
 #: includes/eme-tasks.php:650
 msgid "Past events"
 msgstr "Minulé podujatia"
@@ -15271,7 +15272,7 @@ msgstr "Pridať nové podujatie"
 #: includes/eme-people.php:2058
 #: includes/eme-people.php:2382
 #: includes/eme-people.php:2416
-#: includes/eme-rsvp.php:5804
+#: includes/eme-rsvp.php:5851
 #: includes/eme-tasks.php:704
 #: includes/eme-templates.php:185
 msgid "Apply"
@@ -15452,8 +15453,8 @@ msgstr "Atribúty pridať sem"
 #: includes/eme-people.php:5511
 #: includes/eme-people.php:5512
 #: includes/eme-people.php:5583
-#: includes/eme-rsvp.php:4122
-#: includes/eme-rsvp.php:6514
+#: includes/eme-rsvp.php:4169
+#: includes/eme-rsvp.php:6561
 #: includes/eme-ui-helpers.php:153
 #: includes/eme-ui-helpers.php:183
 #: includes/eme-ui-helpers.php:297
@@ -15493,8 +15494,8 @@ msgstr "Nie"
 #: includes/eme-people.php:5511
 #: includes/eme-people.php:5512
 #: includes/eme-people.php:5583
-#: includes/eme-rsvp.php:4122
-#: includes/eme-rsvp.php:6514
+#: includes/eme-rsvp.php:4169
+#: includes/eme-rsvp.php:6561
 #: includes/eme-ui-helpers.php:152
 #: includes/eme-ui-helpers.php:182
 #: includes/eme-ui-helpers.php:298
@@ -15538,13 +15539,13 @@ msgstr ""
 msgid "Show statistics"
 msgstr ""
 
-#: includes/eme-rsvp.php:1608
+#: includes/eme-rsvp.php:1655
 msgid "An invitation is required to use the discount you entered"
 msgstr ""
 
 #: includes/eme-members.php:1318
 #: includes/eme-members.php:1344
-#: includes/eme-rsvp.php:1435
+#: includes/eme-rsvp.php:1482
 #: includes/eme-tasks.php:2043
 msgid "The name and email address you entered do not match your account."
 msgstr ""
@@ -15737,15 +15738,15 @@ msgstr ""
 msgid "The seat layout for this event has not been defined."
 msgstr ""
 
-#: includes/eme-rsvp.php:1343
+#: includes/eme-rsvp.php:1390
 msgid "Seat selection is not available when booking multiple events at once."
 msgstr ""
 
-#: includes/eme-rsvp.php:5246
+#: includes/eme-rsvp.php:5293
 msgid "A booking with selected seats cannot be transferred to another event."
 msgstr ""
 
-#: includes/eme-rsvp.php:5394
+#: includes/eme-rsvp.php:5441
 msgid "The seats could not be updated, please try again."
 msgstr ""
 
@@ -16052,4 +16053,12 @@ msgstr ""
 
 #: includes/eme-events.php:7159
 msgid "The event name is missing!"
+msgstr ""
+
+#: includes/eme-rsvp.php:963
+msgid "RSVP is not allowed for this event at this time."
+msgstr ""
+
+#: includes/eme-rsvp.php:1230
+msgid "RSVP is not active for this event."
 msgstr ""

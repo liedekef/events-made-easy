@@ -5942,13 +5942,6 @@ function eme_get_rsvp_event_arr( $event_ids ) {
         return;
     }
 
-    // optimize if only 1 event id
-    if ( count( $event_ids ) == 1 ) {
-        $events   = [];
-        $events[] = eme_get_event( $event_ids[0] );
-        return $events;
-    }
-
     $events_table = EME_DB_PREFIX . EME_EVENTS_TBNAME;
     $conditions = [];
     $sql_params = [];
@@ -5963,15 +5956,16 @@ function eme_get_rsvp_event_arr( $event_ids ) {
     $conditions[] = 'event_rsvp = 1';
 
     // in the frontend and not logged in, only show public events
-    // since this function is only called from the frontend for the multibooking form, we can drop the is_admin, but hey ...
     if ( ! eme_is_admin_request() ) {
+        $statuses   = [ EME_EVENT_STATUS_PUBLIC, EME_EVENT_STATUS_UNLISTED ];
+        $status_sql = 'event_status IN (' . implode( ',', array_fill( 0, count( $statuses ), '%d' ) ) . ')';
+        $params     = $statuses;
         if ( is_user_logged_in() ) {
-            $conditions[] = 'event_status IN (%d, %d)';
-            $sql_params = array_merge( $sql_params, [EME_EVENT_STATUS_PUBLIC, EME_EVENT_STATUS_PRIVATE] );
-        } else {
-            $conditions[] = 'event_status = %d';
-            $sql_params[] = EME_EVENT_STATUS_PUBLIC;
+            $status_sql .= ' OR event_status = %d OR (event_status = %d AND event_author = %d)';
+            $params      = array_merge( $params, [ EME_EVENT_STATUS_PRIVATE, EME_EVENT_STATUS_DRAFT, get_current_user_id() ] );
         }
+        $conditions[] = "($status_sql)";
+        $sql_params   = array_merge( $sql_params, $params );
     }
 
     $where = implode( ' AND ', $conditions );

@@ -108,6 +108,12 @@ function eme_add_multibooking_form( $events, $template_id_header = 0, $template_
     }
 
     if ( ! eme_is_admin_request() ) {
+        if ( $event['event_status'] == EME_EVENT_STATUS_FS_DRAFT) {
+            return '';
+        }
+        if ( $event['event_status'] == EME_EVENT_STATUS_DRAFT && intval( $event['event_author'] ) !== get_current_user_id()) {
+            return '';
+        }
         if ( ( $registration_wp_users_only || ! empty( $event['event_properties']['rsvp_required_group_ids']) || ! empty( $event['event_properties']['rsvp_required_membership_ids']) || $event['event_status'] == EME_EVENT_STATUS_PRIVATE || $event['event_status'] == EME_EVENT_STATUS_DRAFT || $event['event_status'] == EME_EVENT_STATUS_FS_DRAFT ) && ! is_user_logged_in() ) {
             $form_html  = "<div class='eme-message-error eme-rsvp-message eme-rsvp-message-error'>";
             $format     = get_option( 'eme_rsvp_login_required_string' );
@@ -959,17 +965,6 @@ function eme_add_bookings_ajax() {
     }
 
     $event       = $events[0];
-    if ( eme_event_rsvp_status( $event ) !== 1 ) {
-        $form_html = __( 'RSVP is not allowed for this event at this time.', 'events-made-easy' );
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $form_html,
-            ]
-        );
-        wp_die();
-    }
     $captcha_res = eme_check_captcha( $event['event_properties'] );
 
     if ( isset( $_POST['eme_is_multibooking'] ) && intval( $_POST['eme_is_multibooking'] ) > 0 ) {
@@ -1175,6 +1170,7 @@ function eme_add_bookings_ajax() {
 add_action( 'wp_ajax_eme_cancel_bookings', 'eme_cancel_bookings_ajax' );
 add_action( 'wp_ajax_nopriv_eme_cancel_bookings', 'eme_cancel_bookings_ajax' );
 function eme_cancel_bookings_ajax() {
+    eme_mark_frontend_request();
     // check for spammers as early as possible
     if ( ! isset( $_POST['honeypot_check'] ) || ! empty( $_POST['honeypot_check'] ) ) {
         $form_html = __( "Bot detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
@@ -1444,9 +1440,22 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
             continue;
         }
 
-        if ( ( $event['event_status'] == EME_EVENT_STATUS_PRIVATE || $event['event_status'] == EME_EVENT_STATUS_DRAFT || $event['event_status'] == EME_EVENT_STATUS_FS_DRAFT  ) && ! is_user_logged_in() ) {
-            $form_html .= __( 'WP membership required to continue', 'events-made-easy' );
-            continue;
+        // frontend only: the event status must allow this visitor to book and rsvp must be open
+        // (the backend can book outside those limits)
+        if ( ! $eme_is_admin_request ) {
+            if ( ! eme_event_status_bookable_in_frontend( $event ) ) {
+                $form_html .= __( 'Not allowed', 'events-made-easy' );
+                continue;
+            }
+            $rsvp_status = eme_event_rsvp_status( $event );
+            if ( $rsvp_status != 1 ) {
+                if ( $rsvp_status == 0 ) {
+                    $form_html .= eme_translate( get_option( 'eme_rsvp_not_yet_allowed_string' ) );
+                } else {
+                    $form_html .= eme_translate( get_option( 'eme_rsvp_no_longer_allowed_string' ) );
+                }
+                continue;
+            }
         }
 
         $registration_wp_users_only = $event['registration_wp_users_only'];
@@ -5976,6 +5985,23 @@ function eme_get_seat_booking_multiprice_arr( $booking ) {
         $price = eme_convert_multi2array( $basic_price );
     }
     return $price;
+}
+
+// which event statuses may a frontend visitor book?
+// public and unlisted: everybody; private: logged-in users; draft (= test mode): only the event author
+// everything else (frontend draft, trash, unknown): never
+function eme_event_status_bookable_in_frontend( $event ) {
+    switch ( intval( $event['event_status'] ) ) {
+        case EME_EVENT_STATUS_PUBLIC:
+        case EME_EVENT_STATUS_UNLISTED:
+            return true;
+        case EME_EVENT_STATUS_PRIVATE:
+            return is_user_logged_in();
+        case EME_EVENT_STATUS_DRAFT:
+            return is_user_logged_in() && intval( $event['event_author'] ) === get_current_user_id();
+        default:
+            return false;
+    }
 }
 
 function eme_is_event_rsvp( $event ) {

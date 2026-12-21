@@ -2671,6 +2671,19 @@ function eme_get_event_placeholder_handler_definitions() {
             $only_if_not_registered = 1;
             return eme_add_booking_form( $ctx['event']['event_id'], $only_if_not_registered );
         },
+        '/#_REMOVEBOOKINGFORM$|#_DELBOOKINGFORM$|#_DELETEBOOKINGFORM$|#_CANCELBOOKINGFORM$|#_CANCEL_ALL_BOOKINGS_FORM$/' => function( $result, $matches, $ctx ) {
+            if ( $ctx['target'] == 'rss' || $ctx['target'] == 'text' ) {
+                return '';
+            }
+            if ( is_user_logged_in() ) {
+                if ( isset( $_POST['eme_eventAction'] ) && eme_sanitize_request( $_POST['eme_eventAction']) == 'pay_bookings' && isset( $_POST['eme_message'] ) && isset( $_POST['eme_payment_id'] ) ) {
+                    return '';
+                } else {
+                    return eme_cancel_bookings_form( $ctx['event']['event_id'] );
+                }
+            }
+            return '';
+        },
         '/#_REMOVEBOOKINGFORM$|#_DELBOOKINGFORM$|#_DELETEBOOKINGFORM$|#_CANCELBOOKINGFORM$|#_CANCEL_ALL_BOOKINGS_FORM$|#_REMOVEBOOKINGFORM_IF_REGISTERED|#_DELBOOKINGFORM_IF_REGISTERED|#_DELETEBOOKINGFORM_IF_REGISTERED|#_CANCELBOOKINGFORM_IF_REGISTERED|#_CANCEL_ALL_BOOKINGS_FORM_IF_REGISTERED/' => function( $result, $matches, $ctx ) {
             if ( $ctx['target'] == 'rss' || $ctx['target'] == 'text' ) {
                 return '';

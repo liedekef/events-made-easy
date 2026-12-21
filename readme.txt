@@ -103,6 +103,9 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
+= 3.3.20 (2026/12/21) =
+* While only for logged in users, #_CANCELBOOKINGFORM shows the form always (as it used to) and #_CANCELBOOKINGFORM_IF_REGISTERED only if the user already had bookings on his name for the relevant event
+
 = 3.3.19 (2026/12/21) =
 * Explicitly allow/disable cancel rsvp per event
 * Stripe API update to 24.0

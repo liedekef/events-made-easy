@@ -1312,11 +1312,10 @@ function eme_replace_cancelformfields_placeholders( $event ) {
         return '';
     }
 
-    $registration_wp_users_only = $event['registration_wp_users_only'];
-    if ( $registration_wp_users_only && ! is_user_logged_in() ) {
+    if ( !is_user_logged_in() ) {
         return '';
     }
-    $readonly = $registration_wp_users_only ? "readonly='readonly'" : '';
+    $readonly = "readonly='readonly'";
 
     if ( ! eme_is_empty_string( $event['event_cancel_form_format'] ) ) {
         $format = $event['event_cancel_form_format'];
@@ -1333,25 +1332,12 @@ function eme_replace_cancelformfields_placeholders( $event ) {
         $selected_captcha = $event['event_properties']['selected_captcha'];
     }
 
-    $person = eme_new_person();
-    if ( is_user_logged_in() ) {
-        $current_user = wp_get_current_user();
-        $fetched      = eme_get_person_by_wp_id( $current_user->ID );
-        $person       = $fetched ?: eme_fake_person_by_wp_id( $current_user->ID );
-    }
+    $current_user = wp_get_current_user();
+    $fetched      = eme_get_person_by_wp_id( $current_user->ID );
+    $person       = $fetched ?: eme_fake_person_by_wp_id( $current_user->ID );
     $person = eme_esc_person_for_form( $person );
 
     $ctx      = [ 'required' => false, 'required_att' => '' ];
-
-    // Pre-validate required placeholders before running the dispatch
-    $has_lastname = preg_match( '/#(REQ|ESC)?_(LASTNAME|NAME)/', $format );
-    $has_email    = preg_match( '/#(REQ|ESC)?_(EMAIL|HTML5_EMAIL)/', $format );
-    if ( ! $has_lastname || ! $has_email ) {
-        return "<div id='message' class='eme-message-error eme-rsvp-message-error'>"
-            . __( 'Not all required fields are present in the form. We need at least #_LASTNAME and #_EMAIL placeholders.', 'events-made-easy' )
-            . '</div>';
-    }
-
     $handlers = [
         '/#_(NAME|LASTNAME)(\{.+?\})?$/' => function( $result, $matches, $ctx ) use ( $person, $readonly ) {
             $placeholder_text = isset( $matches[2] )

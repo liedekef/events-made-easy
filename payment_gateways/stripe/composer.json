@@ -1,5 +1,5 @@
 {
     "require": {
-        "stripe/stripe-php": "^23.0"
+        "stripe/stripe-php": "^24.0"
     }
 }

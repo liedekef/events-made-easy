@@ -1546,10 +1546,10 @@ function eme_payment_form_fondy( $item_name, $payment, $baseprice, $cur, $multi_
 // The eme_complete_transaction_* functions return 'paid', 'pending' (money on its way, final result
 // arrives via the gateway notification) or 'failed'
 function eme_complete_transaction_instamojo( $payment ) {
+    require_once EME_PLUGIN_DIR . 'payment_gateways/instamojo/vendor/autoload.php';
     $gateway              = 'instamojo';
     $instamojo_key        = get_option( 'eme_instamojo_key' );
     $instamojo_auth_token = get_option( 'eme_instamojo_auth_token' );
-    require_once EME_PLUGIN_DIR . 'payment_gateways/instamojo/vendor/autoload.php';
     $mode = get_option( 'eme_instamojo_env' );
     if ( preg_match( '/sandbox/', $mode ) ) {
         $api = new Instamojo\Instamojo( $instamojo_key, $instamojo_auth_token, 'https://test.instamojo.com/api/1.1/' );
@@ -1619,19 +1619,22 @@ function eme_complete_transaction_sumup( $payment ) {
 }
 
 function eme_complete_transaction_stripe( $payment ) {
+    require_once EME_PLUGIN_DIR . 'payment_gateways/stripe/stripe-api.php';
     $gateway = 'stripe';
-    require_once EME_PLUGIN_DIR . 'payment_gateways/stripe/vendor/autoload.php';
     $eme_stripe_private_key = get_option( 'eme_stripe_private_key' );
-    \Stripe\Stripe::setApiKey( "$eme_stripe_private_key" );
 
     $stripe_sessionid = $payment['pg_pid'];
-    $stripe_session   = \Stripe\Checkout\Session::retrieve( $stripe_sessionid );
+    try {
+        $stripe_session = eme_stripe_request( 'GET', 'checkout/sessions/' . rawurlencode( $stripe_sessionid ), [], $eme_stripe_private_key );
+    } catch ( Exception $e ) {
+        return 'failed';
+    }
     // we don't trust the payment given, we use the one in the session from stripe
     $payment_id   = $stripe_session->client_reference_id;
     $stripe_pi_id = $stripe_session->payment_intent;
-    if ( $payment_id == $payment['id'] ) {
+    if ( $payment_id == $payment['id'] && ! empty( $stripe_pi_id ) ) {
         try {
-            $stripe_pi = \Stripe\PaymentIntent::retrieve( $stripe_pi_id );
+            $stripe_pi = eme_stripe_request( 'GET', 'payment_intents/' . rawurlencode( $stripe_pi_id ), [], $eme_stripe_private_key );
         } catch ( Exception $e ) {
             return 'failed';
         }
@@ -2199,12 +2202,9 @@ function eme_notification_sumup() {
 }
 
 function eme_notification_stripe() {
-    $gateway  = 'stripe'; 
-    $eme_stripe_private_key = get_option( 'eme_stripe_private_key' );
-    $webhook_secret         = get_option( 'eme_stripe_webhook_secret' );
-
-    require_once EME_PLUGIN_DIR . 'payment_gateways/stripe/vendor/autoload.php';
-    \Stripe\Stripe::setApiKey( "$eme_stripe_private_key" );
+    require_once EME_PLUGIN_DIR . 'payment_gateways/stripe/stripe-api.php';
+    $gateway        = 'stripe';
+    $webhook_secret = get_option( 'eme_stripe_webhook_secret' );
 
     if ( empty( $webhook_secret ) || ( $_SERVER['REQUEST_METHOD'] ?? '' ) !== 'POST' ) {
         http_response_code( 403 );
@@ -2213,21 +2213,15 @@ function eme_notification_stripe() {
 
     $payload    = @file_get_contents( 'php://input' );
     $sig_header = $_SERVER['HTTP_STRIPE_SIGNATURE'] ?? '';
-    $event      = null;
 
     // verify the signature
-    try {
-        $event = \Stripe\Webhook::constructEvent(
-            $payload,
-            $sig_header,
-            $webhook_secret
-        );
-    } catch ( \UnexpectedValueException $e ) {
-        // Invalid payload
+    if ( ! eme_stripe_verify_signature( $payload, $sig_header, $webhook_secret ) ) {
         http_response_code( 400 );
         return;
-    } catch ( \Stripe\Exception\SignatureVerificationException $e ) {
-        // Invalid signature
+    }
+    $event = json_decode( $payload );
+    if ( ! is_object( $event ) || empty( $event->type ) || empty( $event->data->object ) ) {
+        // Invalid payload
         http_response_code( 400 );
         return;
     }
@@ -2334,6 +2328,7 @@ function eme_paypal_webhook() {
 }
 
 function eme_stripe_webhook() {
+    require_once EME_PLUGIN_DIR . 'payment_gateways/stripe/stripe-api.php';
     $gateway = "stripe";
     $eme_stripe_private_key = get_option( 'eme_stripe_private_key' );
     if ( empty( $eme_stripe_private_key ) ) {
@@ -2347,37 +2342,36 @@ function eme_stripe_webhook() {
         return;
     }
 
-    require_once EME_PLUGIN_DIR . 'payment_gateways/stripe/vendor/autoload.php';
-    \Stripe\Stripe::setApiKey( "$eme_stripe_private_key" );
-
     // first check all webhooks, delete the one matching our url and recreate it, otherwise we can't get the secret
     $webhooks = null;
     try {
-        $webhooks = \Stripe\WebhookEndpoint::all( [ 'limit' => 100 ] );
-        if ( ! empty( $webhooks ) ) {
+        $webhooks = eme_stripe_request( 'GET', 'webhook_endpoints', [ 'limit' => 100 ], $eme_stripe_private_key );
+        if ( ! empty( $webhooks->data ) ) {
             foreach ( $webhooks->data as $webhook ) {
-                $endpoint_id = $webhook->id;
-                $endpoint    = \Stripe\WebhookEndpoint::retrieve( "$endpoint_id" );
-                if ( $endpoint->url == $notification_link ) {
-                    $endpoint->delete();
+                if ( $webhook->url == $notification_link ) {
+                    eme_stripe_request( 'DELETE', 'webhook_endpoints/' . rawurlencode( $webhook->id ), [], $eme_stripe_private_key );
                 }
             }
         }
-    } catch ( \Stripe\Exception\InvalidRequestException $e ) {
+    } catch ( Exception $e ) {
         update_option( 'eme_stripe_webhook_error', $e->getMessage() );
         return;
     }
 
     update_option( 'eme_stripe_webhook_secret', '' );
     try {
-        $endpoint = \Stripe\WebhookEndpoint::create(
+        $endpoint = eme_stripe_request(
+            'POST',
+            'webhook_endpoints',
             [
                 'url'            => $notification_link,
+                'api_version'    => EME_STRIPE_API_VERSION,
                 'enabled_events' => [ 'checkout.session.completed', 'checkout.session.async_payment_succeeded' ],
-            ]
+            ],
+            $eme_stripe_private_key
         );
-    } catch ( \Stripe\Exception\InvalidRequestException $e ) {
-            update_option( 'eme_stripe_webhook_error', $e->getMessage() );
+    } catch ( Exception $e ) {
+        update_option( 'eme_stripe_webhook_error', $e->getMessage() );
         return;
     }
     update_option( 'eme_stripe_webhook_secret', $endpoint->secret );
@@ -2823,6 +2817,7 @@ function eme_charge_fdgg() {
 }
 
 function eme_charge_stripe() {
+    require_once EME_PLUGIN_DIR . 'payment_gateways/stripe/stripe-api.php';
     $gateway = "stripe";
     $events_page_link = eme_get_events_page();
     $payment_id       = intval( $_POST['payment_id'] ?? 0 );
@@ -2859,10 +2854,6 @@ function eme_charge_stripe() {
         $item_name = $description;
     }
 
-    require_once EME_PLUGIN_DIR . 'payment_gateways/stripe/vendor/autoload.php';
-    \Stripe\Stripe::setApiKey( "$eme_stripe_private_key" );
-    \Stripe\Stripe::setAppInfo( 'WordPress Events Made Easy Stripe plugin' );
-
     $stripe_session_params = [
         'payment_intent_data'  => [ 'description' => $description ],
         'line_items'           => [
@@ -2894,7 +2885,13 @@ function eme_charge_stripe() {
         }
     }
 
-    $stripe_session = \Stripe\Checkout\Session::create($stripe_session_params);
+    try {
+        $stripe_session = eme_stripe_request( 'POST', 'checkout/sessions', $stripe_session_params, $eme_stripe_private_key );
+    } catch ( Exception $e ) {
+        error_log( "EME $gateway session creation failed for payment $payment_id: " . $e->getMessage() );
+        wp_safe_redirect( $fail_link );
+        exit;
+    }
 
     $stripe_session_id = $stripe_session->id;
     eme_update_payment_pg_pid( $payment_id, $stripe_session_id );
@@ -3314,6 +3311,7 @@ function eme_refund_booking_fondy( $booking ) {
 }
 
 function eme_refund_booking_stripe( $booking ) {
+    require_once EME_PLUGIN_DIR . 'payment_gateways/stripe/stripe-api.php';
     $gateway = 'stripe';
 
     $eme_stripe_private_key = get_option( 'eme_stripe_private_key' );
@@ -3321,12 +3319,9 @@ function eme_refund_booking_stripe( $booking ) {
         return;
     }
 
-    require_once EME_PLUGIN_DIR . 'payment_gateways/stripe/vendor/autoload.php';
-    \Stripe\Stripe::setApiKey( "$eme_stripe_private_key" );
-
     $stripe_pi_id = $booking['pg_pid'];
     try {
-        $re = \Stripe\Refund::create( [ 'payment_intent' => $stripe_pi_id ] );
+        $re = eme_stripe_request( 'POST', 'refunds', [ 'payment_intent' => $stripe_pi_id ], $eme_stripe_private_key );
     } catch ( Exception $e ) {
         return false;
     }

@@ -105,6 +105,7 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 == Changelog ==
 = 3.4.0 (2026//) =
 * Simplified Stripe API (the php SDK became too large)
+* Simplified Mollie API (the php SDK became too large)
 
 = 3.3.20 (2026/12/21) =
 * While only for logged in users, #_CANCELBOOKINGFORM shows the form always (as it used to) and #_CANCELBOOKINGFORM_IF_REGISTERED only if the user already had bookings on his name for the relevant event

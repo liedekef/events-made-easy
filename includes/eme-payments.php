@@ -3403,55 +3403,44 @@ function eme_charge_mollie() {
     // check if payment is still possible via this gateway
     eme_payment_charge_guard( $payment, $gateway );
 
-    // Avoid loading the Mollie API if it is already loaded by another plugin
-    if ( ! class_exists( 'Mollie\Api\MollieApiClient' ) ) {
-        require_once EME_PLUGIN_DIR . 'payment_gateways/Mollie/vendor/autoload.php';
-    }
-    $mollie = new \Mollie\Api\MollieApiClient();
+    require_once EME_PLUGIN_DIR . 'payment_gateways/Mollie/mollie-api.php';
 
-    // Mollie needs the price in EUR and 2 decimals
     try {
-        $mollie->setApiKey( $api_key );
-        if (version_compare(\Mollie\Api\MollieApiClient::CLIENT_VERSION, '3.0.0', '>=')) {
-            $mollie_payment = $mollie->send(
-                new \Mollie\Api\Http\Requests\CreatePaymentRequest(
-                    description: $description,
-                    amount: new \Mollie\Api\Http\Data\Money(currency: $cur, value: sprintf( '%01.2f', $price )),
-                    redirectUrl: $return_link,
-                    cancelUrl: $cancel_link,
-                    webhookUrl: $notification_link,
-                    metadata: ['payment_id' => $payment_id]
-                )
-            );
-        } else {
-            $mollie_payment = $mollie->payments->create(
-                [
-                    'amount'      => [
-                        'currency' => $cur,
-                        'value'    => sprintf( '%01.2f', $price ),
-                    ],
-                    'description' => $description,
-                    'redirectUrl' => $return_link,
-                    'webhookUrl'  => $notification_link,
-                    'cancelUrl'   => $cancel_link,
-                    'metadata'    => [
-                        'payment_id' => $payment_id,
-                    ],
-                ]
-            );
-        }
-        $url = $mollie_payment->getCheckoutUrl();
-    } catch ( \Mollie\Api\Exceptions\ApiException $e ) {
+        $mollie_payment = eme_mollie_request(
+            'POST',
+            'payments',
+            [
+                'amount'      => [
+                    'currency' => $cur,
+                    'value'    => sprintf( '%01.2f', $price ),
+                ],
+                'description' => $description,
+                'redirectUrl' => $return_link,
+                'webhookUrl'  => $notification_link,
+                'cancelUrl'   => $cancel_link,
+                'metadata'    => [
+                    'payment_id' => $payment_id,
+                ],
+            ],
+            $api_key
+        );
+        $url = $mollie_payment->_links->checkout->href ?? '';
+    } catch ( Exception $e ) {
         $url = '';
-        print 'Mollie API call failed: ' . esc_html( $e->getMessage() );
-    }
-
-    if ( ! empty( $url ) ) {
-        // we'll store the mollie payment id already, so when people arrive to the redirecturl before the webhook fired, we can check for it
-        eme_update_payment_pg_pid( $payment['id'], $mollie_payment->id );
-        wp_redirect($url);
+        error_log( "Mollie API call failed for payment $payment_id: " . $e->getMessage() );
+        wp_safe_redirect( $fail_link );
         exit;
     }
+
+    if ( empty( $url ) ) {
+        wp_safe_redirect( $fail_link );
+        exit;
+    }
+
+    // we'll store the mollie payment id already, so when people arrive to the redirecturl before the webhook fired, we can check for it
+    eme_update_payment_pg_pid( $payment['id'], $mollie_payment->id );
+    wp_redirect( $url );
+    exit;
 }
 
 function eme_complete_transaction_mollie( $payment ) {
@@ -3464,36 +3453,32 @@ function eme_notification_mollie( $mollie_payment_id = 0 ) {
     if ( ! $api_key ) {
         return 'failed';
     }
-    // Avoid loading the Mollie API if it is already loaded by another plugin
-    if ( ! class_exists( 'Mollie\Api\MollieApiClient' ) ) {
-        require_once EME_PLUGIN_DIR . 'payment_gateways/Mollie/vendor/autoload.php';
-    }
+    require_once EME_PLUGIN_DIR . 'payment_gateways/Mollie/mollie-api.php';
 
-    $mollie = new \Mollie\Api\MollieApiClient();
     if ( ! $mollie_payment_id ) {
-        $mollie_payment_id = eme_sanitize_request( $_POST['id'] );
+        $mollie_payment_id = eme_sanitize_request( $_POST['id'] ?? '' );
+    }
+    if ( empty( $mollie_payment_id ) ) {
+        return 'failed';
     }
     try {
-        $mollie->setApiKey( $api_key );
-        if (version_compare(\Mollie\Api\MollieApiClient::CLIENT_VERSION, '3.0.0', '>=')) {
-            $mollie_payment = $mollie->send(
-                new \Mollie\Api\Http\Requests\GetPaymentRequest(
-                    id: $mollie_payment_id
-                )
-            );
-        } else {
-            $mollie_payment = $mollie->payments->get( $mollie_payment_id );
-        }
+        $mollie_payment = eme_mollie_request(
+            'GET',
+            'payments/' . rawurlencode( $mollie_payment_id ),
+            [],
+            $api_key
+        );
     } catch ( Exception $e ) {
         return 'failed';
     }
-    $payment_id = $mollie_payment->metadata->payment_id;
+    $payment_id = intval( $mollie_payment->metadata->payment_id ?? 0 );
     $payment    = eme_get_payment( $payment_id );
     if ( !$payment ) {
         return 'failed'; // payment doesn't exist, let's quit
     }
     // The payment is paid and isn't refunded or charged back
-    if ( $mollie_payment->isPaid() && ! $mollie_payment->hasRefunds() && ! $mollie_payment->hasChargebacks() ) {
+    $mollie_status = $mollie_payment->status ?? '';
+    if ( $mollie_status === 'paid' && empty( $mollie_payment->_links->refunds ) && empty( $mollie_payment->_links->chargebacks ) ) {
         $expected_cur = eme_payment_currency( $payment );
         $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), $expected_cur, $gateway );
         if ( ! eme_payment_currency_matches( $mollie_payment->amount->currency ?? null, $expected_cur ) ) {
@@ -3511,7 +3496,7 @@ function eme_notification_mollie( $mollie_payment_id = 0 ) {
         return 'paid';
     }
     // e.g. SEPA direct debit: accepted but not yet settled, or authorized but not yet captured
-    if ( $mollie_payment->isPending() || $mollie_payment->isAuthorized() ) {
+    if ( $mollie_status === 'pending' || $mollie_status === 'authorized' ) {
         return 'pending';
     }
     return 'failed';
@@ -3688,23 +3673,15 @@ function eme_refund_booking_mollie( $booking ) {
     if ( ! $api_key ) {
         return;
     }
-    // Avoid loading the Mollie API if it is already loaded by another plugin
-    if ( ! class_exists( 'Mollie\Api\MollieApiClient' ) ) {
-        require_once EME_PLUGIN_DIR . 'payment_gateways/Mollie/vendor/autoload.php';
-    }
+    require_once EME_PLUGIN_DIR . 'payment_gateways/Mollie/mollie-api.php';
 
-    $mollie = new \Mollie\Api\MollieApiClient();
     try {
-        $mollie->setApiKey( $api_key );
-        if (version_compare(\Mollie\Api\MollieApiClient::CLIENT_VERSION, '3.0.0', '>=')) {
-            $mollie_payment = $mollie->send(
-                new \Mollie\Api\Http\Requests\GetPaymentRequest(
-                    id: $booking['pg_pid']
-                )
-            );
-        } else {
-            $mollie_payment = $mollie->payments->get( $booking['pg_pid'] );
-        }
+        $mollie_payment = eme_mollie_request(
+            'GET',
+            'payments/' . rawurlencode( $booking['pg_pid'] ),
+            [],
+            $api_key
+        );
     } catch ( Exception $e ) {
         return false;
     }
@@ -3716,33 +3693,21 @@ function eme_refund_booking_mollie( $booking ) {
         $price = eme_get_total_booking_price( $booking );
         $price = eme_payment_gateway_total( $price, $cur, $booking['pg'] );
         $price = sprintf( '%01.2f', $price );
-        if ( $mollie_payment->canBeRefunded() && $mollie_payment->amountRemaining->currency === $cur && $mollie_payment->amountRemaining->value >= $price ) {
+        // canBeRefunded: status is paid or authorized and amountRemaining is set
+        if ( eme_mollie_can_be_refunded( $mollie_payment ) && $mollie_payment->amountRemaining->currency === $cur && $mollie_payment->amountRemaining->value >= $price) {
             try {
-                if (version_compare(\Mollie\Api\MollieApiClient::CLIENT_VERSION, '3.0.0', '>=')) {
-                    // V3: Use request objects and ->send()
-                    $refund = $mollie->send(
-                        new \Mollie\Api\Http\Requests\CreatePaymentRefundRequest(
-                            paymentId: $mollie_payment->id,
-                            // translators: %1$s is the event name, %2$d is the payment ID
-                            description: sprintf(__( 'Booking refunded for %1$s, payment id %2$d', 'events-made-easy' ),$event['event_name'],$booking['payment_id']),
-                            amount: new \Mollie\Api\Http\Data\Money(
-                                currency: $cur,
-                                value: sprintf('%01.2f', $price)
-                            )
-                        )
-                    );
-                } else {
-                    // V2: Use legacy array-style
-                    //$refund = $mollie_payment->refund([
-                    $refund = $mollie->payments->refund($mollie_payment, [
+                eme_mollie_request(
+                    'POST',
+                    'payments/' . rawurlencode( $mollie_payment->id ) . '/refunds',
+                    [
                         'amount' => [
                             'currency' => $cur,
-                            'value'    => sprintf('%01.2f', $price),
+                            'value'    => sprintf( '%01.2f', $price ),
                         ],
-                        // translators: %1$s is the event name, %2$d is the payment ID
-                        'description' => sprintf(__( 'Booking refunded for %1$s, payment id %2$d', 'events-made-easy' ),$event['event_name'],$booking['payment_id'])
-                    ]);
-                }
+                        'description' => sprintf(__( 'Booking refunded for %1$s, payment id %2$d', 'events-made-easy' ),$event['event_name'],$booking['payment_id']),
+                    ],
+                    $api_key
+                );
                 return true;
             } catch ( Exception $e ) {
                 return false;

@@ -1,5 +1,0 @@
-{
-    "require": {
-        "mollie/mollie-api-php": "^4.0"
-    }
-}

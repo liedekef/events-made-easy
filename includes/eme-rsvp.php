@@ -802,6 +802,15 @@ function eme_cancel_bookings_form( $event_id ) {
         return '';
     }
 
+    if ( ! is_user_logged_in() ) {
+        // we require a user to be WP registered to be able to delete a booking
+        $form_html  = "<div class='eme-message-error eme-rsvp-message eme-rsvp-message-error'>";
+        $format     = get_option( 'eme_rsvp_login_required_string' );
+        $form_html .= eme_replace_event_placeholders( $format, $event );
+        $form_html .= '</div>';
+        return $form_html;
+    }
+
     if ( $event['event_status'] == EME_EVENT_STATUS_TRASH ) {
         $not_allowed = __('Not allowed','events-made-easy');
         $form_html   = "<div class='eme-message-error eme-cancel-bookings-message-error'>" . $not_allowed . '</div>';
@@ -810,16 +819,6 @@ function eme_cancel_bookings_form( $event_id ) {
 
     if ( ! eme_is_event_cancelrsvp_allowed( $event ) ) {
         return "<div class='eme-message-error eme-cancel-bookings-message-error'>" . __( 'Cancelling an RSVP is not allowed for this event.', 'events-made-easy' ) . '</div>';
-    }
-
-    $registration_wp_users_only = $event['registration_wp_users_only'];
-    if ( ( $registration_wp_users_only || $event['event_status'] == EME_EVENT_STATUS_PRIVATE || $event['event_status'] == EME_EVENT_STATUS_DRAFT || $event['event_status'] == EME_EVENT_STATUS_FS_DRAFT  ) && ! is_user_logged_in() ) {
-        // we require a user to be WP registered to be able to delete a booking
-        $form_html  = "<div class='eme-message-error eme-rsvp-message eme-rsvp-message-error'>";
-        $format     = get_option( 'eme_rsvp_login_required_string' );
-        $form_html .= eme_replace_event_placeholders( $format, $event );
-        $form_html .= '</div>';
-        return $form_html;
     }
 
     if ( eme_is_event_cancelrsvp_ended( $event ) ) {
@@ -1172,7 +1171,6 @@ function eme_add_bookings_ajax() {
 }
 
 add_action( 'wp_ajax_eme_cancel_bookings', 'eme_cancel_bookings_ajax' );
-add_action( 'wp_ajax_nopriv_eme_cancel_bookings', 'eme_cancel_bookings_ajax' );
 function eme_cancel_bookings_ajax() {
     eme_mark_frontend_request();
     // check for spammers as early as possible
@@ -1190,6 +1188,18 @@ function eme_cancel_bookings_ajax() {
 
     if ( ! isset( $_POST['eme_frontend_nonce'] ) || ! wp_verify_nonce( eme_sanitize_request($_POST['eme_frontend_nonce']), 'eme_frontend' ) ) {
         $form_html = __( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
+        echo wp_json_encode(
+            [
+                'Result'      => 'NOK',
+                'htmlmessage' => $form_html,
+            ]
+        );
+        wp_die();
+    }
+
+    if ( !is_user_logged_in() ) {
+        $form_html = __( 'You need to be logged in in order to be able to cancel all your bookings for this event.', 'events-made-easy' );
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
         echo wp_json_encode(
             [
@@ -1277,29 +1287,9 @@ function eme_cancel_bookings_ajax() {
     // now the captcha
     $captcha_res = eme_check_captcha( $event['event_properties'] );
 
-    $registration_wp_users_only = $event['registration_wp_users_only'];
-
-    $booking_ids = [];
-    if ( $registration_wp_users_only || $event['event_status'] == EME_EVENT_STATUS_PRIVATE || $event['event_status'] == EME_EVENT_STATUS_DRAFT || $event['event_status'] == EME_EVENT_STATUS_FS_DRAFT ) {
-        // we require a user to be WP registered to be able to book
-        if ( is_user_logged_in() ) {
-            $wp_id       = get_current_user_id();
-            $booking_ids = eme_get_booking_ids_by_wp_event_id( $wp_id, $event_id );
-        }
-    } elseif ( isset( $_POST['lastname'] ) && isset( $_POST['email'] ) ) {
-        $bookerLastName = eme_sanitize_request( $_POST['lastname'] );
-        if ( isset( $_POST['firstname'] ) ) {
-            $bookerFirstName = eme_sanitize_request( $_POST['firstname'] );
-        } else {
-            $bookerFirstName = '';
-        }
-        $bookerEmail = eme_sanitize_email( $_POST['email'] );
-        $booker      = eme_get_matching_person( $bookerLastName, $bookerFirstName, $bookerEmail );
-        if ( $booker ) {
-            $person_id   = $booker['person_id'];
-            $booking_ids = eme_get_booking_ids_by_person_event_id( $person_id, $event_id );
-        }
-    }
+    $booking_ids                = [];
+    $wp_id       = get_current_user_id();
+    $booking_ids = eme_get_booking_ids_by_wp_event_id( $wp_id, $event_id );
     if ( ! empty( $booking_ids ) ) {
         $mail_res = 1;
         foreach ( $booking_ids as $booking_id ) {

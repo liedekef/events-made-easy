@@ -50,7 +50,7 @@ function eme_add_multibooking_form( $events, $template_id_header = 0, $template_
     // rsvp not active or no rsvp for this event, then return
     // let's check the first event
     $event = $events[0];
-    if ( ! eme_is_event_rsvp( $event ) ) {
+    if ( ! eme_is_event_rsvp_allowed( $event ) ) {
         return '';
     }
 
@@ -798,7 +798,7 @@ function eme_cancel_bookings_form( $event_id ) {
     $form_html           = '';
     $event               = eme_get_event( $event_id );
     // rsvp not active or no rsvp for this event, then return
-    if ( empty( $event ) || ! eme_is_event_rsvp( $event ) ) {
+    if ( empty( $event ) || ! eme_is_event_rsvp_allowed( $event ) ) {
         return '';
     }
 
@@ -806,6 +806,10 @@ function eme_cancel_bookings_form( $event_id ) {
         $not_allowed = __('Not allowed','events-made-easy');
         $form_html   = "<div class='eme-message-error eme-cancel-bookings-message-error'>" . $not_allowed . '</div>';
         return $form_html;
+    }
+
+    if ( ! eme_is_event_cancelrsvp_allowed( $event ) ) {
+        return "<div class='eme-message-error eme-cancel-bookings-message-error'>" . __( 'Cancelling an RSVP is not allowed for this event.', 'events-made-easy' ) . '</div>';
     }
 
     $registration_wp_users_only = $event['registration_wp_users_only'];
@@ -818,7 +822,7 @@ function eme_cancel_bookings_form( $event_id ) {
         return $form_html;
     }
 
-    if ( eme_is_event_rsvp_ended( $event ) || eme_is_event_cancelrsvp_ended( $event ) ) {
+    if ( eme_is_event_cancelrsvp_ended( $event ) ) {
         $no_longer_allowed = get_option( 'eme_rsvp_cancel_no_longer_allowed_string' );
         $form_html         = "<div class='eme-message-error eme-cancel-bookings-message-error'>" . $no_longer_allowed . '</div>';
     } else {
@@ -1222,7 +1226,7 @@ function eme_cancel_bookings_ajax() {
         wp_die();
     }
 
-    if ( ! eme_is_event_rsvp( $event ) ) {
+    if ( ! eme_is_event_rsvp_allowed( $event ) ) {
         $form_html = __( 'RSVP is not active for this event.', 'events-made-easy' );
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
         echo wp_json_encode(
@@ -1246,7 +1250,19 @@ function eme_cancel_bookings_ajax() {
         wp_die();
     }
 
-    if ( eme_is_event_rsvp_ended( $event ) || eme_is_event_cancelrsvp_ended( $event ) ) {
+    if ( ! eme_is_event_cancelrsvp_allowed( $event ) ) {
+        $form_html = __( 'Cancelling an RSVP is not allowed for this event.', 'events-made-easy' );
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
+        echo wp_json_encode(
+            [
+                'Result'      => 'NOK',
+                'htmlmessage' => $form_html,
+            ]
+        );
+        wp_die();
+    }
+
+    if ( eme_is_event_cancelrsvp_ended( $event ) ) {
         $form_html = get_option( 'eme_rsvp_cancel_no_longer_allowed_string' );
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
         echo wp_json_encode(
@@ -3562,7 +3578,7 @@ function eme_get_attendees_list( $event, $template_id = 0, $template_id_header =
     $format_footer = DEFAULT_BOOKINGS_LIST_FOOTER_FORMAT;
 
     // rsvp not active or no rsvp for this event, then return
-    if ( ! eme_is_event_rsvp( $event ) ) {
+    if ( ! eme_is_event_rsvp_allowed( $event ) ) {
         return;
     }
 
@@ -3609,7 +3625,7 @@ function eme_get_bookings_list_for_event( $event, $template_id = 0, $template_id
     $format_footer = get_option( 'eme_bookings_list_footer_format' );
 
     // rsvp not active or no rsvp for this event, then return
-    if ( ! eme_is_event_rsvp( $event ) ) {
+    if ( ! eme_is_event_rsvp_allowed( $event ) ) {
         return;
     }
 
@@ -6004,12 +6020,17 @@ function eme_event_status_bookable_in_frontend( $event ) {
     }
 }
 
+// for backwards compatibility
 function eme_is_event_rsvp( $event ) {
+    return eme_is_event_rsvp_allowed( $event );
+}
+
+function eme_is_event_rsvp_allowed( $event ) {
     $rsvp_is_active = get_option( 'eme_rsvp_enabled' );
     if ( $rsvp_is_active && $event['event_id'] && $event['event_rsvp'] ) {
-        return 1;
+        return true;
     } else {
-        return 0;
+        return false;
     }
 }
 
@@ -6034,7 +6055,7 @@ function eme_is_event_multiseats( $event_id ) {
 
 function eme_event_rsvp_status( $event ) {
     // this functions returns 0 if rsvp is not started yet, 1 if rsvp is allowed and ongoing, 2 if rsvp is ended
-    if ( ! eme_is_event_rsvp( $event ) ) {
+    if ( ! eme_is_event_rsvp_allowed( $event ) ) {
         return 0;
     }
 
@@ -6084,11 +6105,23 @@ function eme_is_event_rsvp_ended( $event ) {
     }
 }
 
+// is cancelling an RSVP possible at all for this event?
+// (rsvp must be allowed and cancelling must not be disabled in the event properties)
+function eme_is_event_cancelrsvp_allowed( $event ) {
+    return eme_is_event_rsvp_allowed( $event ) && empty( $event['event_properties']['cancel_rsvp_disabled'] );
+}
+
+// has the time for cancelling ended? This is independent of the rsvp window itself:
+// cancelling stays possible after rsvp ended, until the cancel cutoff before the event starts.
+// If cancelling is not allowed at all, we also return 1, so callers only checking this one stay safe.
 function eme_is_event_cancelrsvp_ended( $event ) {
+    if ( ! eme_is_event_cancelrsvp_allowed( $event ) ) {
+        return 1;
+    }
     $eme_date_obj_now     = new emeExpressiveDate( 'now', EME_TIMEZONE );
     $cancel_cutofftime    = new emeExpressiveDate( $event['event_start'], EME_TIMEZONE );
     $cancel_cutofftime->minusDays( $event['event_properties']['cancel_rsvp_days'] );
-    if ( eme_is_event_rsvp_ended( $event ) || $cancel_cutofftime < $eme_date_obj_now ) {
+    if ( $cancel_cutofftime < $eme_date_obj_now ) {
         return 1;
     } else {
         return 0;

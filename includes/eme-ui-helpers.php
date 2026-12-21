@@ -616,7 +616,7 @@ function eme_ui_checkbox_binary( $option_value, $name, $label = '', $required = 
     if ( ! strstr( $extra_attributes, 'aria-label' ) ) {
         $extra_attributes .= ' aria-label="' . esc_attr( $name ) . '"';
     }
-    $val  = "<input type='checkbox' name='" . esc_attr( $name ) . "' id='" . esc_attr( $name ) . "' value='1' $selected $extra_attributes>";
+    $val = "<input type='checkbox' name='" . esc_attr( $name ) . "' id='" . esc_attr( $name ) . "' value='1' $selected $extra_attributes>";
     if ( ! empty( $label ) ) {
         $val .= "&nbsp;<label for='" . esc_attr( $name ) . "'>" . wp_kses_post($label) . '</label>';
     }

@@ -613,7 +613,7 @@ function eme_payment_allowed_to_pay( $payment_info, $gateway = null ) {
             if ( $gateway && ! eme_event_has_pg_configured( $event, $gateway) ) {
                 return "<div class='eme-message-error eme-rsvp-message-error'>" . __( 'Payment method not allowed', 'events-made-easy' ) . '</div>';
             }
-            if ( ! eme_is_event_rsvp( $event ) ) {
+            if ( ! eme_is_event_rsvp_allowed( $event ) ) {
                 return "<div class='eme-message-error eme-rsvp-message-error'>" . __( 'Bookings for this event are disabled, payment is no longer possible.', 'events-made-easy' ) . '</div>';
             }
         }

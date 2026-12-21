@@ -70,9 +70,9 @@ function eme_normalize_scheduled_status_change( $date, $target ) {
     ];
 }
 
-function eme_init_event_props( $props = [], $new_event=0 ) {
+function eme_init_event_props( $props = [], $use_new_event_defaults = 0 ) {
     if (empty($props)) {
-        $new_event=1;
+        $use_new_event_defaults=1;
     }
 
     if ( ! isset( $props['create_wp_user'] ) ) {
@@ -103,7 +103,7 @@ function eme_init_event_props( $props = [], $new_event=0 ) {
         $props['take_attendance'] = 0;
     }
     if ( ! isset( $props['require_user_confirmation'] ) ) {
-        if ( $new_event ) {
+        if ( $use_new_event_defaults ) {
             $props['require_user_confirmation'] = get_option( 'eme_rsvp_require_user_confirmation' );
         } else {
             $props['require_user_confirmation'] = 0;
@@ -140,7 +140,7 @@ function eme_init_event_props( $props = [], $new_event=0 ) {
         $props['waitinglist_seats'] = 0;
     }
     if ( ! isset( $props['check_free_waiting'] ) ) {
-        if ( $new_event ) {
+        if ( $use_new_event_defaults ) {
             $props['check_free_waiting'] = get_option( 'eme_check_free_waiting' );
         } else {
             $props['check_free_waiting'] = 0;
@@ -180,10 +180,13 @@ function eme_init_event_props( $props = [], $new_event=0 ) {
             if ( isset( $props[ 'use_' . $pg ] ))
                 unset( $props[ 'use_' . $pg ]);
         }
-        if ($new_event && count($payment_gateways) == 1 )
+        if ($use_new_event_defaults && count($payment_gateways) == 1 )
             $props['payment_gateways'] = [$payment_gateways[0]];
     }
 
+    if ( ! isset( $props['cancel_rsvp_disabled'] ) ) {
+        $props['cancel_rsvp_disabled'] = 0;
+    }
     if ( ! isset( $props['cancel_rsvp_days'] ) ) {
         $props['cancel_rsvp_days'] = get_option( 'eme_cancel_rsvp_days' );
     }
@@ -206,7 +209,7 @@ function eme_init_event_props( $props = [], $new_event=0 ) {
         $props['wp_page_template'] = '';
     }
     if ( ! isset( $props['selected_captcha'] ) ) {
-        if ($new_event) {
+        if ($use_new_event_defaults) {
             $configured_captchas = eme_get_configured_captchas();
             if (!empty($configured_captchas) )
                 $props['selected_captcha'] = array_key_first($configured_captchas);
@@ -221,7 +224,7 @@ function eme_init_event_props( $props = [], $new_event=0 ) {
         }
     }
     if ( ! isset( $props['captcha_only_logged_out'] ) ) {
-        $props['captcha_only_logged_out'] = get_option( 'eme_captcha_only_logged_out' ) && $new_event ? 1 : 0;
+        $props['captcha_only_logged_out'] = get_option( 'eme_captcha_only_logged_out' ) && $use_new_event_defaults ? 1 : 0;
     }
     if ( ! isset( $props['dyndata_all_fields'] ) ) {
         $props['dyndata_all_fields'] = 0;
@@ -288,7 +291,7 @@ function eme_init_event_props( $props = [], $new_event=0 ) {
     }
 
     // for sure integers
-    $numbers = [ 'create_wp_user', 'auto_approve', 'ignore_pending', 'ignore_pending_tasksignups', 'email_only_once', 'person_only_once', 'invite_only', 'all_day', 'take_attendance', 'require_user_confirmation', 'captcha_only_logged_out', 'dyndata_all_fields', 'task_registered_users_only', 'task_only_one_signup_pp', 'task_requires_approval', 'task_allow_overlap', 'attendancerecord', 'attendanceperday', 'waitinglist_seats', 'check_free_waiting', 'ticket_template_id', 'skippaymentoptions' ];
+    $numbers = [ 'create_wp_user', 'auto_approve', 'ignore_pending', 'ignore_pending_tasksignups', 'email_only_once', 'person_only_once', 'invite_only', 'all_day', 'take_attendance', 'require_user_confirmation', 'captcha_only_logged_out', 'dyndata_all_fields', 'task_registered_users_only', 'task_only_one_signup_pp', 'task_requires_approval', 'task_allow_overlap', 'attendancerecord', 'attendanceperday', 'waitinglist_seats', 'check_free_waiting', 'ticket_template_id', 'skippaymentoptions', 'cancel_rsvp_disabled' ];
     foreach ( $numbers as $opt ) {
         $props[$opt]=intval($props[$opt]);
     }
@@ -620,7 +623,7 @@ function eme_events_page() {
         if ( ! empty( $event_rsvp_dyndata ) ) {
             $event_properties['rsvp_dyndata'] = $event_rsvp_dyndata;
         }
-        $event['event_properties']       = eme_init_event_props( $event_properties );
+        $event['event_properties']       = eme_init_event_props( $event_properties, 0, 1 );
         $location['location_properties'] = eme_init_location_props( $location_properties );
 
         $event             = eme_normalize_event( $event );
@@ -3667,7 +3670,7 @@ function eme_get_event_placeholder_handler_definitions() {
         /* Password/RSVP placeholders */
         '/#_PASSWORD$/' => function( $result, $matches, $ctx ) {
             $event = $ctx['event'];
-            if ( eme_is_event_rsvp( $event ) && ! empty( $event['event_properties']['rsvp_password'] ) ) {
+            if ( eme_is_event_rsvp_allowed( $event ) && ! empty( $event['event_properties']['rsvp_password'] ) ) {
                 return eme_sanitize_placeholder_output( $event['event_properties']['rsvp_password'], $ctx['target'], false, false );
             }
             return '';
@@ -3679,7 +3682,7 @@ function eme_get_event_placeholder_handler_definitions() {
             } else {
                 $date_format = '';
             }
-            if ( eme_is_event_rsvp( $event ) ) {
+            if ( eme_is_event_rsvp_allowed( $event ) ) {
                 $rsvp_start_number_days  = $event['event_properties']['rsvp_start_number_days'];
                 $rsvp_start_number_hours = $event['event_properties']['rsvp_start_number_hours'];
                 if ( $event['event_properties']['rsvp_start_target'] == 'end' ) {
@@ -3699,7 +3702,7 @@ function eme_get_event_placeholder_handler_definitions() {
             } else {
                 $date_format = '';
             }
-            if ( eme_is_event_rsvp( $event ) ) {
+            if ( eme_is_event_rsvp_allowed( $event ) ) {
                 if ( $event['event_properties']['rsvp_end_target'] == 'start' ) {
                     $rsvp_date_obj = new emeExpressiveDate( $event['event_start'], EME_TIMEZONE );
                 } else {
@@ -3714,7 +3717,7 @@ function eme_get_event_placeholder_handler_definitions() {
         },
         '/#_CANCELEND/' => function( $result, $matches, $ctx ) {
             $event = $ctx['event'];
-            if ( eme_is_event_rsvp( $event ) ) {
+            if ( eme_is_event_cancelrsvp_allowed( $event ) ) {
                 $eme_cancel_rsvp_days = $event['event_properties']['cancel_rsvp_days'];
                 $cancel_cutofftime    = new emeExpressiveDate( $event['event_start'], EME_TIMEZONE );
                 $cancel_cutofftime->minusDays( $eme_cancel_rsvp_days );
@@ -3741,13 +3744,13 @@ function eme_get_event_placeholder_handler_definitions() {
 
         /* Boolean/status placeholders */
         '/#_IS_RSVP_PASSWORD_ENABLED/' => function( $result, $matches, $ctx ) {
-            if ( eme_is_event_rsvp( $ctx['event'] ) && ! empty( $ctx['event']['event_properties']['rsvp_password'] ) ) {
+            if ( eme_is_event_rsvp_allowed( $ctx['event'] ) && ! empty( $ctx['event']['event_properties']['rsvp_password'] ) ) {
                 return 1;
             }
             return 0;
         },
         '/#_IS_RSVP_ENABLED/' => function( $result, $matches, $ctx ) {
-            if ( eme_is_event_rsvp( $ctx['event'] ) ) {
+            if ( eme_is_event_rsvp_allowed( $ctx['event'] ) ) {
                 return 1;
             }
             return 0;
@@ -9295,6 +9298,9 @@ function eme_meta_box_div_event_rsvp( $event, $pdf_templates_array ) {
               echo eme_ui_select( $event['event_properties']['rsvp_end_target'], 'eme_prop_rsvp_end_target', $eme_rsvp_end_target_list ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted HTML from eme_ui_select()
         ?>
         <span id="rsvp-end-display" style="background-color: lightgrey;"></span>
+    </p>
+    <p id='span_rsvp_cancel_disabled'>
+        <?php echo eme_ui_checkbox_binary( $event['event_properties']['cancel_rsvp_disabled'], 'eme_prop_cancel_rsvp_disabled', __( 'Disable RSVP cancellation', 'events-made-easy' ) ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted HTML from eme_ui_checkbox_binary() ?>
     </p>
     <p id='span_rsvp_cutoff'>
         <?php esc_html_e( 'RSVP cancel cutoff before event starts', 'events-made-easy' ); ?>

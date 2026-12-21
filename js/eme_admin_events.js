@@ -583,6 +583,14 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    function updateShowHideRsvpCancelDisabled() {
+        const cancelDisabled = EME.$('#eme_prop_cancel_rsvp_disabled')?.checked;
+        const cutoff = EME.$('#span_rsvp_cutoff');
+        if (cutoff) {
+            eme_toggle(cutoff, !cancelDisabled);
+        }
+    }
+
     function updateShowHideTime() {
         const allDayChecked = EME.$('#eme_prop_all_day')?.checked;
         const timeSelector = EME.$('#time-selector');
@@ -822,6 +830,9 @@ document.addEventListener('DOMContentLoaded', function () {
     
     const userConfirmation = EME.$('#eme_prop_require_user_confirmation');
     if (userConfirmation) userConfirmation.addEventListener('change', updateShowHideRsvpRequireUserConfirmation);
+
+    const cancelDisabled = EME.$('#eme_prop_cancel_rsvp_disabled');
+    if (cancelDisabled) cancelDisabled.addEventListener('change', updateShowHideRsvpCancelDisabled);
 
     // Recurrence elements
     const recurrenceInterval = EME.$('#recurrence-interval');
@@ -1343,6 +1354,7 @@ document.addEventListener('DOMContentLoaded', function () {
         updateShowHideTodos();
         updateShowHideRsvpAutoApprove();
         updateShowHideRsvpRequireUserConfirmation();
+        updateShowHideRsvpCancelDisabled();
         updateShowHideTime();
         updateShowHideMultiPriceDescription();
         updateShowHideLocMaxCapWarning();

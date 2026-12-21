@@ -33,11 +33,11 @@ msgstr "代表 %s"
 #: includes/eme-countries.php:863
 #: includes/eme-discounts.php:1582
 #: includes/eme-discounts.php:1634
-#: includes/eme-events.php:10412
+#: includes/eme-events.php:10403
+#: includes/eme-events.php:10811
 #: includes/eme-events.php:10820
-#: includes/eme-events.php:10829
-#: includes/eme-events.php:10837
-#: includes/eme-events.php:11197
+#: includes/eme-events.php:10828
+#: includes/eme-events.php:11188
 #: includes/eme-formfields.php:3855
 #: includes/eme-formfields.php:3910
 #: includes/eme-formfields.php:3921
@@ -89,15 +89,15 @@ msgstr "代表 %s"
 #: includes/eme-people.php:5904
 #: includes/eme-recurrence.php:676
 #: includes/eme-recurrence.php:846
-#: includes/eme-rsvp.php:1362
-#: includes/eme-rsvp.php:1450
-#: includes/eme-rsvp.php:5200
-#: includes/eme-rsvp.php:5207
-#: includes/eme-rsvp.php:5238
-#: includes/eme-rsvp.php:5245
-#: includes/eme-rsvp.php:5299
-#: includes/eme-rsvp.php:6184
-#: includes/eme-rsvp.php:6208
+#: includes/eme-rsvp.php:1352
+#: includes/eme-rsvp.php:1440
+#: includes/eme-rsvp.php:5190
+#: includes/eme-rsvp.php:5197
+#: includes/eme-rsvp.php:5228
+#: includes/eme-rsvp.php:5235
+#: includes/eme-rsvp.php:5289
+#: includes/eme-rsvp.php:6174
+#: includes/eme-rsvp.php:6198
 #: includes/eme-tasks.php:2194
 #: includes/eme-tasks.php:2347
 #: includes/eme-tasks.php:2358
@@ -108,46 +108,46 @@ msgid "Access denied!"
 msgstr "拒绝访问!"
 
 #: includes/eme-actions.php:324
-#: includes/eme-events.php:6626
-#: includes/eme-events.php:10126
+#: includes/eme-events.php:6617
+#: includes/eme-events.php:10117
 #: includes/eme-templates.php:44
 msgid "Event"
 msgstr "活动"
 
 #: includes/eme-actions.php:333
-#: includes/eme-events.php:6627
-#: includes/eme-events.php:8598
-#: includes/eme-events.php:10099
+#: includes/eme-events.php:6618
+#: includes/eme-events.php:8589
+#: includes/eme-events.php:10090
 #: includes/eme-locations.php:435
 msgid "Location"
 msgstr "地点"
 
 #. translators: "state" refers to a geographical region (e.g., province, canton, department)
-#: includes/eme-events.php:10167
+#: includes/eme-events.php:10158
 #: includes/eme-gdpr.php:464
 #: includes/eme-gdpr.php:611
 #: includes/eme-locations.php:636
 #: includes/eme-people.php:1044
 #: includes/eme-people.php:1219
 #: includes/eme-people.php:2628
-#: includes/eme-rsvp.php:1610
+#: includes/eme-rsvp.php:1600
 msgid "State"
 msgstr "州/省"
 
 #: includes/eme-countries.php:320
-#: includes/eme-events.php:10166
+#: includes/eme-events.php:10157
 #: includes/eme-gdpr.php:465
 #: includes/eme-gdpr.php:615
 #: includes/eme-locations.php:644
 #: includes/eme-people.php:1045
 #: includes/eme-people.php:1220
 #: includes/eme-people.php:2623
-#: includes/eme-rsvp.php:1615
+#: includes/eme-rsvp.php:1605
 msgid "Country"
 msgstr "国家"
 
 #: includes/eme-actions.php:448
-#: includes/eme-events.php:10047
+#: includes/eme-events.php:10038
 msgid "An error has occurred"
 msgstr "出现错误。"
 
@@ -157,12 +157,12 @@ msgid "Clear"
 msgstr "清空"
 
 #: includes/eme-actions.php:450
-#: includes/eme-events.php:10048
+#: includes/eme-events.php:10039
 msgid "Mailing preferences"
 msgstr "邮寄优先权"
 
 #: includes/eme-actions.php:451
-#: includes/eme-events.php:10049
+#: includes/eme-events.php:10040
 msgid "Yes, I'm sure"
 msgstr "是的，我肯定"
 
@@ -183,8 +183,8 @@ msgstr "任何"
 
 #: events-manager.php:362
 #: includes/eme-attendances.php:108
-#: includes/eme-events.php:6316
-#: includes/eme-events.php:10085
+#: includes/eme-events.php:6307
+#: includes/eme-events.php:10076
 #: includes/eme-functions.php:2178
 #: includes/eme-import.php:94
 #: includes/eme-install.php:2011
@@ -198,7 +198,7 @@ msgstr "活动"
 
 #: events-manager.php:381
 #: includes/eme-attendances.php:109
-#: includes/eme-events.php:10218
+#: includes/eme-events.php:10209
 #: includes/eme-gdpr.php:491
 #: includes/eme-members.php:3703
 #: includes/eme-options.php:1431
@@ -241,19 +241,19 @@ msgid "If a RSVP or member QRCODE is scanned by someone with sufficent rights, a
 msgstr "如果 RSVP 或会员 QRCODE 被有足够权限的人扫描，出席记录将被添加到这个表格中。"
 
 #: includes/eme-attendances.php:159
-#: includes/eme-events.php:6357
-#: includes/eme-events.php:6437
-#: includes/eme-events.php:6478
-#: includes/eme-rsvp.php:5754
+#: includes/eme-events.php:6348
+#: includes/eme-events.php:6428
+#: includes/eme-events.php:6469
+#: includes/eme-rsvp.php:5744
 #: includes/eme-tasks.php:676
 msgid "Filter on start date"
 msgstr "过滤开始日期"
 
 #: includes/eme-attendances.php:160
-#: includes/eme-events.php:6358
-#: includes/eme-events.php:6438
-#: includes/eme-events.php:6479
-#: includes/eme-rsvp.php:5755
+#: includes/eme-events.php:6349
+#: includes/eme-events.php:6429
+#: includes/eme-events.php:6470
+#: includes/eme-rsvp.php:5745
 #: includes/eme-tasks.php:677
 msgid "Filter on end date"
 msgstr "按结束日期过滤"
@@ -289,8 +289,8 @@ msgid "Edit person"
 msgstr "编辑人员"
 
 #: includes/eme-attendances.php:258
-#: includes/eme-events.php:10742
-#: includes/eme-rsvp.php:6582
+#: includes/eme-events.php:10733
+#: includes/eme-rsvp.php:6572
 msgid "All day"
 msgstr "全天"
 
@@ -300,7 +300,7 @@ msgid "Manual entry"
 msgstr "手动"
 
 #: includes/eme-attendances.php:303
-#: includes/eme-events.php:10883
+#: includes/eme-events.php:10874
 msgid "Events deleted"
 msgstr "活动已删除"
 
@@ -313,7 +313,7 @@ msgid "Attribute Name"
 msgstr "属性名称"
 
 #: includes/eme-attributes.php:98
-#: includes/eme-events.php:10151
+#: includes/eme-events.php:10142
 msgid "Value"
 msgstr "值"
 
@@ -368,7 +368,7 @@ msgid "Add category"
 msgstr "添加分类"
 
 #: includes/eme-cleanup.php:400
-#: includes/eme-events.php:10090
+#: includes/eme-events.php:10081
 #: includes/eme-gdpr.php:456
 #: includes/eme-gdpr.php:496
 #: includes/eme-people.php:1031
@@ -380,8 +380,8 @@ msgstr "添加分类"
 msgid "ID"
 msgstr "ID"
 
-#: includes/eme-events.php:10091
-#: includes/eme-events.php:10275
+#: includes/eme-events.php:10082
+#: includes/eme-events.php:10266
 #: includes/eme-members.php:2113
 #: includes/eme-people.php:2815
 #: includes/eme-tasks.php:1095
@@ -391,7 +391,7 @@ msgid "Name"
 msgstr "名字"
 
 #: includes/eme-categories.php:697
-#: includes/eme-events.php:10531
+#: includes/eme-events.php:10522
 #: includes/eme-formfields.php:3891
 #: includes/eme-holidays.php:426
 #: includes/eme-locations.php:3377
@@ -408,7 +408,7 @@ msgstr "没有名字"
 msgid "Delete"
 msgstr "删除"
 
-#: includes/eme-events.php:7111
+#: includes/eme-events.php:7102
 #: includes/eme-locations.php:530
 msgid "No categories defined."
 msgstr "没有定义分类。"
@@ -422,7 +422,7 @@ msgid "Update category"
 msgstr "更新分类"
 
 #: includes/eme-categories.php:127
-#: includes/eme-events.php:7299
+#: includes/eme-events.php:7290
 #: includes/eme-locations.php:567
 msgid "Permalink: "
 msgstr "固定链接："
@@ -432,7 +432,7 @@ msgid "Create category"
 msgstr "创建分类"
 
 #: includes/eme-categories.php:134
-#: includes/eme-events.php:7301
+#: includes/eme-events.php:7292
 #: includes/eme-locations.php:569
 msgid "Permalink prefix: "
 msgstr "固定链接的前缀。"
@@ -548,10 +548,10 @@ msgstr "月"
 #: includes/eme-cron.php:558
 #: includes/eme-discounts.php:274
 #: includes/eme-discounts.php:301
-#: includes/eme-events.php:6404
-#: includes/eme-events.php:6456
-#: includes/eme-events.php:6492
-#: includes/eme-events.php:10107
+#: includes/eme-events.php:6395
+#: includes/eme-events.php:6447
+#: includes/eme-events.php:6483
+#: includes/eme-events.php:10098
 #: includes/eme-formfields.php:248
 #: includes/eme-holidays.php:111
 #: includes/eme-locations.php:972
@@ -563,7 +563,7 @@ msgstr "月"
 #: includes/eme-people.php:2058
 #: includes/eme-people.php:2382
 #: includes/eme-people.php:2416
-#: includes/eme-rsvp.php:5876
+#: includes/eme-rsvp.php:5866
 #: includes/eme-tasks.php:704
 #: includes/eme-templates.php:185
 msgid "Apply"
@@ -623,7 +623,7 @@ msgstr "清空邮件队列"
 msgid "You have no right to manage discounts!"
 msgstr "您无权管理折扣!"
 
-#: includes/eme-events.php:6027
+#: includes/eme-events.php:6018
 #: includes/eme-import.php:339
 #: includes/eme-import.php:406
 #: includes/eme-import.php:486
@@ -632,11 +632,11 @@ msgstr "您无权管理折扣!"
 #: includes/eme-members.php:6576
 #: includes/eme-members.php:6798
 #: includes/eme-people.php:847
-#: includes/eme-rsvp.php:5528
+#: includes/eme-rsvp.php:5518
 msgid "Problem accessing the uploaded the file, maybe some security issue?"
 msgstr "在访问上传的文件时出现问题，也许是一些安保问题？"
 
-#: includes/eme-events.php:6071
+#: includes/eme-events.php:6062
 #: includes/eme-import.php:363
 #: includes/eme-import.php:430
 #: includes/eme-import.php:509
@@ -645,7 +645,7 @@ msgstr "在访问上传的文件时出现问题，也许是一些安保问题？
 #: includes/eme-members.php:6605
 #: includes/eme-members.php:6827
 #: includes/eme-people.php:877
-#: includes/eme-rsvp.php:5558
+#: includes/eme-rsvp.php:5548
 msgid "Not all required fields present."
 msgstr "不是所有的必填字段都存在。"
 
@@ -668,7 +668,7 @@ msgstr "未被导入：%s"
 msgid "Import finished: %1$d inserts, %2$d errors"
 msgstr "导入完成：%1$d 条插入，%2$d 个错误"
 
-#: includes/eme-events.php:6018
+#: includes/eme-events.php:6009
 #: includes/eme-import.php:334
 #: includes/eme-import.php:401
 #: includes/eme-import.php:481
@@ -677,7 +677,7 @@ msgstr "导入完成：%1$d 条插入，%2$d 个错误"
 #: includes/eme-members.php:6567
 #: includes/eme-members.php:6790
 #: includes/eme-people.php:837
-#: includes/eme-rsvp.php:5518
+#: includes/eme-rsvp.php:5508
 msgid "Problem detected while uploading the file"
 msgstr "上传文件时发现问题"
 
@@ -814,9 +814,9 @@ msgstr "语言应对应您要支持的WordPress语言之一，或留空作为默
 #: includes/eme-countries.php:247
 #: includes/eme-discounts.php:255
 #: includes/eme-discounts.php:298
-#: includes/eme-events.php:6387
-#: includes/eme-events.php:6445
-#: includes/eme-events.php:6488
+#: includes/eme-events.php:6378
+#: includes/eme-events.php:6436
+#: includes/eme-events.php:6479
 #: includes/eme-formfields.php:245
 #: includes/eme-holidays.php:108
 #: includes/eme-locations.php:961
@@ -828,7 +828,7 @@ msgstr "语言应对应您要支持的WordPress语言之一，或留空作为默
 #: includes/eme-people.php:2011
 #: includes/eme-people.php:2378
 #: includes/eme-people.php:2411
-#: includes/eme-rsvp.php:5784
+#: includes/eme-rsvp.php:5774
 #: includes/eme-tasks.php:692
 #: includes/eme-templates.php:182
 msgid "Bulk Actions"
@@ -893,7 +893,7 @@ msgstr "州的名称"
 #: includes/eme-actions.php:535
 #: includes/eme-countries.php:311
 #: includes/eme-discounts.php:1502
-#: includes/eme-events.php:10308
+#: includes/eme-events.php:10299
 msgid "Code"
 msgstr "代码"
 
@@ -920,22 +920,22 @@ msgid "The name of the country"
 msgstr "国家的名称"
 
 #: includes/eme-countries.php:373
-#: includes/eme-events.php:10170
+#: includes/eme-events.php:10161
 msgid "Alpha-2"
 msgstr "Alpha-2"
 
 #: includes/eme-countries.php:377
-#: includes/eme-events.php:10171
+#: includes/eme-events.php:10162
 msgid "Alpha-3"
 msgstr "Alpha-3"
 
 #: includes/eme-countries.php:381
-#: includes/eme-events.php:10172
+#: includes/eme-events.php:10163
 msgid "Num-3"
 msgstr "Num-3"
 
 #: includes/eme-countries.php:385
-#: includes/eme-events.php:10168
+#: includes/eme-events.php:10159
 #: includes/eme-people.php:2651
 msgid "Language"
 msgstr "语言"
@@ -1097,9 +1097,9 @@ msgid "Send a mail to all EME registered people for upcoming events that will ha
 msgstr "向所有 EME 的注册者发送邮件，介绍即将在接下来发生的活动"
 
 #: includes/eme-cron.php:514
-#: includes/eme-events.php:7485
-#: includes/eme-events.php:9280
-#: includes/eme-events.php:9293
+#: includes/eme-events.php:7476
+#: includes/eme-events.php:9271
+#: includes/eme-events.php:9284
 #: includes/eme-options.php:2054
 #: includes/eme-options.php:2070
 msgid "days"
@@ -1209,8 +1209,8 @@ msgstr "更改 \"有效期至\" 的日期"
 #: includes/eme-discounts.php:266
 #: includes/eme-people.php:2043
 #: includes/eme-people.php:2046
-#: includes/eme-rsvp.php:5871
-#: includes/eme-rsvp.php:5874
+#: includes/eme-rsvp.php:5861
+#: includes/eme-rsvp.php:5864
 msgid "Select a group"
 msgstr "选择一个群组"
 
@@ -1261,7 +1261,7 @@ msgstr "折扣的名称"
 
 #: includes/eme-discounts.php:625
 #: includes/eme-discounts.php:810
-#: includes/eme-events.php:10135
+#: includes/eme-events.php:10126
 #: includes/eme-members.php:2117
 #: includes/eme-people.php:2819
 #: includes/eme-tasks.php:1099
@@ -1271,7 +1271,7 @@ msgid "Description"
 msgstr "描述"
 
 #: includes/eme-discounts.php:629
-#: includes/eme-events.php:10114
+#: includes/eme-events.php:10105
 #: includes/eme-members.php:2121
 #: includes/eme-templates.php:264
 msgid "Type"
@@ -1307,7 +1307,7 @@ msgstr "如果您把优惠券代码留空，但设置一个折扣到期日，您
 
 #: includes/eme-discounts.php:235
 #: includes/eme-discounts.php:661
-#: includes/eme-events.php:10147
+#: includes/eme-events.php:10138
 msgid "Discount groups"
 msgstr "折扣群组"
 
@@ -1316,7 +1316,7 @@ msgid "If wanted, you can make this discount a part of one or more discount grou
 msgstr "如果需要，您可以把这个折扣作为一个或多个折扣群组的一部分，然后把折扣群组应用到您的活动上"
 
 #: includes/eme-discounts.php:667
-#: includes/eme-events.php:10154
+#: includes/eme-events.php:10145
 msgid "Valid from"
 msgstr "有效期从"
 
@@ -1325,7 +1325,7 @@ msgid "An optional coupon start date and time, if entered the coupon is not vali
 msgstr "可选的优惠券开始的日期和时间，如果输入的优惠券在此日期和时间之前是无效的。"
 
 #: includes/eme-discounts.php:674
-#: includes/eme-events.php:10155
+#: includes/eme-events.php:10146
 msgid "Valid until"
 msgstr "有效期至"
 
@@ -1354,8 +1354,8 @@ msgstr "需要用户登录后才能使用此折扣。"
 
 #: includes/eme-discounts.php:693
 #: includes/eme-discounts.php:698
-#: includes/eme-events.php:9143
-#: includes/eme-events.php:9246
+#: includes/eme-events.php:9134
+#: includes/eme-events.php:9237
 msgid "Require EME groups"
 msgstr "需要 EME 群组"
 
@@ -1365,8 +1365,8 @@ msgstr "需要登录的用户必须是所选 EME 群组中的一员才能使用�
 
 #: includes/eme-discounts.php:706
 #: includes/eme-discounts.php:717
-#: includes/eme-events.php:9148
-#: includes/eme-events.php:9254
+#: includes/eme-events.php:9139
+#: includes/eme-events.php:9245
 msgid "Require EME membership"
 msgstr "需要 EME 会籍"
 
@@ -1444,17 +1444,17 @@ msgid "A discount group exists of several discounts, and you can ask for several
 msgstr "一个折扣群组存在几个折扣，您可以通过重复使用 #_DISCOUNT 来要求几个折扣代码。然后，这个参数对可以应用的有效折扣的数量进行了限制。因此，即使您输入了5个有效的优惠券代码，您也可以将其使用限制在 3 个左右。"
 
 #: includes/eme-discounts.php:1500
-#: includes/eme-events.php:10157
+#: includes/eme-events.php:10148
 msgid "Fixed"
 msgstr "已修复"
 
 #: includes/eme-discounts.php:1501
-#: includes/eme-events.php:10159
+#: includes/eme-events.php:10150
 msgid "Percentage"
 msgstr "百分比"
 
 #: includes/eme-discounts.php:1503
-#: includes/eme-events.php:10158
+#: includes/eme-events.php:10149
 msgid "Fixed per seat"
 msgstr "每个座位固定"
 
@@ -1491,8 +1491,8 @@ msgstr "每个座位固定"
 #: includes/eme-people.php:5511
 #: includes/eme-people.php:5512
 #: includes/eme-people.php:5583
-#: includes/eme-rsvp.php:4194
-#: includes/eme-rsvp.php:6620
+#: includes/eme-rsvp.php:4184
+#: includes/eme-rsvp.php:6610
 #: includes/eme-ui-helpers.php:152
 #: includes/eme-ui-helpers.php:182
 #: includes/eme-ui-helpers.php:298
@@ -1532,8 +1532,8 @@ msgstr "是的"
 #: includes/eme-people.php:5511
 #: includes/eme-people.php:5512
 #: includes/eme-people.php:5583
-#: includes/eme-rsvp.php:4194
-#: includes/eme-rsvp.php:6620
+#: includes/eme-rsvp.php:4184
+#: includes/eme-rsvp.php:6610
 #: includes/eme-ui-helpers.php:153
 #: includes/eme-ui-helpers.php:183
 #: includes/eme-ui-helpers.php:297
@@ -1573,10 +1573,10 @@ msgstr "按浏览器的后退按钮，返回到前一个屏幕并纠正您的错
 #: includes/eme-events.php:911
 #: includes/eme-events.php:1096
 #: includes/eme-events.php:1344
-#: includes/eme-events.php:4889
+#: includes/eme-events.php:4880
 #: includes/eme-mailer.php:2449
 #: includes/eme-payments.php:167
-#: includes/eme-rsvp.php:5679
+#: includes/eme-rsvp.php:5669
 msgid "No such event"
 msgstr "没有此活动"
 
@@ -1610,8 +1610,8 @@ msgstr "新插入的循环包含 %d 活动"
 #: includes/eme-events.php:730
 #: includes/eme-events.php:759
 #: includes/eme-events.php:917
-#: includes/eme-events.php:6610
-#: includes/eme-events.php:10762
+#: includes/eme-events.php:6601
+#: includes/eme-events.php:10753
 msgid "Edit Recurrence"
 msgstr "编辑循环"
 
@@ -1668,7 +1668,7 @@ msgid "Failed to update '%s'"
 msgstr "更新 “%s” 失败"
 
 #: includes/eme-events.php:820
-#: includes/eme-events.php:10092
+#: includes/eme-events.php:10083
 msgid "Insert New Event"
 msgstr "插入新活动"
 
@@ -1854,8 +1854,8 @@ msgstr "取消订阅邮件"
 
 #: includes/eme-events.php:1627
 #: includes/eme-events.php:1730
-#: includes/eme-rsvp.php:4122
-#: includes/eme-rsvp.php:4148
+#: includes/eme-rsvp.php:4112
+#: includes/eme-rsvp.php:4138
 msgid "Cancel booking"
 msgstr "取消预订"
 
@@ -1879,7 +1879,7 @@ msgid "GDPR approval"
 msgstr "GDPR 批准"
 
 #: includes/eme-events.php:1726
-#: includes/eme-events.php:10207
+#: includes/eme-events.php:10198
 msgid "GDPR"
 msgstr "GDPR"
 
@@ -1892,10 +1892,10 @@ msgid "Events Made Easy plugin page"
 msgstr "Events Made Easy 的插件页面"
 
 #: includes/eme-events.php:2440
-#: includes/eme-events.php:10136
+#: includes/eme-events.php:10127
 #: includes/eme-locations.php:2584
 #: includes/eme-mailer.php:2039
-#: includes/eme-rsvp.php:6465
+#: includes/eme-rsvp.php:6455
 msgid "Edit"
 msgstr "编辑"
 
@@ -1907,111 +1907,111 @@ msgstr "可打印的预订视图"
 msgid "CSV view of bookings"
 msgstr "预订的 CSV 视图"
 
-#: includes/eme-events.php:2760
-#: includes/eme-events.php:2777
-#: includes/eme-events.php:2790
+#: includes/eme-events.php:2751
+#: includes/eme-events.php:2768
+#: includes/eme-events.php:2781
 msgid "No limit"
 msgstr "无限制"
 
-#: includes/eme-events.php:3180
+#: includes/eme-events.php:3171
 msgid "%d second"
 msgid_plural "%d seconds"
 msgstr[0] "%d 秒"
 
-#: includes/eme-events.php:3177
+#: includes/eme-events.php:3168
 msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] "%d 分钟"
 
-#: includes/eme-events.php:3174
+#: includes/eme-events.php:3165
 msgid "%d hour"
 msgid_plural "%d hours"
 msgstr[0] "%d 小时"
 
-#: includes/eme-events.php:3171
+#: includes/eme-events.php:3162
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] "%d 天"
 
-#: includes/eme-events.php:3168
+#: includes/eme-events.php:3159
 msgid "%d month"
 msgid_plural "%d months"
 msgstr[0] "%d 个月"
 
-#: includes/eme-events.php:3165
+#: includes/eme-events.php:3156
 msgid "%d year"
 msgid_plural "%d years"
 msgstr[0] "%d 年"
 
-#: includes/eme-events.php:4408
+#: includes/eme-events.php:4399
 #: includes/eme-locations.php:1881
 msgid "Previous week"
 msgstr "上周"
 
-#: includes/eme-events.php:4409
+#: includes/eme-events.php:4400
 #: includes/eme-locations.php:1882
 msgid "Next week"
 msgstr "下周"
 
 #: includes/eme-calendar.php:630
-#: includes/eme-events.php:4419
+#: includes/eme-events.php:4410
 #: includes/eme-locations.php:1917
 msgid "Previous month"
 msgstr "上个月"
 
 #: includes/eme-calendar.php:631
-#: includes/eme-events.php:4420
+#: includes/eme-events.php:4411
 #: includes/eme-locations.php:1918
 msgid "Next month"
 msgstr "下个月"
 
-#: includes/eme-events.php:4429
+#: includes/eme-events.php:4420
 #: includes/eme-locations.php:1891
 msgid "Previous year"
 msgstr "上一年"
 
-#: includes/eme-events.php:4430
+#: includes/eme-events.php:4421
 #: includes/eme-locations.php:1892
 msgid "Next year"
 msgstr "下一年"
 
+#: includes/eme-events.php:4428
 #: includes/eme-events.php:4437
-#: includes/eme-events.php:4446
 #: includes/eme-locations.php:1899
 #: includes/eme-locations.php:1908
 msgid "Previous day"
 msgstr "上一天"
 
+#: includes/eme-events.php:4429
 #: includes/eme-events.php:4438
-#: includes/eme-events.php:4447
 #: includes/eme-locations.php:1900
 #: includes/eme-locations.php:1909
 msgid "Next day"
 msgstr "下一天"
 
-#: includes/eme-events.php:4387
+#: includes/eme-events.php:4378
 msgid "Previous page"
 msgstr "上一页"
 
-#: includes/eme-events.php:4388
+#: includes/eme-events.php:4379
 msgid "Next page"
 msgstr "下一页"
 
 #. translators: %d is the page number
-#: includes/eme-events.php:4501
-#: includes/eme-events.php:4513
+#: includes/eme-events.php:4492
+#: includes/eme-events.php:4504
 msgid "Page %d"
 msgstr "第 %d 页"
 
 #. translators: %s is the CSV row data
-#: includes/eme-events.php:6114
-#: includes/eme-events.php:6121
+#: includes/eme-events.php:6105
+#: includes/eme-events.php:6112
 msgid "Location not imported: %s"
 msgstr "地点未被导入：%s"
 
 #. translators: %1$s is the field name, %2$s is the CSV row data
-#: includes/eme-events.php:6143
-#: includes/eme-events.php:6147
+#: includes/eme-events.php:6134
+#: includes/eme-events.php:6138
 #: includes/eme-members.php:6650
 #: includes/eme-members.php:6656
 #: includes/eme-members.php:6662
@@ -2021,17 +2021,17 @@ msgid "Not imported (field %1$s not valid): %2$s"
 msgstr "未导入（字段 %1$s 无效）：%2$s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-events.php:6211
+#: includes/eme-events.php:6202
 msgid "Not imported (problem updating the event in the db): %s"
 msgstr "未导入（在数据库中更新活动时出了问题）：%s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-events.php:6220
+#: includes/eme-events.php:6211
 msgid "Not imported (problem inserting the event in the db): %s"
 msgstr "未导入（在数据库中插入活动时出了问题）：%s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-events.php:6248
+#: includes/eme-events.php:6239
 #: includes/eme-locations.php:385
 #: includes/eme-members.php:6644
 #: includes/eme-members.php:6867
@@ -2039,82 +2039,82 @@ msgid "Not imported (not all required fields are present): %s"
 msgstr "未导入（并非所有必要的字段都存在）：%s"
 
 #. translators: %1$d is the number of inserts, %2$d is the number of updates, %3$d is the number of errors
-#: includes/eme-events.php:6252
+#: includes/eme-events.php:6243
 #: includes/eme-locations.php:389
 #: includes/eme-members.php:6771
 #: includes/eme-people.php:980
 msgid "Import finished: %1$d inserts, %2$d updates, %3$d errors"
 msgstr "导入完成：%1$d 条插入，%2$d 条更新，%3$d 个错误"
 
-#: includes/eme-events.php:6266
-#: includes/eme-rsvp.php:5648
+#: includes/eme-events.php:6257
+#: includes/eme-rsvp.php:5638
 #: includes/eme-tasks.php:650
 msgid "Past events"
 msgstr "过去的活动"
 
 #: events-manager.php:362
-#: includes/eme-events.php:6267
-#: includes/eme-rsvp.php:5649
+#: includes/eme-events.php:6258
+#: includes/eme-rsvp.php:5639
 #: includes/eme-tasks.php:651
 msgid "All events"
 msgstr "所有活动"
 
-#: includes/eme-events.php:6268
-#: includes/eme-rsvp.php:5650
+#: includes/eme-events.php:6259
+#: includes/eme-rsvp.php:5640
 #: includes/eme-tasks.php:652
 msgid "Future events"
 msgstr "未来的活动"
 
-#: includes/eme-events.php:6324
+#: includes/eme-events.php:6315
 msgid "Add a new event"
 msgstr "添加一个新的活动"
 
 #. translators: %s is the default capability name
-#: includes/eme-events.php:6328
+#: includes/eme-events.php:6319
 #: includes/eme-options.php:1665
 msgid "Add event"
 msgstr "添加活动"
 
-#: includes/eme-rsvp.php:5711
+#: includes/eme-rsvp.php:5701
 msgid "Show regular content"
 msgstr "显示常规内容"
 
-#: includes/eme-rsvp.php:5713
+#: includes/eme-rsvp.php:5703
 msgid "Show trash content"
 msgstr "显示回收站内容"
 
-#: includes/eme-events.php:6348
-#: includes/eme-rsvp.php:5745
+#: includes/eme-events.php:6339
+#: includes/eme-rsvp.php:5735
 msgid "All categories"
 msgstr "所有分类"
 
-#: includes/eme-events.php:6349
-#: includes/eme-rsvp.php:5746
+#: includes/eme-events.php:6340
+#: includes/eme-rsvp.php:5736
 msgid "Events without category"
 msgstr "无分类的活动"
 
-#: includes/eme-events.php:6356
-#: includes/eme-events.php:6436
-#: includes/eme-events.php:6477
-#: includes/eme-events.php:7294
+#: includes/eme-events.php:6347
+#: includes/eme-events.php:6427
+#: includes/eme-events.php:6468
+#: includes/eme-events.php:7285
 #: includes/eme-tasks.php:645
 msgid "Event name"
 msgstr "活动名称"
 
-#: includes/eme-events.php:6364
-#: includes/eme-events.php:6880
-#: includes/eme-events.php:6891
-#: includes/eme-events.php:6894
+#: includes/eme-events.php:6355
+#: includes/eme-events.php:6871
+#: includes/eme-events.php:6882
+#: includes/eme-events.php:6885
 #: includes/eme-fs.php:639
 msgid "Event Status"
 msgstr "活动状态"
 
-#: includes/eme-events.php:6366
+#: includes/eme-events.php:6357
 #, fuzzy
 msgid "Filter on location"
 msgstr "过滤地点"
 
-#: includes/eme-events.php:6378
+#: includes/eme-events.php:6369
 msgid "Filter events"
 msgstr "过滤活动"
 
@@ -2123,132 +2123,132 @@ msgstr "过滤活动"
 msgid "Hint: when searching for custom field values, you can optionally limit which custom fields you want to search in the \"Custom fields to filter on\" select-box shown."
 msgstr "提示：当搜索自定义字段值时，您可以选择限制您想在 \"自定义字段过滤\" 选择框中搜索哪些自定义字段。"
 
-#: includes/eme-events.php:6489
+#: includes/eme-events.php:6480
 msgid "Restore selected events (to draft status)"
 msgstr "恢复选定的活动（到草稿状态）"
 
-#: includes/eme-events.php:6490
+#: includes/eme-events.php:6481
 msgid "Permanently delete selected events"
 msgstr "永久性地删除选定的活动"
 
-#: includes/eme-events.php:6389
+#: includes/eme-events.php:6380
 msgid "Publish selected events"
 msgstr "发布选定的活动"
 
-#: includes/eme-events.php:6390
+#: includes/eme-events.php:6381
 msgid "Make selected events private"
 msgstr "使选定的活动成为私人"
 
-#: includes/eme-events.php:6392
+#: includes/eme-events.php:6383
 msgid "Make selected events draft"
 msgstr "使选定的活动成为草稿"
 
-#: includes/eme-events.php:6393
+#: includes/eme-events.php:6384
 msgid "Add selected events to category"
 msgstr "将选定的活动添加到分类中"
 
-#: includes/eme-events.php:6397
+#: includes/eme-events.php:6388
 #: includes/eme-holidays.php:249
 msgid "Send emails for cancelled bookings too?"
 msgstr "对取消的预订也发送邮件？"
 
-#: includes/eme-events.php:6402
+#: includes/eme-events.php:6393
 msgid "Please select a category"
 msgstr "请选择一个分类。"
 
-#: includes/eme-events.php:6271
+#: includes/eme-events.php:6262
 msgid "Past recurrences"
 msgstr "过去的循环"
 
-#: includes/eme-events.php:6272
+#: includes/eme-events.php:6263
 msgid "All recurrences"
 msgstr "所有循环"
 
-#: includes/eme-events.php:6273
+#: includes/eme-events.php:6264
 msgid "Ongoing recurrences"
 msgstr "正在进行的循环"
 
-#: includes/eme-events.php:6415
+#: includes/eme-events.php:6406
 msgid "Add a new recurrence"
 msgstr "添加一个新的循环"
 
-#: includes/eme-events.php:6419
+#: includes/eme-events.php:6410
 msgid "Add recurrence"
 msgstr "添加循环"
 
-#: includes/eme-events.php:6439
+#: includes/eme-events.php:6430
 msgid "Filter recurrences"
 msgstr "筛选循环"
 
-#: includes/eme-events.php:6447
+#: includes/eme-events.php:6438
 msgid "Publish selected recurrences"
 msgstr "发布选定的循环"
 
-#: includes/eme-events.php:6448
+#: includes/eme-events.php:6439
 msgid "Make selected recurrences private"
 msgstr "使选定的循环成为私人的"
 
-#: includes/eme-events.php:6449
+#: includes/eme-events.php:6440
 msgid "Make selected recurrences draft"
 msgstr "使选定的循环成为草案"
 
-#: includes/eme-events.php:6450
+#: includes/eme-events.php:6441
 msgid "Set new start/end date for selected recurrences"
 msgstr "为选定的循环性活动设置新的开始或结束日期"
 
-#: includes/eme-events.php:6453
+#: includes/eme-events.php:6444
 msgid "Select new start date"
 msgstr "选择新的开始日期"
 
-#: includes/eme-events.php:6454
+#: includes/eme-events.php:6445
 msgid "Select new end date"
 msgstr "选择新的结束日期"
 
-#: includes/eme-events.php:6515
+#: includes/eme-events.php:6506
 #: includes/eme-formfields.php:57
 #: includes/eme-locations.php:83
 #: includes/eme-templates.php:84
 msgid " (Copy)"
 msgstr "(复制)"
 
-#: includes/eme-events.php:6601
+#: includes/eme-events.php:6592
 msgid "WARNING: This is a recurrence."
 msgstr "警告：这是一个循环。"
 
-#: includes/eme-events.php:6603
+#: includes/eme-events.php:6594
 msgid "If you change this recurrence, events with a start day no longer matching the defined days will be removed while missing events will get added. Existing events with a start day that still match the defined days will get updated but you will not lose bookings."
 msgstr "如果您改变了这个循环，开始日不再符合定义的日期的活动将被删除，而缺少的活动将被添加。现有的活动，如果其开始日仍与定义的日期相匹配，将被更新，但您不会失去预订。"
 
-#: includes/eme-events.php:6606
+#: includes/eme-events.php:6597
 msgid "WARNING: This event is part of a recurrence."
 msgstr "警告：该活动是循环的一部分。"
 
-#: includes/eme-events.php:6608
+#: includes/eme-events.php:6599
 msgid "If you change this event, it will become an independent event and be removed from the recurrence."
 msgstr "如果您改变这个活动，它将成为一个独立的活动，并从循环中删除。"
 
-#: includes/eme-events.php:6629
-#: includes/eme-events.php:10087
-#: includes/eme-events.php:10712
+#: includes/eme-events.php:6620
+#: includes/eme-events.php:10078
+#: includes/eme-events.php:10703
 #: includes/eme-options.php:1434
-#: includes/eme-rsvp.php:6540
+#: includes/eme-rsvp.php:6530
 msgid "RSVP"
 msgstr "RSVP"
 
-#: includes/eme-events.php:6632
-#: includes/eme-events.php:6759
+#: includes/eme-events.php:6623
+#: includes/eme-events.php:6750
 msgid "Tasks"
 msgstr "任务"
 
-#: includes/eme-events.php:6636
-#: includes/eme-events.php:8714
+#: includes/eme-events.php:6627
+#: includes/eme-events.php:8705
 #: includes/eme-locations.php:437
 #: includes/eme-locations.php:836
 msgid "Attributes"
 msgstr "属性"
 
-#: includes/eme-events.php:6638
-#: includes/eme-events.php:8728
+#: includes/eme-events.php:6629
+#: includes/eme-events.php:8719
 #: includes/eme-locations.php:439
 #: includes/eme-locations.php:850
 #: includes/eme-members.php:2071
@@ -2257,164 +2257,164 @@ msgstr "属性"
 msgid "Custom fields"
 msgstr "自定义字段"
 
-#: includes/eme-events.php:6664
+#: includes/eme-events.php:6655
 msgid "Generic RSVP info"
 msgstr "通用的 RSVP 信息"
 
-#: includes/eme-events.php:6668
+#: includes/eme-events.php:6659
 #: includes/eme-members.php:2570
 #: includes/eme-members.php:2583
 #: includes/eme-options.php:3458
 msgid "Payment methods"
 msgstr "付款方式"
 
-#: includes/eme-events.php:6672
+#: includes/eme-events.php:6663
 #: includes/eme-formfields.php:3771
 msgid "Dynamic data"
 msgstr "动态数据"
 
-#: includes/eme-events.php:6683
+#: includes/eme-events.php:6674
 #, fuzzy
 msgid "RSVP form format"
 msgstr "任务表格格式"
 
-#: includes/eme-events.php:6697
+#: includes/eme-events.php:6688
 msgid "Attendance settings"
 msgstr "出席设置"
 
-#: includes/eme-events.php:6701
+#: includes/eme-events.php:6692
 msgid "RSVP Email format settings"
 msgstr "回复电子邮件格式设置"
 
-#: includes/eme-events.php:6706
+#: includes/eme-events.php:6697
 #: includes/eme-options.php:2353
 msgid "Booking Made or Approved Email"
 msgstr "已预订或已批准的电子邮件"
 
-#: includes/eme-events.php:6710
-#: includes/eme-events.php:7887
+#: includes/eme-events.php:6701
+#: includes/eme-events.php:7878
 msgid "Booking Awaiting User Confirmation Email"
 msgstr "预订等待用户确认中的电子邮件"
 
-#: includes/eme-events.php:6714
-#: includes/eme-events.php:7944
+#: includes/eme-events.php:6705
+#: includes/eme-events.php:7935
 #: includes/eme-options.php:2418
 msgid "Booking Pending Email"
 msgstr "待订的电子邮件"
 
-#: includes/eme-events.php:6718
-#: includes/eme-events.php:8070
+#: includes/eme-events.php:6709
+#: includes/eme-events.php:8061
 #: includes/eme-options.php:2478
 msgid "Booking Updated Email"
 msgstr "预订已更新的电子邮件"
 
-#: includes/eme-events.php:6722
+#: includes/eme-events.php:6713
 #: includes/eme-options.php:2493
 msgid "Booking Reminder Email"
 msgstr "预订提醒的电子邮件"
 
-#: includes/eme-events.php:6726
-#: includes/eme-events.php:8209
+#: includes/eme-events.php:6717
+#: includes/eme-events.php:8200
 #: includes/eme-options.php:2510
 msgid "Booking Cancelled Email"
 msgstr "已取消预订的电子邮件"
 
-#: includes/eme-events.php:6730
-#: includes/eme-events.php:8434
+#: includes/eme-events.php:6721
+#: includes/eme-events.php:8425
 #: includes/eme-options.php:2527
 msgid "Booking Deleted Email"
 msgstr "预订已删除的电子邮件"
 
-#: includes/eme-events.php:6734
-#: includes/eme-events.php:8308
+#: includes/eme-events.php:6725
+#: includes/eme-events.php:8299
 #: includes/eme-options.php:2542
 msgid "Booking Paid Email"
 msgstr "预订已付费的电子邮件"
 
-#: includes/eme-events.php:6738
+#: includes/eme-events.php:6729
 #: includes/eme-options.php:2598
 msgid "Booking Payment Gateway Notification Email"
 msgstr "预订付款网关通知的电子邮件"
 
-#: includes/eme-events.php:6752
+#: includes/eme-events.php:6743
 msgid "Enable tasks for this event"
 msgstr "为该活动启用任务"
 
-#: includes/eme-events.php:6761
+#: includes/eme-events.php:6752
 msgid "List of tasks"
 msgstr "任务清单"
 
-#: includes/eme-events.php:6765
+#: includes/eme-events.php:6756
 msgid "Tasks settings"
 msgstr "任务设置"
 
-#: includes/eme-events.php:6767
+#: includes/eme-events.php:6758
 msgid "Tasks generic settings"
 msgstr "任务通用的设置"
 
-#: includes/eme-events.php:6771
+#: includes/eme-events.php:6762
 msgid "Tasks form format"
 msgstr "任务表格格式"
 
-#: includes/eme-events.php:6778
+#: includes/eme-events.php:6769
 msgid "Tasks Email format settings"
 msgstr "任务电子邮件格式设置"
 
-#: includes/eme-events.php:6782
+#: includes/eme-events.php:6773
 #: includes/eme-options.php:2706
 #: includes/eme-tasks.php:793
 #, fuzzy
 msgid "Task Signup Pending Email"
 msgstr "任务报名的提醒电子邮件"
 
-#: includes/eme-events.php:6786
+#: includes/eme-events.php:6777
 #: includes/eme-options.php:2721
 #: includes/eme-tasks.php:735
 msgid "Task Signup Made Email"
 msgstr "已进行任务报名的电子邮件"
 
-#: includes/eme-events.php:6790
+#: includes/eme-events.php:6781
 #: includes/eme-options.php:2736
 #: includes/eme-tasks.php:971
 msgid "Task Signup Reminder Email"
 msgstr "任务报名的提醒电子邮件"
 
-#: includes/eme-events.php:6794
+#: includes/eme-events.php:6785
 #: includes/eme-options.php:2748
 #: includes/eme-tasks.php:882
 msgid "Task Signup Cancelled Email"
 msgstr "任务报名被取消的电子邮件"
 
-#: includes/eme-events.php:6798
+#: includes/eme-events.php:6789
 #: includes/eme-options.php:2762
 #: includes/eme-tasks.php:940
 msgid "Task Signup Deleted Email"
 msgstr "任务报名被删除的电子邮件"
 
-#: includes/eme-events.php:6839
+#: includes/eme-events.php:6830
 #: includes/eme-seatlayouts.php:497
 msgid "Save"
 msgstr "保存"
 
-#: includes/eme-events.php:6844
+#: includes/eme-events.php:6835
 msgid "Are you sure you want to delete this recurrence?"
 msgstr "您确定要删除这个循环吗？"
 
-#: includes/eme-events.php:6846
+#: includes/eme-events.php:6837
 msgid "Update"
 msgstr "更新"
 
-#: includes/eme-events.php:6853
-#: includes/eme-events.php:10178
+#: includes/eme-events.php:6844
+#: includes/eme-events.php:10169
 msgid "View"
 msgstr "查看"
 
-#: includes/eme-events.php:6865
+#: includes/eme-events.php:6856
 msgid "Delete Recurrence"
 msgstr "删除循环"
 
-#: includes/eme-events.php:10095
-#: includes/eme-events.php:10131
+#: includes/eme-events.php:10086
+#: includes/eme-events.php:10122
 #: includes/eme-members.php:2000
 #: includes/eme-members.php:2125
 #: includes/eme-options.php:3510
@@ -2424,8 +2424,8 @@ msgstr "删除循环"
 msgid "Status"
 msgstr "状态"
 
-#: includes/eme-events.php:7041
-#: includes/eme-events.php:7046
+#: includes/eme-events.php:7032
+#: includes/eme-events.php:7037
 #: includes/eme-locations.php:491
 #: includes/eme-locations.php:496
 #: includes/eme-widgets.php:201
@@ -2433,23 +2433,23 @@ msgstr "状态"
 msgid "Author"
 msgstr "作者"
 
-#: includes/eme-events.php:7066
-#: includes/eme-events.php:7071
+#: includes/eme-events.php:7057
+#: includes/eme-events.php:7062
 msgid "Contact Person"
 msgstr "联系人"
 
-#: includes/eme-events.php:7073
+#: includes/eme-events.php:7064
 msgid "If you leave this empty, the author will be used as contact person."
 msgstr "如果您留空，作者将被用作联系人。"
 
-#: includes/eme-events.php:7089
+#: includes/eme-events.php:7080
 msgid "Since the author is undefined for this event, any reference to the contact person (like when using #_CONTACTPERSON when sending emails), will use the admin user info."
 msgstr "由于该活动的作者未被定义，任何对联系人的引用（比如在发送邮件时使用 #_CONTACTPERSON），都将使用管理用户信息。"
 
-#: includes/eme-events.php:7096
-#: includes/eme-events.php:7101
-#: includes/eme-events.php:10249
-#: includes/eme-events.php:10542
+#: includes/eme-events.php:7087
+#: includes/eme-events.php:7092
+#: includes/eme-events.php:10240
+#: includes/eme-events.php:10533
 #: includes/eme-locations.php:515
 #: includes/eme-locations.php:520
 #: includes/eme-locations.php:3387
@@ -2459,12 +2459,12 @@ msgstr "由于该活动的作者未被定义，任何对联系人的引用（比
 msgid "Category"
 msgstr "分类"
 
-#: includes/eme-events.php:7122
-#: includes/eme-events.php:7129
+#: includes/eme-events.php:7113
+#: includes/eme-events.php:7120
 msgid "WP Page template"
 msgstr "WP 页面模板"
 
-#: includes/eme-events.php:7131
+#: includes/eme-events.php:7122
 msgid "By default the event uses the same WP page template as the defined special events page. If your theme provides several different page templates, chose another one if wanted."
 msgstr "默认的情况下，该活动将使用与被定义的特殊活动页面相同的 WP 页面模板。如果您的主题提供了几种不同的页面模板，有需要的话可以选择另一种。"
 
@@ -2475,280 +2475,280 @@ msgstr "默认的情况下，该活动将使用与被定义的特殊活动页面
 msgid "%s is missing!"
 msgstr "缺少 %s!"
 
-#: includes/eme-events.php:7161
+#: includes/eme-events.php:7152
 msgid "Since the event contains multiple seat categories (multiseat), you must specify the price per category (multiprice) as well."
 msgstr "由于该活动包含多个座位类别（多座位），您必须同时指定每个类别的价格（多价格）。"
 
-#: includes/eme-events.php:7167
+#: includes/eme-events.php:7158
 msgid "Since the event contains multiple seat categories (multiseat), you must specify the exact same amount of prices (multiprice) as well."
 msgstr "由于该活动包含多个座位类别（多座位），您也必须指定完全相同数量的价格（多价格）。"
 
-#: includes/eme-events.php:7203
+#: includes/eme-events.php:7194
 msgid "Your event seems to have multiple price categories, so you can't use #_SEATS (or #_SPACES) in your event RSVP form format. Please correct the RSVP form format to use the #_SEATS{xx} notation."
 msgstr "您的活动似乎有多个价格分类，所以您不能在您的活动 RSVP 表格格式中使用 #_SEATS（或 #_SPACES）。请更正 RSVP 表格格式，使用 #_SEATS{xx} 符号。"
 
-#: includes/eme-events.php:7230
+#: includes/eme-events.php:7221
 msgid "Please correct the RSVP form format to use #_EMAIL."
 msgstr "请更正 RSVP 表格格式，使用 #_EMAIL。"
 
-#: includes/eme-events.php:7233
+#: includes/eme-events.php:7224
 msgid "Please correct the RSVP form format to use #_LASTNAME."
 msgstr "请更正 RSVP 表格格式，使用 #_LASTNAME。"
 
-#: includes/eme-events.php:7243
+#: includes/eme-events.php:7234
 msgid "You have indicated you want to use a password but your event RSVP form format doesn't contain #_PASSWORD. Please correct the RSVP form format to use #_PASSWORD."
 msgstr "您表示要使用密码，但您的活动 RSVP 表格格式不包含 #_PASSWORD。请更正 RSVP 表格格式，使用 #_PASSWORD。"
 
-#: includes/eme-events.php:7247
+#: includes/eme-events.php:7238
 msgid "The min amount of seats to book should not be bigger than the max amount of seats to book."
 msgstr "预订的最少座位数不应大于预订的最多座位数。"
 
-#: includes/eme-events.php:7254
+#: includes/eme-events.php:7245
 msgid "If specified, the max amount of seats to book should consist of integers only."
 msgstr "如果被指定，预订的最大座位数应仅由整数组成。"
 
-#: includes/eme-events.php:7257
+#: includes/eme-events.php:7248
 msgid "Since this is a multiprice event and you decided to limit the max amount of seats to book (for one booking) per price category, you must specify the exact same amount of \"max seats to book\" as you did for the prices."
 msgstr "由于这是一个多价格的活动，而且您决定限制每个价格分类的最大预订座位数（用于一次预订），您必须指定与价格完全相同的 \"最大预订座位\"。"
 
-#: includes/eme-events.php:7260
+#: includes/eme-events.php:7251
 msgid "If specified, the max amount of seats to book should be an integer."
 msgstr "如果被指定，预订的最大座位数应该是一个整数。"
 
-#: includes/eme-events.php:7267
+#: includes/eme-events.php:7258
 msgid "If specified, the min amount of seats to book should consist of integers only."
 msgstr "如果被指定，预订的最小座位数应仅由整数组成。"
 
-#: includes/eme-events.php:7270
+#: includes/eme-events.php:7261
 msgid "Since this is a multiprice event and you decided to limit the min amount of seats to book (for one booking) per price category, you must specify the exact same amount of \"min seats to book\" as you did for the prices."
 msgstr "由于这是一个多价格的活动，而且您决定限制每个价格分类的最小预订座位数（用于一次预订），您必须指定与价格完全相同的 \"最小预订座位\"。"
 
-#: includes/eme-events.php:7273
+#: includes/eme-events.php:7264
 msgid "If specified, the min amount of seats to book should be an integer."
 msgstr "如果被指定，预订的最小座位数应该是一个整数。"
 
-#: includes/eme-events.php:7285
+#: includes/eme-events.php:7276
 #: includes/eme-locations.php:1511
 msgid "Ach, some problems here:"
 msgstr "这里有些问题："
 
-#: includes/eme-events.php:7366
+#: includes/eme-events.php:7357
 msgid "Event date"
 msgstr "活动日期"
 
-#: includes/eme-events.php:7371
+#: includes/eme-events.php:7362
 msgid "The event beginning and end date."
 msgstr "活动的开始和结束日期。"
 
-#: includes/eme-events.php:7375
+#: includes/eme-events.php:7366
 msgid "Event duration (in days)"
 msgstr "活动的持续时间（以天为单位）"
 
-#: includes/eme-events.php:7376
+#: includes/eme-events.php:7367
 msgid "day(s)"
 msgstr "日"
 
-#: includes/eme-events.php:7380
+#: includes/eme-events.php:7371
 msgid "Event time"
 msgstr "活动时间"
 
-#: includes/eme-events.php:7386
+#: includes/eme-events.php:7377
 msgid "The time of the event beginning and end"
 msgstr "活动开始和结束的时间"
 
-#: includes/eme-events.php:7390
+#: includes/eme-events.php:7381
 msgid "This event lasts all day"
 msgstr "这个活动持续一整天"
 
-#: includes/eme-events.php:7396
+#: includes/eme-events.php:7387
 msgid "Check if your event happens more than once."
 msgstr "检查您的活动是否发生多过一次。"
 
-#: includes/eme-events.php:7400
+#: includes/eme-events.php:7391
 msgid "Bookings found for this event, so not possible to convert to a recurring event."
 msgstr "发现此活动的预订，所以不可能转换为循环性活动。"
 
-#: includes/eme-events.php:7410
+#: includes/eme-events.php:7401
 #: includes/eme-mailer.php:2912
 #: includes/eme-widgets.php:158
 msgid "Daily"
 msgstr "每日"
 
-#: includes/eme-events.php:7411
+#: includes/eme-events.php:7402
 #: includes/eme-mailer.php:2913
 msgid "Weekly"
 msgstr "每周"
 
-#: includes/eme-events.php:7412
+#: includes/eme-events.php:7403
 #: includes/eme-mailer.php:2914
 #: includes/eme-widgets.php:159
 msgid "Monthly"
 msgstr "每月"
 
-#: includes/eme-events.php:7413
+#: includes/eme-events.php:7404
 #: includes/eme-mailer.php:2915
 msgid "Specific days"
 msgstr "具体日子"
 
-#: includes/eme-events.php:7414
+#: includes/eme-events.php:7405
 #: includes/eme-mailer.php:2916
 #, fuzzy
 msgid "Specific months"
 msgstr "具体日子"
 
-#: includes/eme-events.php:7440
+#: includes/eme-events.php:7431
 #: includes/eme-mailer.php:2927
 msgid "first"
 msgstr "第一"
 
-#: includes/eme-events.php:7441
+#: includes/eme-events.php:7432
 #: includes/eme-mailer.php:2928
 msgid "second"
 msgstr "第二"
 
-#: includes/eme-events.php:7442
+#: includes/eme-events.php:7433
 #: includes/eme-mailer.php:2929
 msgid "third"
 msgstr "第三"
 
-#: includes/eme-events.php:7443
+#: includes/eme-events.php:7434
 #: includes/eme-mailer.php:2930
 msgid "fourth"
 msgstr "第四"
 
-#: includes/eme-events.php:7444
+#: includes/eme-events.php:7435
 #: includes/eme-mailer.php:2931
 msgid "fifth"
 msgstr "第五"
 
-#: includes/eme-events.php:7445
+#: includes/eme-events.php:7436
 #: includes/eme-mailer.php:2932
 msgid "last"
 msgstr "最后"
 
-#: includes/eme-events.php:7446
+#: includes/eme-events.php:7437
 #: includes/eme-mailer.php:2933
 msgid "Start day"
 msgstr "起始日"
 
-#: includes/eme-events.php:7458
+#: includes/eme-events.php:7449
 msgid "Recurrence dates"
 msgstr "循环的日期"
 
-#: includes/eme-events.php:7468
+#: includes/eme-events.php:7459
 msgid "Select all the dates you want the event to begin on."
 msgstr "选择所有您希望活动开始的日期。"
 
-#: includes/eme-events.php:7473
+#: includes/eme-events.php:7464
 msgid "Frequency:"
 msgstr "频率："
 
-#: includes/eme-events.php:7479
-#: includes/eme-events.php:7497
-#: includes/eme-events.php:7510
+#: includes/eme-events.php:7470
+#: includes/eme-events.php:7488
+#: includes/eme-events.php:7501
 msgid "Every"
 msgstr "每"
 
-#: includes/eme-events.php:7484
+#: includes/eme-events.php:7475
 #: includes/eme-recurrence.php:753
 msgid "day"
 msgid_plural "days"
 msgstr[0] "天"
 
-#: includes/eme-events.php:7486
+#: includes/eme-events.php:7477
 msgid "week"
 msgstr "星期"
 
-#: includes/eme-events.php:7487
+#: includes/eme-events.php:7478
 msgid "weeks"
 msgstr "星期"
 
-#: includes/eme-events.php:7488
+#: includes/eme-events.php:7479
 msgid "month"
 msgstr "月"
 
-#: includes/eme-events.php:7489
+#: includes/eme-events.php:7480
 msgid "months"
 msgstr "月"
 
-#: includes/eme-events.php:7494
+#: includes/eme-events.php:7485
 msgid "If you leave this empty, the recurrence start date will be used as a reference."
 msgstr "如果您把它留空，复发开始日期将被作为参考。"
 
-#: includes/eme-events.php:7504
-#: includes/eme-events.php:7517
+#: includes/eme-events.php:7495
+#: includes/eme-events.php:7508
 msgid "Day of month"
 msgstr "月的日期"
 
-#: includes/eme-events.php:7506
-#: includes/eme-events.php:7519
+#: includes/eme-events.php:7497
+#: includes/eme-events.php:7510
 msgid "If you use \"Start day\" as day of the month, the recurrence start date will be used as a reference."
 msgstr "如果您使用 \"开始日\" 作为月份的日期，那么递归的开始日期将被作为参考。"
 
-#: includes/eme-events.php:7535
+#: includes/eme-events.php:7526
 msgid "Holidays: "
 msgstr "假期："
 
-#: includes/eme-events.php:7540
+#: includes/eme-events.php:7531
 msgid "No events will be created on days matching an entry in the holidays list"
 msgstr "在与假期列表中的条目相匹配的日子里，将不会创建任何活动。"
 
-#: includes/eme-events.php:7560
+#: includes/eme-events.php:7551
 msgid "Single Event Title"
 msgstr "单项活动的名称"
 
-#: includes/eme-events.php:7562
-#: includes/eme-events.php:7596
-#: includes/eme-events.php:7639
-#: includes/eme-events.php:7710
-#: includes/eme-events.php:7761
-#: includes/eme-events.php:7891
-#: includes/eme-events.php:7952
-#: includes/eme-events.php:8074
-#: includes/eme-events.php:8128
-#: includes/eme-events.php:8215
-#: includes/eme-events.php:8316
-#: includes/eme-events.php:8438
-#: includes/eme-events.php:8488
-#: includes/eme-events.php:8521
+#: includes/eme-events.php:7553
+#: includes/eme-events.php:7587
+#: includes/eme-events.php:7630
+#: includes/eme-events.php:7701
+#: includes/eme-events.php:7752
+#: includes/eme-events.php:7882
+#: includes/eme-events.php:7943
+#: includes/eme-events.php:8065
+#: includes/eme-events.php:8119
+#: includes/eme-events.php:8206
+#: includes/eme-events.php:8307
+#: includes/eme-events.php:8429
+#: includes/eme-events.php:8479
+#: includes/eme-events.php:8512
 msgid "Only fill this in if you want to override the default settings."
 msgstr "只有在您想推翻默认设置时才填写。"
 
-#: includes/eme-events.php:7565
-#: includes/eme-events.php:7601
-#: includes/eme-events.php:7642
-#: includes/eme-events.php:7658
-#: includes/eme-events.php:7713
-#: includes/eme-events.php:7764
-#: includes/eme-events.php:7782
-#: includes/eme-events.php:7804
-#: includes/eme-events.php:7822
-#: includes/eme-events.php:7894
-#: includes/eme-events.php:7910
-#: includes/eme-events.php:7955
-#: includes/eme-events.php:7971
-#: includes/eme-events.php:7993
-#: includes/eme-events.php:8011
-#: includes/eme-events.php:8077
-#: includes/eme-events.php:8095
-#: includes/eme-events.php:8131
-#: includes/eme-events.php:8149
-#: includes/eme-events.php:8164
-#: includes/eme-events.php:8182
-#: includes/eme-events.php:8218
-#: includes/eme-events.php:8236
-#: includes/eme-events.php:8258
-#: includes/eme-events.php:8276
-#: includes/eme-events.php:8319
-#: includes/eme-events.php:8337
-#: includes/eme-events.php:8359
-#: includes/eme-events.php:8375
-#: includes/eme-events.php:8441
-#: includes/eme-events.php:8459
-#: includes/eme-events.php:8491
-#: includes/eme-events.php:8524
-#: includes/eme-events.php:8919
-#: includes/eme-events.php:8945
+#: includes/eme-events.php:7556
+#: includes/eme-events.php:7592
+#: includes/eme-events.php:7633
+#: includes/eme-events.php:7649
+#: includes/eme-events.php:7704
+#: includes/eme-events.php:7755
+#: includes/eme-events.php:7773
+#: includes/eme-events.php:7795
+#: includes/eme-events.php:7813
+#: includes/eme-events.php:7885
+#: includes/eme-events.php:7901
+#: includes/eme-events.php:7946
+#: includes/eme-events.php:7962
+#: includes/eme-events.php:7984
+#: includes/eme-events.php:8002
+#: includes/eme-events.php:8068
+#: includes/eme-events.php:8086
+#: includes/eme-events.php:8122
+#: includes/eme-events.php:8140
+#: includes/eme-events.php:8155
+#: includes/eme-events.php:8173
+#: includes/eme-events.php:8209
+#: includes/eme-events.php:8227
+#: includes/eme-events.php:8249
+#: includes/eme-events.php:8267
+#: includes/eme-events.php:8310
+#: includes/eme-events.php:8328
+#: includes/eme-events.php:8350
+#: includes/eme-events.php:8366
+#: includes/eme-events.php:8432
+#: includes/eme-events.php:8450
+#: includes/eme-events.php:8482
+#: includes/eme-events.php:8515
+#: includes/eme-events.php:8910
+#: includes/eme-events.php:8936
 #: includes/eme-mailer.php:3619
 #: includes/eme-mailer.php:3629
 #: includes/eme-mailer.php:3811
@@ -2756,41 +2756,41 @@ msgstr "只有在您想推翻默认设置时才填写。"
 msgid "Either choose from a template: "
 msgstr "要么从模板中选择："
 
-#: includes/eme-events.php:7569
-#: includes/eme-events.php:7605
-#: includes/eme-events.php:7646
-#: includes/eme-events.php:7662
-#: includes/eme-events.php:7717
-#: includes/eme-events.php:7768
-#: includes/eme-events.php:7786
-#: includes/eme-events.php:7808
-#: includes/eme-events.php:7826
-#: includes/eme-events.php:7898
-#: includes/eme-events.php:7914
-#: includes/eme-events.php:7959
-#: includes/eme-events.php:7975
-#: includes/eme-events.php:7997
-#: includes/eme-events.php:8015
-#: includes/eme-events.php:8081
-#: includes/eme-events.php:8099
-#: includes/eme-events.php:8135
-#: includes/eme-events.php:8153
-#: includes/eme-events.php:8168
-#: includes/eme-events.php:8186
-#: includes/eme-events.php:8222
-#: includes/eme-events.php:8240
-#: includes/eme-events.php:8262
-#: includes/eme-events.php:8280
-#: includes/eme-events.php:8323
-#: includes/eme-events.php:8341
-#: includes/eme-events.php:8363
-#: includes/eme-events.php:8379
-#: includes/eme-events.php:8445
-#: includes/eme-events.php:8463
-#: includes/eme-events.php:8495
-#: includes/eme-events.php:8528
-#: includes/eme-events.php:8923
-#: includes/eme-events.php:8949
+#: includes/eme-events.php:7560
+#: includes/eme-events.php:7596
+#: includes/eme-events.php:7637
+#: includes/eme-events.php:7653
+#: includes/eme-events.php:7708
+#: includes/eme-events.php:7759
+#: includes/eme-events.php:7777
+#: includes/eme-events.php:7799
+#: includes/eme-events.php:7817
+#: includes/eme-events.php:7889
+#: includes/eme-events.php:7905
+#: includes/eme-events.php:7950
+#: includes/eme-events.php:7966
+#: includes/eme-events.php:7988
+#: includes/eme-events.php:8006
+#: includes/eme-events.php:8072
+#: includes/eme-events.php:8090
+#: includes/eme-events.php:8126
+#: includes/eme-events.php:8144
+#: includes/eme-events.php:8159
+#: includes/eme-events.php:8177
+#: includes/eme-events.php:8213
+#: includes/eme-events.php:8231
+#: includes/eme-events.php:8253
+#: includes/eme-events.php:8271
+#: includes/eme-events.php:8314
+#: includes/eme-events.php:8332
+#: includes/eme-events.php:8354
+#: includes/eme-events.php:8370
+#: includes/eme-events.php:8436
+#: includes/eme-events.php:8454
+#: includes/eme-events.php:8486
+#: includes/eme-events.php:8519
+#: includes/eme-events.php:8914
+#: includes/eme-events.php:8940
 #: includes/eme-members.php:2378
 #: includes/eme-members.php:2426
 #: includes/eme-members.php:2454
@@ -2813,19 +2813,19 @@ msgstr "要么从模板中选择："
 msgid "Or enter your own (if anything is entered here, it takes precedence over the selected template): "
 msgstr "或者输入您自己的（如果这里输入了任何东西，它将优先于所选的模板）："
 
-#: includes/eme-events.php:7589
-#: includes/eme-events.php:7590
-#: includes/eme-events.php:7593
+#: includes/eme-events.php:7580
+#: includes/eme-events.php:7581
+#: includes/eme-events.php:7584
 msgid "Single Event"
 msgstr "单项活动"
 
-#: includes/eme-events.php:7595
+#: includes/eme-events.php:7586
 msgid "The format of the single event page."
 msgstr "单项活动页面的格式。"
 
-#: includes/eme-events.php:7613
-#: includes/eme-events.php:8668
-#: includes/eme-events.php:8736
+#: includes/eme-events.php:7604
+#: includes/eme-events.php:8659
+#: includes/eme-events.php:8727
 #: includes/eme-locations.php:743
 #: includes/eme-locations.php:857
 #: includes/eme-mailer.php:3641
@@ -2835,58 +2835,58 @@ msgstr "单项活动页面的格式。"
 msgid "Your account has the ability to post unrestricted HTML content here, except javascript."
 msgstr "您的账户有能力在这里发布不受限制的 HTML 内容，除了 javascript。"
 
-#: includes/eme-events.php:7631
+#: includes/eme-events.php:7622
 msgid "Contact Person Payment Gateway Notification Email Subject"
 msgstr "联系人 支付网关通知的电子邮件主题"
 
-#: includes/eme-events.php:7637
+#: includes/eme-events.php:7628
 #: includes/eme-members.php:3227
 #: includes/eme-options.php:2605
 #: includes/eme-options.php:2621
 msgid "The subject of the email that will be sent to the contact person when a payment notification is received via a payment gateway."
 msgstr "当通过支付网关收到付款通知时，将向联系人发送的电子邮件主题。"
 
-#: includes/eme-events.php:7657
+#: includes/eme-events.php:7648
 msgid "Contact Person Payment Gateway Notification Email Body"
 msgstr "联系人 支付网关通知的电子邮件正文"
 
-#: includes/eme-events.php:7638
+#: includes/eme-events.php:7629
 #: includes/eme-members.php:3228
 #: includes/eme-options.php:2606
 #: includes/eme-options.php:2622
 msgid "The body of the email that will be sent to the contact person when a payment notification is received via a payment gateway."
 msgstr "当通过支付网关收到付款通知时，将向联系人发送的电子邮件正文。"
 
-#: includes/eme-events.php:7677
-#: includes/eme-events.php:7682
+#: includes/eme-events.php:7668
+#: includes/eme-events.php:7673
 #: includes/eme-members.php:2641
 #: includes/eme-members.php:2646
 msgid "Dynamic data check on every field"
 msgstr "对每个字段进行动态数据检查"
 
-#: includes/eme-events.php:7684
+#: includes/eme-events.php:7675
 msgid "By default the dynamic data check only happens for the fields mentioned in your dynamic data condition if those are present in your RSVP form definition. Using this option, you can use all booking placeholders, even if not defined in your RSVP form. The small disadvantage is that more requests will be made to the backend, so use only when absolutely needed."
 msgstr "默认情况下，动态数据检查只发生在您的动态数据条件中提到的字段，如果这些字段存在于您的 RSVP 表格定义中。使用这个选项，您可以使用所有的预订占位符，即使在您的 RSVP 表格中没有定义。小的缺点是会向后台发出更多的请求，所以只在绝对需要的时候使用。"
 
-#: includes/eme-events.php:7689
+#: includes/eme-events.php:7680
 msgid "If your event uses a discount of type code and you want the dynamic price (using #_DYNAMICPRICE) to be updated taking that discount into account too, then also check this option."
 msgstr "如果您的活动使用代码类型的折扣，并且您希望动态价格（使用 #_DYNAMICPRICE）在更新时也考虑到该折扣，那么也请选中该选项。"
 
-#: includes/eme-events.php:7704
-#: includes/eme-events.php:7707
+#: includes/eme-events.php:7695
+#: includes/eme-events.php:7698
 #: includes/eme-options.php:2112
 msgid "Booking recorded message"
 msgstr "预订记录的信息"
 
-#: includes/eme-events.php:7709
+#: includes/eme-events.php:7700
 #: includes/eme-options.php:2112
 msgid "The text (html allowed) shown to the user when the booking has been made successfully."
 msgstr "当预订成功后显示给用户的文本（允许使用 html）。"
 
-#: includes/eme-events.php:7735
-#: includes/eme-events.php:7876
-#: includes/eme-events.php:7932
-#: includes/eme-events.php:8298
+#: includes/eme-events.php:7726
+#: includes/eme-events.php:7867
+#: includes/eme-events.php:7923
+#: includes/eme-events.php:8289
 #: includes/eme-options.php:2357
 #: includes/eme-options.php:2422
 #: includes/eme-options.php:2483
@@ -2898,60 +2898,60 @@ msgstr "当预订成功后显示给用户的文本（允许使用 html）。"
 msgid "RSVP notifications are not activated, so these emails will not be sent. Go in the Email settings to activate this if wanted."
 msgstr "回复通知未激活，因此这些电子邮件将不会发送。如需激活，请前往电子邮件设置。"
 
-#: includes/eme-events.php:7738
+#: includes/eme-events.php:7729
 #: includes/eme-options.php:2360
 msgid "RSVP notifications are not activated for bookings made or approved, so these emails will not be sent. Go in the Email settings to activate this if wanted."
 msgstr "已提交或已批准的预订的通知未激活，因此这些电子邮件将不会发送。如需激活，请前往电子邮件设置。"
 
-#: includes/eme-events.php:7749
+#: includes/eme-events.php:7740
 #: includes/eme-options.php:2372
 msgid "Booking Made Email Subject"
 msgstr "已预订的电子邮件主题"
 
-#: includes/eme-events.php:7755
+#: includes/eme-events.php:7746
 #: includes/eme-options.php:2372
 msgid "The subject of the email sent to the respondent when a booking is made (not pending) or approved."
 msgstr "当预订（非待订）或已批准时，发送给应答者的电子邮件主题。"
 
-#: includes/eme-events.php:7780
+#: includes/eme-events.php:7771
 #: includes/eme-options.php:2373
 msgid "Booking Made Email Body"
 msgstr "预订的电子邮件正文"
 
-#: includes/eme-events.php:7756
+#: includes/eme-events.php:7747
 #: includes/eme-options.php:2373
 msgid "The body of the email sent to the respondent when a booking is made (not pending) or approved."
 msgstr "当预订（非待订）或已批准时，发送给应答者的电子邮件正文。"
 
-#: includes/eme-events.php:7802
+#: includes/eme-events.php:7793
 #: includes/eme-options.php:2374
 msgid "Contact Person Booking Made Email Subject"
 msgstr "联系人 已预订的电子邮件主题"
 
-#: includes/eme-events.php:7757
+#: includes/eme-events.php:7748
 #: includes/eme-options.php:2374
 msgid "The subject of the email that will be sent to the contact person when a booking is made."
 msgstr "预订时将发送给联系人的电子邮件主题。"
 
-#: includes/eme-events.php:7820
+#: includes/eme-events.php:7811
 #: includes/eme-options.php:2375
 msgid "Contact Person Booking Made Email Body"
 msgstr "联系人 已预订的电子邮件正文"
 
-#: includes/eme-events.php:7758
+#: includes/eme-events.php:7749
 #: includes/eme-options.php:2375
 msgid "The body of the email that will be sent to the contact person when a booking is made."
 msgstr "预订时将发送给联系人的电子邮件正文。"
 
-#: includes/eme-events.php:7835
+#: includes/eme-events.php:7826
 #: includes/eme-options.php:2378
 msgid "Booking made mail attachments"
 msgstr "预订的邮件附件"
 
-#: includes/eme-events.php:7854
-#: includes/eme-events.php:8043
-#: includes/eme-events.php:8407
-#: includes/eme-events.php:10071
+#: includes/eme-events.php:7845
+#: includes/eme-events.php:8034
+#: includes/eme-events.php:8398
+#: includes/eme-events.php:10062
 #: includes/eme-mailer.php:3666
 #: includes/eme-mailer.php:3847
 #: includes/eme-members.php:2712
@@ -2965,9 +2965,9 @@ msgstr "预订的邮件附件"
 msgid "Add attachments"
 msgstr "添加附件"
 
-#: includes/eme-events.php:7855
-#: includes/eme-events.php:8044
-#: includes/eme-events.php:8408
+#: includes/eme-events.php:7846
+#: includes/eme-events.php:8035
+#: includes/eme-events.php:8399
 #: includes/eme-mailer.php:3667
 #: includes/eme-mailer.php:3848
 #: includes/eme-members.php:2713
@@ -2981,275 +2981,275 @@ msgstr "添加附件"
 msgid "Remove attachments"
 msgstr "删除附件"
 
-#: includes/eme-events.php:7759
+#: includes/eme-events.php:7750
 #: includes/eme-options.php:2400
 msgid "Optionally add attachments to the mail when a new booking is made."
 msgstr "当有新的预订时，可以选择在邮件中添加附件。"
 
-#: includes/eme-events.php:7878
-#: includes/eme-events.php:7934
-#: includes/eme-events.php:9019
+#: includes/eme-events.php:7869
+#: includes/eme-events.php:7925
+#: includes/eme-events.php:9010
 #: includes/eme-options.php:2424
 msgid "RSVP notifications are not activated for pending bookings, so these emails will not be sent. Go in the Email settings to activate this if wanted."
 msgstr "待处理预订的通知未激活，因此这些电子邮件将不会发送。如需激活，请前往电子邮件设置。"
 
-#: includes/eme-events.php:7883
+#: includes/eme-events.php:7874
 #: includes/eme-options.php:2430
 msgid "Booking Awaiting User Confirmation Email Subject"
 msgstr "预订等待用户的确认中的电子邮件主题"
 
-#: includes/eme-events.php:7889
+#: includes/eme-events.php:7880
 #: includes/eme-options.php:2430
 msgid "The subject of the email that will be sent to the respondent if the booking requires user confirmation."
 msgstr "如果预订需要用户的确认，向应答者发送的电子邮件的主题。"
 
-#: includes/eme-events.php:7909
+#: includes/eme-events.php:7900
 #: includes/eme-options.php:2431
 msgid "Booking Awaiting User Confirmation Email Body"
 msgstr "预订等待用户的确认中的电子邮件正文"
 
-#: includes/eme-events.php:7890
+#: includes/eme-events.php:7881
 #: includes/eme-options.php:2431
 msgid "The body of the email that will be sent to the respondent if the booking requires user confirmation."
 msgstr "如果预订需要用户的确认，向应答者发送的电子邮件的正文。"
 
-#: includes/eme-events.php:7940
+#: includes/eme-events.php:7931
 #: includes/eme-options.php:2432
 msgid "Booking Pending Email Subject"
 msgstr "预订在待定的电子邮件主题"
 
-#: includes/eme-events.php:7946
+#: includes/eme-events.php:7937
 #: includes/eme-options.php:2432
 msgid "The subject of the email that will be sent to the respondent if the booking requires approval."
 msgstr "如果预订需要批准，将向应答者发送的电子邮件主题。"
 
-#: includes/eme-events.php:7970
+#: includes/eme-events.php:7961
 #: includes/eme-options.php:2433
 msgid "Booking Pending Email Body"
 msgstr "预订在待订的电子邮件正文"
 
-#: includes/eme-events.php:7947
+#: includes/eme-events.php:7938
 #: includes/eme-options.php:2433
 msgid "The body of the email that will be sent to the respondent if the booking requires approval."
 msgstr "如果预订需要批准，将向应答者发送的电子邮件正文。"
 
-#: includes/eme-events.php:7991
+#: includes/eme-events.php:7982
 #: includes/eme-options.php:2434
 msgid "Contact Person Pending Booking Email Subject"
 msgstr "联络人 待订的电子邮件主题"
 
-#: includes/eme-events.php:7948
+#: includes/eme-events.php:7939
 #: includes/eme-options.php:2434
 msgid "The subject of the email that will be sent to the contact person if a booking requires approval."
 msgstr "如果预订需要批准，将向联系人发送的电子邮件主题。"
 
-#: includes/eme-events.php:8009
+#: includes/eme-events.php:8000
 #: includes/eme-options.php:2435
 msgid "Contact Person Pending Booking Email Body"
 msgstr "联系人 待订电子邮件正文"
 
-#: includes/eme-events.php:7949
+#: includes/eme-events.php:7940
 #: includes/eme-options.php:2435
 msgid "The body of the email that will be sent to the contact person if a booking requires approval."
 msgstr "如果预订需要批准，向联系人发送的电子邮件正文。"
 
-#: includes/eme-events.php:8024
+#: includes/eme-events.php:8015
 #: includes/eme-options.php:2438
 msgid "Pending mail attachments"
 msgstr "待订的邮件附件"
 
-#: includes/eme-events.php:8066
+#: includes/eme-events.php:8057
 #: includes/eme-options.php:2485
 msgid "Booking Updated Email Subject"
 msgstr "预订已更新的电子邮件主题"
 
-#: includes/eme-events.php:8072
+#: includes/eme-events.php:8063
 #: includes/eme-options.php:2485
 msgid "The subject of the email that will be sent to the respondent if the booking has been updated by an admin."
 msgstr "如果预订被管理员更新，则将向应答者发送的电子邮件主题。"
 
-#: includes/eme-events.php:8093
+#: includes/eme-events.php:8084
 #: includes/eme-options.php:2486
 msgid "Booking Updated Email Body"
 msgstr "预订已更新的邮件正文"
 
-#: includes/eme-events.php:8073
+#: includes/eme-events.php:8064
 #: includes/eme-options.php:2486
 msgid "The body of the email that will be sent to the respondent if the booking has been updated by an admin."
 msgstr "如果预订被管理员更新，则将发送电子邮件的正文给应答者。"
 
-#: includes/eme-events.php:8118
+#: includes/eme-events.php:8109
 #: includes/eme-options.php:2500
 msgid "Pending Booking Reminder Email Subject"
 msgstr "待订提醒电子邮件的主题"
 
-#: includes/eme-events.php:8124
+#: includes/eme-events.php:8115
 #: includes/eme-options.php:2500
 msgid "The subject of the email that will be sent to the respondent as a reminder of a pending booking."
 msgstr "电子邮件的主题，它将被发送给应答者，作为待订的提醒。"
 
-#: includes/eme-events.php:8147
+#: includes/eme-events.php:8138
 #: includes/eme-options.php:2501
 msgid "Pending Booking Reminder Email Body"
 msgstr "待订提醒电子邮件的正文"
 
-#: includes/eme-events.php:8125
+#: includes/eme-events.php:8116
 #: includes/eme-options.php:2501
 msgid "The body of the email that will be sent to the respondent as a reminder of a pending booking."
 msgstr "发送给应答者的电子邮件的正文，作为待订的提醒。"
 
-#: includes/eme-events.php:8162
+#: includes/eme-events.php:8153
 #: includes/eme-options.php:2502
 msgid "Accepted Booking Reminder Email Subject"
 msgstr "接受预订提醒的电子邮件主题"
 
-#: includes/eme-events.php:8126
+#: includes/eme-events.php:8117
 #: includes/eme-options.php:2502
 msgid "The subject of the email that will be sent to the respondent as a reminder of an approved booking."
 msgstr "电子邮件的主题，它将作为已批准的预订的提醒发送给应答者。"
 
-#: includes/eme-events.php:8180
+#: includes/eme-events.php:8171
 #: includes/eme-options.php:2503
 msgid "Accepted Booking Reminder Email Body"
 msgstr "接受预订提醒的电子邮件正文"
 
-#: includes/eme-events.php:8127
+#: includes/eme-events.php:8118
 #: includes/eme-options.php:2503
 msgid "The body of the email that will be sent to the respondent as a reminder of an approved booking."
 msgstr "发送给应答者的电子邮件的内容，作为已批准的预订的提醒。"
 
-#: includes/eme-events.php:8205
+#: includes/eme-events.php:8196
 #: includes/eme-options.php:2517
 msgid "Booking Cancelled Email Subject"
 msgstr "取消预订的电子邮件主题"
 
-#: includes/eme-events.php:8211
+#: includes/eme-events.php:8202
 #: includes/eme-options.php:2517
 msgid "The subject of the email that will be sent to the respondent when he cancels all his bookings for an event."
 msgstr "当应答者取消其所有活动的预订时，将向其发送的电子邮件主题。"
 
-#: includes/eme-events.php:8234
+#: includes/eme-events.php:8225
 #: includes/eme-options.php:2518
 msgid "Booking Cancelled Email Body"
 msgstr "预订已取消的电子邮件正文"
 
-#: includes/eme-events.php:8212
+#: includes/eme-events.php:8203
 #: includes/eme-options.php:2518
 msgid "The body of the email that will be sent to the respondent when he cancels all his bookings for an event."
 msgstr "当应答者取消其对某一活动的所有预订时，将向其发送的电子邮件正文。"
 
-#: includes/eme-events.php:8256
+#: includes/eme-events.php:8247
 #: includes/eme-options.php:2519
 msgid "Contact Person Cancelled Booking Email Subject"
 msgstr "联系人 已取消的预订电子邮件主题"
 
-#: includes/eme-events.php:8213
+#: includes/eme-events.php:8204
 #: includes/eme-options.php:2519
 msgid "The subject of the email that will be sent to the contact person when a respondent cancels all his bookings for an event."
 msgstr "当应答者取消其对某一活动的所有预订时，将向联系人发送的电子邮件主题。"
 
-#: includes/eme-events.php:8274
+#: includes/eme-events.php:8265
 #: includes/eme-options.php:2520
 msgid "Contact Person Cancelled Booking Email Body"
 msgstr "联系人 已取消预订的电子邮件正文"
 
-#: includes/eme-events.php:8214
+#: includes/eme-events.php:8205
 #: includes/eme-options.php:2520
 msgid "The body of the email that will be sent to the contact person when a respondent cancels all his bookings for an event."
 msgstr "当应答者取消其对某一事件的所有预订时，将向联系人发送的电子邮件正文。"
 
-#: includes/eme-events.php:8300
+#: includes/eme-events.php:8291
 #: includes/eme-options.php:2548
 msgid "RSVP notifications are not activated for paid bookings, so these emails will not be sent. Go in the Email settings to activate this if wanted."
 msgstr "已付款预订的通知未激活，因此这些电子邮件将不会发送。如需激活，请前往电子邮件设置。"
 
-#: includes/eme-events.php:8304
+#: includes/eme-events.php:8295
 #: includes/eme-options.php:2553
 msgid "Booking Paid Email Subject"
 msgstr "预订已付款的电子邮件主题"
 
-#: includes/eme-events.php:8310
+#: includes/eme-events.php:8301
 #: includes/eme-options.php:2553
 msgid "The subject of the email that will be sent to the respondent when a booking is marked as paid."
 msgstr "当预订被标记为已付款时，将向应答者发送的电子邮件主题。"
 
-#: includes/eme-events.php:8335
+#: includes/eme-events.php:8326
 #: includes/eme-options.php:2554
 msgid "Booking Paid Email Body"
 msgstr "预订已付款的电子邮件正文"
 
-#: includes/eme-events.php:8311
+#: includes/eme-events.php:8302
 #: includes/eme-options.php:2554
 msgid "The body of the email that will be sent to the respondent when a booking is marked as paid."
 msgstr "当预订被标记为已付款时，将向应答者发送的电子邮件正文。"
 
-#: includes/eme-events.php:8357
+#: includes/eme-events.php:8348
 msgid "Contact Person Booking Paid Email Subject"
 msgstr "联系人 预订已付费的电子邮件主题"
 
-#: includes/eme-events.php:8312
+#: includes/eme-events.php:8303
 #: includes/eme-options.php:2555
 msgid "The subject of the email that will be sent to the contact person when a booking is marked as paid (not via a payment gateway)."
 msgstr "当一个预订被标记为已付款（不是通过支付网关）时，将向联系人发送的电子邮件主题。"
 
-#: includes/eme-events.php:8374
+#: includes/eme-events.php:8365
 msgid "Contact Person Booking Paid Email Body"
 msgstr "联系人 预订已付费的电子邮件正文"
 
-#: includes/eme-events.php:8313
+#: includes/eme-events.php:8304
 #: includes/eme-options.php:2556
 msgid "The body of the email that will be sent to the contact person when a booking is marked as paid (not via a payment gateway)."
 msgstr "当一个预订被标记为已付款（不是通过支付网关）时，将发送给联系人的电子邮件正文。"
 
-#: includes/eme-events.php:8388
+#: includes/eme-events.php:8379
 #: includes/eme-options.php:2558
 msgid "Booking paid mail attachments"
 msgstr "预订已付费的邮件附件"
 
-#: includes/eme-events.php:8314
+#: includes/eme-events.php:8305
 #: includes/eme-options.php:2580
 msgid "Optionally add attachments to the mail when a booking is paid."
 msgstr "在已支付预订时，可选择在邮件中添加附件。"
 
-#: includes/eme-events.php:8430
+#: includes/eme-events.php:8421
 #: includes/eme-options.php:2534
 msgid "Booking Deleted Email Subject"
 msgstr "预订删除的电子邮件主题"
 
-#: includes/eme-events.php:8436
+#: includes/eme-events.php:8427
 #: includes/eme-options.php:2534
 msgid "The subject of the email that will be sent to the respondent if the booking is deleted by an admin."
 msgstr "如果预订被管理员删除，将向应答者发送的电子邮件主题。"
 
-#: includes/eme-events.php:8457
+#: includes/eme-events.php:8448
 #: includes/eme-options.php:2535
 msgid "Booking Deleted Email Body"
 msgstr "预订删除的电子邮件正文"
 
-#: includes/eme-events.php:8437
+#: includes/eme-events.php:8428
 #: includes/eme-options.php:2535
 msgid "The body of the email that will be sent to the respondent if the booking is deleted by an admin."
 msgstr "如果预订被管理员删除，将向应答者发送的电子邮件正文。"
 
-#: includes/eme-events.php:8481
-#: includes/eme-events.php:8485
+#: includes/eme-events.php:8472
+#: includes/eme-events.php:8476
 msgid "Booking Form"
 msgstr "预订表格"
 
-#: includes/eme-events.php:8487
+#: includes/eme-events.php:8478
 msgid "The booking form format."
 msgstr "预订表格的格式。"
 
-#: includes/eme-events.php:8514
-#: includes/eme-events.php:8518
+#: includes/eme-events.php:8505
+#: includes/eme-events.php:8509
 msgid "Cancel Booking Form"
 msgstr "取消预订表格"
 
-#: includes/eme-events.php:8520
+#: includes/eme-events.php:8511
 msgid "The cancel booking form format."
 msgstr "取消预订表格的格式。"
 
-#: includes/eme-events.php:8545
+#: includes/eme-events.php:8536
 msgid "Captcha settings"
 msgstr "Captcha 的设置"
 
@@ -3270,179 +3270,179 @@ msgstr "在表格里使用谷歌 reCAPTCHA？"
 msgid "Use EME captcha for forms?"
 msgstr "在表格中使用 EME 的验证码？"
 
-#: includes/eme-events.php:8555
+#: includes/eme-events.php:8546
 #: includes/eme-members.php:2264
 #: includes/eme-options.php:1609
 msgid "Only use captcha for logged out users?"
 msgstr "仅对未登录用户使用验证码？"
 
-#: includes/eme-events.php:8556
+#: includes/eme-events.php:8547
 #: includes/eme-members.php:2266
 #: includes/eme-options.php:1609
 msgid "If this option is checked, the captcha will only be used for logged out users."
 msgstr "如果选中此选项，验证码将仅用于未登录用户。"
 
-#: includes/eme-events.php:8653
-#: includes/eme-events.php:8656
+#: includes/eme-events.php:8644
+#: includes/eme-events.php:8647
 msgid "Event description"
 msgstr "活动的描述"
 
-#: includes/eme-events.php:8658
+#: includes/eme-events.php:8649
 msgid "The event description. This is also used in html meta tags and google tags to show the event info."
 msgstr "活动的描述。这也被用于 html 元标签和 google 标签，以显示活动的信息。"
 
-#: includes/eme-events.php:8684
-#: includes/eme-events.php:8688
-#: includes/eme-events.php:8692
+#: includes/eme-events.php:8675
+#: includes/eme-events.php:8679
+#: includes/eme-events.php:8683
 msgid "Event image"
 msgstr "活动图像"
 
-#: includes/eme-events.php:8702
+#: includes/eme-events.php:8693
 #: includes/eme-locations.php:789
 msgid "Set a featured image"
 msgstr "设置特色图像"
 
-#: includes/eme-events.php:8703
+#: includes/eme-events.php:8694
 #: includes/eme-locations.php:790
 msgid "Unset featured image"
 msgstr "不设置特色图像"
 
-#: includes/eme-events.php:8729
+#: includes/eme-events.php:8720
 msgid "Here custom fields of type 'events' are shown."
 msgstr "这里显示的是 \"活动\" 类型的自定义字段。"
 
-#: includes/eme-events.php:8730
+#: includes/eme-events.php:8721
 msgid "The difference with event attributes is that attributes need to be defined in your format first and can only be text, here you can first create custom fields of any kind which allows more freedom."
 msgstr "与活动属性不同的是，属性需要先在您的格式中定义，而且只能是文本，这里您可以先创建任何类型的自定义字段，这样可以有更多的自由。"
 
-#: includes/eme-events.php:8731
+#: includes/eme-events.php:8722
 msgid "If a custom field with name 'performer' exists, it's value here will be used for the google 'performer' header when showing the event in google search results."
 msgstr "如果存在一个名为 \"表演者\" 的自定义字段，当在谷歌搜索结果中显示该活动时，这里的值将被用于谷歌 \"表演者\" 标题。"
 
-#: includes/eme-events.php:8783
+#: includes/eme-events.php:8774
 #: includes/eme-locations.php:901
 #: includes/eme-members.php:3289
 msgid "Custom fields of type 'hidden' are useless here and of course won't be shown."
 msgstr "“隐藏\" 类型的自定义字段在这里是无用的，当然也不会被显示。"
 
-#: includes/eme-events.php:8799
-#: includes/eme-events.php:8806
-#: includes/eme-events.php:10185
+#: includes/eme-events.php:8790
+#: includes/eme-events.php:8797
+#: includes/eme-events.php:10176
 #: includes/eme-locations.php:806
 msgid "External URL"
 msgstr "外部链接"
 
-#: includes/eme-events.php:8808
+#: includes/eme-events.php:8799
 msgid "If this is filled in, the single event URL will point to this url instead of the standard event page."
 msgstr "如果填写了这个，单项活动的网址将指向这个网址，而不是标准活动页面。"
 
-#: includes/eme-events.php:8821
+#: includes/eme-events.php:8812
 msgid "Enable bookings for this event"
 msgstr "启用该活动的预订"
 
-#: includes/eme-events.php:8833
+#: includes/eme-events.php:8824
 msgid "If no payment method is selected, the \"Booking Recorded Message\" (defined in the RSVP Form format settings) will be shown. Otherwise the \"Booking Recorded Message\" will be shown and after some seconds the user gets redirected to the payment page (see the generic EME settings on the redirection timeout and more payment settings)."
 msgstr "如果没有选择付款的方式，将显示 \"预订被记录的信息\"（在 RSVP 表格格式的设置中被定义）。否则，\"预订被记录的信息\" 将被显示，而几秒钟后，用户将被重定向到付款页面（看关于重定向超时和更多付款设置的通用 EME 设置）。"
 
-#: includes/eme-events.php:8841
+#: includes/eme-events.php:8832
 #: includes/eme-members.php:2579
 msgid "No payment methods configured yet. Go in the EME payment settings and configure some."
 msgstr "还没有配置付款的方式。在 EME 的付款设置中去配置一些。"
 
-#: includes/eme-events.php:8850
-#: includes/eme-events.php:8855
+#: includes/eme-events.php:8841
+#: includes/eme-events.php:8846
 msgid "Skip payment methods after booking"
 msgstr "预订后跳过付款方式"
 
-#: includes/eme-events.php:8857
+#: includes/eme-events.php:8848
 msgid "If you want to skip the possibility to pay immediately after booking, select this option. This might be useful if you for example want to approve unpaid bookings and only then send them the payment link using #_PAYMENT_URL in the booked email message."
 msgstr "如果您想跳过预订后立即付款的可能性，选择这个选项。这可能是有用的，例如您想批准未付款的预订，然后才在预订的电子邮件中使用 #_PAYMENT_URL 向他们发送付款链接。"
 
-#: includes/eme-events.php:8889
+#: includes/eme-events.php:8880
 msgid "Attendance URL (generated by #_ATTENDANCE_URL) is valid from "
 msgstr "出席网址（由 #_ATTENDANCE_URL 生成）有效从"
 
-#: includes/eme-events.php:8891
+#: includes/eme-events.php:8882
 msgid "hours before the event starts until "
 msgstr "活动开始前几个小时，直到"
 
-#: includes/eme-events.php:8893
+#: includes/eme-events.php:8884
 msgid "hours after the event ends."
 msgstr "活动结束后的几个小时"
 
-#: includes/eme-events.php:8907
-#: includes/eme-events.php:8911
+#: includes/eme-events.php:8898
+#: includes/eme-events.php:8902
 msgid "Extra attendance info for not authorized users"
 msgstr "非授权用户的额外出席信息"
 
-#: includes/eme-events.php:8913
+#: includes/eme-events.php:8904
 msgid "When the URL generated by #_QRCODE or #_ATTENDANCE_URL is scanned by a not authorized user, only info concerning the payment status is shown. If you want to show extra info (like the event name or some booking info), you can define that in this template. All event and RSVP placeholders are allowed."
 msgstr "当 #_QRCODE 或 #_ATTENDANCE_URL 生成的链接被非授权用户扫描时，只显示有关付款状态的信息。如果您想显示额外的信息（如活动名称或一些预订信息），您可以在此模板中定义。所有的事件和 RSVP 占位符都是允许的。"
 
-#: includes/eme-events.php:8933
-#: includes/eme-events.php:8937
+#: includes/eme-events.php:8924
+#: includes/eme-events.php:8928
 msgid "Extra attendance info for authorized users"
 msgstr "授权用户的额外出席信息"
 
-#: includes/eme-events.php:8939
+#: includes/eme-events.php:8930
 msgid "When the URL generated by #_QRCODE or #_ATTENDANCE_URL is scanned by a authorized user, only info concerning the payment status is shown, next to attendance count info if configured to do so. If you want to show extra info (like the event name or some booking info), you can define that in this template. All event and RSVP placeholders are allowed."
 msgstr "当 #_QRCODE 或 #_ATTENDANCE_URL 生成的链接被授权用户扫描时，只显示有关付款状态的信息，如果配置为这样，则显示出席人数的信息。如果您想显示额外的信息（如活动名称或一些预订信息），您可以在此模板中定义。所有的活动和 RSVP 占位符都是允许的。"
 
-#: includes/eme-events.php:9015
+#: includes/eme-events.php:9006
 msgid "Require booking approval"
 msgstr "需要预订批准"
 
-#: includes/eme-events.php:9001
-#: includes/eme-events.php:9006
+#: includes/eme-events.php:8992
+#: includes/eme-events.php:8997
 msgid "Require user confirmation after booking"
 msgstr "预订后要求用户确认"
 
-#: includes/eme-events.php:9008
+#: includes/eme-events.php:8999
 msgid "If active, don't forget to use #_BOOKING_CONFIRM_URL in the mail being sent to a booker."
 msgstr "如果是激活的状态，别忘了在发给预订者的邮件中使用#_BOOKING_CONFIRM_URL。"
 
-#: includes/eme-events.php:9026
+#: includes/eme-events.php:9017
 msgid "Auto-approve booking upon payment"
 msgstr "付款后自动批准预订"
 
-#: includes/eme-events.php:9028
+#: includes/eme-events.php:9019
 msgid "Consider pending bookings as available seats for new bookings"
 msgstr "考虑将待订作为新预订的可用席位"
 
-#: includes/eme-events.php:9028
+#: includes/eme-events.php:9019
 msgid "In case online payments are possible, pending bookings younger than 5 minutes will count as occupied too, to be able to allow people to finish online payments."
 msgstr "如果可以进行在线付款，少于5分钟的待订也将被算作被占用，以便让人员完成在线付款。"
 
-#: includes/eme-events.php:9031
+#: includes/eme-events.php:9022
 #: includes/eme-options.php:2037
 msgid "Set the number of days before reminder emails will be sent for pending bookings (counting from the start date of the event). If you want to send out multiple reminders, seperate the days here by commas. Leave empty for no reminder emails."
 msgstr "设置为待订在发送提醒邮件前的天数（从活动开始日期算起）。如果您想发送多封提醒函，请用逗号隔开这些日子。留空表示不发送提醒电子邮件。"
 
-#: includes/eme-events.php:9035
+#: includes/eme-events.php:9026
 #: includes/eme-options.php:2038
 msgid "Set the number of days before reminder emails will be sent for approved bookings (counting from the start date of the event). If you want to send out multiple reminders, seperate the days here by commas. Leave empty for no reminder emails."
 msgstr "设置为已批准的预订在发送提醒邮件前的天数（从活动开始日期算起）。如果您想发送多封提醒函，请在这里用逗号把天数隔开。留空表示不发送提醒电子邮件。"
 
-#: includes/eme-events.php:9038
-#: includes/eme-events.php:9043
+#: includes/eme-events.php:9029
+#: includes/eme-events.php:9034
 msgid "Create WP user after succesful booking"
 msgstr "预订成功后创建 WP 用户"
 
-#: includes/eme-events.php:9045
+#: includes/eme-events.php:9036
 msgid "This will create a WP user after the booking is completed, as if the person registered in WP itself. This will only create a user if the booker was not logged in and the email is not yet taken by another WP user."
 msgstr "这将在预订完成后创建一个 WP 用户，就像这个人在 WP 本身注册一样。这将只在预订者没有登录并且电子邮件还没有被其他 WP 用户占用的情况下创建一个用户。"
 
-#: includes/eme-events.php:9051
+#: includes/eme-events.php:9042
 msgid "Allow only 1 booking per unique email address"
 msgstr "每个独特的电子邮件地址只允许有一个预订"
 
-#: includes/eme-events.php:9054
+#: includes/eme-events.php:9045
 msgid "Allow only 1 booking per person (combo email/last name/first name)"
 msgstr "每个人只允许有一个预订（组合电子邮件、姓氏、名字）"
 
-#: includes/eme-events.php:9058
-#: includes/eme-events.php:9202
-#: includes/eme-events.php:10248
+#: includes/eme-events.php:9049
+#: includes/eme-events.php:9193
+#: includes/eme-events.php:10239
 #: includes/eme-options.php:38
 #: includes/eme-people.php:1247
 #: includes/eme-people.php:1565
@@ -3450,26 +3450,26 @@ msgstr "每个人只允许有一个预订（组合电子邮件、姓氏、名字
 msgid "Seats"
 msgstr "座位"
 
-#: includes/eme-events.php:9059
+#: includes/eme-events.php:9050
 #: includes/eme-options.php:2041
 msgid "Enter 0 for no limit"
 msgstr "输入 0 表示无限制"
 
-#: includes/eme-events.php:9204
+#: includes/eme-events.php:9195
 msgid "The max available seats for this event. Enter 0 for no limit. For multiseat events, separate the values by '||'"
 msgstr "此活动的最大可用席位。输入 0 表示没有限制。对于多席活动，用 “||” 分隔这些值。"
 
-#: includes/eme-events.php:9064
+#: includes/eme-events.php:9055
 #: includes/eme-people.php:1511
 msgid "Price: "
 msgstr "价格："
 
-#: includes/eme-events.php:9065
-#: includes/eme-events.php:9080
+#: includes/eme-events.php:9056
+#: includes/eme-events.php:9071
 msgid "For multiprice events, separate the values by '||'"
 msgstr "对于多价格活动，用 “||” 分隔数值"
 
-#: includes/eme-events.php:9081
+#: includes/eme-events.php:9072
 #: includes/eme-members.php:2285
 #: includes/eme-members.php:2291
 #: includes/eme-options.php:2859
@@ -3477,311 +3477,311 @@ msgstr "对于多价格活动，用 “||” 分隔数值"
 msgid "Use the point as decimal separator"
 msgstr "使用点作为小数点的分隔符"
 
-#: includes/eme-events.php:9085
+#: includes/eme-events.php:9076
 msgid "Price description"
 msgstr "价格描述"
 
-#: includes/eme-events.php:9086
+#: includes/eme-events.php:9077
 msgid "Add an optional description for the price (which can be used in templates)."
 msgstr "为价格添加一个可选的描述（可以在模板中使用）。"
 
-#: includes/eme-events.php:9089
+#: includes/eme-events.php:9080
 msgid "Price Categories descriptions"
 msgstr "价格分类的描述"
 
-#: includes/eme-events.php:9090
+#: includes/eme-events.php:9081
 msgid "Add an optional description for each price category (one price description per line)."
 msgstr "为每个价格分类添加一个可选的描述（每行一个价格描述）。"
 
-#: includes/eme-events.php:9093
+#: includes/eme-events.php:9084
 msgid "VAT percentage: "
 msgstr "增值税百分比："
 
-#: includes/eme-events.php:9093
-#: includes/eme-events.php:9094
-#: includes/eme-events.php:9210
+#: includes/eme-events.php:9084
+#: includes/eme-events.php:9085
+#: includes/eme-events.php:9201
 #: includes/eme-members.php:2299
 #: includes/eme-members.php:2304
 msgid "VAT percentage"
 msgstr "增值税百分比"
 
-#: includes/eme-events.php:9212
+#: includes/eme-events.php:9203
 msgid "The price you indicate for events is VAT included, special placeholders are foreseen to indicate the price without VAT."
 msgstr "您所表示的活动价格是包括增值税的，可以预见，特殊的占位符可以表示不含增值税的价格。"
 
-#: includes/eme-events.php:9098
+#: includes/eme-events.php:9089
 #: includes/eme-members.php:2312
 msgid "Discount to apply"
 msgstr "应用的折扣"
 
-#: includes/eme-events.php:9220
+#: includes/eme-events.php:9211
 #: includes/eme-members.php:2323
 msgid "The discount name you want to apply (is overridden by discount group if used)."
 msgstr "您想应用的折扣名称（如果使用的话，会被折扣群组覆盖）。"
 
-#: includes/eme-events.php:9102
+#: includes/eme-events.php:9093
 #: includes/eme-members.php:2316
 msgid "Discount group to apply"
 msgstr "群组折扣的应用"
 
-#: includes/eme-events.php:9221
+#: includes/eme-events.php:9212
 #: includes/eme-members.php:2324
 msgid "The discount group name you want applied (overrides the discount)."
 msgstr "您希望应用的折扣群组名称（覆盖折扣）。"
 
-#: includes/eme-events.php:9106
+#: includes/eme-events.php:9097
 msgid "Waitinglist seats"
 msgstr "等待名单上的席位"
 
-#: includes/eme-events.php:9107
+#: includes/eme-events.php:9098
 msgid "The number of seats considered to be a waiting list."
 msgstr "被认为是候补名单的席位数量。"
 
-#: includes/eme-events.php:9110
+#: includes/eme-events.php:9101
 #: includes/eme-options.php:2110
 msgid "Check waitinglist when seats become available"
 msgstr "当有空座位时，查看等候名单"
 
-#: includes/eme-events.php:9112
+#: includes/eme-events.php:9103
 #: includes/eme-options.php:2110
 msgid "Automatically take a booking from the waiting list when seats become available again"
 msgstr "当空座位再次出现时，自动从候补名单中提取预订。"
 
-#: includes/eme-events.php:9115
+#: includes/eme-events.php:9106
 #: includes/eme-options.php:2043
 msgid "Max number of seats to book"
 msgstr "最多可以预订的座位数"
 
-#: includes/eme-events.php:9116
-#: includes/eme-events.php:9229
+#: includes/eme-events.php:9107
+#: includes/eme-events.php:9220
 #: includes/eme-options.php:2043
 msgid "The maximum number of seats a person can book in one go."
 msgstr "一个人可以一次性预订的最大座位数。"
 
-#: includes/eme-events.php:9116
-#: includes/eme-events.php:9120
-#: includes/eme-events.php:9229
-#: includes/eme-events.php:9230
+#: includes/eme-events.php:9107
+#: includes/eme-events.php:9111
+#: includes/eme-events.php:9220
+#: includes/eme-events.php:9221
 msgid "(is multi-compatible)"
 msgstr "(是多重兼容的)"
 
-#: includes/eme-events.php:9231
+#: includes/eme-events.php:9222
 msgid "If the min and max number of seats to book are identical, then the field to choose the number of seats to book will be hidden."
 msgstr "如果预订的最小和最大的座位数相同，那么选择预订座位数的字段将被隐藏。"
 
-#: includes/eme-events.php:9119
+#: includes/eme-events.php:9110
 #: includes/eme-options.php:2042
 msgid "Min number of seats to book"
 msgstr "预定的最少座位数"
 
-#: includes/eme-events.php:9120
-#: includes/eme-events.php:9230
+#: includes/eme-events.php:9111
+#: includes/eme-events.php:9221
 #: includes/eme-options.php:2042
 msgid "The minimum number of seats a person can book in one go (it can be 0, for e.g. just an attendee list)."
 msgstr "一个人可以一次性预订的最小座位数（可以是 0，例如只是一个出席者名单）。"
 
-#: includes/eme-events.php:9123
-#: includes/eme-events.php:9237
+#: includes/eme-events.php:9114
+#: includes/eme-events.php:9228
 msgid "Attendance-only event?"
 msgstr "仅限出席的活动？"
 
-#: includes/eme-events.php:9124
+#: includes/eme-events.php:9115
 msgid "Only take attendance (0 or 1 seat) for this event"
 msgstr "只在此项活动进行点名（0 或 1 座）。"
 
-#: includes/eme-events.php:9239
+#: includes/eme-events.php:9230
 #, fuzzy
 msgid "If this option is set and the setting \"Min number of seats to book\" is set to 0, then the field to choose the number of seats to book will be turned into a checkbox."
 msgstr "如果设置了这个选项，并且 \"最小预订座位数\" 设置为大于 0 的值，那么选择预订座位数的区域将被隐藏。"
 
-#: includes/eme-events.php:9240
+#: includes/eme-events.php:9231
 #, fuzzy
 msgid "If this option is set and the setting \"Min number of seats to book\" is set to a value greater than 0, then the field to choose the number of seats to book will be hidden and the number of seats booked will be forced to 1."
 msgstr "如果设置了这个选项，并且 \"最小预订座位数\" 设置为大于 0 的值，那么选择预订座位数的区域将被隐藏。"
 
-#: includes/eme-events.php:9128
-#: includes/eme-events.php:9133
+#: includes/eme-events.php:9119
+#: includes/eme-events.php:9124
 msgid "Require WP membership for booking"
 msgstr "要求预订时使用 WP 会籍"
 
-#: includes/eme-events.php:9135
+#: includes/eme-events.php:9126
 msgid "This will only show the booking form for logged in users and prefill the form with the personal data from their WordPress profile. That data can't be changed in the form then, so if you don't want this, you can deactivate this option and use #_ADDBOOKINGFORM_IF_LOGGED_IN to show the form to logged in users only."
 msgstr "这将仅为登录用户显示预订表单，并使用其WordPress个人资料中的个人数据预填充表单。该数据在表单中无法更改，因此如果您不想要此功能，可以停用此选项并使用 #_ADDBOOKINGFORM_IF_LOGGED_IN 仅为登录用户显示表单。"
 
-#: includes/eme-events.php:9248
+#: includes/eme-events.php:9239
 #, fuzzy
 msgid "Require logged-in user to be in of one of the selected EME groups in order to be able to book for this event."
 msgstr "需要登录的用户必须是所选 EME 群组中的一员才能使用该折扣。"
 
-#: includes/eme-events.php:9256
+#: includes/eme-events.php:9247
 #, fuzzy
 msgid "Require logged-in user to be a member of one of the selected EME memberships in order to be able to book for this event."
 msgstr "需要登录的用户必须是选定的 EME 会籍之一，才能使用此折扣。"
 
-#: includes/eme-events.php:9153
+#: includes/eme-events.php:9144
 #: includes/eme-members.php:2553
 #: includes/eme-tasks.php:1147
 msgid "Group to add people to"
 msgstr "添加人员到此群组"
 
-#: includes/eme-events.php:9154
+#: includes/eme-events.php:9145
 #: includes/eme-members.php:2554
 #: includes/eme-tasks.php:1149
 msgid "The group you want people to automatically become a member of when they subscribe."
 msgstr "您希望人们在订阅时自动成为该群组的会员。"
 
-#: includes/eme-events.php:9157
-#: includes/eme-events.php:9262
+#: includes/eme-events.php:9148
+#: includes/eme-events.php:9253
 msgid "RSVP Password"
 msgstr "RSVP 密码"
 
-#: includes/eme-events.php:9264
+#: includes/eme-events.php:9255
 msgid "A password required for RSVP submit to succeed. If used, #_PASSWORD is required in the RSVP form too."
 msgstr "为成功提交 RSVP 而需要的密码。如果使用，#_PASSWORD 在 RSVP 表格中也需要。"
 
-#: includes/eme-events.php:9161
-#: includes/eme-events.php:9270
+#: includes/eme-events.php:9152
+#: includes/eme-events.php:9261
 msgid "Invite-only event?"
 msgstr "仅限邀请的活动？"
 
-#: includes/eme-events.php:9162
+#: includes/eme-events.php:9153
 msgid "Require an invitation"
 msgstr "需要邀请"
 
-#: includes/eme-events.php:9272
+#: includes/eme-events.php:9263
 msgid "Allow only bookings done if someone visits the event via the invite url generated by #_INVITEURL."
 msgstr "只允许在有人通过 #_INVITEURL 生成的邀请网址链接登入该活动时完成预订。"
 
-#: includes/eme-events.php:9167
-#: includes/eme-events.php:9172
+#: includes/eme-events.php:9158
+#: includes/eme-events.php:9163
 msgid "Ticket PDF template"
 msgstr "票据 PDF 模板"
 
-#: includes/eme-events.php:9174
+#: includes/eme-events.php:9165
 msgid "This optional template is used to send a PDF attachment in the mail when the booking is approved or paid (see the next seting to configure when the attachment should be included)."
 msgstr "这个可选的模板用于在预订被批准或付款时在邮件中发送一个 PDF 附件（见下一个设置，以配置何时应包括附件）。"
 
-#: includes/eme-events.php:9175
+#: includes/eme-events.php:9166
 msgid "No template shown in the list? Then go in the section Templates and create a PDF template."
 msgstr "列表中没有显示模板？那在模板部分，创建一个 PDF 模板。"
 
-#: includes/eme-events.php:9183
-#: includes/eme-events.php:9188
+#: includes/eme-events.php:9174
+#: includes/eme-events.php:9179
 msgid "Ticket mail preference"
 msgstr "票的邮件优先权"
 
-#: includes/eme-events.php:9184
+#: includes/eme-events.php:9175
 msgid "At booking time"
 msgstr "在预订时"
 
-#: includes/eme-events.php:9184
+#: includes/eme-events.php:9175
 msgid "Upon approval"
 msgstr "经批准后"
 
-#: includes/eme-events.php:9184
+#: includes/eme-events.php:9175
 msgid "Upon payment"
 msgstr "付款后"
 
-#: includes/eme-events.php:9184
+#: includes/eme-events.php:9175
 msgid "All of the above"
 msgstr "以上全部"
 
-#: includes/eme-events.php:9190
+#: includes/eme-events.php:9181
 msgid "Configure in which mail you want the optional PDF attachment to be included: when the booking is made, when it is approved or when the booking is paid for."
 msgstr "配置您想在哪个邮件中包含可选的 PDF 附件：当预订时，当它被批准时或当预订被支付时。"
 
-#: includes/eme-events.php:9278
+#: includes/eme-events.php:9269
 msgid "Allow RSVP from "
 msgstr "允许 RSVP 从"
 
-#: includes/eme-events.php:9282
-#: includes/eme-events.php:9295
+#: includes/eme-events.php:9273
+#: includes/eme-events.php:9286
 #: includes/eme-options.php:2055
 #: includes/eme-options.php:2071
 msgid "hours"
 msgstr "小时"
 
-#: includes/eme-events.php:9284
-#: includes/eme-events.php:9297
+#: includes/eme-events.php:9275
+#: includes/eme-events.php:9288
 #: includes/eme-options.php:2061
 #: includes/eme-options.php:2077
 msgid "before the event "
 msgstr "活动前"
 
-#: includes/eme-events.php:9284
-#: includes/eme-events.php:9297
+#: includes/eme-events.php:9275
+#: includes/eme-events.php:9288
 #: includes/eme-options.php:2058
 #: includes/eme-options.php:2074
 msgid "starts"
 msgstr "开始"
 
-#: includes/eme-events.php:9284
-#: includes/eme-events.php:9297
+#: includes/eme-events.php:9275
+#: includes/eme-events.php:9288
 #: includes/eme-options.php:2059
 #: includes/eme-options.php:2075
 msgid "ends"
 msgstr "结束"
 
-#: includes/eme-events.php:9291
+#: includes/eme-events.php:9282
 msgid "Allow RSVP until "
 msgstr "允许 RSVP 直到"
 
-#: includes/eme-events.php:9306
+#: includes/eme-events.php:9297
 #: includes/eme-options.php:2084
 msgid "RSVP cancel cutoff before event starts"
 msgstr "活动开始前的 RSVP 取消截止日期"
 
-#: includes/eme-events.php:9308
+#: includes/eme-events.php:9299
 #: includes/eme-options.php:2084
 msgid "Allow RSVP cancellation until this many days before the event starts."
 msgstr "允许在活动开始前的这么多天内取消 RSVP。"
 
-#: includes/eme-events.php:9311
+#: includes/eme-events.php:9302
 #: includes/eme-options.php:2085
 msgid "RSVP cancel cutoff booking age"
 msgstr "RSVP 取消预订年龄的截止日期"
 
-#: includes/eme-events.php:9313
+#: includes/eme-events.php:9304
 #: includes/eme-options.php:2085
 msgid "Allow RSVP cancellation until this many days after the booking has been made."
 msgstr "允许在预订后的这么多天内取消 RSVP。"
 
-#: includes/eme-events.php:10057
+#: includes/eme-events.php:10048
 msgid "Select the image to be used as person image"
 msgstr "选择作为人物的图像"
 
-#: includes/eme-events.php:10058
+#: includes/eme-events.php:10049
 msgid "Set image"
 msgstr "设置图像"
 
-#: includes/eme-events.php:10059
+#: includes/eme-events.php:10050
 #: includes/eme-people.php:2883
 #: includes/eme-people.php:2923
 msgid "Choose image"
 msgstr "选择图片"
 
-#: includes/eme-events.php:10060
+#: includes/eme-events.php:10051
 msgid "Replace image"
 msgstr "更换图像"
 
-#: includes/eme-events.php:10066
+#: includes/eme-events.php:10057
 msgid "Are you sure you want to delete the selected records?"
 msgstr "您确定要删除选定的记录吗？"
 
-#: includes/eme-events.php:10067
+#: includes/eme-events.php:10058
 msgid "Are you sure you want to delete this file?"
 msgstr "您确定要删除此文件吗？"
 
-#: includes/eme-events.php:10069
+#: includes/eme-events.php:10060
 msgid "Select one or more persons"
 msgstr "选择一个或多个人员"
 
-#: includes/eme-events.php:10070
+#: includes/eme-events.php:10061
 msgid "Select one or more members"
 msgstr "选择一个或多个会员"
 
-#: includes/eme-events.php:9144
-#: includes/eme-events.php:9154
+#: includes/eme-events.php:9135
+#: includes/eme-events.php:9145
 #: includes/eme-mailer.php:3581
 #: includes/eme-mailer.php:3601
 #: includes/eme-mailer.php:3752
@@ -3805,149 +3805,149 @@ msgstr "过滤会籍"
 msgid "Filter on member status"
 msgstr "对会员身份进行过滤"
 
-#: includes/eme-events.php:10072
+#: includes/eme-events.php:10063
 msgid "Select a discount"
 msgstr "选择一个折扣"
 
-#: includes/eme-events.php:10073
+#: includes/eme-events.php:10064
 msgid "Select a discountgroup"
 msgstr "选择一个折扣群组"
 
-#: includes/eme-events.php:10241
+#: includes/eme-events.php:10232
 msgid "No matching event found"
 msgstr "没有找到匹配的活动"
 
-#: includes/eme-events.php:6317
-#: includes/eme-events.php:10086
+#: includes/eme-events.php:6308
+#: includes/eme-events.php:10077
 msgid "Recurrences"
 msgstr "循环"
 
-#: includes/eme-events.php:10088
+#: includes/eme-events.php:10079
 msgid "Event price"
 msgstr "活动价格"
 
-#: includes/eme-events.php:10096
+#: includes/eme-events.php:10087
 #: includes/eme-formfields.php:3902
 msgid "Copy"
 msgstr "复制"
 
-#: includes/eme-events.php:10097
+#: includes/eme-events.php:10088
 msgid "CSV"
 msgstr "CSV"
 
-#: includes/eme-events.php:10098
+#: includes/eme-events.php:10089
 msgid "Print"
 msgstr "打印"
 
-#: includes/eme-events.php:10100
-#: includes/eme-events.php:10280
+#: includes/eme-events.php:10091
+#: includes/eme-events.php:10271
 msgid "Recurrence info"
 msgstr "循环的信息"
 
-#: includes/eme-events.php:10101
+#: includes/eme-events.php:10092
 msgid "Single event duration"
 msgstr "单一活动的持续时间"
 
-#: includes/eme-events.php:10102
+#: includes/eme-events.php:10093
 #: includes/eme-formfields.php:764
 msgid "Date"
 msgstr "日期"
 
-#: includes/eme-events.php:6906
-#: includes/eme-events.php:10089
+#: includes/eme-events.php:6897
+#: includes/eme-events.php:10080
 msgid "Date and time"
 msgstr "日期和时间"
 
-#: includes/eme-events.php:10103
+#: includes/eme-events.php:10094
 msgid "Selected dates:"
 msgstr "选定的日期："
 
 #: includes/eme-cleanup.php:404
-#: includes/eme-events.php:10104
+#: includes/eme-events.php:10095
 msgid "Created on"
 msgstr "创建于"
 
 #: includes/eme-cleanup.php:405
-#: includes/eme-events.php:10105
+#: includes/eme-events.php:10096
 msgid "Modified on"
 msgstr "修改于"
 
 #: includes/eme-actions.php:453
-#: includes/eme-events.php:10106
+#: includes/eme-events.php:10097
 msgid "Please wait"
 msgstr "请稍候"
 
-#: includes/eme-events.php:10108
-#: includes/eme-events.php:10187
+#: includes/eme-events.php:10099
+#: includes/eme-events.php:10178
 msgid "Select the image to be used as featured image"
 msgstr "选择要作为特色图片的图像"
 
-#: includes/eme-events.php:10109
-#: includes/eme-events.php:10188
+#: includes/eme-events.php:10100
+#: includes/eme-events.php:10179
 msgid "Set featured image"
 msgstr "设置特色图像"
 
-#: includes/eme-events.php:10137
+#: includes/eme-events.php:10128
 msgid "Press the delete button to remove"
 msgstr "按下删除按钮以移除"
 
-#: includes/eme-events.php:10110
+#: includes/eme-events.php:10101
 msgid "Since the event is repeated, you must specify an end date"
 msgstr "由于该活动是重复的，您必须指定一个结束日期"
 
-#: includes/eme-events.php:10111
+#: includes/eme-events.php:10102
 msgid "In a recurrence, start and end date can't be identical"
 msgstr "在一个循环中，开始和结束日期不能相同"
 
-#: includes/eme-events.php:10112
+#: includes/eme-events.php:10103
 #: includes/eme-filters.php:527
 #: includes/eme-options.php:2031
 msgid "Event author"
 msgstr "活动作者"
 
-#: includes/eme-events.php:10115
+#: includes/eme-events.php:10106
 msgid "Recorded on"
 msgstr "录制于"
 
-#: includes/eme-events.php:10116
-#: includes/eme-events.php:10129
+#: includes/eme-events.php:10107
+#: includes/eme-events.php:10120
 msgid "Person"
 msgstr "个人"
 
-#: includes/eme-events.php:10117
+#: includes/eme-events.php:10108
 msgid "Attendance reports"
 msgstr "出席报告"
 
-#: includes/eme-events.php:10118
+#: includes/eme-events.php:10109
 msgid "Are you sure to delete this record?"
 msgstr "您确定要删除这个记录吗？"
 
-#: includes/eme-events.php:10119
+#: includes/eme-events.php:10110
 msgid "No matching person found"
 msgstr "没有找到匹配的人"
 
 #: events-manager.php:376
-#: includes/eme-events.php:10121
+#: includes/eme-events.php:10112
 msgid "Task signups"
 msgstr "任务报名"
 
-#: includes/eme-events.php:10122
+#: includes/eme-events.php:10113
 #: includes/eme-people.php:1034
 #: includes/eme-tasks.php:644
 msgid "Task name"
 msgstr "任务名称"
 
-#: includes/eme-events.php:10123
+#: includes/eme-events.php:10114
 #: includes/eme-people.php:1035
 msgid "Task start date"
 msgstr "任务开始日期"
 
-#: includes/eme-events.php:10124
+#: includes/eme-events.php:10115
 #: includes/eme-people.php:1036
 msgid "Task end date"
 msgstr "任务结束日期"
 
-#: includes/eme-events.php:10125
+#: includes/eme-events.php:10116
 #: includes/eme-formfields.php:2341
 #: includes/eme-formfields.php:3017
 #: includes/eme-formfields.php:3092
@@ -3955,18 +3955,18 @@ msgstr "任务结束日期"
 #: includes/eme-people.php:1060
 #: includes/eme-people.php:1260
 #: includes/eme-people.php:1610
-#: includes/eme-rsvp.php:1619
+#: includes/eme-rsvp.php:1609
 msgid "Comment"
 msgstr "评论"
 
 #: events-manager.php:369
-#: includes/eme-events.php:10134
+#: includes/eme-events.php:10125
 #: includes/eme-formfields.php:3713
 #: includes/eme-options.php:1718
 msgid "Templates"
 msgstr "模版"
 
-#: includes/eme-events.php:10140
+#: includes/eme-events.php:10131
 #: includes/eme-formfields.php:420
 #: includes/eme-options.php:2890
 #: includes/eme-options.php:2923
@@ -3986,80 +3986,80 @@ msgstr "模版"
 msgid "Extra charge"
 msgstr "额外收费"
 
-#: includes/eme-events.php:10141
+#: includes/eme-events.php:10132
 msgid "Searchable"
 msgstr "可搜索"
 
-#: includes/eme-events.php:10142
+#: includes/eme-events.php:10133
 msgid "Purpose"
 msgstr "目的"
 
-#: includes/eme-events.php:10143
+#: includes/eme-events.php:10134
 msgid "Used in replies"
 msgstr "在答复中使用"
 
-#: includes/eme-events.php:10144
+#: includes/eme-events.php:10135
 msgid "Required"
 msgstr "必需"
 
 #: events-manager.php:371
 #: includes/eme-discounts.php:234
-#: includes/eme-events.php:9218
-#: includes/eme-events.php:10146
+#: includes/eme-events.php:9209
+#: includes/eme-events.php:10137
 #: includes/eme-import.php:101
 #: includes/eme-options.php:1729
 msgid "Discounts"
 msgstr "折扣"
 
-#: includes/eme-events.php:10148
+#: includes/eme-events.php:10139
 msgid "Coupon"
 msgstr "优惠券"
 
-#: includes/eme-events.php:10149
+#: includes/eme-events.php:10140
 msgid "Case sensitive"
 msgstr "区分大小写"
 
-#: includes/eme-events.php:10150
+#: includes/eme-events.php:10141
 msgid "Track discount usage per booked seat"
 msgstr "跟踪每个预订座位的折扣使用情况"
 
-#: includes/eme-events.php:10152
+#: includes/eme-events.php:10143
 msgid "Max Usage"
 msgstr "最大使用量"
 
-#: includes/eme-events.php:10153
+#: includes/eme-events.php:10144
 msgid "Usage"
 msgstr "使用情况"
 
-#: includes/eme-events.php:10156
+#: includes/eme-events.php:10147
 msgid "Max Discounts"
 msgstr "最大折扣"
 
 #: includes/eme-countries.php:189
-#: includes/eme-events.php:10163
+#: includes/eme-events.php:10154
 msgid "Countries"
 msgstr "国家"
 
-#: includes/eme-events.php:10164
+#: includes/eme-events.php:10155
 msgid "Country ID"
 msgstr "国家 ID"
 
 #: includes/eme-countries.php:190
-#: includes/eme-events.php:10165
+#: includes/eme-events.php:10156
 msgid "States"
 msgstr "州"
 
-#: includes/eme-events.php:10169
+#: includes/eme-events.php:10160
 msgid "No country associated with this state, it will not show up in dropdown lists. Please edit this state and correct the country info."
 msgstr "没有与该州相关的国家，它将不会显示在下拉列表中。请编辑该州并纠正国家信息。"
 
 #: includes/eme-actions.php:517
-#: includes/eme-events.php:10084
+#: includes/eme-events.php:10075
 msgid "No matching location found"
 msgstr "没有找到匹配的地点"
 
 #: events-manager.php:363
-#: includes/eme-events.php:10174
+#: includes/eme-events.php:10165
 #: includes/eme-functions.php:2181
 #: includes/eme-import.php:99
 #: includes/eme-options.php:1429
@@ -4067,18 +4067,18 @@ msgstr "没有找到匹配的地点"
 msgid "Locations"
 msgstr "地點"
 
-#: includes/eme-events.php:10175
+#: includes/eme-events.php:10166
 #: includes/eme-locations.php:423
 msgid "Insert New Location"
 msgstr "插入新的地点"
 
 #. translators: %s is the location name
-#: includes/eme-events.php:10177
+#: includes/eme-events.php:10168
 #: includes/eme-locations.php:426
 msgid "Edit Location '%s'"
 msgstr "编辑地点 “%s”。"
 
-#: includes/eme-events.php:10181
+#: includes/eme-events.php:10172
 #: includes/eme-formfields.php:1657
 #: includes/eme-gdpr.php:462
 #: includes/eme-gdpr.php:603
@@ -4086,11 +4086,11 @@ msgstr "编辑地点 “%s”。"
 #: includes/eme-people.php:1041
 #: includes/eme-people.php:1216
 #: includes/eme-people.php:2618
-#: includes/eme-rsvp.php:1596
+#: includes/eme-rsvp.php:1586
 msgid "City"
 msgstr "城市"
 
-#: includes/eme-events.php:10182
+#: includes/eme-events.php:10173
 #: includes/eme-formfields.php:1666
 #: includes/eme-gdpr.php:463
 #: includes/eme-gdpr.php:607
@@ -4098,37 +4098,37 @@ msgstr "城市"
 #: includes/eme-people.php:1042
 #: includes/eme-people.php:1217
 #: includes/eme-people.php:2613
-#: includes/eme-rsvp.php:1599
+#: includes/eme-rsvp.php:1589
 msgid "Postal code"
 msgstr "邮政编码"
 
-#: includes/eme-events.php:10183
+#: includes/eme-events.php:10174
 #: includes/eme-locations.php:657
 msgid "Latitude"
 msgstr "纬度"
 
-#: includes/eme-events.php:10184
+#: includes/eme-events.php:10175
 #: includes/eme-locations.php:661
 msgid "Longitude"
 msgstr "经度"
 
-#: includes/eme-events.php:10186
+#: includes/eme-events.php:10177
 msgid "Online only"
 msgstr "仅限在线"
 
-#: includes/eme-events.php:10191
-#: includes/eme-events.php:10244
+#: includes/eme-events.php:10182
+#: includes/eme-events.php:10235
 #: includes/eme-gdpr.php:579
 #: includes/eme-people.php:1032
 #: includes/eme-people.php:1211
 msgid "Person ID"
 msgstr "个人 ID"
 
-#: includes/eme-events.php:10192
+#: includes/eme-events.php:10183
 msgid "Group ID"
 msgstr "群组 ID"
 
-#: includes/eme-events.php:10193
+#: includes/eme-events.php:10184
 #: includes/eme-import.php:95
 #: includes/eme-options.php:1430
 #: includes/eme-people.php:2342
@@ -4136,15 +4136,15 @@ msgstr "群组 ID"
 msgid "People"
 msgstr "人员"
 
-#: includes/eme-events.php:10194
-#: includes/eme-events.php:10204
+#: includes/eme-events.php:10185
+#: includes/eme-events.php:10195
 #: includes/eme-people.php:2343
 #: includes/eme-people.php:2667
 msgid "Groups"
 msgstr "群组"
 
 #: includes/eme-cleanup.php:402
-#: includes/eme-events.php:10195
+#: includes/eme-events.php:10186
 #: includes/eme-formfields.php:1359
 #: includes/eme-formfields.php:1584
 #: includes/eme-formfields.php:3193
@@ -4169,7 +4169,7 @@ msgid "Last name"
 msgstr "姓氏"
 
 #: includes/eme-cleanup.php:401
-#: includes/eme-events.php:10196
+#: includes/eme-events.php:10187
 #: includes/eme-formfields.php:1365
 #: includes/eme-formfields.php:1608
 #: includes/eme-formfields.php:3206
@@ -4190,12 +4190,12 @@ msgstr "姓氏"
 #: includes/eme-people.php:1943
 #: includes/eme-people.php:2522
 #: includes/eme-rsvp.php:85
-#: includes/eme-rsvp.php:1582
+#: includes/eme-rsvp.php:1572
 msgid "First name"
 msgstr "名字"
 
 #: includes/eme-cleanup.php:403
-#: includes/eme-events.php:10197
+#: includes/eme-events.php:10188
 #: includes/eme-formfields.php:773
 #: includes/eme-formfields.php:1371
 #: includes/eme-formfields.php:1716
@@ -4223,7 +4223,7 @@ msgstr "名字"
 msgid "Email"
 msgstr "电子邮件"
 
-#: includes/eme-events.php:10198
+#: includes/eme-events.php:10189
 #: includes/eme-formfields.php:1730
 #: includes/eme-formfields.php:3412
 #: includes/eme-gdpr.php:466
@@ -4233,49 +4233,49 @@ msgstr "电子邮件"
 #: includes/eme-people.php:1222
 #: includes/eme-people.php:1557
 #: includes/eme-people.php:4787
-#: includes/eme-rsvp.php:1575
+#: includes/eme-rsvp.php:1565
 msgid "Phone number"
 msgstr "电话号码"
 
-#: includes/eme-events.php:10199
+#: includes/eme-events.php:10190
 msgid "Birth date"
 msgstr "出生日期"
 
-#: includes/eme-events.php:10200
+#: includes/eme-events.php:10191
 msgid "Birth place"
 msgstr "出生地"
 
-#: includes/eme-events.php:10201
+#: includes/eme-events.php:10192
 #: includes/eme-people.php:1853
 #: includes/eme-people.php:2692
 msgid "Linked WP user"
 msgstr "链接的 WP 用户"
 
-#: includes/eme-events.php:10202
+#: includes/eme-events.php:10193
 msgid "Show all bookings"
 msgstr "显示所有预订"
 
-#: includes/eme-events.php:10203
+#: includes/eme-events.php:10194
 msgid "Member of"
 msgstr "会员属于"
 
-#: includes/eme-events.php:10205
+#: includes/eme-events.php:10196
 msgid "Bookings made"
 msgstr "已预订"
 
-#: includes/eme-events.php:10206
+#: includes/eme-events.php:10197
 msgid "Answers"
 msgstr "答案"
 
-#: includes/eme-events.php:10208
+#: includes/eme-events.php:10199
 msgid "GDPR modification date"
 msgstr "GDPR 的修改日期"
 
-#: includes/eme-events.php:10209
+#: includes/eme-events.php:10200
 msgid "Related to"
 msgstr "与之相关"
 
-#: includes/eme-events.php:10210
+#: includes/eme-events.php:10201
 #: includes/eme-gdpr.php:467
 #: includes/eme-gdpr.php:623
 #: includes/eme-options.php:2238
@@ -4285,352 +4285,352 @@ msgstr "与之相关"
 msgid "MassMail"
 msgstr "群邮"
 
-#: includes/eme-events.php:10211
+#: includes/eme-events.php:10202
 #: includes/eme-options.php:2774
 msgid "Birthday Email"
 msgstr "生日电子邮件"
 
-#: includes/eme-events.php:10212
+#: includes/eme-events.php:10203
 msgid "Public group"
 msgstr "公共群组"
 
-#: includes/eme-events.php:10213
+#: includes/eme-events.php:10204
 msgid "Nbr People"
 msgstr "Nbr 人员"
 
-#: includes/eme-events.php:10216
+#: includes/eme-events.php:10207
 msgid "No matching member found"
 msgstr "没有找到匹配的成员"
 
 #: events-manager.php:380
-#: includes/eme-events.php:10217
+#: includes/eme-events.php:10208
 #: includes/eme-import.php:97
 msgid "Members"
 msgstr "会员"
 
-#: includes/eme-events.php:10219
+#: includes/eme-events.php:10210
 #: includes/eme-gdpr.php:497
 #: includes/eme-gdpr.php:683
 #: includes/eme-members.php:1804
 msgid "Membership"
 msgstr "会籍"
 
-#: includes/eme-events.php:10220
+#: includes/eme-events.php:10211
 #: includes/eme-gdpr.php:679
 msgid "Member ID"
 msgstr "会员 ID"
 
-#: includes/eme-events.php:10221
+#: includes/eme-events.php:10212
 msgid "Contact"
 msgstr "联系"
 
-#: includes/eme-events.php:10222
+#: includes/eme-events.php:10213
 msgid "Nbr Active Members"
 msgstr "Nbr 有效会员"
 
-#: includes/eme-events.php:10223
+#: includes/eme-events.php:10214
 #: includes/eme-gdpr.php:498
 #: includes/eme-gdpr.php:687
 msgid "Start"
 msgstr "开始"
 
-#: includes/eme-events.php:10224
+#: includes/eme-events.php:10215
 #: includes/eme-gdpr.php:499
 #: includes/eme-gdpr.php:691
 #: includes/eme-tasks.php:1097
 msgid "End"
 msgstr "结束"
 
-#: includes/eme-events.php:10225
+#: includes/eme-events.php:10216
 #: includes/eme-members.php:1886
 #, fuzzy
 msgid "Usage count"
 msgstr "更新国家"
 
-#: includes/eme-events.php:10226
+#: includes/eme-events.php:10217
 msgid "Registered on"
 msgstr "注册日期"
 
 #: includes/eme-cleanup.php:406
-#: includes/eme-events.php:10214
+#: includes/eme-events.php:10205
 msgid "Last seen on"
 msgstr "最后一次出现在"
 
-#: includes/eme-events.php:10227
+#: includes/eme-events.php:10218
 msgid "Paid on"
 msgstr "付款日期"
 
-#: includes/eme-events.php:10228
+#: includes/eme-events.php:10219
 #: includes/eme-people.php:1258
 msgid "Unique nbr"
 msgstr "独特的 nbr"
 
-#: includes/eme-events.php:10229
+#: includes/eme-events.php:10220
 msgid "Payment ID"
 msgstr "付款 ID"
 
-#: includes/eme-events.php:10230
+#: includes/eme-events.php:10221
 #: includes/eme-people.php:1250
 #: includes/eme-people.php:1586
 msgid "Paid"
 msgstr "已付款"
 
-#: includes/eme-events.php:10231
+#: includes/eme-events.php:10222
 msgid "Payment GW"
 msgstr "付款 GW"
 
-#: includes/eme-events.php:10232
+#: includes/eme-events.php:10223
 msgid "Payment GW ID"
 msgstr "付款 GW ID"
 
-#: includes/eme-events.php:10233
+#: includes/eme-events.php:10224
 msgid "Last reminder"
 msgstr "最后提醒"
 
-#: includes/eme-events.php:10234
+#: includes/eme-events.php:10225
 msgid "Reminders sent"
 msgstr "发送提醒"
 
-#: includes/eme-events.php:10235
+#: includes/eme-events.php:10226
 #: includes/eme-people.php:1255
 #: includes/eme-people.php:1598
 msgid "Discount"
 msgstr "折扣"
 
-#: includes/eme-events.php:10236
+#: includes/eme-events.php:10227
 msgid "Used discount codes"
 msgstr "已使用的折扣代码"
 
-#: includes/eme-events.php:10237
+#: includes/eme-events.php:10228
 #: includes/eme-people.php:1254
 #: includes/eme-people.php:1604
 msgid "Total price"
 msgstr "总价"
 
-#: includes/eme-events.php:10238
+#: includes/eme-events.php:10229
 msgid "Membership price"
 msgstr "会员价格"
 
-#: includes/eme-events.php:10242
+#: includes/eme-events.php:10233
 #: includes/eme-options.php:1776
 msgid "Bookings"
 msgstr "预订"
 
-#: includes/eme-events.php:10243
+#: includes/eme-events.php:10234
 #, fuzzy
 msgid "Event ID"
 msgstr "活动"
 
-#: includes/eme-events.php:10245
+#: includes/eme-events.php:10236
 msgid "Event info"
 msgstr "活动信息"
 
-#: includes/eme-events.php:10246
+#: includes/eme-events.php:10237
 msgid "Booker"
 msgstr "预订者"
 
-#: includes/eme-events.php:10247
+#: includes/eme-events.php:10238
 #: includes/eme-people.php:1253
 #: includes/eme-people.php:1592
 msgid "Booking date"
 msgstr "预订日期"
 
-#: includes/eme-events.php:10250
+#: includes/eme-events.php:10241
 #: includes/eme-people.php:1252
 msgid "Remaining"
 msgstr "剩余的"
 
-#: includes/eme-events.php:10251
+#: includes/eme-events.php:10242
 #: includes/eme-people.php:1251
 msgid "Received"
 msgstr "已收到"
 
-#: includes/eme-events.php:10252
+#: includes/eme-events.php:10243
 msgid "Mark paid and approve"
 msgstr "标记已支付并已批准"
 
-#: includes/eme-events.php:10253
-#: includes/eme-rsvp.php:5798
-#: includes/eme-rsvp.php:5816
+#: includes/eme-events.php:10244
+#: includes/eme-rsvp.php:5788
+#: includes/eme-rsvp.php:5806
 msgid "Mark paid"
 msgstr "标记为已支付"
 
-#: includes/eme-events.php:10254
+#: includes/eme-events.php:10245
 #: includes/eme-people.php:1259
 msgid "Attendance count"
 msgstr "出席统计"
 
-#: includes/eme-events.php:10255
+#: includes/eme-events.php:10246
 msgid "Please select only one record in order to do partial payments"
 msgstr "请只选择一条记录，以便进行部分支付"
 
-#: includes/eme-events.php:10261
+#: includes/eme-events.php:10252
 #: includes/eme-mailer.php:3700
 #: includes/eme-mailer.php:3882
 msgid "Send email"
 msgstr "发送电子邮件"
 
-#: includes/eme-events.php:10262
+#: includes/eme-events.php:10253
 msgid "Queue email"
 msgstr "队列电子邮件"
 
-#: includes/eme-events.php:10265
+#: includes/eme-events.php:10256
 msgid "Sent on"
 msgstr "发送日期"
 
-#: includes/eme-events.php:10266
+#: includes/eme-events.php:10257
 msgid "First read on"
 msgstr "初次阅读是在"
 
-#: includes/eme-events.php:10267
+#: includes/eme-events.php:10258
 msgid "Last read on"
 msgstr "最后一次阅读是在"
 
-#: includes/eme-events.php:10269
+#: includes/eme-events.php:10260
 msgid "Read count"
 msgstr "阅读次数"
 
-#: includes/eme-events.php:10270
+#: includes/eme-events.php:10261
 msgid "Error message"
 msgstr "错误信息"
 
-#: includes/eme-events.php:10277
+#: includes/eme-events.php:10268
 msgid "Action"
 msgstr "行动"
 
-#: includes/eme-events.php:10281
+#: includes/eme-events.php:10272
 #: includes/eme-mailer.php:3919
 msgid "Mailing report"
 msgstr "邮寄报告"
 
-#: includes/eme-events.php:10286
+#: includes/eme-events.php:10277
 msgid "Select one or more events"
 msgstr "选择一个或多个活动"
 
-#: includes/eme-events.php:10538
-#: includes/eme-rsvp.php:6468
+#: includes/eme-events.php:10529
+#: includes/eme-rsvp.php:6458
 #: includes/eme-tasks.php:2310
 msgid "Edit event"
 msgstr "编辑活动"
 
-#: includes/eme-events.php:6937
-#: includes/eme-events.php:10554
-#: includes/eme-rsvp.php:6475
+#: includes/eme-events.php:6928
+#: includes/eme-events.php:10545
+#: includes/eme-rsvp.php:6465
 msgid "RSVP Info: "
 msgstr "RSVP 的信息："
 
-#: includes/eme-events.php:6966
-#: includes/eme-events.php:6969
-#: includes/eme-events.php:7023
+#: includes/eme-events.php:6957
+#: includes/eme-events.php:6960
+#: includes/eme-events.php:7014
+#: includes/eme-events.php:10569
+#: includes/eme-events.php:10571
+#: includes/eme-events.php:10576
 #: includes/eme-events.php:10578
-#: includes/eme-events.php:10580
-#: includes/eme-events.php:10585
-#: includes/eme-events.php:10587
-#: includes/eme-events.php:10651
-#: includes/eme-events.php:10653
-#: includes/eme-rsvp.php:6478
-#: includes/eme-rsvp.php:6568
+#: includes/eme-events.php:10642
+#: includes/eme-events.php:10644
+#: includes/eme-rsvp.php:6468
+#: includes/eme-rsvp.php:6558
 msgid "Approved:"
 msgstr "已批准："
 
-#: includes/eme-events.php:6973
-#: includes/eme-events.php:7021
-#: includes/eme-events.php:10593
-#: includes/eme-events.php:10595
-#: includes/eme-events.php:10645
-#: includes/eme-events.php:10647
-#: includes/eme-rsvp.php:6505
-#: includes/eme-rsvp.php:6566
+#: includes/eme-events.php:6964
+#: includes/eme-events.php:7012
+#: includes/eme-events.php:10584
+#: includes/eme-events.php:10586
+#: includes/eme-events.php:10636
+#: includes/eme-events.php:10638
+#: includes/eme-rsvp.php:6495
+#: includes/eme-rsvp.php:6556
 msgid "Pending:"
 msgstr "待订："
 
-#: includes/eme-events.php:6978
-#: includes/eme-events.php:10602
-#: includes/eme-events.php:10604
-#: includes/eme-rsvp.php:6510
+#: includes/eme-events.php:6969
+#: includes/eme-events.php:10593
+#: includes/eme-events.php:10595
+#: includes/eme-rsvp.php:6500
 msgid "Absent:"
 msgstr "缺席："
 
 #. translators: %d is the number of waiting list seats
-#: includes/eme-events.php:6991
-#: includes/eme-events.php:10617
-#: includes/eme-rsvp.php:6523
+#: includes/eme-events.php:6982
+#: includes/eme-events.php:10608
+#: includes/eme-rsvp.php:6513
 msgid "(%d waiting list seats included)"
 msgstr "(包括 %d 个等待名单的席位)"
 
-#: includes/eme-events.php:6996
-#: includes/eme-events.php:10622
-#: includes/eme-rsvp.php:6529
+#: includes/eme-events.php:6987
+#: includes/eme-events.php:10613
+#: includes/eme-rsvp.php:6519
 msgid "Printable view"
 msgstr "可打印的视图"
 
-#: includes/eme-events.php:6997
-#: includes/eme-events.php:10623
-#: includes/eme-rsvp.php:6530
+#: includes/eme-events.php:6988
+#: includes/eme-events.php:10614
+#: includes/eme-rsvp.php:6520
 #: includes/eme-tasks.php:2312
 msgid "CSV export"
 msgstr "CSV 导出"
 
 #. translators: %d is the number of tasks
-#: includes/eme-events.php:7019
-#: includes/eme-events.php:10642
-#: includes/eme-rsvp.php:6564
+#: includes/eme-events.php:7010
+#: includes/eme-events.php:10633
+#: includes/eme-rsvp.php:6554
 msgid "Task Info: %d tasks"
 msgstr "任务信息：%d 个任务"
 
-#: includes/eme-events.php:10661
+#: includes/eme-events.php:10652
 #: includes/eme-locations.php:3381
 #: includes/eme-recurrence.php:803
 msgid "Edit location"
 msgstr "编辑地点"
 
-#: includes/eme-events.php:10663
+#: includes/eme-events.php:10654
 #: includes/eme-locations.php:3383
 #: includes/eme-recurrence.php:805
 msgid "Location map coordinates are empty! Please edit the location to correct this, otherwise it will not show correctly on your website."
 msgstr "地点地图坐标为空! 请编辑位置以纠正这一点，否则它将无法在您的网站上正确显示。"
 
-#: includes/eme-events.php:10691
+#: includes/eme-events.php:10682
 msgid "Preview event"
 msgstr "预览活动"
 
-#: includes/eme-events.php:10693
+#: includes/eme-events.php:10684
 msgid "View event"
 msgstr "查看活动"
 
-#: includes/eme-events.php:10700
+#: includes/eme-events.php:10691
 msgid "Duplicate this event"
 msgstr "复制此活动"
 
-#: includes/eme-events.php:10712
-#: includes/eme-rsvp.php:6540
+#: includes/eme-events.php:10703
+#: includes/eme-rsvp.php:6530
 msgid "Add booking for this event"
 msgstr "为该活动添加预订"
 
-#: includes/eme-events.php:10714
-#: includes/eme-rsvp.php:6542
+#: includes/eme-events.php:10705
+#: includes/eme-rsvp.php:6532
 msgid "Password protected"
 msgstr "被密码保护"
 
-#: includes/eme-events.php:10722
+#: includes/eme-events.php:10713
 #: includes/eme-recurrence.php:775
 msgid "Free"
 msgstr "免费"
 
-#: includes/eme-events.php:10873
+#: includes/eme-events.php:10864
 #: includes/eme-recurrence.php:870
 msgid "No action defined!"
 msgstr "没有定义行动!"
 
-#: includes/eme-events.php:10899
+#: includes/eme-events.php:10890
 msgid "Restored selected events to draft status"
 msgstr "将选定的活动恢复到草稿状态"
 
-#: includes/eme-events.php:10907
+#: includes/eme-events.php:10898
 msgid "Events status updated"
 msgstr "活动状态已更新"
 
-#: includes/eme-events.php:10922
+#: includes/eme-events.php:10913
 msgid "Events added to category"
 msgstr "活动已添加到分类"
 
@@ -5179,7 +5179,7 @@ msgstr "新会员的电子邮件"
 #: includes/eme-people.php:1048
 #: includes/eme-people.php:1223
 #: includes/eme-people.php:2633
-#: includes/eme-rsvp.php:1602
+#: includes/eme-rsvp.php:1592
 msgid "Date of birth"
 msgstr "出生日期"
 
@@ -5188,7 +5188,7 @@ msgstr "出生日期"
 #: includes/eme-people.php:1049
 #: includes/eme-people.php:1224
 #: includes/eme-people.php:2647
-#: includes/eme-rsvp.php:1605
+#: includes/eme-rsvp.php:1595
 msgid "Place of birth"
 msgstr "出生地点"
 
@@ -5259,7 +5259,7 @@ msgstr "应用的折扣群组 %d 已不存在"
 #: includes/eme-members.php:5753
 #: includes/eme-people.php:1380
 #: includes/eme-people.php:1700
-#: includes/eme-rsvp.php:3886
+#: includes/eme-rsvp.php:3876
 msgid "Applied discount %d no longer exists"
 msgstr "已应用的折扣 %d 不复存在"
 
@@ -5642,7 +5642,7 @@ msgstr "非洲金融共同体法郎 (Franc Pacifique)"
 msgid "South African Rand"
 msgstr "南非兰特"
 
-#: includes/eme-events.php:10278
+#: includes/eme-events.php:10269
 #: includes/eme-functions.php:2485
 msgid "Extra info"
 msgstr "额外信息"
@@ -5734,8 +5734,8 @@ msgstr "没有这样的记录"
 #: includes/eme-payments.php:4675
 #: includes/eme-people.php:4996
 #: includes/eme-people.php:5082
-#: includes/eme-rsvp.php:867
-#: includes/eme-rsvp.php:1180
+#: includes/eme-rsvp.php:866
+#: includes/eme-rsvp.php:1178
 #: includes/eme-tasks.php:1950
 msgid "Bot detected. If you believe you've received this message in error please contact the site owner."
 msgstr "检测到机器人。如果您认为您收到这个消息是错误的，请联系网站所有者。"
@@ -5755,8 +5755,8 @@ msgstr "检测到机器人。如果您认为您收到这个消息是错误的，
 #: includes/eme-payments.php:4685
 #: includes/eme-people.php:5006
 #: includes/eme-people.php:5093
-#: includes/eme-rsvp.php:879
-#: includes/eme-rsvp.php:1192
+#: includes/eme-rsvp.php:878
+#: includes/eme-rsvp.php:1190
 #: includes/eme-tasks.php:1962
 msgid "Form tampering detected. If you believe you've received this message in error please contact the site owner."
 msgstr "检测到表格被篡改。如果您认为您收到这个消息是错误的，请联系网站所有者。"
@@ -5776,7 +5776,7 @@ msgstr "谢谢您的请求，我们将发送电子邮件提供进一步信息。
 #: includes/eme-people.php:5069
 #: includes/eme-people.php:5154
 #: includes/eme-rsvp.php:166
-#: includes/eme-rsvp.php:833
+#: includes/eme-rsvp.php:832
 #: includes/eme-tasks.php:1660
 msgid "Javascript is required for this form to work properly"
 msgstr "为使本表正常工作，需要使用 Javascript"
@@ -6139,10 +6139,10 @@ msgstr "复制这个地点"
 #: includes/eme-members.php:7563
 #: includes/eme-members.php:7642
 #: includes/eme-members.php:7803
-#: includes/eme-rsvp.php:1321
-#: includes/eme-rsvp.php:5494
-#: includes/eme-rsvp.php:7243
-#: includes/eme-rsvp.php:7263
+#: includes/eme-rsvp.php:1311
+#: includes/eme-rsvp.php:5484
+#: includes/eme-rsvp.php:7233
+#: includes/eme-rsvp.php:7253
 msgid "There were some problems while sending mail."
 msgstr "在发送邮件时出现了一些问题。"
 
@@ -6190,30 +6190,30 @@ msgstr "被忽视"
 msgid "Reuse"
 msgstr "重用"
 
-#: includes/eme-events.php:10271
+#: includes/eme-events.php:10262
 #: includes/eme-mailer.php:3791
 msgid "Sender name"
 msgstr "发件人名称"
 
-#: includes/eme-events.php:10272
+#: includes/eme-events.php:10263
 #: includes/eme-mailer.php:3795
 msgid "Sender email"
 msgstr "发件人电子邮件"
 
-#: includes/eme-events.php:10276
+#: includes/eme-events.php:10267
 #: includes/eme-mailer.php:3617
 #: includes/eme-mailer.php:3802
 msgid "Subject"
 msgstr "主题"
 
-#: includes/eme-events.php:10264
+#: includes/eme-events.php:10255
 msgid "Queued on"
 msgstr "排列的时间是"
 
 #: includes/eme-actions.php:531
 #: includes/eme-cleanup.php:435
-#: includes/eme-events.php:6870
-#: includes/eme-events.php:10304
+#: includes/eme-events.php:6861
+#: includes/eme-events.php:10295
 #: includes/eme-holidays.php:254
 #: includes/eme-mailer.php:2015
 #: includes/eme-mailer.php:2026
@@ -6234,7 +6234,7 @@ msgstr "取消"
 #: includes/eme-people.php:4746
 #: includes/eme-people.php:5040
 #: includes/eme-people.php:5125
-#: includes/eme-rsvp.php:1524
+#: includes/eme-rsvp.php:1514
 msgid "Please enter a valid email address"
 msgstr "请输入有效的电子邮件地址"
 
@@ -6244,8 +6244,8 @@ msgstr "请输入有效的电子邮件地址"
 #: includes/eme-mailer.php:2717
 #: includes/eme-mailer.php:2890
 #: includes/eme-members.php:7560
-#: includes/eme-rsvp.php:7240
-#: includes/eme-rsvp.php:7260
+#: includes/eme-rsvp.php:7230
+#: includes/eme-rsvp.php:7250
 msgid "The mail has been sent."
 msgstr "邮件已经发送。"
 
@@ -6283,8 +6283,8 @@ msgstr "以下人员的电子邮件未发送："
 
 #: includes/eme-mailer.php:2432
 #: includes/eme-mailer.php:2757
-#: includes/eme-rsvp.php:890
-#: includes/eme-rsvp.php:906
+#: includes/eme-rsvp.php:889
+#: includes/eme-rsvp.php:905
 msgid "Please select at least one event."
 msgstr "请选择至少一项活动。"
 
@@ -6319,7 +6319,7 @@ msgstr "活动相关的电子邮件"
 msgid "Generic email"
 msgstr "通用的电子邮件"
 
-#: includes/eme-events.php:10283
+#: includes/eme-events.php:10274
 #: includes/eme-mailer.php:3474
 msgid "Mailings"
 msgstr "邮寄"
@@ -6341,7 +6341,7 @@ msgid "Send event related emails"
 msgstr "发送与活动相关的电子邮件"
 
 #: includes/eme-mailer.php:3503
-#: includes/eme-rsvp.php:5266
+#: includes/eme-rsvp.php:5256
 msgid "Check this box to search through all events and not just future ones."
 msgstr "勾选此框可搜索所有活动，而不仅仅是未来的活动。"
 
@@ -6591,15 +6591,15 @@ msgstr "删除选定的邮寄"
 msgid "Archive selected mailings"
 msgstr "对选定的邮寄进行存档"
 
-#: includes/eme-events.php:10263
+#: includes/eme-events.php:10254
 msgid "Planned execution time"
 msgstr "计划的执行时间"
 
-#: includes/eme-events.php:10268
+#: includes/eme-events.php:10259
 msgid "Unique read count"
 msgstr "独特的读取次数"
 
-#: includes/eme-events.php:10279
+#: includes/eme-events.php:10270
 #: includes/eme-mailer.php:2068
 msgid "Report"
 msgstr "报告"
@@ -6851,7 +6851,7 @@ msgid "Edit member"
 msgstr "编辑会员"
 
 #: includes/eme-members.php:1719
-#: includes/eme-rsvp.php:5253
+#: includes/eme-rsvp.php:5243
 msgid "Click on this link to edit the corresponding person info"
 msgstr "点击此链接以编辑相应的人员信息"
 
@@ -6901,14 +6901,14 @@ msgstr "您可以将这个会员与 \"一家之主\" 的账户联系起来，之
 msgid "Since this member relates to another family member, you can't edit the basic membership info. Please first remove the relationship (by emptying this field) and press save if you want to do that."
 msgstr "由于这个会员与另一个家庭成员有关，您不能编辑基本的成员信息。如果您想这样做，请先删除关系（通过清空这个字段），然后按保存。"
 
-#: includes/eme-events.php:7367
+#: includes/eme-events.php:7358
 #: includes/eme-members.php:1864
 #: includes/eme-members.php:1998
 #: includes/eme-members.php:2131
 msgid "Start date"
 msgstr "开始日期"
 
-#: includes/eme-events.php:7369
+#: includes/eme-events.php:7360
 #: includes/eme-members.php:1874
 #: includes/eme-members.php:1999
 msgid "End date"
@@ -7126,8 +7126,8 @@ msgstr "会员表格："
 #: includes/eme-members.php:3377
 #: includes/eme-people.php:2050
 #: includes/eme-people.php:2055
-#: includes/eme-rsvp.php:5862
-#: includes/eme-rsvp.php:5867
+#: includes/eme-rsvp.php:5852
+#: includes/eme-rsvp.php:5857
 msgid "Please select a template"
 msgstr "请选择一个模板"
 
@@ -7668,9 +7668,9 @@ msgstr "重新发送过期提醒邮件"
 #: includes/eme-mailer.php:3978
 #: includes/eme-members.php:3348
 #: includes/eme-people.php:2012
-#: includes/eme-rsvp.php:5790
-#: includes/eme-rsvp.php:5803
-#: includes/eme-rsvp.php:5821
+#: includes/eme-rsvp.php:5780
+#: includes/eme-rsvp.php:5793
+#: includes/eme-rsvp.php:5811
 #: includes/eme-tasks.php:693
 msgid "Send generic email to selected persons"
 msgstr "向选定的人们发送通用的电子邮件"
@@ -7681,15 +7681,15 @@ msgstr "向选定的会员发送会员相关的电子邮件"
 
 #: includes/eme-members.php:3351
 #: includes/eme-people.php:2028
-#: includes/eme-rsvp.php:5807
-#: includes/eme-rsvp.php:5825
+#: includes/eme-rsvp.php:5797
+#: includes/eme-rsvp.php:5815
 msgid "PDF output"
 msgstr "PDF 输出"
 
 #: includes/eme-members.php:3352
 #: includes/eme-people.php:2029
-#: includes/eme-rsvp.php:5808
-#: includes/eme-rsvp.php:5826
+#: includes/eme-rsvp.php:5798
+#: includes/eme-rsvp.php:5816
 msgid "HTML output"
 msgstr "HTML 输出"
 
@@ -7702,12 +7702,12 @@ msgid "Move corresponding persons to the trash bin?"
 msgstr "把相应的人员移到回收站里？"
 
 #: includes/eme-members.php:3367
-#: includes/eme-rsvp.php:5857
+#: includes/eme-rsvp.php:5847
 msgid "Select a subject template"
 msgstr "选择一个主题模板"
 
 #: includes/eme-members.php:3368
-#: includes/eme-rsvp.php:5858
+#: includes/eme-rsvp.php:5848
 msgid "Please select a body template"
 msgstr "请选择一个主体模板"
 
@@ -7715,8 +7715,8 @@ msgstr "请选择一个主体模板"
 #: includes/eme-members.php:3376
 #: includes/eme-people.php:2049
 #: includes/eme-people.php:2054
-#: includes/eme-rsvp.php:5861
-#: includes/eme-rsvp.php:5866
+#: includes/eme-rsvp.php:5851
+#: includes/eme-rsvp.php:5856
 msgid "Select an optional header template"
 msgstr "选择一个可选的页头模板"
 
@@ -7724,8 +7724,8 @@ msgstr "选择一个可选的页头模板"
 #: includes/eme-members.php:3378
 #: includes/eme-people.php:2051
 #: includes/eme-people.php:2056
-#: includes/eme-rsvp.php:5863
-#: includes/eme-rsvp.php:5868
+#: includes/eme-rsvp.php:5853
+#: includes/eme-rsvp.php:5858
 msgid "Select an optional footer template"
 msgstr "选择一个可选的页脚模板"
 
@@ -7744,7 +7744,7 @@ msgstr "选择会员状态"
 #: includes/eme-people.php:2105
 #: includes/eme-people.php:2112
 #: includes/eme-people.php:2370
-#: includes/eme-rsvp.php:5757
+#: includes/eme-rsvp.php:5747
 msgid "Filter on person"
 msgstr "过滤人员"
 
@@ -7754,12 +7754,12 @@ msgid "Filter on member ID"
 msgstr "过滤会员 ID"
 
 #: includes/eme-members.php:3475
-#: includes/eme-rsvp.php:5769
+#: includes/eme-rsvp.php:5759
 msgid "Filter on payment id"
 msgstr "筛选支付 ID"
 
 #: includes/eme-members.php:3476
-#: includes/eme-rsvp.php:5770
+#: includes/eme-rsvp.php:5760
 msgid "Filter on payment GW id"
 msgstr "筛选支付 GW ID"
 
@@ -7821,13 +7821,13 @@ msgid "No membership selected"
 msgstr "没有选择会籍"
 
 #: includes/eme-members.php:5610
-#: includes/eme-rsvp.php:1665
+#: includes/eme-rsvp.php:1655
 msgid "You did not enter a valid discount code"
 msgstr "您没有输入有效的折扣代码"
 
 #: includes/eme-members.php:5802
 #: includes/eme-people.php:463
-#: includes/eme-rsvp.php:6611
+#: includes/eme-rsvp.php:6601
 msgid "Never"
 msgstr "从未"
 
@@ -7950,17 +7950,17 @@ msgstr "已删除会员。"
 #: includes/eme-members.php:7775
 #: includes/eme-members.php:7800
 #: includes/eme-members.php:7817
-#: includes/eme-rsvp.php:6874
-#: includes/eme-rsvp.php:6908
-#: includes/eme-rsvp.php:6952
-#: includes/eme-rsvp.php:6993
-#: includes/eme-rsvp.php:7015
-#: includes/eme-rsvp.php:7057
-#: includes/eme-rsvp.php:7119
-#: includes/eme-rsvp.php:7161
-#: includes/eme-rsvp.php:7210
-#: includes/eme-rsvp.php:7272
-#: includes/eme-rsvp.php:7323
+#: includes/eme-rsvp.php:6864
+#: includes/eme-rsvp.php:6898
+#: includes/eme-rsvp.php:6942
+#: includes/eme-rsvp.php:6983
+#: includes/eme-rsvp.php:7005
+#: includes/eme-rsvp.php:7047
+#: includes/eme-rsvp.php:7109
+#: includes/eme-rsvp.php:7151
+#: includes/eme-rsvp.php:7200
+#: includes/eme-rsvp.php:7262
+#: includes/eme-rsvp.php:7313
 #: includes/eme-tasks.php:2392
 #: includes/eme-tasks.php:2418
 #: includes/eme-tasks.php:2442
@@ -7969,30 +7969,30 @@ msgstr "该行动已成功执行。"
 
 #: includes/eme-members.php:7616
 #: includes/eme-members.php:7778
-#: includes/eme-rsvp.php:6877
-#: includes/eme-rsvp.php:6911
-#: includes/eme-rsvp.php:6955
-#: includes/eme-rsvp.php:6996
-#: includes/eme-rsvp.php:7060
-#: includes/eme-rsvp.php:7122
-#: includes/eme-rsvp.php:7164
-#: includes/eme-rsvp.php:7207
-#: includes/eme-rsvp.php:7326
+#: includes/eme-rsvp.php:6867
+#: includes/eme-rsvp.php:6901
+#: includes/eme-rsvp.php:6945
+#: includes/eme-rsvp.php:6986
+#: includes/eme-rsvp.php:7050
+#: includes/eme-rsvp.php:7112
+#: includes/eme-rsvp.php:7154
+#: includes/eme-rsvp.php:7197
+#: includes/eme-rsvp.php:7316
 msgid "The action has been executed successfully but there were some problems while sending mail."
 msgstr "该行动已成功执行，但在发送邮件时出现了一些问题。"
 
 #: includes/eme-members.php:7619
 #: includes/eme-members.php:7781
-#: includes/eme-rsvp.php:6880
-#: includes/eme-rsvp.php:6914
-#: includes/eme-rsvp.php:6949
-#: includes/eme-rsvp.php:6999
-#: includes/eme-rsvp.php:7018
-#: includes/eme-rsvp.php:7054
-#: includes/eme-rsvp.php:7125
-#: includes/eme-rsvp.php:7167
-#: includes/eme-rsvp.php:7203
-#: includes/eme-rsvp.php:7320
+#: includes/eme-rsvp.php:6870
+#: includes/eme-rsvp.php:6904
+#: includes/eme-rsvp.php:6939
+#: includes/eme-rsvp.php:6989
+#: includes/eme-rsvp.php:7008
+#: includes/eme-rsvp.php:7044
+#: includes/eme-rsvp.php:7115
+#: includes/eme-rsvp.php:7157
+#: includes/eme-rsvp.php:7193
+#: includes/eme-rsvp.php:7310
 #: includes/eme-tasks.php:2395
 #: includes/eme-tasks.php:2421
 #: includes/eme-tasks.php:2445
@@ -8507,7 +8507,7 @@ msgstr "Cloudflare Turnstile 密钥"
 msgid "Autocomplete sources"
 msgstr "自动完成来源"
 
-#: includes/eme-events.php:8549
+#: includes/eme-events.php:8540
 #: includes/eme-holidays.php:187
 #: includes/eme-members.php:2261
 #: includes/eme-options.php:1614
@@ -8728,7 +8728,7 @@ msgid "Permission needed to edit all locations. Default: %s"
 msgstr "编辑所有地点需要的权限。默认值：%s"
 
 #: events-manager.php:365
-#: includes/eme-events.php:10257
+#: includes/eme-events.php:10248
 #: includes/eme-options.php:1696
 msgid "Categories"
 msgstr "分类"
@@ -12381,298 +12381,298 @@ msgstr "预订 CSV"
 msgid "Title\\Date"
 msgstr "标题/日期"
 
-#: includes/eme-rsvp.php:960
+#: includes/eme-rsvp.php:959
 #, fuzzy
 msgid "No valid membership found."
 msgstr "没有选择有效的会籍"
 
-#: includes/eme-rsvp.php:1205
-#: includes/eme-rsvp.php:1218
+#: includes/eme-rsvp.php:1215
+#: includes/eme-rsvp.php:1228
 msgid "No event id detected"
 msgstr "没有检测到活动 ID"
 
-#: includes/eme-rsvp.php:1319
+#: includes/eme-rsvp.php:1309
 msgid "Booking deleted"
 msgstr "预订已删除"
 
-#: includes/eme-rsvp.php:1324
+#: includes/eme-rsvp.php:1314
 msgid "There are no bookings associated to this name and email"
 msgstr "这个名字和电子邮件没有相关的预订。"
 
-#: includes/eme-rsvp.php:1375
+#: includes/eme-rsvp.php:1365
 msgid "Incorrect password given"
 msgstr "给出的密码不正确"
 
-#: includes/eme-rsvp.php:1432
+#: includes/eme-rsvp.php:1422
 msgid "Please select at least one seat."
 msgstr "请至少选择一个座位。"
 
-#: includes/eme-rsvp.php:1481
+#: includes/eme-rsvp.php:1471
 msgid "WP membership required to continue"
 msgstr "需要成为 WP 会员才能继续"
 
-#: includes/eme-rsvp.php:1495
+#: includes/eme-rsvp.php:1485
 msgid "Please fill out your last name"
 msgstr "请填写您的姓氏"
 
-#: includes/eme-rsvp.php:1624
+#: includes/eme-rsvp.php:1614
 msgid "Massmail"
 msgstr "群发邮件"
 
 #. translators: %s is the list of missing required field names
-#: includes/eme-rsvp.php:1655
+#: includes/eme-rsvp.php:1645
 msgid "Please make sure all of the following required fields are filled out: %s"
 msgstr "请确保以下所有必填字段都已填写：%s"
 
-#: includes/eme-rsvp.php:1698
-#: includes/eme-rsvp.php:1700
-#: includes/eme-rsvp.php:1703
-#: includes/eme-rsvp.php:1707
+#: includes/eme-rsvp.php:1688
+#: includes/eme-rsvp.php:1690
+#: includes/eme-rsvp.php:1693
+#: includes/eme-rsvp.php:1697
 msgid "Please enter a correct number of seats to reserve"
 msgstr "请输入正确的预订座位数"
 
-#: includes/eme-rsvp.php:1722
+#: includes/eme-rsvp.php:1712
 msgid "Booking cannot be made: not enough seats available!"
 msgstr "不能预订：没有足够的座位!"
 
-#: includes/eme-rsvp.php:1764
+#: includes/eme-rsvp.php:1754
 msgid "The location does not allow this many people to be present at the same time."
 msgstr "该地点不允许同时有这么多人在场。"
 
-#: includes/eme-rsvp.php:1849
-#: includes/eme-rsvp.php:1876
+#: includes/eme-rsvp.php:1839
+#: includes/eme-rsvp.php:1866
 msgid "Warning: there was a problem sending you the booking mail, please contact the site administrator to sort this out."
 msgstr "警告：向您发送预订邮件时出现了问题，请联系网站管理员解决。"
 
-#: includes/eme-rsvp.php:3611
-#: includes/eme-rsvp.php:3662
+#: includes/eme-rsvp.php:3601
+#: includes/eme-rsvp.php:3652
 msgid "No responses yet!"
 msgstr "还没有回应！"
 
-#: includes/eme-rsvp.php:3709
+#: includes/eme-rsvp.php:3699
 msgid "No bookings found."
 msgstr "找不到预订。"
 
-#: includes/eme-rsvp.php:5213
+#: includes/eme-rsvp.php:5203
 msgid "Add booking"
 msgstr "添加预订"
 
-#: includes/eme-rsvp.php:5215
+#: includes/eme-rsvp.php:5205
 msgid "Be aware: the overbooking option is set."
 msgstr "请注意：超额订票选项已被设定。"
 
-#: includes/eme-rsvp.php:5219
+#: includes/eme-rsvp.php:5209
 msgid "Send emails for new booking?"
 msgstr "为新的预订发送邮件？"
 
-#: includes/eme-rsvp.php:5252
+#: includes/eme-rsvp.php:5242
 msgid "Edit booking"
 msgstr "编辑预订"
 
-#: includes/eme-rsvp.php:5261
+#: includes/eme-rsvp.php:5251
 msgid "Send emails for changed booking?"
 msgstr "为已改变的预订而发送邮件？"
 
-#: includes/eme-rsvp.php:5273
+#: includes/eme-rsvp.php:5263
 msgid "Has the booking been paid?"
 msgstr "预定的费用是否已经支付？"
 
-#: includes/eme-rsvp.php:5276
+#: includes/eme-rsvp.php:5266
 msgid "Warning: the event related to this booking has been removed, editing is no longer allowed!"
 msgstr "警告：与此预订有关的活动已被删除，不再允许编辑！"
 
-#: includes/eme-rsvp.php:5278
+#: includes/eme-rsvp.php:5268
 msgid "Warning: the price of the event has changed compared to this booking, the new price will be taken into account for changes!"
 msgstr "警告：与本次预订相比，活动的价格发生了变化，新的价格将被纳入考虑范围内的变化"
 
-#: includes/eme-rsvp.php:5483
+#: includes/eme-rsvp.php:5473
 msgid "Booking updated"
 msgstr "预订已更新"
 
-#: includes/eme-rsvp.php:5498
+#: includes/eme-rsvp.php:5488
 msgid "During the time of your change, some free seats were taken leaving not enough free seats available anymore"
 msgstr "在您更换的时候，一些免费座位被占用了，已经没有足够的免费座位了。"
 
 #. translators: %s is the CSV row data
-#: includes/eme-rsvp.php:5605
+#: includes/eme-rsvp.php:5595
 msgid "No linked payment found: %s"
 msgstr "未找到关联的支付：%s"
 
 #. translators: %1$s is the field name, %2$s is the CSV row data
-#: includes/eme-rsvp.php:5609
-#: includes/eme-rsvp.php:5613
+#: includes/eme-rsvp.php:5599
+#: includes/eme-rsvp.php:5603
 msgid "Field %1$s not valid: %2$s"
 msgstr "字段 %1$s 无效：%2$s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-rsvp.php:5619
+#: includes/eme-rsvp.php:5609
 msgid "Already paid in full: %s"
 msgstr "已全额支付：%s"
 
 #. translators: %1$s is the amount paid, %2$s is the expected amount, %3$s is the CSV row data
-#: includes/eme-rsvp.php:5626
+#: includes/eme-rsvp.php:5616
 msgid "Amount paid (%1$s) is not equal to the expected amount (%2$s): %3$s"
 msgstr "已付金额（%1$s）与预期金额（%2$s）不相等：%3$s"
 
 #. translators: %1$d is the number of entries marked as paid, %2$d is the number ignored, %3$d is the number of errors
-#: includes/eme-rsvp.php:5631
+#: includes/eme-rsvp.php:5621
 msgid "Import finished: %1$d entries marked as paid, %2$d ignored, %3$d errors"
 msgstr "导入完成：%1$d 条记录标记为已付款，%2$d 条已忽略，%3$d 个错误"
 
-#: includes/eme-rsvp.php:5633
+#: includes/eme-rsvp.php:5623
 msgid "Ignored entries"
 msgstr "已忽略的条目"
 
-#: includes/eme-rsvp.php:5636
+#: includes/eme-rsvp.php:5626
 msgid "Erronous entries"
 msgstr "有错误的条目"
 
 #. translators: %s is the event name
-#: includes/eme-rsvp.php:5685
+#: includes/eme-rsvp.php:5675
 msgid "Manage pending bookings for %s"
 msgstr "管理 %s 待订"
 
 #. translators: %s is the event name
-#: includes/eme-rsvp.php:5688
+#: includes/eme-rsvp.php:5678
 msgid "Manage approved bookings for %s"
 msgstr "管理 %s 已批准的预订"
 
-#: includes/eme-rsvp.php:5695
+#: includes/eme-rsvp.php:5685
 msgid "Manage trashed bookings"
 msgstr "管理已删除的预订"
 
-#: includes/eme-rsvp.php:5697
+#: includes/eme-rsvp.php:5687
 msgid "Manage pending bookings"
 msgstr "管理待订"
 
-#: includes/eme-rsvp.php:5699
+#: includes/eme-rsvp.php:5689
 msgid "Manage approved bookings"
 msgstr "管理已批准的预订"
 
-#: includes/eme-rsvp.php:5768
+#: includes/eme-rsvp.php:5758
 msgid "Filter on unique nbr"
 msgstr "过滤特殊 nbr"
 
-#: includes/eme-rsvp.php:5778
+#: includes/eme-rsvp.php:5768
 msgid "Filter bookings"
 msgstr "筛选预订"
 
-#: includes/eme-rsvp.php:5786
+#: includes/eme-rsvp.php:5776
 msgid "Permanently delete booking"
 msgstr "永久性地删除预订"
 
-#: includes/eme-rsvp.php:5787
+#: includes/eme-rsvp.php:5777
 msgid "Restore booking and mark pending and awaiting user confirmation"
 msgstr "恢复预订并标记为待订和等待用户的确认中"
 
-#: includes/eme-rsvp.php:5788
+#: includes/eme-rsvp.php:5778
 msgid "Restore booking and mark pending"
 msgstr "恢复预订并标记为待订"
 
-#: includes/eme-rsvp.php:5789
+#: includes/eme-rsvp.php:5779
 msgid "Restore booking and mark approved"
 msgstr "恢复预订并标记为已批准"
 
-#: includes/eme-rsvp.php:5792
+#: includes/eme-rsvp.php:5782
 msgid "Approve booking"
 msgstr "批准预订"
 
-#: includes/eme-rsvp.php:5793
-#: includes/eme-rsvp.php:5811
+#: includes/eme-rsvp.php:5783
+#: includes/eme-rsvp.php:5801
 msgid "Delete booking (move to trash)"
 msgstr "删除预订（移至回收站）"
 
-#: includes/eme-rsvp.php:5799
-#: includes/eme-rsvp.php:5817
+#: includes/eme-rsvp.php:5789
+#: includes/eme-rsvp.php:5807
 msgid "Mark unpaid"
 msgstr "标记为未支付"
 
-#: includes/eme-rsvp.php:5800
-#: includes/eme-rsvp.php:5818
+#: includes/eme-rsvp.php:5790
+#: includes/eme-rsvp.php:5808
 msgid "Partial payment"
 msgstr "部分付款"
 
-#: includes/eme-rsvp.php:5801
+#: includes/eme-rsvp.php:5791
 msgid "Move booking off the waitinglist"
 msgstr "将预订从等候名单中移出"
 
-#: includes/eme-rsvp.php:5802
-#: includes/eme-rsvp.php:5820
+#: includes/eme-rsvp.php:5792
+#: includes/eme-rsvp.php:5810
 msgid "Put booking on the waitinglist"
 msgstr "将预订列入等待名单"
 
-#: includes/eme-rsvp.php:5804
-#: includes/eme-rsvp.php:5822
+#: includes/eme-rsvp.php:5794
+#: includes/eme-rsvp.php:5812
 msgid "Send booking related email to selected bookings"
 msgstr "向选定的预订发送预订相关的电子邮件"
 
-#: includes/eme-rsvp.php:5810
+#: includes/eme-rsvp.php:5800
 msgid "Make booking pending"
 msgstr "使预订待订"
 
-#: includes/eme-rsvp.php:5831
+#: includes/eme-rsvp.php:5821
 #, fuzzy
 msgid "Send emails to contact person too?"
 msgstr "默认联系人"
 
-#: includes/eme-rsvp.php:5837
+#: includes/eme-rsvp.php:5827
 msgid "Send emails to attendees upon changes being made?"
 msgstr "在进行修改时向出席者发送邮件？"
 
-#: includes/eme-rsvp.php:5844
+#: includes/eme-rsvp.php:5834
 msgid "Refund if possible?"
 msgstr "如果可能的话，可以退款吗？"
 
-#: includes/eme-rsvp.php:5851
-#: includes/eme-rsvp.php:5852
+#: includes/eme-rsvp.php:5841
+#: includes/eme-rsvp.php:5842
 msgid "Partial payment amount"
 msgstr "部分付款金额"
 
-#: includes/eme-events.php:6290
-#: includes/eme-rsvp.php:5900
+#: includes/eme-events.php:6281
+#: includes/eme-rsvp.php:5890
 #, fuzzy
 msgid "Event fields"
 msgstr "活动字段"
 
-#: includes/eme-rsvp.php:6423
+#: includes/eme-rsvp.php:6413
 msgid "Click the name of the booker in order to see and/or edit the details of the booker."
 msgstr "点击预订者的名字，以查看和/或编辑预订者的详细信息。"
 
-#: includes/eme-rsvp.php:6426
+#: includes/eme-rsvp.php:6416
 msgid "Anonymous"
 msgstr "匿名"
 
-#: includes/eme-rsvp.php:6603
+#: includes/eme-rsvp.php:6593
 msgid "(On waitinglist)"
 msgstr "(在等待名单上)"
 
-#: includes/eme-rsvp.php:6606
+#: includes/eme-rsvp.php:6596
 msgid "(Awaiting user confirmation)"
 msgstr "(等待用户的确认中)"
 
 #. translators: %d is the payment ID of the booking
-#: includes/eme-rsvp.php:6619
+#: includes/eme-rsvp.php:6609
 msgid "This is based on the payment ID of the booking: %d"
 msgstr "这是基于预订的付款 ID：%d"
 
-#: includes/eme-rsvp.php:6880
-#: includes/eme-rsvp.php:6999
+#: includes/eme-rsvp.php:6870
+#: includes/eme-rsvp.php:6989
 msgid "Hint: for a booking on the waiting list, the only allowed action is to move it off the waiting list."
 msgstr "提示：对于等待名单上的预订，唯一允许的行动是将其移出等待名单。"
 
-#: includes/eme-rsvp.php:6958
-#: includes/eme-rsvp.php:7063
-#: includes/eme-rsvp.php:7329
+#: includes/eme-rsvp.php:6948
+#: includes/eme-rsvp.php:7053
+#: includes/eme-rsvp.php:7319
 msgid "The action has been executed successfully but there were some problems refunding the payment."
 msgstr "该行动已成功执行，但在退还款项时出现了一些问题。"
 
-#: includes/eme-rsvp.php:6961
-#: includes/eme-rsvp.php:7066
-#: includes/eme-rsvp.php:7332
+#: includes/eme-rsvp.php:6951
+#: includes/eme-rsvp.php:7056
+#: includes/eme-rsvp.php:7322
 msgid "The action has been executed successfully but there were some problems sending mail and refunding the payment."
 msgstr "该行动已成功执行，但在发送邮件和退还款项方面出现了一些问题。"
 
-#: includes/eme-rsvp.php:7201
+#: includes/eme-rsvp.php:7191
 msgid "There was a problem refunding the payment, please check your logs."
 msgstr "退款时出现了问题，请检查您的日志。"
 
@@ -13062,7 +13062,7 @@ msgid_plural "%d pending members"
 msgstr[0] "%d 待订会员"
 
 #: events-manager.php:368
-#: includes/eme-events.php:10139
+#: includes/eme-events.php:10130
 msgid "Custom Fields"
 msgstr "自定义字段"
 
@@ -13118,18 +13118,18 @@ msgstr "会员价格不是有效价格，已重置为0"
 msgid "The extra charge for the membership is not a valid price and has been reset to 0"
 msgstr "会员资格的额外费用不是有效价格，已重置为0"
 
-#: includes/eme-events.php:6932
+#: includes/eme-events.php:6923
 msgid "Bookings and tasks"
 msgstr "预订和任务"
 
-#: includes/eme-events.php:10132
+#: includes/eme-events.php:10123
 #: includes/eme-people.php:1033
 msgid "Signup date"
 msgstr "注册日期"
 
-#: includes/eme-events.php:7856
-#: includes/eme-events.php:8045
-#: includes/eme-events.php:8409
+#: includes/eme-events.php:7847
+#: includes/eme-events.php:8036
+#: includes/eme-events.php:8400
 #: includes/eme-members.php:2718
 #: includes/eme-members.php:2878
 #: includes/eme-members.php:2965
@@ -13140,9 +13140,9 @@ msgstr "注册日期"
 msgid "PDF templates as attachments"
 msgstr "PDF模板作为附件"
 
-#: includes/eme-events.php:7760
-#: includes/eme-events.php:7951
-#: includes/eme-events.php:8315
+#: includes/eme-events.php:7751
+#: includes/eme-events.php:7942
+#: includes/eme-events.php:8306
 #: includes/eme-members.php:2724
 #: includes/eme-members.php:2727
 #: includes/eme-members.php:2884
@@ -13156,9 +13156,9 @@ msgstr "PDF模板作为附件"
 msgid "Optionally add PDF templates as attachments to the mail."
 msgstr "可选择将PDF模板作为附件添加到邮件中。"
 
-#: includes/eme-events.php:7861
-#: includes/eme-events.php:8050
-#: includes/eme-events.php:8414
+#: includes/eme-events.php:7852
+#: includes/eme-events.php:8041
+#: includes/eme-events.php:8405
 #: includes/eme-members.php:2729
 #: includes/eme-members.php:2889
 #: includes/eme-members.php:2976
@@ -13169,7 +13169,7 @@ msgstr "可选择将PDF模板作为附件添加到邮件中。"
 msgid "No PDF templates defined yet."
 msgstr "尚未定义PDF模板。"
 
-#: includes/eme-events.php:7950
+#: includes/eme-events.php:7941
 #: includes/eme-options.php:2460
 msgid "Optionally add attachments to the mail when a booking is pending."
 msgstr "可选择在预订待处理时添加邮件附件。"
@@ -13236,7 +13236,7 @@ msgstr "未导入（电子邮件和姓氏均为空）：%s"
 msgid "Not imported (no matching person found): %s"
 msgstr "未导入（未找到匹配的人员）：%s"
 
-#: includes/eme-events.php:7465
+#: includes/eme-events.php:7456
 msgid "The recurrence beginning and end date (consider it as the day of the first event in the series and the day of the last event in the series). If you leave the end date empty, the recurrence will run forever and the next 10 events will automatically be planned (checked daily) while older events will be removed except the most recent one."
 msgstr "重复的开始和结束日期（将其视为系列中第一个活动的日期和最后一个活动的日期）。如果留空结束日期，重复将永远运行，接下来的10个活动将自动计划（每天检查），而较旧的活动将被删除，仅保留最新的。"
 
@@ -13443,7 +13443,7 @@ msgstr "您的活动提交付款失败"
 msgid "Event submit payment page"
 msgstr "活动提交付款页面"
 
-#: includes/eme-events.php:8551
+#: includes/eme-events.php:8542
 #: includes/eme-members.php:2261
 #: includes/eme-options.php:3476
 msgid "Select a captcha to use"
@@ -13593,23 +13593,23 @@ msgstr "允许每人每个活动只报名一个任务？"
 msgid "Only one signup allowed"
 msgstr "只允许一次报名"
 
-#: includes/eme-events.php:6634
+#: includes/eme-events.php:6625
 msgid "Todos"
 msgstr "待办事项"
 
-#: includes/eme-events.php:6755
+#: includes/eme-events.php:6746
 msgid "Tasks can be used to rally volunteers to help with an event (e.g. 5 people behind the bar per shift, cleanup duty, ...) or to allow people to subscribe for a certain timeframe for an event (appointment-like). While you can impose limits and ask for confirmation for tasks, there is no price per task so no payment is possible upon subscribing for a task."
 msgstr "任务可用于召集志愿者帮助活动（例如每班5人在吧台后、清洁工作等），或允许人员在特定时间段内报名参加活动（类似预约）。虽然您可以对任务设置限制并要求确认，但每个任务没有价格，因此报名任务时无法付款。"
 
-#: includes/eme-events.php:6809
+#: includes/eme-events.php:6800
 msgid "Enable todos for this event"
 msgstr "为此活动启用待办事项"
 
-#: includes/eme-events.php:6812
+#: includes/eme-events.php:6803
 msgid "Each todo with a date in the past will send a mail to the contact person so you can use this to plan your event and not forget things. The date of the todo is based on the event start date and the todo offset parameter in days: an offset of 5 means 5 days before the event starts, an offset of -2 means 2 days after the event started."
 msgstr "每个日期在过去的时间事项都会向联系人发送邮件，因此您可以使用此功能来计划活动并避免遗忘事项。待办事项的日期基于活动开始日期和以天为单位的偏移参数：偏移量5表示活动开始前5天，偏移量-2表示活动开始后2天。"
 
-#: includes/eme-events.php:6816
+#: includes/eme-events.php:6807
 msgid "List of todos"
 msgstr "待办事项列表"
 
@@ -13621,7 +13621,7 @@ msgstr "活动开始偏移（天）"
 msgid "Add new todo"
 msgstr "添加新的待办事项"
 
-#: includes/eme-events.php:6896
+#: includes/eme-events.php:6887
 msgid "Private events are only visible for logged in users. Draft events are not visible from the front end. Unlisted (hidden) events are not shown in any list or calendar. Frontend Draft is normally the status for events submitted via the frontend submit form."
 msgstr "私有活动仅对登录用户可见。草稿活动从前端不可见。未列出（隐藏）的活动不会在任何列表或日历中显示。前端草稿通常是通过前端提交表单提交的活动的状态。"
 
@@ -13646,7 +13646,7 @@ msgid "Could not create the new location for this event: either you don't have t
 msgstr "无法为此活动创建新地点：您没有插入地点的权限或数据库存在问题。"
 
 #. translators: Accessibility text.
-#: includes/eme-events.php:6858
+#: includes/eme-events.php:6849
 #: includes/eme-locations.php:471
 msgid "(opens in a new tab)"
 msgstr "（在新标签页中打开）"
@@ -13659,24 +13659,24 @@ msgstr "出席者/预订列表忽略待处理"
 msgid "Whether or not to ignore pending bookings when using the <code>#_ATTENDEES</code> or <code>#_BOOKINGS</code> placeholders."
 msgstr "使用 <code>#_ATTENDEES</code> 或 <code>#_BOOKINGS</code> 占位符时是否忽略待处理的预订。"
 
-#: includes/eme-events.php:8959
-#: includes/eme-events.php:8963
+#: includes/eme-events.php:8950
+#: includes/eme-events.php:8954
 msgid "Attendance PDF proof"
 msgstr "出席PDF证明"
 
-#: includes/eme-events.php:8965
+#: includes/eme-events.php:8956
 msgid "When the URL generated by #_ATTENDANCEPROOF_URL is visited, the selected PDF template will be used to generate a PDF for the user that can serve as proof of attendance. All event and RSVP placeholders are allowed."
 msgstr "当访问 #_ATTENDANCEPROOF_URL 生成的URL时，选定的PDF模板将用于为用户生成可作为出席证明的PDF。所有活动和回复占位符均允许使用。"
 
-#: includes/eme-events.php:8971
+#: includes/eme-events.php:8962
 msgid "Choose from a template: "
 msgstr "从模板中选择："
 
-#: includes/eme-rsvp.php:5819
+#: includes/eme-rsvp.php:5809
 msgid "Mark person as present (attendance record)"
 msgstr "将人员标记为出席（出勤记录）"
 
-#: includes/eme-rsvp.php:7287
+#: includes/eme-rsvp.php:7277
 msgid "Attendance noted."
 msgstr "已记录出席。"
 
@@ -13709,7 +13709,7 @@ msgstr "%1$s 将检查是否应将新活动通过电子邮件发送给EME注册�
 msgid "%s there will be a check if new events should be mailed to EME registered people (those will then be queued and send out all at once every time the queue is processed via the REST API call)"
 msgstr "%s 将检查是否应将新活动通过电子邮件发送给EME注册者（每次通过REST API调用处理队列时，这些邮件将被排入队列并一次全部发送）"
 
-#: includes/eme-events.php:8882
+#: includes/eme-events.php:8873
 msgid "Select this option if you want an attendance record to be kept every time the RSVP attendance QRCODE is scanned by an authorized user."
 msgstr "如果您希望每次授权用户扫描回复出席二维码时都保留出勤记录，请选中此选项。"
 
@@ -13759,23 +13759,23 @@ msgid "Select the event(s)"
 msgstr "选择活动"
 
 #: includes/eme-members.php:7299
-#: includes/eme-rsvp.php:6634
+#: includes/eme-rsvp.php:6624
 msgid "Get IBAN"
 msgstr "获取IBAN"
 
-#: includes/eme-events.php:6840
+#: includes/eme-events.php:6831
 msgid "If pressing Save does not seem to be doing anything, then check all other tabs to make sure all required fields are filled out."
 msgstr "如果点击保存似乎没有任何反应，请检查所有其他选项卡以确保所有必填字段已填写。"
 
-#: includes/eme-events.php:6862
+#: includes/eme-events.php:6853
 msgid "If pressing Update does not seem to be doing anything, then check all other tabs to make sure all required fields are filled out."
 msgstr "如果点击更新似乎没有任何反应，请检查所有其他选项卡以确保所有必填字段已填写。"
 
-#: includes/eme-events.php:7529
+#: includes/eme-events.php:7520
 msgid "No events will be created on excluded days."
 msgstr "在排除的日期不会创建活动。"
 
-#: includes/eme-events.php:8844
+#: includes/eme-events.php:8835
 msgid "Select a payment method"
 msgstr "选择支付方式"
 
@@ -13787,11 +13787,11 @@ msgstr "已归档"
 msgid "\"60\" means the script can run at most for 55 seconds (=60-5, 5 being a safety measure). Never set this higher than your cron recurrence of course."
 msgstr "\"60\"表示脚本最多可以运行55秒（=60-5，5为安全措施）。当然，永远不要将其设置为高于您的cron周期。"
 
-#: includes/eme-events.php:7525
+#: includes/eme-events.php:7516
 msgid "Excluded days:"
 msgstr "排除的日期："
 
-#: includes/eme-events.php:9024
+#: includes/eme-events.php:9015
 msgid "Extra approval settings (also check out the mail templates)"
 msgstr "额外的批准设置（也请查看邮件模板）"
 
@@ -13811,15 +13811,15 @@ msgstr "删除选定的类别"
 msgid "Categories deleted"
 msgstr "类别已删除"
 
-#: includes/eme-events.php:10259
+#: includes/eme-events.php:10250
 msgid "Holiday lists"
 msgstr "假日列表"
 
-#: includes/eme-events.php:10282
+#: includes/eme-events.php:10273
 msgid "Mails"
 msgstr "邮件"
 
-#: includes/eme-events.php:10284
+#: includes/eme-events.php:10275
 #: includes/eme-mailer.php:4053
 msgid "Archived mailings"
 msgstr "已归档的邮寄"
@@ -13912,23 +13912,23 @@ msgstr "输入任何有效的邮件地址"
 msgid "Event moved to the trash bin"
 msgstr "活动已移至回收站"
 
-#: includes/eme-events.php:6388
+#: includes/eme-events.php:6379
 msgid "Delete selected events (move to trash bin)"
 msgstr "删除选定的活动（移至回收站）"
 
-#: includes/eme-events.php:6446
+#: includes/eme-events.php:6437
 msgid "Delete selected recurrences (and move events to trash bin)"
 msgstr "删除选定的重复（并将活动移至回收站）"
 
-#: includes/eme-events.php:6843
+#: includes/eme-events.php:6834
 msgid "Are you sure you want to move this event to the trash bin?"
 msgstr "您确定要将此活动移至回收站吗？"
 
-#: includes/eme-events.php:6850
+#: includes/eme-events.php:6841
 msgid "Move event to trash bin"
 msgstr "将活动移至回收站"
 
-#: includes/eme-events.php:10891
+#: includes/eme-events.php:10882
 msgid "Events moved to the trash bin"
 msgstr "活动已移至回收站"
 
@@ -13961,40 +13961,40 @@ msgstr "Friendly Captcha 站点密钥"
 msgid "Friendly Captcha API key"
 msgstr "Friendly Captcha API密钥"
 
-#: includes/eme-events.php:7212
+#: includes/eme-events.php:7203
 msgid "Your event seems to have only one price, so you can't use #_SEATS{xx} in your event RSVP form format. Please correct the RSVP form format to use #_SEATS (or #_SPACES)."
 msgstr "您的活动似乎只有一个价格，因此无法在活动回复表单格式中使用 #_SEATS{xx}。请更正回复表单格式以使用 #_SEATS（或 #_SPACES）。"
 
-#: includes/eme-events.php:7237
+#: includes/eme-events.php:7228
 msgid "Please correct the RSVP form format to use #_SEATS."
 msgstr "请更正回复表单格式以使用 #_SEATS。"
 
-#: includes/eme-events.php:7239
+#: includes/eme-events.php:7230
 msgid "Please correct the RSVP form format to use #_SEATS{xx} for all price categories."
 msgstr "请更正回复表单格式以对所有价格类别使用 #_SEATS{xx}。"
 
-#: includes/eme-events.php:6965
+#: includes/eme-events.php:6956
 msgid "Free:"
 msgstr "免费："
 
-#: includes/eme-events.php:6983
-#: includes/eme-events.php:6986
-#: includes/eme-events.php:10609
-#: includes/eme-events.php:10612
+#: includes/eme-events.php:6974
+#: includes/eme-events.php:6977
+#: includes/eme-events.php:10600
+#: includes/eme-events.php:10603
 #: includes/eme-members.php:7268
 #: includes/eme-recurrence.php:773
-#: includes/eme-rsvp.php:6514
-#: includes/eme-rsvp.php:6517
+#: includes/eme-rsvp.php:6504
+#: includes/eme-rsvp.php:6507
 msgid "Max:"
 msgstr "最大："
 
-#: includes/eme-events.php:6984
-#: includes/eme-events.php:10610
-#: includes/eme-rsvp.php:6515
+#: includes/eme-events.php:6975
+#: includes/eme-events.php:10601
+#: includes/eme-rsvp.php:6505
 msgid "Max (from location):"
 msgstr "最大（来自地点）："
 
-#: includes/eme-events.php:9060
+#: includes/eme-events.php:9051
 msgid "A location maximum capacity is set. If your event maximum surpasses this capacity, the location capacity will take precendence."
 msgstr "已设置地点最大容量。如果您的活动最大人数超过此容量，地点容量将优先。"
 
@@ -14127,7 +14127,7 @@ msgstr "已移至回收站"
 msgid "Remark: if - for certain emails - the reply-to address was identical to the from address, the value of the reply-to address will be forced too."
 msgstr "注意：如果某些电子邮件的回复地址与发件人地址相同，回复地址的值也将被强制设为相同。"
 
-#: includes/eme-events.php:7936
+#: includes/eme-events.php:7927
 #: includes/eme-options.php:2426
 msgid "When this mail is not yet sent (in the queue) and the booking is approved or paid during that time and a mail is planned for that action, this mail gets removed from the queue so people do not get 2 emails at the same time."
 msgstr "当此邮件尚未发送（在队列中）且预订在此期间被批准或支付，并且已计划为此操作发送邮件时，此邮件将从队列中移除，以免用户同时收到两封邮件。"
@@ -14152,21 +14152,21 @@ msgstr "已删除的电子邮件"
 msgid "Resend selected emails"
 msgstr "重新发送选定的电子邮件"
 
-#: includes/eme-events.php:7741
+#: includes/eme-events.php:7732
 #: includes/eme-options.php:2363
 msgid "When an event is configured to auto-approve bookings after payment and the total amount to pay is 0, this email will be sent when a pending booking is marked as paid (and not the paid-email, since there was nothing to pay for)."
 msgstr "当活动配置为支付后自动批准预订且应付总额为 0 时，当待处理的预订被标记为已支付时（而不是已支付电子邮件，因为无需支付任何费用），将发送此电子邮件。"
 
-#: includes/eme-events.php:7743
+#: includes/eme-events.php:7734
 #: includes/eme-options.php:2365
 msgid "Since RSVP notifications after payment are not active, this email will also be sent when a booking is marked as paid."
 msgstr "由于支付后的 RSVP 通知未启用，当预订被标记为已支付时，也将发送此电子邮件。"
 
-#: includes/eme-events.php:10273
+#: includes/eme-events.php:10264
 msgid "Recipient name"
 msgstr "收件人姓名"
 
-#: includes/eme-events.php:10274
+#: includes/eme-events.php:10265
 msgid "Recipient email"
 msgstr "收件人电子邮件"
 
@@ -14187,34 +14187,34 @@ msgid "Use membership feature?"
 msgstr "使用会员资格功能？"
 
 #: includes/eme-actions.php:529
-#: includes/eme-events.php:10302
+#: includes/eme-events.php:10293
 msgid "Insert image"
 msgstr "插入图片"
 
 #: includes/eme-actions.php:530
-#: includes/eme-events.php:10303
+#: includes/eme-events.php:10294
 msgid "Insert"
 msgstr "插入"
 
 #: includes/eme-actions.php:532
-#: includes/eme-events.php:10305
+#: includes/eme-events.php:10296
 msgid "Insert from Media Library"
 msgstr "从媒体库插入"
 
 #: includes/eme-actions.php:533
 #: includes/eme-cleanup.php:482
 #: includes/eme-cleanup.php:498
-#: includes/eme-events.php:10306
+#: includes/eme-events.php:10297
 msgid "Preview"
 msgstr "预览"
 
 #: includes/eme-actions.php:534
-#: includes/eme-events.php:10307
+#: includes/eme-events.php:10298
 msgid "Visual"
 msgstr "可视化"
 
 #: includes/eme-actions.php:536
-#: includes/eme-events.php:10309
+#: includes/eme-events.php:10300
 msgid "Insert non-breaking space"
 msgstr "插入不换行空格"
 
@@ -14295,15 +14295,15 @@ msgstr "最少预订座位数"
 msgid "Max #seats booked"
 msgstr "最多预订座位数"
 
-#: includes/eme-events.php:6390
+#: includes/eme-events.php:6381
 msgid "Private events are only accessible to logged-in users"
 msgstr "私有活动仅对已登录用户可访问"
 
-#: includes/eme-events.php:6391
+#: includes/eme-events.php:6382
 msgid "Hidden events are accessible to everyone but not shown in events lists or calendars."
 msgstr "隐藏活动对所有人可访问，但不会显示在活动列表或日历中。"
 
-#: includes/eme-events.php:6391
+#: includes/eme-events.php:6382
 msgid "Make selected events hidden"
 msgstr "将选定的活动设为隐藏"
 
@@ -14347,13 +14347,13 @@ msgstr "网址"
 msgid "Datalist"
 msgstr "数据列表"
 
-#: includes/eme-rsvp.php:5805
-#: includes/eme-rsvp.php:5823
+#: includes/eme-rsvp.php:5795
+#: includes/eme-rsvp.php:5813
 msgid "Add selected persons to group"
 msgstr "将选定的人员添加到分组"
 
-#: includes/eme-rsvp.php:5806
-#: includes/eme-rsvp.php:5824
+#: includes/eme-rsvp.php:5796
+#: includes/eme-rsvp.php:5814
 msgid "Remove selected persons from group"
 msgstr "从分组中移除选定的人员"
 
@@ -14366,10 +14366,10 @@ msgid "The maximum number of seats that need to be booked for the discount to ap
 msgstr "应用折扣所需的最大预订座位数。留空（不是 0）表示无限制。"
 
 #: includes/eme-rsvp.php:105
-#: includes/eme-rsvp.php:806
-#: includes/eme-rsvp.php:1242
-#: includes/eme-rsvp.php:1455
-#: includes/eme-rsvp.php:1463
+#: includes/eme-rsvp.php:815
+#: includes/eme-rsvp.php:1252
+#: includes/eme-rsvp.php:1445
+#: includes/eme-rsvp.php:1453
 msgid "Not allowed"
 msgstr "不允许"
 
@@ -14413,7 +14413,7 @@ msgstr "报名表单中任务输入部分的布局。"
 msgid "Task Signup Form (personal info section)"
 msgstr "任务报名表单（个人信息部分）"
 
-#: includes/eme-events.php:9287
+#: includes/eme-events.php:9278
 msgid "(Leave empty or 0 to disable this limit. Negative numbers are allowed and for hours you can use decimals too.)"
 msgstr "（留空或输入 0 以禁用此限制。允许使用负数，对于小时可以使用小数。）"
 
@@ -14425,9 +14425,9 @@ msgstr "未创建 Webhook：不允许 localhost。"
 msgid "Small remark: the preview mail will not replace booking or attendee related placeholders."
 msgstr "小提示：预览邮件不会替换与预订或出席者相关的占位符。"
 
-#: includes/eme-rsvp.php:6786
-#: includes/eme-rsvp.php:6799
-#: includes/eme-rsvp.php:6812
+#: includes/eme-rsvp.php:6776
+#: includes/eme-rsvp.php:6789
+#: includes/eme-rsvp.php:6802
 msgid "Nothing done."
 msgstr "未执行任何操作。"
 
@@ -14455,11 +14455,11 @@ msgstr "信用凭证"
 msgid "Applies to fixed discounts only. When used as a credit voucher, the discount can be redeemed multiple times until the full value is consumed. The discount value will always show the remaining voucher balance."
 msgstr "仅适用于固定折扣。用作信用凭证时，折扣可以多次兑换，直到全部金额用完。折扣值将始终显示剩余凭证余额。"
 
-#: includes/eme-events.php:7460
+#: includes/eme-events.php:7451
 msgid "Recurrence start date"
 msgstr "重复开始日期"
 
-#: includes/eme-events.php:7462
+#: includes/eme-events.php:7453
 msgid "Recurrence end date"
 msgstr "重复结束日期"
 
@@ -14480,31 +14480,31 @@ msgid "'Yes' enables map scroll-wheel zooming. 'No' disables map scroll-wheel zo
 msgstr "\"是\"启用地图滚轮缩放。\"否\"禁用地图滚轮缩放。需要在显示地图的页面上刷新浏览器才能看到此更改的效果。"
 
 #: includes/eme-actions.php:445
-#: includes/eme-events.php:10044
+#: includes/eme-events.php:10035
 msgid "Select country"
 msgstr "选择国家/地区"
 
 #: includes/eme-discounts.php:710
-#: includes/eme-events.php:9149
+#: includes/eme-events.php:9140
 #: includes/eme-mailer.php:3610
 #: includes/eme-mailer.php:3778
 msgid "Select one or more memberships"
 msgstr "选择一个或多个会员资格"
 
 #: includes/eme-actions.php:444
-#: includes/eme-events.php:10043
+#: includes/eme-events.php:10034
 msgid "Select state"
 msgstr "选择州/省"
 
 #: includes/eme-attendances.php:127
-#: includes/eme-events.php:10068
+#: includes/eme-events.php:10059
 #: includes/eme-mailer.php:3696
 #: includes/eme-mailer.php:3877
 #: includes/eme-members.php:1757
 #: includes/eme-members.php:1782
 #: includes/eme-people.php:2038
 #: includes/eme-people.php:2567
-#: includes/eme-rsvp.php:5270
+#: includes/eme-rsvp.php:5260
 msgid "Select a person"
 msgstr "选择一个人员"
 
@@ -14512,8 +14512,8 @@ msgstr "选择一个人员"
 msgid "In case online payment is possible, the payment redirect message will also be shown, see the payment options if you want to change that message."
 msgstr "如果可以进行在线支付，支付重定向消息也将显示。如果您想更改该消息，请参阅支付选项。"
 
-#: includes/eme-events.php:10285
-#: includes/eme-rsvp.php:5265
+#: includes/eme-events.php:10276
+#: includes/eme-rsvp.php:5255
 msgid "Select an event"
 msgstr "选择一个活动"
 
@@ -14569,15 +14569,15 @@ msgstr "EME 使用自定义的 snapselect 版本来实现下拉列表，有关�
 msgid "Error updating attendance count, but ignoring"
 msgstr "更新出席人数时出错，但已忽略"
 
-#: includes/eme-events.php:8886
+#: includes/eme-events.php:8877
 msgid "Select this option if you want the scan count to be limited to the number of booked seats per day. If not (the default), the scan count is limited to the number of booked seats for the whole event duration."
 msgstr "如果您希望将扫描次数限制为每天预订的座位数，请选择此选项。如果不选（默认），扫描次数将限制为整个活动期间预订的座位数。"
 
-#: includes/eme-events.php:8900
+#: includes/eme-events.php:8891
 msgid "When scanning the URL generated by #_QRCODE or #_ATTENDANCE_URL, you can also decide to use this as entry ticket. This option then allows to define from which point people are allowed to enter."
 msgstr "扫描 #_QRCODE 或 #_ATTENDANCE_URL 生成的 URL 时，您还可以选择将其用作入场券。此选项允许定义从哪个时间点开始允许人员进入。"
 
-#: includes/eme-events.php:9059
+#: includes/eme-events.php:9050
 msgid "For multiseat events, separate the values by '||'"
 msgstr "对于多座位活动，请用 '||' 分隔值"
 
@@ -14600,7 +14600,7 @@ msgid "No access"
 msgstr "无权限"
 
 #: includes/eme-actions.php:446
-#: includes/eme-events.php:10045
+#: includes/eme-events.php:10036
 msgid "Make your choice"
 msgstr "请做出选择"
 
@@ -14609,7 +14609,7 @@ msgstr "请做出选择"
 msgid "Access denied: scan count (%1$d) exceeds max count (%2$d)"
 msgstr "拒绝访问：扫描次数（%1$d）超过最大次数（%2$d）"
 
-#: includes/eme-events.php:8886
+#: includes/eme-events.php:8877
 msgid "This implies the use of attendance records per user and searches in that table for the number of times a user's qrcode has been scanned. As a result it is more demanding on the database, so use with care."
 msgstr "这意味着使用每个用户的出席记录，并在该表中搜索用户的二维码被扫描的次数。因此，这对数据库的要求更高，请谨慎使用。"
 
@@ -14630,19 +14630,19 @@ msgstr "以下 %d 个人员不再被任何预订、会员资格或分组引用�
 msgid "Confirm: Move all to trash"
 msgstr "确认：将全部移至回收站"
 
-#: includes/eme-rsvp.php:5795
+#: includes/eme-rsvp.php:5785
 msgid "Resend the mail for pending bookings"
 msgstr "重新发送待处理预订的邮件"
 
-#: includes/eme-rsvp.php:5796
+#: includes/eme-rsvp.php:5786
 msgid "Send the configured reminder mail for pending bookings"
 msgstr "发送已配置的待处理预订提醒邮件"
 
-#: includes/eme-rsvp.php:5813
+#: includes/eme-rsvp.php:5803
 msgid "Resend the mail for approved bookings"
 msgstr "重新发送已批准预订的邮件"
 
-#: includes/eme-rsvp.php:5814
+#: includes/eme-rsvp.php:5804
 msgid "Send the configured reminder mail for approved bookings"
 msgstr "发送已配置的已批准预订提醒邮件"
 
@@ -14670,7 +14670,7 @@ msgstr "更改设置"
 msgid "Don't show this advice again"
 msgstr "不再显示此提示"
 
-#: includes/eme-events.php:7126
+#: includes/eme-events.php:7117
 msgid "Default Template"
 msgstr "默认模板"
 
@@ -14753,11 +14753,11 @@ msgstr "成员字段"
 msgid "Membership fields"
 msgstr "会员资格字段"
 
-#: includes/eme-rsvp.php:5887
+#: includes/eme-rsvp.php:5877
 msgid "RSVP and generic fields"
 msgstr "RSVP 和通用字段"
 
-#: includes/eme-events.php:10239
+#: includes/eme-events.php:10230
 msgid "Are you sure you want to delete this group? This cannot be undone."
 msgstr "您确定要删除此分组吗？此操作无法撤销。"
 
@@ -14779,7 +14779,7 @@ msgstr "无效的参数"
 msgid "Occurrence deleted and remaining occurrences renumbered."
 msgstr "已删除发生次数，剩余发生次数已重新编号。"
 
-#: includes/eme-events.php:10065
+#: includes/eme-events.php:10056
 msgid "Confirm delete"
 msgstr "确认删除"
 
@@ -14910,7 +14910,7 @@ msgid "Could not calculate route"
 msgstr "无法计算路线"
 
 #. translators: %s is the event name
-#: includes/eme-events.php:10094
+#: includes/eme-events.php:10085
 msgid "Edit Event"
 msgstr "编辑活动"
 
@@ -15045,17 +15045,17 @@ msgstr ""
 msgid "Import/Export"
 msgstr ""
 
-#: includes/eme-events.php:6318
+#: includes/eme-events.php:6309
 #: includes/eme-people.php:2344
 msgid "Trash"
 msgstr ""
 
-#: includes/eme-events.php:6359
-#: includes/eme-rsvp.php:5759
+#: includes/eme-events.php:6350
+#: includes/eme-rsvp.php:5749
 msgid "Extra filters"
 msgstr ""
 
-#: includes/eme-events.php:6480
+#: includes/eme-events.php:6471
 #: includes/eme-people.php:2371
 msgid "Filter trash"
 msgstr ""
@@ -15266,7 +15266,7 @@ msgstr ""
 msgid "If selected, new persons registered with a non-empty birthday will get a birthday email. Go in the Email Templates settings to change the look and feel of that email."
 msgstr "如果选择了这个选项，新注册的人如果有非空的生日，就会收到一封生日电子邮件。进入邮件模板设置来改变该电子邮件的外观和感觉。"
 
-#: includes/eme-events.php:6015
+#: includes/eme-events.php:6006
 #: includes/eme-import.php:331
 #: includes/eme-import.php:398
 #: includes/eme-import.php:478
@@ -15275,7 +15275,7 @@ msgstr "如果选择了这个选项，新注册的人如果有非空的生日，
 #: includes/eme-members.php:6564
 #: includes/eme-members.php:6787
 #: includes/eme-people.php:834
-#: includes/eme-rsvp.php:5515
+#: includes/eme-rsvp.php:5505
 msgid "Invalid file type. Please upload a CSV file."
 msgstr ""
 
@@ -15352,11 +15352,11 @@ msgstr ""
 msgid "There was a problem assigning the task."
 msgstr ""
 
-#: includes/eme-events.php:10127
+#: includes/eme-events.php:10118
 msgid "Select a task"
 msgstr ""
 
-#: includes/eme-events.php:10128
+#: includes/eme-events.php:10119
 msgid "First select an event"
 msgstr ""
 
@@ -15372,19 +15372,19 @@ msgstr ""
 msgid "The following settings are only used if wordpress has permalinks set to anything but \"Plain\"."
 msgstr ""
 
-#: includes/eme-rsvp.php:5262
+#: includes/eme-rsvp.php:5252
 msgid "Transfer booking to event"
 msgstr ""
 
-#: includes/eme-rsvp.php:5267
+#: includes/eme-rsvp.php:5257
 msgid "Transfer this booking to this event"
 msgstr ""
 
-#: includes/eme-rsvp.php:5269
+#: includes/eme-rsvp.php:5259
 msgid "Transfer booking to person"
 msgstr ""
 
-#: includes/eme-rsvp.php:5271
+#: includes/eme-rsvp.php:5261
 msgid "Transfer this booking to this person"
 msgstr ""
 
@@ -15426,7 +15426,7 @@ msgstr ""
 msgid "The attribution text shown on the map. You can use HTML links."
 msgstr ""
 
-#: includes/eme-events.php:6373
+#: includes/eme-events.php:6364
 #: includes/eme-members.php:3328
 msgid "Hint: pick a custom field and enter a value to filter on. Click \"+ Add custom field filter\" to filter on multiple fields at once (all conditions must match); use the × to remove a filter."
 msgstr ""
@@ -15592,18 +15592,18 @@ msgstr ""
 msgid "Show statistics"
 msgstr ""
 
-#: includes/eme-rsvp.php:1680
+#: includes/eme-rsvp.php:1670
 msgid "An invitation is required to use the discount you entered"
 msgstr ""
 
 #: includes/eme-members.php:1318
 #: includes/eme-members.php:1344
-#: includes/eme-rsvp.php:1507
+#: includes/eme-rsvp.php:1497
 #: includes/eme-tasks.php:2043
 msgid "The name and email address you entered do not match your account."
 msgstr ""
 
-#: includes/eme-events.php:4465
+#: includes/eme-events.php:4456
 #: includes/eme-members.php:5311
 #: includes/eme-people.php:271
 msgid "The shortcode parameters are not correct."
@@ -15781,7 +15781,7 @@ msgstr ""
 msgid "Pay"
 msgstr ""
 
-#: includes/eme-events.php:6692
+#: includes/eme-events.php:6683
 #: includes/eme-seatlayouts.php:501
 #: includes/eme-seatlayouts.php:505
 msgid "Seat layout"
@@ -15791,15 +15791,15 @@ msgstr ""
 msgid "The seat layout for this event has not been defined."
 msgstr ""
 
-#: includes/eme-rsvp.php:1402
+#: includes/eme-rsvp.php:1392
 msgid "Seat selection is not available when booking multiple events at once."
 msgstr ""
 
-#: includes/eme-rsvp.php:5318
+#: includes/eme-rsvp.php:5308
 msgid "A booking with selected seats cannot be transferred to another event."
 msgstr ""
 
-#: includes/eme-rsvp.php:5466
+#: includes/eme-rsvp.php:5456
 msgid "The seats could not be updated, please try again."
 msgstr ""
 
@@ -15870,67 +15870,67 @@ msgstr ""
 msgid "Taken"
 msgstr ""
 
-#: includes/eme-events.php:6905
-#: includes/eme-events.php:6913
+#: includes/eme-events.php:6896
+#: includes/eme-events.php:6904
 msgid "Change status on"
 msgstr ""
 
-#: includes/eme-events.php:6907
+#: includes/eme-events.php:6898
 msgid "No scheduled status change"
 msgstr ""
 
-#: includes/eme-events.php:6915
+#: includes/eme-events.php:6906
 msgid "At the chosen date and time the event status will change to the selected status. The time can only be chosen in 5-minute steps and depends on WordPress cron running at least every 5 minutes. Leave both fields empty to cancel a scheduled change."
 msgstr ""
 
-#: includes/eme-events.php:7048
+#: includes/eme-events.php:7039
 msgid "The author is the WordPress user who owns the event."
 msgstr ""
 
-#: includes/eme-events.php:7049
+#: includes/eme-events.php:7040
 msgid "When no contact person is selected, the author is used as contact person."
 msgstr ""
 
-#: includes/eme-events.php:7074
+#: includes/eme-events.php:7065
 msgid "The contact person receives booking-related emails for this event."
 msgstr ""
 
-#: includes/eme-events.php:7103
+#: includes/eme-events.php:7094
 msgid "Categories group events and can be used to filter them."
 msgstr ""
 
-#: includes/eme-events.php:7104
+#: includes/eme-events.php:7095
 #: includes/eme-locations.php:523
 msgid "Categories can be used in templates and placeholders."
 msgstr ""
 
-#: includes/eme-events.php:7597
+#: includes/eme-events.php:7588
 msgid "This defines the layout of your event (where the event description goes, the RSVP form, the map, ...)."
 msgstr ""
 
-#: includes/eme-events.php:7635
+#: includes/eme-events.php:7626
 msgid "Contact Person Payment Gateway Notification Email"
 msgstr ""
 
-#: includes/eme-events.php:7753
+#: includes/eme-events.php:7744
 msgid "Booking Made Email"
 msgstr ""
 
-#: includes/eme-events.php:8122
+#: includes/eme-events.php:8113
 msgid "Booking Reminder Emails"
 msgstr ""
 
+#: includes/eme-events.php:8880
 #: includes/eme-events.php:8889
-#: includes/eme-events.php:8898
 msgid "Attendance URL"
 msgstr ""
 
-#: includes/eme-events.php:9227
+#: includes/eme-events.php:9218
 msgid "Seats to book"
 msgstr ""
 
 #. translators: %1$s is the new event status, %2$s is the date for the scheduled status change
-#: includes/eme-events.php:10684
+#: includes/eme-events.php:10675
 msgid "Scheduled change to %1$s on %2$s"
 msgstr ""
 
@@ -16100,23 +16100,27 @@ msgstr ""
 msgid "A current payment is pending or you returned here after cancelling a payment. Please verify any outstanding payments and continue with caution."
 msgstr ""
 
-#: includes/eme-events.php:7153
+#: includes/eme-events.php:7144
 msgid "The start date is missing!"
 msgstr ""
 
-#: includes/eme-events.php:7156
+#: includes/eme-events.php:7147
 msgid "The event name is missing!"
 msgstr ""
 
-#: includes/eme-rsvp.php:1230
+#: includes/eme-rsvp.php:1240
 msgid "RSVP is not active for this event."
 msgstr ""
 
-#: includes/eme-events.php:9303
+#: includes/eme-events.php:9294
 msgid "Disable RSVP cancellation"
 msgstr ""
 
-#: includes/eme-rsvp.php:812
-#: includes/eme-rsvp.php:1254
+#: includes/eme-rsvp.php:821
+#: includes/eme-rsvp.php:1264
 msgid "Cancelling an RSVP is not allowed for this event."
+msgstr ""
+
+#: includes/eme-rsvp.php:1202
+msgid "You need to be logged in in order to be able to cancel all your bookings for this event."
 msgstr ""

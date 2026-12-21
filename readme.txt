@@ -4,7 +4,7 @@ Donate link: https://www.e-dynamics.be/wordpress
 Tags: events, memberships, bookings, maps, payment gateways
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 3.3.18
+Stable tag: 3.3.19
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -103,7 +103,7 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
-= 3.3.19 (2026/12/) =
+= 3.3.19 (2026/12/21) =
 * Explicitly allow/disable cancel rsvp per event
 * Stripe API update to 24.0
 * Cancel all bookings for one event in 1 go is now only possible for logged in users (and even then it can be considered redundant since the cancel links are in the user profile). This means: #_CANCELBOOKINGFORM and #_CANCELBOOKINGFORM_IF_REGISTERED are now identical too and the shortcode [eme_cancel_all_bookings_form] is only valid for logged in users. While originally it was the intention, the cancel links per booking are safer and recommended 

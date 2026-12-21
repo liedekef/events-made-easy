@@ -105,6 +105,7 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 == Changelog ==
 = 3.3.19 (2026/12/) =
 * Explicitly allow/disable cancel rsvp per event
+* Stripe API update to 24.0
 
 = 3.3.18 (2026/12/19) =
 * Fix for GHSA-h25h-9qj6-73qf

@@ -1299,11 +1299,11 @@ function eme_payment_return_url( $payment, $resultcode ) {
 
     if ( is_numeric( $resultcode ) && $resultcode == 0 ) {
         $res = 'success';
-    } elseif ( is_numeric( $resultcode ) && $resultcode == 1 ) {
-        //$res="fail";
+    } elseif ( is_numeric( $resultcode ) && $resultcode > 0 ) {
+        // failure with a reason code, the code is mapped to a generic message on the payment page
         return eme_payment_url( $payment, $resultcode );
     } else {
-        // if the resultcode is not 1 or 2, we return it literally
+        // if the resultcode is not a positive number, we return it literally
         // this is used for e.g. mollie, which in background first transfers the
         // payment result using the notification link and then redirects to the return url
         $res = $resultcode;

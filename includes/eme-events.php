@@ -1352,10 +1352,9 @@ function eme_events_page_content() {
     } elseif ( get_query_var( 'eme_pmt_rndid' ) ) {
         $payment_randomid = eme_sanitize_request( get_query_var( 'eme_pmt_rndid' ) );
         $payment          = eme_get_payment( payment_randomid: $payment_randomid );
-        if ( get_query_var( 'res_fail' ) ) {
-            $resultcode = 1;
-        } else {
-            $resultcode = 0;
+        $resultcode       = 0;
+        if ( ! empty( $_GET['res_fail'] ) ) {
+            $resultcode = max( 1, intval( $_GET['res_fail'] ) );
         }
         if ( empty( $payment ) ) {
             return "<div class='eme-message-error eme-rsvp-message-error'>" . __( 'Nothing linked to this payment id', 'events-made-easy' ) . '</div>';
@@ -1438,8 +1437,11 @@ function eme_events_page_content() {
         return $page_body;
     } else {
         // Defaults events page
+        if ( ! empty( $_GET['eme_pmt_err'] ) ) {
+            $page_body .= "<div class='eme-message-error eme-rsvp-message-error'>" . esc_html( eme_payment_fail_message( intval( $_GET['eme_pmt_err'] ) ) ) . '</div>';
+        }
         if ( get_option( 'eme_display_calendar_in_events_page' ) ) {
-            $page_body = eme_get_calendar( full: 1 );
+            $page_body .= eme_get_calendar( full: 1 );
         }
         if ( get_option( 'eme_display_events_in_events_page' ) ) {
             $scope      = urlencode( eme_sanitize_request( $_GET['scope'] ?? 'future' ) );

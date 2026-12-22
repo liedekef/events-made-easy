@@ -203,7 +203,11 @@ function eme_event_payment_form( $payment, $resultcode = 0, $standalone = 0 ) {
     }
 
     if ( $resultcode > 0 ) {
-        $ret_string .= "<div class='eme-message-error eme-rsvp-message-error'>" . __( 'Payment failed for your booking for #_EVENTNAME, please try again.', 'events-made-easy' ) . '</div>';
+        if ( $resultcode > 1 ) {
+            $ret_string .= "<div class='eme-message-error eme-rsvp-message-error'>" . esc_html( eme_payment_fail_message( $resultcode ) ) . '</div>';
+        } else {
+            $ret_string .= "<div class='eme-message-error eme-rsvp-message-error'>" . __( 'Payment failed for your booking for #_EVENTNAME, please try again.', 'events-made-easy' ) . '</div>';
+        }
     }
 
     // if not "submit immediately" or standalone: we show the header
@@ -293,7 +297,11 @@ function eme_event_payment_form( $payment, $resultcode = 0, $standalone = 0 ) {
 
 function eme_member_payment_form( $payment, $resultcode = 0, $standalone = 0 ) {
     if ( $resultcode > 0 ) {
-        $ret_string = "<div class='eme-message-error eme-rsvp-message-error'>" . __( 'Payment failed for your membership for #_MEMBERSHIPNAME, please try again.', 'events-made-easy' ) . '</div>';
+        if ( $resultcode > 1 ) {
+            $ret_string = "<div class='eme-message-error eme-rsvp-message-error'>" . esc_html( eme_payment_fail_message( $resultcode ) ) . '</div>';
+        } else {
+            $ret_string = "<div class='eme-message-error eme-rsvp-message-error'>" . __( 'Payment failed for your membership for #_MEMBERSHIPNAME, please try again.', 'events-made-easy' ) . '</div>';
+        }
     } else {
         $ret_string = '';
     }
@@ -437,7 +445,11 @@ function eme_member_payment_form( $payment, $resultcode = 0, $standalone = 0 ) {
 
 function eme_fs_event_payment_form( $payment, $resultcode = 0, $standalone = 0 ) {
     if ( $resultcode > 0 ) {
-        $ret_string = "<div class='eme-message-error eme-rsvp-message-error'>" . __( 'Payment failed for your membership for #_MEMBERSHIPNAME, please try again.', 'events-made-easy' ) . '</div>';
+        if ( $resultcode > 1 ) {
+            $ret_string = "<div class='eme-message-error eme-rsvp-message-error'>" . esc_html( eme_payment_fail_message( $resultcode ) ) . '</div>';
+        } else {
+            $ret_string = "<div class='eme-message-error eme-rsvp-message-error'>" . __( 'Payment failed for your membership for #_MEMBERSHIPNAME, please try again.', 'events-made-easy' ) . '</div>';
+        }
     } else {
         $ret_string = '';
     }
@@ -756,6 +768,63 @@ function eme_payment_charge_guard( $payment, $gateway ) {
         $url = add_query_arg( 'eme_pg_na', 1, $url );
     }
     wp_safe_redirect( $url );
+    exit;
+}
+
+function eme_payment_fail_message( $resultcode ) {
+    $resultcode = intval( $resultcode );
+    if ( $resultcode == 2 ) {
+        return __( 'The payment provider is temporarily unavailable. Please try again later or contact the site owner.', 'events-made-easy' );
+    }
+    if ( $resultcode == 3 ) {
+        return __( 'The payment request is invalid or has expired. Please start again.', 'events-made-easy' );
+    }
+    if ( $resultcode == 4 ) {
+        return __( 'The payment link is no longer valid. Please start again.', 'events-made-easy' );
+    }
+    return __( 'Payment failed, please try again.', 'events-made-easy' );
+}
+
+function eme_payment_maybe_notify_error( $gateway, $resultcode, $log_message ) {
+    $resultcode = intval( $resultcode );
+    if ( ! in_array( $resultcode, [ 1, 2 ], true ) || eme_is_empty_string( $log_message ) ) {
+        return;
+    }
+    // default interval: once every hour
+    $interval = intval( apply_filters( 'eme_payment_error_mail_interval', 60 * MINUTE_IN_SECONDS ) );
+    if ( $interval < 1 || get_transient( 'eme_payment_error_mail' ) ) {
+        return;
+    }
+    $to = apply_filters( 'eme_payment_error_mail_recipient', get_option( 'admin_email' ) );
+    if ( ! eme_is_email( $to ) ) {
+        return;
+    }
+    set_transient( 'eme_payment_error_mail', time(), $interval );
+    // translators: %s is the payment gateway name
+    $subject = sprintf( __( 'EME payment error: %s', 'events-made-easy' ), $gateway );
+    $body    = sprintf(
+        /* translators: 1: site URL, 2: payment gateway name, 3: error result code, 4: error text message, 5: notification interval in minutes */
+        __( "A payment error occurred on %1\$s.\n\nGateway: %2\$s\nResult code: %3\$d\nError: %4\$s\n\nSimilar errors are logged on the server; further notification emails are limited to one every %5\$d minutes.", 'events-made-easy' ),
+        home_url(),
+        $gateway,
+        $resultcode,
+        $log_message,
+        max( 1, intval( ceil( $interval / MINUTE_IN_SECONDS ) ) )
+    );
+    eme_send_mail( $subject, esc_html( $body ), $to );
+}
+
+function eme_payment_charge_abort( $payment, $gateway, $resultcode = 1, $log_message = '' ) {
+    if ( ! eme_is_empty_string( $log_message ) ) {
+        error_log( "EME $gateway: $log_message" );
+        eme_payment_maybe_notify_error( $gateway, $resultcode, $log_message );
+    }
+    if ( empty( $payment ) ) {
+        $url = add_query_arg( 'eme_pmt_err', intval( $resultcode ), eme_get_events_page() );
+        wp_safe_redirect( $url );
+        exit;
+    }
+    wp_safe_redirect( eme_payment_return_url( $payment, intval( $resultcode ) ) );
     exit;
 }
 
@@ -2380,27 +2449,26 @@ function eme_stripe_webhook() {
 
 function eme_charge_paypal() {
     $gateway = "paypal";
-    if ( ! class_exists( 'EME_PayPal_Client' ) ) {
-        require_once EME_PLUGIN_DIR . 'payment_gateways/paypal/class_eme_paypal.php';
-    }
-    $client = new EME_PayPal_Client();
-    if ( ! $client->is_configured() ) return 0;
-
     $payment_id = intval( $_POST['payment_id'] ?? 0 );
     $price = floatval( $_POST['price'] ?? 0 );
     $cur   = eme_sanitize_request( $_POST['cur'] ?? '' );
     $description = eme_sanitize_request( $_POST['description'] ?? '' );
     $payment = eme_get_payment($payment_id);
     if ( empty( $payment ) ) {
-        error_log( "EME $gateway rejected stale payment $payment_id" );
-        wp_safe_redirect( eme_get_events_page() );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 4, "rejected stale payment $payment_id" );
+    }
+
+    if ( ! class_exists( 'EME_PayPal_Client' ) ) {
+        require_once EME_PLUGIN_DIR . 'payment_gateways/paypal/class_eme_paypal.php';
+    }
+    $client = new EME_PayPal_Client();
+    if ( ! $client->is_configured() ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'payment gateway is not configured' );
     }
 
     // Validate nonce (price+cur locked)
     if (empty($_POST["eme_{$gateway}_nonce"]) || !wp_verify_nonce($_POST["eme_{$gateway}_nonce"], "eme_{$gateway}_{$payment_id}_{$price}_{$cur}")) {
-        wp_safe_redirect(eme_payment_return_url($payment, 1));
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 3 );
     }
 
     $success_link = eme_payment_return_url($payment, $gateway);
@@ -2416,33 +2484,34 @@ function eme_charge_paypal() {
     try {
         $order = $client->create_order( $price, $cur, $description, $payment_id, $success_link, $cancel_link );
         eme_update_payment_pg_pid( $payment_id, $order['id'] );
-        foreach ( $order['links'] as $link ) {
-            if ( $link['rel'] === 'approve' ) {
-                wp_redirect( $link['href'] );
-                exit;
+        if ( ! empty( $order['links'] ) && is_array( $order['links'] ) ) {
+            foreach ( $order['links'] as $link ) {
+                if ( $link['rel'] === 'approve' ) {
+                    wp_redirect( $link['href'] );
+                    exit;
+                }
             }
         }
+        eme_payment_charge_abort( $payment, $gateway, 2, 'no approve link in create_order response' );
     } catch ( Exception $e ) {
-        error_log( 'PayPal create_order error: ' . $e->getMessage() );
+        eme_payment_charge_abort( $payment, $gateway, 2, 'create_order error: ' . $e->getMessage() );
     }
 }
 
 function eme_charge_legacypaypal() {
     $gateway             = 'legacypaypal';
-    $eme_paypal_business = get_option( 'eme_legacypaypal_business' );
-    if ( ! $eme_paypal_business ) {
-        return;
-    }
-
     $payment_id  = intval( $_POST['payment_id'] ?? 0 );
     $price       = floatval( $_POST['price'] ?? 0 );
     $cur         = eme_sanitize_request( $_POST['cur'] ?? '' );
     $description = eme_sanitize_request( $_POST['description'] ?? '' );
     $payment     = eme_get_payment( $payment_id );
     if ( empty( $payment ) ) {
-        error_log( "EME $gateway rejected stale payment $payment_id" );
-        wp_safe_redirect( eme_get_events_page() );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 4, "rejected stale payment $payment_id" );
+    }
+
+    $eme_paypal_business = get_option( 'eme_legacypaypal_business' );
+    if ( ! $eme_paypal_business ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'payment gateway is not configured' );
     }
 
     $success_link      = eme_payment_return_url( $payment, 0 );
@@ -2452,8 +2521,7 @@ function eme_charge_legacypaypal() {
 
     // no cheating (price+cur locked)
     if ( empty( $_POST["eme_{$gateway}_nonce"] ) || ! wp_verify_nonce( $_POST["eme_{$gateway}_nonce"], "eme_{$gateway}_{$payment_id}_{$price}_{$cur}" ) ) {
-        wp_safe_redirect( eme_payment_return_url( $payment, 1 ) );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 3 );
     }
 
     // Recalculate from the current payment, never from the submitted currency.
@@ -2508,20 +2576,18 @@ function eme_charge_legacypaypal() {
 
 function eme_charge_webmoney() {
     $gateway            = 'webmoney';
-    $eme_webmoney_purse = get_option( 'eme_webmoney_purse' );
-    if ( ! $eme_webmoney_purse ) {
-        return;
-    }
-
     $payment_id  = intval( $_POST['payment_id'] ?? 0 );
     $price       = floatval( $_POST['price'] ?? 0 );
     $cur         = eme_sanitize_request( $_POST['cur'] ?? '' );
     $description = eme_sanitize_request( $_POST['description'] ?? '' );
     $payment     = eme_get_payment( $payment_id );
     if ( empty( $payment ) ) {
-        error_log( "EME $gateway rejected stale payment $payment_id" );
-        wp_safe_redirect( eme_get_events_page() );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 4, "rejected stale payment $payment_id" );
+    }
+
+    $eme_webmoney_purse = get_option( 'eme_webmoney_purse' );
+    if ( ! $eme_webmoney_purse ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'payment gateway is not configured' );
     }
 
     $success_link      = eme_payment_return_url( $payment, 0 );
@@ -2531,8 +2597,7 @@ function eme_charge_webmoney() {
 
     // no cheating (price+cur locked)
     if ( empty( $_POST["eme_{$gateway}_nonce"] ) || ! wp_verify_nonce( $_POST["eme_{$gateway}_nonce"], "eme_{$gateway}_{$payment_id}_{$price}_{$cur}" ) ) {
-        wp_safe_redirect( $fail_link );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 3 );
     }
 
     // Recalculate from the current payment, never from the submitted currency.
@@ -2565,21 +2630,19 @@ function eme_charge_webmoney() {
 
 function eme_charge_worldpay() {
     $gateway             = 'worldpay';
-    $worldpay_instid     = get_option( 'eme_worldpay_instid' );
-    $worldpay_md5_secret = get_option( 'eme_worldpay_md5_secret' );
-    if ( ! $worldpay_instid ) {
-        return;
-    }
-
     $payment_id  = intval( $_POST['payment_id'] ?? 0 );
     $price       = floatval( $_POST['price'] ?? 0 );
     $cur         = eme_sanitize_request( $_POST['cur'] ?? '' );
     $description = eme_sanitize_request( $_POST['description'] ?? '' );
     $payment     = eme_get_payment( $payment_id );
     if ( empty( $payment ) ) {
-        error_log( "EME $gateway rejected stale payment $payment_id" );
-        wp_safe_redirect( eme_get_events_page() );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 4, "rejected stale payment $payment_id" );
+    }
+
+    $worldpay_instid     = get_option( 'eme_worldpay_instid' );
+    $worldpay_md5_secret = get_option( 'eme_worldpay_md5_secret' );
+    if ( ! $worldpay_instid ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'payment gateway is not configured' );
     }
 
     $events_page_link  = eme_get_events_page();
@@ -2587,8 +2650,7 @@ function eme_charge_worldpay() {
 
     // no cheating (price+cur locked)
     if ( empty( $_POST["eme_{$gateway}_nonce"] ) || ! wp_verify_nonce( $_POST["eme_{$gateway}_nonce"], "eme_{$gateway}_{$payment_id}_{$price}_{$cur}" ) ) {
-        wp_safe_redirect( eme_payment_return_url( $payment, 1 ) );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 3 );
     }
 
     // Recalculate from the current payment, never from the submitted currency.
@@ -2635,20 +2697,18 @@ function eme_charge_worldpay() {
 
 function eme_charge_opayo() {
     $gateway     = 'opayo';
-    $vendor_name = get_option( 'eme_opayo_vendor_name' );
-    if ( ! $vendor_name ) {
-        return;
-    }
-
     $payment_id  = intval( $_POST['payment_id'] ?? 0 );
     $price       = floatval( $_POST['price'] ?? 0 );
     $cur         = eme_sanitize_request( $_POST['cur'] ?? '' );
     $description = eme_sanitize_request( $_POST['description'] ?? '' );
     $payment     = eme_get_payment( $payment_id );
     if ( empty( $payment ) ) {
-        error_log( "EME $gateway rejected stale payment $payment_id" );
-        wp_safe_redirect( eme_get_events_page() );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 4, "rejected stale payment $payment_id" );
+    }
+
+    $vendor_name = get_option( 'eme_opayo_vendor_name' );
+    if ( ! $vendor_name ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'payment gateway is not configured' );
     }
 
     $success_link = eme_payment_return_url( $payment, 0 );
@@ -2660,8 +2720,7 @@ function eme_charge_opayo() {
 
     // no cheating (price+cur locked)
     if ( empty( $_POST["eme_{$gateway}_nonce"] ) || ! wp_verify_nonce( $_POST["eme_{$gateway}_nonce"], "eme_{$gateway}_{$payment_id}_{$price}_{$cur}" ) ) {
-        wp_safe_redirect( eme_payment_return_url( $payment, 1 ) );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 3 );
     }
 
     // Recalculate from the current payment, never from the submitted currency.
@@ -2724,7 +2783,11 @@ function eme_charge_opayo() {
     ];
 
     require_once EME_PLUGIN_DIR . 'payment_gateways/opayo/eme-opayo-util.php';
-    $crypt = SagepayUtil::encryptAes( SagepayUtil::arrayToQueryString( $query ), $opayo_pwd );
+    try {
+        $crypt = SagepayUtil::encryptAes( SagepayUtil::arrayToQueryString( $query ), $opayo_pwd );
+    } catch ( Throwable $e ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'encryption error: ' . $e->getMessage() );
+    }
 
     $form  = "<form action='$url' method='post' name='eme_opayo_gateway_form' id='eme_opayo_gateway_form'>";
     $form .= "<input type='hidden' name='VPSProtocol' value='3.00'>";
@@ -2742,21 +2805,19 @@ function eme_charge_opayo() {
 
 function eme_charge_fdgg() {
     $gateway       = 'fdgg';
-    $store_name    = get_option( 'eme_fdgg_store_name' );
-    $shared_secret = get_option( 'eme_fdgg_shared_secret' );
-    if ( ! $store_name ) {
-        return;
-    }
-
     $payment_id  = intval( $_POST['payment_id'] ?? 0 );
     $price       = floatval( $_POST['price'] ?? 0 );
     $cur         = eme_sanitize_request( $_POST['cur'] ?? '' );
     $description = eme_sanitize_request( $_POST['description'] ?? '' );
     $payment     = eme_get_payment( $payment_id );
     if ( empty( $payment ) ) {
-        error_log( "EME $gateway rejected stale payment $payment_id" );
-        wp_safe_redirect( eme_get_events_page() );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 4, "rejected stale payment $payment_id" );
+    }
+
+    $store_name    = get_option( 'eme_fdgg_store_name' );
+    $shared_secret = get_option( 'eme_fdgg_shared_secret' );
+    if ( ! $store_name ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'payment gateway is not configured' );
     }
 
     $success_link = eme_payment_return_url( $payment, 0 );
@@ -2764,8 +2825,7 @@ function eme_charge_fdgg() {
 
     // no cheating (price+cur locked)
     if ( empty( $_POST["eme_{$gateway}_nonce"] ) || ! wp_verify_nonce( $_POST["eme_{$gateway}_nonce"], "eme_{$gateway}_{$payment_id}_{$price}_{$cur}" ) ) {
-        wp_safe_redirect( $fail_link );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 3 );
     }
 
     // Recalculate from the current payment, never from the submitted currency.
@@ -2826,19 +2886,15 @@ function eme_charge_stripe() {
     $description      = eme_sanitize_request( $_POST['description'] ?? '' );
     $payment          = eme_get_payment( $payment_id );
     if ( empty( $payment ) ) {
-        error_log( "EME $gateway rejected stale payment $payment_id" );
-        wp_safe_redirect( eme_get_events_page() );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 4, "rejected stale payment $payment_id" );
     }
 
     $success_link     = eme_payment_return_url( $payment, $gateway );
     $cancel_link      = eme_payment_url( $payment );
-    $fail_link        = eme_payment_return_url( $payment, 1 );
 
     // no cheating (price+cur locked)
     if ( empty($_POST["eme_{$gateway}_nonce"]) || ! wp_verify_nonce( $_POST["eme_{$gateway}_nonce"], "eme_{$gateway}_{$payment_id}_{$price}_{$cur}" ) ) {
-        wp_safe_redirect($fail_link);
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 3 );
     }
 
     // Recalculate from the current payment, never from the submitted currency.
@@ -2888,9 +2944,11 @@ function eme_charge_stripe() {
     try {
         $stripe_session = eme_stripe_request( 'POST', 'checkout/sessions', $stripe_session_params, $eme_stripe_private_key );
     } catch ( Exception $e ) {
-        error_log( "EME $gateway session creation failed for payment $payment_id: " . $e->getMessage() );
-        wp_safe_redirect( $fail_link );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 2, 'session creation failed: ' . $e->getMessage() );
+    }
+
+    if ( empty( $stripe_session->url ) ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'session creation returned no checkout url' );
     }
 
     $stripe_session_id = $stripe_session->id;
@@ -2902,14 +2960,6 @@ function eme_charge_stripe() {
 
 function eme_charge_braintree() {
     $gateway                   = 'braintree';
-    $eme_braintree_private_key = get_option( 'eme_braintree_private_key' );
-    $eme_braintree_public_key  = get_option( 'eme_braintree_public_key' );
-    $eme_braintree_merchant_id = get_option( 'eme_braintree_merchant_id' );
-    $eme_braintree_env         = get_option( 'eme_braintree_env' );
-    if ( empty($eme_braintree_public_key) || empty($eme_braintree_private_key) || empty($eme_braintree_merchant_id) ) {
-        return;
-    }
-
     $payment_id   = intval( $_POST['payment_id'] ?? 0 );
     $price        = floatval( $_POST['price'] ?? 0 );
     $cur          = eme_sanitize_request( $_POST['cur'] ?? '' );
@@ -2917,18 +2967,22 @@ function eme_charge_braintree() {
     $description  = eme_sanitize_request( $_POST['description'] ?? '' );
     $payment      = eme_get_payment( $payment_id );
     if ( empty( $payment ) ) {
-        error_log( "EME $gateway rejected stale payment $payment_id" );
-        wp_safe_redirect( eme_get_events_page() );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 4, "rejected stale payment $payment_id" );
+    }
+
+    $eme_braintree_private_key = get_option( 'eme_braintree_private_key' );
+    $eme_braintree_public_key  = get_option( 'eme_braintree_public_key' );
+    $eme_braintree_merchant_id = get_option( 'eme_braintree_merchant_id' );
+    $eme_braintree_env         = get_option( 'eme_braintree_env' );
+    if ( empty($eme_braintree_public_key) || empty($eme_braintree_private_key) || empty($eme_braintree_merchant_id) ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'payment gateway is not configured' );
     }
 
     $success_link = eme_payment_return_url( $payment, 0 );
-    $fail_link    = eme_payment_return_url( $payment, 1 );
 
     // no cheating (price+cur locked)
     if ( empty($_POST["eme_{$gateway}_nonce"]) || ! wp_verify_nonce( $_POST["eme_{$gateway}_nonce"], "eme_{$gateway}_{$payment_id}_{$price}_{$cur}" ) ) {
-        wp_safe_redirect($fail_link);
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 3 );
     }
 
     // Recalculate from the current payment, never from the submitted currency.
@@ -2940,8 +2994,7 @@ function eme_charge_braintree() {
 
     require_once EME_PLUGIN_DIR . 'payment_gateways/braintree/vendor/autoload.php';
     if ( ! isset( $_POST['braintree_nonce'] ) ) {
-        wp_safe_redirect($fail_link);
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 3 );
     }
     $braintree_gateway = new Braintree\Gateway(
         [
@@ -2951,14 +3004,18 @@ function eme_charge_braintree() {
             'privateKey'  => $eme_braintree_private_key,
         ]
     );
-    $result = $braintree_gateway->transaction()->sale(
-        [
-            'amount'             => $price,
-            'paymentMethodNonce' => sanitize_text_field( wp_unslash( $_POST['braintree_nonce'] ) ),
-            'orderId'            => $payment_id,
-            'options'            => [ 'submitForSettlement' => true ],
-        ]
-    );
+    try {
+        $result = $braintree_gateway->transaction()->sale(
+            [
+                'amount'             => $price,
+                'paymentMethodNonce' => sanitize_text_field( wp_unslash( $_POST['braintree_nonce'] ) ),
+                'orderId'            => $payment_id,
+                'options'            => [ 'submitForSettlement' => true ],
+            ]
+        );
+    } catch ( Exception $e ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'API error: ' . $e->getMessage() );
+    }
     if ( $result->success ) {
         $transaction = $result->transaction;
         if (!eme_mark_payment_paid( $payment_id, 1, $gateway, $transaction->id )) {
@@ -2968,19 +3025,12 @@ function eme_charge_braintree() {
         wp_safe_redirect($success_link);
         exit;
     } else {
-        wp_safe_redirect($fail_link);
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 1, 'transaction failed: ' . ( $result->message ?? 'unknown error' ) );
     }
 }
 
 function eme_charge_instamojo() {
     $gateway              = 'instamojo';
-    $instamojo_key        = get_option( 'eme_instamojo_key' );
-    $instamojo_auth_token = get_option( 'eme_instamojo_auth_token' );
-    if ( ! $instamojo_key || ! $instamojo_auth_token ) {
-        return;
-    }
-
     $events_page_link  = eme_get_events_page();
     $payment_id        = intval( $_POST['payment_id'] ?? 0 );
     $price             = floatval( $_POST['price'] ?? 0 );
@@ -2988,19 +3038,21 @@ function eme_charge_instamojo() {
     $description       = eme_sanitize_request( $_POST['description'] ?? '' );
     $payment           = eme_get_payment( $payment_id );
     if ( empty( $payment ) ) {
-        error_log( "EME $gateway rejected stale payment $payment_id" );
-        wp_safe_redirect( eme_get_events_page() );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 4, "rejected stale payment $payment_id" );
+    }
+
+    $instamojo_key        = get_option( 'eme_instamojo_key' );
+    $instamojo_auth_token = get_option( 'eme_instamojo_auth_token' );
+    if ( ! $instamojo_key || ! $instamojo_auth_token ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'payment gateway is not configured' );
     }
 
     $return_link       = eme_payment_return_url( $payment, $gateway );
-    $fail_link         = eme_payment_return_url( $payment, 1 );
     $notification_link = add_query_arg( [ 'eme_eventAction' => "{$gateway}_notification" ], $events_page_link );
 
     // no cheating (price+cur locked)
     if ( empty($_POST["eme_{$gateway}_nonce"]) || ! wp_verify_nonce( $_POST["eme_{$gateway}_nonce"], "eme_{$gateway}_{$payment_id}_{$price}_{$cur}" ) ) {
-        wp_safe_redirect($fail_link);
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 3 );
     }
 
     // Recalculate from the current payment, never from the submitted currency.
@@ -3026,37 +3078,40 @@ function eme_charge_instamojo() {
                 'webhook'      => $notification_link
             ]
         );
-        $url = $instamojo_payment['longurl'];
+        $url = $instamojo_payment['longurl'] ?? '';
     } catch ( Exception $e ) {
-        $url = '';
-        print 'Instamojo API call failed: ' . esc_html( $e->getMessage() );
+        eme_payment_charge_abort( $payment, $gateway, 2, 'API call failed: ' . $e->getMessage() );
     }
 
-    if ( ! empty( $url ) ) {
-        // we'll store the instamojo payment id already, so when people arrive to the redirecturl before the webhook fired, we can check for it
-        eme_update_payment_pg_pid( $payment['id'], $instamojo_payment['id'] );
-        wp_redirect($url);
-        exit;
+    if ( empty( $url ) ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'API call returned no checkout url' );
     }
+    // we'll store the instamojo payment id already, so when people arrive to the redirecturl before the webhook fired, we can check for it
+    eme_update_payment_pg_pid( $payment['id'], $instamojo_payment['id'] );
+    wp_redirect($url);
+    exit;
 }
 
 function eme_charge_mercadopago() {
     $gateway = 'mercadopago';
+    // we get the external reference back as a post
+    // // we also get the mercado pago payment id, merchant order and status back as post, but we won't trust it
+    $payment_id   = intval( $_POST['external_reference'] ?? 0 );
+    $payment      = eme_get_payment( $payment_id );
+    if ( empty( $payment ) ) {
+        eme_payment_charge_abort( $payment, $gateway, 4, "rejected stale payment $payment_id" );
+    }
+
     if ( get_option( 'eme_mercadopago_demo' ) == 1 ) {
         $eme_mercadopago_access_token = get_option( 'eme_mercadopago_sandbox_token' );
     } else {
         $eme_mercadopago_access_token = get_option( 'eme_mercadopago_live_token' );
     }
     if ( ! $eme_mercadopago_access_token ) {
-        return;
+        eme_payment_charge_abort( $payment, $gateway, 2, 'payment gateway is not configured' );
     }
 
-    // we get the external reference back as a post
-    // // we also get the mercado pago payment id, merchant order and status back as post, but we won't trust it
-    $payment_id   = intval( $_POST['external_reference'] ?? 0 );
-    $payment      = eme_get_payment( $payment_id );
     $success_link = eme_payment_return_url( $payment, 0 );
-    $fail_link    = eme_payment_return_url( $payment, 1 );
 
     // MercadoPago's checkout JS submits this POST itself (we can't inject a
     // nonce into its request), so CSRF protection relies on:
@@ -3072,13 +3127,18 @@ function eme_charge_mercadopago() {
     $filter = [
         'external_reference' => $payment_id,
     ];
-    $paid_amount = 0;
-    $mercadopago_payments = MercadoPago\Payment::search( $filter );
-    foreach ( $mercadopago_payments as $mercadopago_payment ) {
-        if ( $mercadopago_payment->status == 'approved' ) {
-            $paid_amount          += $mercadopago_payment->transaction_amount;
-            $mercadopago_paymentid = $mercadopago_payment->id;
+    $paid_amount          = 0;
+    $mercadopago_paymentid = '';
+    try {
+        $mercadopago_payments = MercadoPago\Payment::search( $filter );
+        foreach ( $mercadopago_payments as $mercadopago_payment ) {
+            if ( $mercadopago_payment->status == 'approved' ) {
+                $paid_amount          += $mercadopago_payment->transaction_amount;
+                $mercadopago_paymentid = $mercadopago_payment->id;
+            }
         }
+    } catch ( Exception $e ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'API error: ' . $e->getMessage() );
     }
 
     $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), eme_payment_currency( $payment ), $gateway );
@@ -3090,19 +3150,12 @@ function eme_charge_mercadopago() {
         wp_safe_redirect($success_link);
         exit;
     } else {
-        wp_safe_redirect($fail_link);
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 1 );
     }
 }
 
 function eme_charge_fondy() {
     $gateway = 'fondy';
-
-    $merchant_id = get_option( "eme_{$gateway}_merchant_id" );
-    $secret_key  = get_option( "eme_{$gateway}_secret_key" );
-    if ( ! $merchant_id || ! $secret_key ) {
-        return;
-    }
 
     $payment_id  = intval( $_POST['payment_id'] ?? 0 );
     $price       = floatval( $_POST['price'] ?? 0 );
@@ -3111,20 +3164,22 @@ function eme_charge_fondy() {
 
     $payment = eme_get_payment( $payment_id );
     if ( empty( $payment ) ) {
-        error_log( "EME $gateway rejected stale payment $payment_id" );
-        wp_safe_redirect( eme_get_events_page() );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 4, "rejected stale payment $payment_id" );
+    }
+
+    $merchant_id = get_option( "eme_{$gateway}_merchant_id" );
+    $secret_key  = get_option( "eme_{$gateway}_secret_key" );
+    if ( ! $merchant_id || ! $secret_key ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'payment gateway is not configured' );
     }
 
     $events_page_link  = eme_get_events_page();
     $notification_link = add_query_arg( [ 'eme_eventAction' => "{$gateway}_notification" ], $events_page_link );
     $success_link      = eme_payment_return_url( $payment, 0 );
-    $fail_link         = eme_payment_return_url( $payment, 1 );
 
     // no cheating (price+cur locked)
     if ( empty($_POST["eme_{$gateway}_nonce"]) || ! wp_verify_nonce( $_POST["eme_{$gateway}_nonce"], "eme_{$gateway}_{$payment_id}_{$price}_{$cur}" ) ) {
-        wp_safe_redirect($fail_link);
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 3 );
     }
 
     // Recalculate from the current payment, never from the submitted currency.
@@ -3154,10 +3209,9 @@ function eme_charge_fondy() {
         $response = \Cloudipsp\Checkout::url( $data );
         eme_update_payment_pg_pid( $payment_id, "ep-{$payment_id}" );
         $response->toCheckout();
+        eme_payment_charge_abort( $payment, $gateway, 2, 'API call returned no checkout url' );
     } catch ( \Exception $e ) {
-        error_log("Fondy API error: {$e->getMessage()}");
-        wp_safe_redirect($fail_link);
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 2, 'API error: ' . $e->getMessage() );
     }
 }
 
@@ -3375,25 +3429,21 @@ function eme_charge_mollie() {
     $description      = eme_sanitize_request( $_POST['description'] ?? '' );
     $payment          = eme_get_payment( $payment_id );
     if ( empty( $payment ) ) {
-        error_log( "EME $gateway rejected stale payment $payment_id" );
-        wp_safe_redirect( eme_get_events_page() );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 4, "rejected stale payment $payment_id" );
     }
 
     $api_key = get_option( 'eme_mollie_api_key' );
     if ( ! $api_key ) {
-        return;
+        eme_payment_charge_abort( $payment, $gateway, 2, 'payment gateway is not configured' );
     }
 
     $return_link       = eme_payment_return_url( $payment, $gateway );
-    $fail_link         = eme_payment_return_url( $payment, $gateway );
     $cancel_link       = eme_payment_url( $payment );
     $notification_link = add_query_arg( [ 'eme_eventAction' => "{$gateway}_notification" ], $events_page_link );
 
     // no cheating (price+cur locked)
     if ( empty($_POST["eme_{$gateway}_nonce"]) || ! wp_verify_nonce( $_POST["eme_{$gateway}_nonce"], "eme_{$gateway}_{$payment_id}_{$price}_{$cur}" ) ) {
-        wp_safe_redirect($fail_link);
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 3 );
     }
 
     // Recalculate from the current payment, never from the submitted currency.
@@ -3426,15 +3476,11 @@ function eme_charge_mollie() {
         );
         $url = $mollie_payment->_links->checkout->href ?? '';
     } catch ( Exception $e ) {
-        $url = '';
-        error_log( "Mollie API call failed for payment $payment_id: " . $e->getMessage() );
-        wp_safe_redirect( $fail_link );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 2, 'API call failed: ' . $e->getMessage() );
     }
 
     if ( empty( $url ) ) {
-        wp_safe_redirect( $fail_link );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 2, 'API call returned no checkout url' );
     }
 
     // we'll store the mollie payment id already, so when people arrive to the redirecturl before the webhook fired, we can check for it
@@ -3511,9 +3557,7 @@ function eme_charge_bancontactwero() {
     $description      = eme_sanitize_request( $_POST['description'] ?? '' );
     $payment          = eme_get_payment( $payment_id );
     if ( empty( $payment ) ) {
-        error_log( "EME $gateway rejected stale payment $payment_id" );
-        wp_safe_redirect( eme_get_events_page() );
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 4, "rejected stale payment $payment_id" );
     }
     if ( $payment['target'] == 'member' ) {
         $bulkId = "members";
@@ -3524,17 +3568,15 @@ function eme_charge_bancontactwero() {
     }
     $api_key = get_option( "eme_{$gateway}_api_key" );
     if ( ! $api_key ) {
-        return;
+        eme_payment_charge_abort( $payment, $gateway, 2, 'payment gateway is not configured' );
     }
 
     $return_link       = eme_payment_return_url( $payment, $gateway );
-    $fail_link         = eme_payment_return_url( $payment, $gateway );
     $notification_link = add_query_arg( [ 'eme_eventAction' => "{$gateway}_notification" ], $events_page_link );
 
     // no cheating (price+cur locked)
     if ( empty($_POST["eme_{$gateway}_nonce"]) || ! wp_verify_nonce( $_POST["eme_{$gateway}_nonce"], "eme_{$gateway}_{$payment_id}_{$price}_{$cur}" ) ) {
-        wp_safe_redirect($fail_link);
-        exit;
+        eme_payment_charge_abort( $payment, $gateway, 3 );
     }
 
     // Recalculate from the current payment, never from the submitted currency.
@@ -3562,18 +3604,18 @@ function eme_charge_bancontactwero() {
             callbackUrl: $notification_link,
             returnUrl: $return_link
         );
-        $url = $bancontactwero_payment->_links->checkout->href;
+        $url = $bancontactwero_payment->_links->checkout->href ?? '';
     } catch ( Exception $e ) {
-        $url = '';
-        print 'BancontactWero API call failed: ' . esc_html( $e->getMessage() );
+        eme_payment_charge_abort( $payment, $gateway, 2, 'API call failed: ' . $e->getMessage() );
     }
 
-    if ( ! empty( $url ) ) {
-        // we'll store the payment id already, so when people arrive to the redirecturl before the webhook fired, we can check for it
-        eme_update_payment_pg_pid( $payment['id'], $bancontactwero_payment->paymentId );
-        wp_redirect($url);
-        exit;
+    if ( empty( $url ) ) {
+        eme_payment_charge_abort( $payment, $gateway, 2, 'API call returned no checkout url' );
     }
+    // we'll store the payment id already, so when people arrive to the redirecturl before the webhook fired, we can check for it
+    eme_update_payment_pg_pid( $payment['id'], $bancontactwero_payment->paymentId );
+    wp_redirect($url);
+    exit;
 }
 
 function eme_complete_transaction_bancontactwero( $payment ) {

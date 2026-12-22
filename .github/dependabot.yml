@@ -6,6 +6,14 @@
 version: 2
 updates:
   - package-ecosystem: "composer" # See documentation for possible values
+    directory: "/payment_gateways/braintree" # Location of package manifests
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "composer" # See documentation for possible values
+    directory: "/payment_gateways/fondy" # Location of package manifests
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "composer" # See documentation for possible values
     directory: "/includes/dompdf" # Location of package manifests
     schedule:
       interval: "weekly"

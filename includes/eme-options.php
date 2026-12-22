@@ -3199,8 +3199,6 @@ if (!empty($webhook_id)) {
     eme_options_input_text( __( 'Text above payment button', 'events-made-easy' ), 'eme_' . $gateway . '_button_above', __( 'The text shown just above the payment button', 'events-made-easy' ) . '<br>' . esc_html__( 'For all possible placeholders, see ', 'events-made-easy' ) . "<a target='_blank' rel='noopener noreferrer' href='https://www.e-dynamics.be/wordpress/eme-docs/payment-gateway-placeholders/'>" . esc_html__( 'the documentation', 'events-made-easy' ) . '</a>' );
     eme_options_input_text( __( 'Text below payment button', 'events-made-easy' ), 'eme_' . $gateway . '_button_below', __( 'The text shown just below the payment button', 'events-made-easy' ) . '<br>' . esc_html__( 'For all possible placeholders, see ', 'events-made-easy' ) . "<a target='_blank' rel='noopener noreferrer' href='https://www.e-dynamics.be/wordpress/eme-docs/payment-gateway-placeholders/'>" . esc_html__( 'the documentation', 'events-made-easy' ) . '</a>' );
 ?>
-<tr><th colspan='2'><?php esc_html_e('Extra payment method information','events-made-easy'); ?></th></tr>
-<tr><td colspan='2'><?php esc_html_e( 'Info: for Opayo to work, your PHP installation must have the mcrypt module installed and activated. Search the internet for which extra PHP package to install and/or which line in php.ini to change.', 'events-made-easy' ); ?></td></tr>
 <tr><td colspan='2'><?php esc_html_e('Refunding not implemented.','events-made-easy'); ?></td></tr>
 <?php // translators: %s is the internal payment method name ?>
 <tr><td colspan='2'><?php printf(esc_html__('Internal payment method name: %s','events-made-easy'), esc_html($gateway)); ?></td></tr>

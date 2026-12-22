@@ -63,61 +63,6 @@ class SagepayUtil
     }
 
     /**
-     * PHP's mcrypt does not have built in PKCS5 Padding, so we use this.
-     *
-     * @param string $input The input string.
-     *
-     * @return string The string with padding.
-     */
-    static protected function addPKCS5Padding($input)
-    {
-        $blockSize = 16;
-        $padd = "";
-
-        // Pad input to an even block size boundary.
-        $length = $blockSize - (strlen($input) % $blockSize);
-        for ($i = 1; $i <= $length; $i++)
-        {
-            $padd .= chr($length);
-        }
-
-        return $input . $padd;
-    }
-
-    /**
-     * Remove PKCS5 Padding from a string.
-     *
-     * @param string $input The decrypted string.
-     *
-     * @return string String without the padding.
-     * @throws SagepayApiException
-     */
-    static protected function removePKCS5Padding($input)
-    {
-        $blockSize = 16;
-        $padChar = ord($input[strlen($input) - 1]);
-
-        /* Check for PadChar is less then Block size */
-        if ($padChar > $blockSize)
-        {
-            throw new SagepayApiException('Invalid encryption string');
-        }
-        /* Check by padding by character mask */
-        if (strspn($input, chr($padChar), strlen($input) - $padChar) != $padChar)
-        {
-            throw new SagepayApiException('Invalid encryption string');
-        }
-
-        $unpadded = substr($input, 0, (-1) * $padChar);
-        /* Chech result for printable characters */
-        if (preg_match('/[[:^print:]]/', $unpadded))
-        {
-            throw new SagepayApiException('Invalid encryption string');
-        }
-        return $unpadded;
-    }
-
-    /**
      * Encrypt a string ready to send to SagePay using encryption key.
      *
      * @param  string  $string  The unencrypyted string.
@@ -127,15 +72,7 @@ class SagepayUtil
      */
     static public function encryptAes($string, $key)
     {
-        // AES encryption, CBC blocking with PKCS5 padding then HEX encoding.
-        // Add PKCS5 padding to the text to be encypted.
-        $string = self::addPKCS5Padding($string);
-
-        // Perform encryption with PHP's MCRYPT module.
-        $crypt = mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $key, $string, MCRYPT_MODE_CBC, $key);
-
-        // Perform hex encoding and return.
-        return "@" . strtoupper(bin2hex($crypt));
+        return '@' . strtoupper( bin2hex( openssl_encrypt( $string, 'aes-128-cbc', $key, OPENSSL_RAW_DATA, $key ) ) );
     }
 
     /**
@@ -163,9 +100,7 @@ class SagepayUtil
         }
         $strIn = pack('H*', $hex);
 
-        // Perform decryption with PHP's MCRYPT module.
-        $string = mcrypt_decrypt(MCRYPT_RIJNDAEL_128, $password, $strIn, MCRYPT_MODE_CBC, $strInitVector);
-        return self::removePKCS5Padding($string);
+        return openssl_decrypt( pack( 'H*', substr( $strIn, 1 ) ), 'aes-128-cbc', $password, OPENSSL_RAW_DATA, $password );
     }
 
     /**
@@ -270,31 +205,6 @@ class SagepayUtil
     		
         }
         return $queryArray;
-    }
-    /**
-     * Logging the debugging information to "debug.log"
-     *
-     * @param  string  $message
-     * @return boolean
-     */
-    static public function log($message)
-    {
-        $settings = SagepaySettings::getInstance();
-        if ($settings->getLogError())
-        {
-            $filename = SAGEPAY_SDK_PATH . '/debug.log';
-            $line = '[' . date('Y-m-d H:i:s') . '] :: ' . $message;
-            try
-            {
-                $file = fopen($filename, 'a+');
-                fwrite($file, $line . PHP_EOL);
-                fclose($file);
-            } catch (Exception $ex)
-            {
-                return false;
-            }
-        }
-        return true;
     }
 
     /**

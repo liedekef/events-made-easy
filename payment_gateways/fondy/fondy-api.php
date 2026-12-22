@@ -69,7 +69,7 @@ function eme_fondy_status( $merchant_id, $secret_key, $order_id ) {
     return eme_fondy_request( 'status/order_id/', $merchant_id, $secret_key, [ 'order_id' => $order_id ] );
 }
 
-function eme_fondy_reverse( $merchant_id, $secret_key, $order_id, $amount, $currency ) {
+function eme_fondy_refund( $merchant_id, $secret_key, $order_id, $amount, $currency ) {
     return eme_fondy_request(
         'reverse/order_id/',
         $merchant_id,

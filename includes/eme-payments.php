@@ -3429,7 +3429,7 @@ function eme_refund_booking_fondy( $booking ) {
             'amount'   => $order['amount'],
             'currency' => $order['currency'],
         ];
-        $response = eme_fondy_reverse( $merchant_id, $secret_key, $booking['pg_pid'], $refund_data['amount'], $refund_data['currency'] );
+        $response = eme_fondy_refund( $merchant_id, $secret_key, $booking['pg_pid'], $refund_data['amount'], $refund_data['currency'] );
         return ( $response['reverse_status'] ?? '' ) === 'approved';
     } catch ( \Exception $e ) {
         error_log("Fondy refund API error: {$e->getMessage()}");

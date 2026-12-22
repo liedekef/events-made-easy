@@ -1,5 +1,0 @@
-{
-    "require": {
-        "mercadopago/dx-php": "3.17.0"
-    }
-}

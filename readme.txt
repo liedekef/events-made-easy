@@ -107,6 +107,9 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 * Simplified Stripe API (the php SDK became too large)
   WARNING: if using the old example from the docs to create your own stripe gateway, update your code (see the doc: https://www.e-dynamics.be/wordpress/eme-docs/adding-eme-extensions/)
 * Simplified Mollie API (the php SDK became too large)
+* Simplified Sumup API
+* Simplified and corrected Mercadopago API
+* Simplified and corrected Instamojo API
 * For now no php-translations (mo-files need to be explicitely loaded anyway for not-wp hosted plugins)
 * Payment failures now show generic, user-friendly messages instead of exposing internal gateway errors; full error details remain in the server error log
 * Stale payment links now show a clear "payment link is no longer valid" message on the events page

@@ -964,13 +964,16 @@ function eme_payment_form_braintree( $item_name, $payment, $baseprice, $cur, $mu
         return;
     }
 
-    require_once EME_PLUGIN_DIR . 'payment_gateways/braintree/braintree-api.php';
-    try {
-        $clientToken = eme_braintree_client_token( $eme_braintree_env, $eme_braintree_merchant_id, $eme_braintree_public_key, $eme_braintree_private_key );
-    } catch ( Exception $e ) {
-        error_log( 'EME Braintree client token error: ' . $e->getMessage() );
-        return;
-    }
+    require_once EME_PLUGIN_DIR . 'payment_gateways/braintree/vendor/autoload.php';
+    $braintree_gateway = new Braintree\Gateway(
+        [
+            'environment' => $eme_braintree_env,
+            'merchantId'  => $eme_braintree_merchant_id,
+            'publicKey'   => $eme_braintree_public_key,
+            'privateKey'  => $eme_braintree_private_key,
+        ]
+    );
+    $clientToken       = $braintree_gateway->clientToken()->generate();
 
     $price            = eme_payment_gateway_total( $baseprice, $cur, $gateway );
     $events_page_link = eme_get_events_page();
@@ -1921,19 +1924,17 @@ function eme_complete_transaction_fondy( $payment ) {
         return 'failed';
     }
 
-    require_once EME_PLUGIN_DIR . 'payment_gateways/fondy/fondy-api.php';
+    require_once EME_PLUGIN_DIR . 'payment_gateways/fondy/vendor/autoload.php';
+    \Cloudipsp\Configuration::setMerchantId( $eme_fondy_merchant_id );
+    \Cloudipsp\Configuration::setSecretKey( $eme_fondy_secret_key );
 
     $order_id = "ep-{$payment['id']}";
     $data     = [
         'order_id' => $order_id,
     ];
 
-    try {
-        $order = eme_fondy_status( $eme_fondy_merchant_id, $eme_fondy_secret_key, $order_id );
-    } catch ( Exception $e ) {
-        error_log( 'EME fondy completion API error: ' . $e->getMessage() );
-        return 'failed';
-    }
+    $orderStatus = \Cloudipsp\Order::status( $data );
+    $order       = $orderStatus->getData();
 
     if ( $order['order_status'] == 'approved' ) {
         $expected_cur = eme_payment_currency( $payment );
@@ -2417,19 +2418,21 @@ function eme_notification_fondy() {
         exit;
     }
 
-    require_once EME_PLUGIN_DIR . 'payment_gateways/fondy/fondy-api.php';
+    require_once EME_PLUGIN_DIR . 'payment_gateways/fondy/vendor/autoload.php';
+    \Cloudipsp\Configuration::setMerchantId( $merchant_id );
+    \Cloudipsp\Configuration::setSecretKey( $secret_key );
 
     try {
-        $result = eme_fondy_callback_data( $secret_key );
+        $result = new \Cloudipsp\Result\Result();
 
-        if ( ( $result['order_status'] ?? '' ) === 'approved' ) {
-            $order_id = $result['order_id'] ?? '';
+        if ( $result->isApproved() ) {
+            $order_id = $result->getData()['order_id'];
             $payment  = eme_get_payment_by_pg_pid( $order_id );
             if ( $payment ) {
                 $expected_cur = eme_payment_currency( $payment );
-                $fondy_amount = $result['amount'];
+                $fondy_amount = $result->getData()['amount'];
                 $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment['id'] ), $expected_cur, $gateway );
-                if ( ! eme_payment_currency_matches( $result['currency'] ?? null, $expected_cur ) ) {
+                if ( ! eme_payment_currency_matches( $result->getData()['currency'] ?? null, $expected_cur ) ) {
                     error_log( 'EME notification_fondy currency mismatch' );
                     return;
                 }
@@ -3068,16 +3071,20 @@ function eme_charge_braintree() {
     // check if payment is still possible via this gateway
     eme_payment_charge_guard( $payment, $gateway );
 
-    require_once EME_PLUGIN_DIR . 'payment_gateways/braintree/braintree-api.php';
+    require_once EME_PLUGIN_DIR . 'payment_gateways/braintree/vendor/autoload.php';
     if ( ! isset( $_POST['braintree_nonce'] ) ) {
         eme_payment_charge_abort( $payment, $gateway, 3 );
     }
+    $braintree_gateway = new Braintree\Gateway(
+        [
+            'environment' => $eme_braintree_env,
+            'merchantId'  => $eme_braintree_merchant_id,
+            'publicKey'   => $eme_braintree_public_key,
+            'privateKey'  => $eme_braintree_private_key,
+        ]
+    );
     try {
-        $result = eme_braintree_sale(
-            $eme_braintree_env,
-            $eme_braintree_merchant_id,
-            $eme_braintree_public_key,
-            $eme_braintree_private_key,
+        $result = $braintree_gateway->transaction()->sale(
             [
                 'amount'             => $price,
                 'paymentMethodNonce' => sanitize_text_field( wp_unslash( $_POST['braintree_nonce'] ) ),
@@ -3276,7 +3283,9 @@ function eme_charge_fondy() {
     // check if payment is still possible via this gateway
     eme_payment_charge_guard( $payment, $gateway );
 
-    require_once EME_PLUGIN_DIR . 'payment_gateways/fondy/fondy-api.php';
+    require_once EME_PLUGIN_DIR . 'payment_gateways/fondy/vendor/autoload.php';
+    \Cloudipsp\Configuration::setMerchantId( $merchant_id );
+    \Cloudipsp\Configuration::setSecretKey( $secret_key );
 
     $data = [
         'order_id'            => "ep-{$payment_id}",
@@ -3291,13 +3300,9 @@ function eme_charge_fondy() {
     ];
 
     try {
-        $response = eme_fondy_checkout( $merchant_id, $secret_key, $data );
+        $response = \Cloudipsp\Checkout::url( $data );
         eme_update_payment_pg_pid( $payment_id, "ep-{$payment_id}" );
-        $checkout_url = $response['checkout_url'] ?? '';
-        if ( ! empty( $checkout_url ) ) {
-            wp_redirect( $checkout_url );
-            exit;
-        }
+        $response->toCheckout();
         eme_payment_charge_abort( $payment, $gateway, 2, 'API call returned no checkout url' );
     } catch ( \Exception $e ) {
         eme_payment_charge_abort( $payment, $gateway, 2, 'API error: ' . $e->getMessage() );
@@ -3416,21 +3421,24 @@ function eme_refund_booking_fondy( $booking ) {
         return;
     }
 
-    require_once EME_PLUGIN_DIR . 'payment_gateways/fondy/fondy-api.php';
+    require_once EME_PLUGIN_DIR . 'payment_gateways/fondy/vendor/autoload.php';
+    \Cloudipsp\Configuration::setMerchantId( $merchant_id );
+    \Cloudipsp\Configuration::setSecretKey( $secret_key );
 
     try {
         $order_data  = [
             'order_id' => $booking['pg_pid'],
         ];
-        $order = eme_fondy_status( $merchant_id, $secret_key, $booking['pg_pid'] );
+        $orderStatus = \Cloudipsp\Order::status( $order_data );
+        $order       = $orderStatus->getData();
 
         $refund_data = [
             'order_id' => $booking['pg_pid'],
             'amount'   => $order['amount'],
             'currency' => $order['currency'],
         ];
-        $response = eme_fondy_reverse( $merchant_id, $secret_key, $booking['pg_pid'], $refund_data['amount'], $refund_data['currency'] );
-        return ( $response['reverse_status'] ?? '' ) === 'approved';
+        $response    = \Cloudipsp\Order::reverse( $refund_data );
+        return $response->isReversed();
     } catch ( \Exception $e ) {
         error_log("Fondy refund API error: {$e->getMessage()}");
         return false;
@@ -3467,20 +3475,30 @@ function eme_refund_booking_braintree( $booking ) {
         return;
     }
 
-    require_once EME_PLUGIN_DIR . 'payment_gateways/braintree/braintree-api.php';
+    require_once EME_PLUGIN_DIR . 'payment_gateways/braintree/vendor/autoload.php';
+    $braintree_gateway = new Braintree\Gateway(
+        [
+            'environment' => $eme_braintree_env,
+            'merchantId'  => $eme_braintree_merchant_id,
+            'publicKey'   => $eme_braintree_public_key,
+            'privateKey'  => $eme_braintree_private_key,
+        ]
+    );
     $transaction_id    = $booking['pg_pid'];
     try {
-        $transaction = eme_braintree_find( $eme_braintree_env, $eme_braintree_merchant_id, $eme_braintree_public_key, $eme_braintree_private_key, $transaction_id );
-        if ( in_array( $transaction->status, [ 'authorized', 'submitted_for_settlement' ], true ) ) {
-            return eme_braintree_void( $eme_braintree_env, $eme_braintree_merchant_id, $eme_braintree_public_key, $eme_braintree_private_key, $transaction_id );
-        } elseif ( 'settled' === $transaction->status ) {
-            return eme_braintree_refund( $eme_braintree_env, $eme_braintree_merchant_id, $eme_braintree_public_key, $eme_braintree_private_key, $transaction_id );
+        $transaction_gateway = $braintree_gateway->transaction();
+        $transaction         = $transaction_gateway->find( $transaction_id );
+        if ( in_array( $transaction->status, [ Braintree\Transaction::AUTHORIZED, Braintree\Transaction::SUBMITTED_FOR_SETTLEMENT ], true ) ) {
+            $result = $transaction_gateway->void( $transaction_id );
+        } elseif ( Braintree\Transaction::SETTLED === $transaction->status ) {
+            $result = $transaction_gateway->refund( $transaction_id );
         } else {
             return false;
         }
     } catch ( Exception $e ) {
         return false;
     }
+    return $result->success;
 }
 
 function eme_charge_mollie() {

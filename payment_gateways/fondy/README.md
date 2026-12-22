@@ -6,7 +6,7 @@ The implementation lives in `fondy-api.php`:
 - `eme_fondy_request()` calls `https://api.fondy.eu/api/` with JSON and Fondy's v1 signature.
 - `eme_fondy_checkout()` creates a hosted checkout.
 - `eme_fondy_status()` reads an order status.
-- `eme_fondy_refund()` refunds an order.
+- `eme_fondy_reverse()` reverses/refunds an order.
 - `eme_fondy_callback_data()` validates callback signatures and returns approved callback fields.
 
 Used endpoints:

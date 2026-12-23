@@ -108,6 +108,8 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
   WARNING: if using the old example from the docs to create your own stripe gateway, update your code (see the doc: https://www.e-dynamics.be/wordpress/eme-docs/adding-eme-extensions/)
 * Simplified Mollie API (the php SDK became too large)
 * Simplified Sumup API
+* Simplified Fondy API
+* Simplified Braintree API
 * Simplified and corrected Mercadopago API
 * Simplified and corrected Instamojo API
 * For now no php-translations (mo-files need to be explicitely loaded anyway for not-wp hosted plugins)

@@ -954,6 +954,81 @@ function eme_payment_form_opayo( $item_name, $payment, $baseprice, $cur, $multi_
     return $form_html;
 }
 
+// javascript for the Braintree Hosted Fields checkout
+function eme_braintree_hostedfields_js( $clientToken, $selected_fields ) {
+    $fields = [];
+    foreach ( $selected_fields as $field ) {
+        $fields[ $field ] = [ 'container' => '#eme-bt-' . $field ];
+    }
+    if ( isset( $fields['cvv'] ) ) {
+        $fields['cvv']['placeholder'] = '123';
+    }
+    if ( isset( $fields['expirationDate'] ) ) {
+        $fields['expirationDate']['placeholder'] = 'MM/YY';
+    }
+    if ( isset( $fields['number'] ) ) {
+        $fields['number']['placeholder'] = '4111 1111 1111 1111';
+    }
+    $js = <<<'JS'
+<script type="text/javascript">
+(function () {
+    function load(name, callback) {
+        var s = document.createElement("script");
+        s.src = "https://js.braintreegateway.com/web/__VERSION__/js/" + name + ".min.js";
+        s.onload = callback;
+        s.onerror = function () { console.error("Failed to load Braintree " + name); };
+        document.head.appendChild(s);
+    }
+    load("client", function () {
+        load("hosted-fields", function () {
+            braintree.client.create({ authorization: __TOKEN__ }, function (clientErr, client) {
+                if (clientErr) { console.error(clientErr); return; }
+                braintree.hostedFields.create({
+                    client: client,
+                    styles: {
+                        'input': { 'font-size': '1rem' },
+                        'input.invalid': { 'color': 'red' },
+                        'input.valid': { 'color': 'green' }
+                    },
+                    fields: __FIELDS__
+                }, function (hfErr, hostedFields) {
+                    if (hfErr) { console.error(hfErr); return; }
+                    var button = document.getElementById("braintree_submit_button");
+                    var message = document.getElementById("eme-bt-error");
+                    button.disabled = false;
+                    button.addEventListener("click", function (event) {
+                        event.preventDefault();
+                        button.disabled = true;
+                        message.textContent = "";
+                        hostedFields.tokenize(function (tokenizeErr, payload) {
+                            if (tokenizeErr) {
+                                console.error(tokenizeErr);
+                                message.textContent = __ERROR__;
+                                button.disabled = false;
+                                return;
+                            }
+                            document.getElementById("braintree_nonce").value = payload.nonce;
+                            document.getElementById("eme_braintree_form").submit();
+                        });
+                    });
+                });
+            });
+        });
+    });
+})();
+</script>
+JS;
+    return strtr(
+        $js,
+        [
+            '__VERSION__' => EME_BRAINTREE_JS_VERSION,
+            '__TOKEN__'   => wp_json_encode( $clientToken ),
+            '__FIELDS__'  => wp_json_encode( $fields ),
+            '__ERROR__'   => wp_json_encode( __( 'Please check your card details and try again.', 'events-made-easy' ) ),
+        ]
+    );
+}
+
 function eme_payment_form_braintree( $item_name, $payment, $baseprice, $cur, $multi_booking = 0 ) {
     $gateway                   = 'braintree';
     require_once EME_PLUGIN_DIR . 'payment_gateways/braintree/braintree-api.php';
@@ -989,9 +1064,18 @@ function eme_payment_form_braintree( $item_name, $payment, $baseprice, $cur, $mu
     $button_below   = get_option( 'eme_' . $gateway . '_button_below' );
     $button_img_url = get_option( 'eme_' . $gateway . '_button_img_url' );
 
+    // the containers for the Hosted Fields (they need a height)
+    $bt_labels          = eme_braintree_hostedfields_available();
+    $bt_selected_fields = eme_braintree_hostedfields_selected();
+    $bt_fields          = "";
+    foreach ( $bt_selected_fields as $bt_field ) {
+        $bt_fields .= "<label for='eme-bt-$bt_field'>" . esc_html( $bt_labels[ $bt_field ] ) . "</label><div id='eme-bt-$bt_field' class='eme-bt-field'></div>";
+    }
+    $bt_fields .= "<div id='eme-bt-error' role='alert' style='color:#d63638'></div>";
+
     $form_html  = $button_above;
     $form_html .= "<form action='' method='post' name='eme_{$gateway}_form' id='eme_{$gateway}_form'>
-        <div id='braintree-payment-form-div'></div>
+        $bt_fields
         <input type='hidden' name='payment_id' value='$payment_id'>
         <input type='hidden' name='eme_eventAction' value='{$gateway}_charge'>
         <input type='hidden' name='eme_multibooking' value='$multi_booking'>
@@ -1002,71 +1086,12 @@ function eme_payment_form_braintree( $item_name, $payment, $baseprice, $cur, $mu
     $form_html .= wp_nonce_field( "eme_braintree_{$payment_id}_{$price}_{$cur}", "eme_{$gateway}_nonce", false, false );
 
     if ( ! empty( $button_img_url ) ) {
-        $form_html .= "<input type='image' alt='$button_label' title='$button_label' src='$button_img_url' class='button-primary eme_submit_button'><br>";
+        $form_html .= "<input type='image' alt='$button_label' title='$button_label' src='$button_img_url' id='braintree_submit_button' class='button-primary eme_submit_button' disabled><br>";
     } else {
-        $form_html .= "<input type='button' value='$button_label' id='braintree_submit_button' class='button-primary eme_submit_button'><br>";
+        $form_html .= "<input type='button' value='$button_label' id='braintree_submit_button' class='button-primary eme_submit_button' disabled><br>";
     }
     // wp_add_inline_script is not working for ajax executed code
-    $form_html .= '</form>
-    <script type="text/javascript">
-            // Load Braintree Drop-in SDK dynamically
-            const script = document.createElement("script");
-            script.src = "https://js.braintreegateway.com/web/dropin/1.33.0/js/dropin.min.js";
-            script.async = true;
-            script.onload = function () {
-                const clientToken = "' . eme_esc_html($clientToken) . '";
-                const container = document.getElementById("braintree-payment-form-div");
- 
-                if (!container) {
-                    console.error("Braintree container #braintree-payment-form-div not found");
-                    return;
-                }
- 
-                braintree.dropin.create({
-                    authorization: clientToken,
-                    container: container
-                }, function (createErr, instance) {
-                    if (createErr) {
-                        console.error("Braintree create error:", createErr);
-                        return;
-                    }
- 
-                    const submitButton = document.getElementById("braintree_submit_button");
-                    if (!submitButton) {
-                        console.error("Submit button #braintree_submit_button not found");
-                        return;
-                    }
- 
-                    submitButton.addEventListener("click", function (event) {
-                        event.preventDefault(); // Prevent accidental form submission
- 
-                        instance.requestPaymentMethod(function (err, payload) {
-                            if (err) {
-                                console.error("Request payment method error:", err);
-                                return;
-                            }
- 
-                            // Insert nonce and submit form
-                            const nonceInput = document.getElementById("braintree_nonce");
-                            if (nonceInput) {
-                                nonceInput.value = payload.nonce;
-                            }
- 
-                            const form = document.getElementById("eme_braintree_form");
-                            if (form) {
-                                form.submit();
-                            } else {
-                                console.error("Form #eme_braintree_form not found");
-                            }
-                        });
-                    });
-                });
-            };
-            script.onerror = function () {
-                console.error("Failed to load Braintree Drop-in SDK");
-            };
-            document.head.appendChild(script);
-    </script>';
+    $form_html .= '</form>' . eme_braintree_hostedfields_js( $clientToken, $bt_selected_fields );
     $form_html .= $button_below;
     return $form_html;
 }
@@ -3419,21 +3444,7 @@ function eme_refund_booking_fondy( $booking ) {
     }
 
     require_once EME_PLUGIN_DIR . 'payment_gateways/fondy/fondy-api.php';
-
-    try {
-        $order = eme_fondy_request( 'status/order_id/', [ 'order_id' => $booking['pg_pid'] ], $merchant_id, $secret_key );
-
-        $refund_data = [
-            'order_id' => $booking['pg_pid'],
-            'amount'   => (int) $order['amount'],
-            'currency' => $order['currency'],
-        ];
-        $response = eme_fondy_request( 'reverse/order_id/', $refund_data, $merchant_id, $secret_key );
-        return ( $response['reverse_status'] ?? '' ) === 'approved' && eme_fondy_verify_signature( $response, $secret_key );
-    } catch ( Exception $e ) {
-        error_log("Fondy refund API error: {$e->getMessage()}");
-        return false;
-    }
+    return eme_fondy_refund( $booking['pg_pid'], $merchant_id, $secret_key );
 }
 
 function eme_refund_booking_stripe( $booking ) {
@@ -3464,21 +3475,7 @@ function eme_refund_booking_braintree( $booking ) {
         return;
     }
 
-    $transaction_path = '/transactions/' . rawurlencode( $booking['pg_pid'] );
-    try {
-        $found  = eme_braintree_request( 'GET', $transaction_path, $braintree_cfg );
-        $status = $found['transaction']['status'] ?? '';
-        if ( in_array( $status, [ 'authorized', 'submitted_for_settlement' ], true ) ) {
-            $result = eme_braintree_request( 'PUT', $transaction_path . '/void', $braintree_cfg );
-        } elseif ( 'settled' === $status ) {
-            $result = eme_braintree_request( 'POST', $transaction_path . '/refund', $braintree_cfg );
-        } else {
-            return false;
-        }
-    } catch ( Exception $e ) {
-        return false;
-    }
-    return isset( $result['transaction'] );
+    return eme_braintree_refund( $booking['pg_pid'], $braintree_cfg );
 }
 
 function eme_charge_mollie() {

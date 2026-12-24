@@ -2281,16 +2281,22 @@ function eme_notification_webmoney() {
 }
 
 function eme_notification_fdgg() {
-    $gateway  = 'fdgg'; 
+    $gateway       = 'fdgg';
     $store_name    = get_option( 'eme_fdgg_store_name' );
     $shared_secret = get_option( 'eme_fdgg_shared_secret' );
+    if ( empty( $store_name ) || empty( $shared_secret ) ) {
+        return;
+    }
     require_once EME_PLUGIN_DIR . 'payment_gateways/fdgg/fdgg-util_sha2.php';
 
-    $payment_id      = intval( $_POST['invoicenumber'] );
-    $charge_total    = eme_sanitize_request( $_POST['charge_total'] );
-    $approval_code   = eme_sanitize_request( $_POST['approval_code'] );
-    $response_hash   = eme_sanitize_request( $_POST['response_hash'] );
-    $response_status = eme_sanitize_request( $_POST['status'] );
+    $payment_id      = intval( $_POST['invoicenumber'] ?? 0 );
+    $charge_total    = eme_sanitize_request( $_POST['charge_total'] ?? '' );
+    $approval_code   = eme_sanitize_request( $_POST['approval_code'] ?? '' );
+    $response_hash   = eme_sanitize_request( $_POST['response_hash'] ?? '' );
+    $response_status = eme_sanitize_request( $_POST['status'] ?? '' );
+    if ( ! is_string( $charge_total ) || ! is_string( $approval_code ) || ! is_string( $response_hash ) || ! is_string( $response_status ) ) {
+        wp_die( esc_html__( 'Hash Incorrect', 'events-made-easy' ) );
+    }
 
     // First Data only allows USD
     $payment = eme_get_payment( $payment_id );
@@ -2305,7 +2311,7 @@ function eme_notification_fdgg() {
     $cur_code  = $cur_codes[ $cur ];
     $calc_hash = fdgg_createHash( $shared_secret . $approval_code . $charge_total . $cur_code . $datetime . $store_name );
 
-    if ( $response_hash != $calc_hash ) {
+    if ( ! hash_equals( $calc_hash, $response_hash ) ) {
         wp_die( esc_html__( 'Hash Incorrect', 'events-made-easy' ) );
     }
 
@@ -2315,8 +2321,8 @@ function eme_notification_fdgg() {
         return;
     }
 
-    if ( strtolower( $response_status ) == 'approved' ) {
-        eme_mark_payment_paid( $payment_id, 1, $gateway, $payment_id );
+    if ( strtolower( $response_status ) === 'approved' ) {
+        eme_mark_payment_paid( $payment['id'], 1, $gateway, $payment['id'] );
     }
 }
 
@@ -3365,6 +3371,10 @@ function eme_refund_booking_bancontactwero( $booking ) {
     if ( preg_match( '/sandbox/', $mode ) ) {
         $bancontactwero->setEndpointTest();
     }
+    $bancontactwero_paymentid = isset( $booking['pg_pid'] ) && is_scalar( $booking['pg_pid'] ) ? (string) $booking['pg_pid'] : '';
+    if ( $bancontactwero_paymentid === '' ) {
+        return false;
+    }
     try {
         $event            = eme_get_event( $booking['event_id'] );
         $cur              = $event ? $event['currency'] : 'EUR';
@@ -3372,7 +3382,7 @@ function eme_refund_booking_bancontactwero( $booking ) {
         $price            = eme_payment_gateway_total( $price, $cur, $booking['pg'] );
         // translators: %1$s is the event name, %2$d is the payment ID
         $description      = sprintf(__( 'Booking refunded for %1$s, payment id %2$d', 'events-made-easy' ),$event['event_name'],$booking['payment_id']);
-        $result = $bancontactwero->refundPayment( $booking['pg_pid'], $price, $cur, $description );
+        $result = $bancontactwero->refundPayment( $bancontactwero_paymentid, $price, $cur, $description );
         // Client::refundPayment() throws on failure (missing paymentId in response),
         // but makeRequest() can also swallow HTTP/cURL errors into ->message, so
         // double-check we got a real refund object back.
@@ -3683,8 +3693,8 @@ function eme_complete_transaction_bancontactwero( $payment ) {
         return 'failed';
     }
 
-    $bancontactwero_paymentid = $payment['pg_pid'];
-    if ( ! $bancontactwero_paymentid ) {
+    $bancontactwero_paymentid = isset( $payment['pg_pid'] ) && is_scalar( $payment['pg_pid'] ) ? (string) $payment['pg_pid'] : '';
+    if ( $bancontactwero_paymentid === '' ) {
         return 'failed';
     }
     if ( ! class_exists( 'BancontactWero\Client' ) ) {
@@ -3701,15 +3711,20 @@ function eme_complete_transaction_bancontactwero( $payment ) {
         return 'failed';
     }
 
-    $payment_id = $bancontactwero_payment->reference;
-    if ($payment_id != $payment['id']) {
+    $payment_id = isset( $bancontactwero_payment->reference ) && is_scalar( $bancontactwero_payment->reference ) ? (string) $bancontactwero_payment->reference : '';
+    if ( $payment_id === '' || $payment_id !== (string) $payment['id'] ) {
         error_log("EME bancontactwero error: wrong payment id $payment_id, expected {$payment['id']}");
         return 'failed';
     }
 
-    $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), eme_payment_currency( $payment ), $gateway );
+    $expected_cur   = eme_payment_currency( $payment );
+    $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), $expected_cur, $gateway );
+    if ( ! eme_payment_currency_matches( $bancontactwero_payment->currency ?? null, $expected_cur ) ) {
+        error_log( 'EME complete_transaction_bancontactwero currency mismatch' );
+        return 'failed';
+    }
     // The payment is paid and to be sure we also check the paid amount
-    if ( $bancontactwero_payment->status == 'SUCCEEDED' && $bancontactwero_payment->amount >= $expected_price ) {
+    if ( ( $bancontactwero_payment->status ?? '' ) === 'SUCCEEDED' && eme_payment_amount_is_sufficient( $bancontactwero_payment->amount ?? null, $expected_price ) ) {
         if (!eme_mark_payment_paid( $payment_id, 1, $gateway, $bancontactwero_paymentid )) {
             return 'failed';
         }
@@ -3738,7 +3753,11 @@ function eme_notification_bancontactwero() {
 
     // do not trust the notification, retrieve the payment from bancontactwero and check it
     // extra reason for not using signature verification is that bancontactwero seems to have servers that don't provide it
-    $data               = json_decode( $payload );
+    $data = is_string( $payload ) ? json_decode( $payload ) : null;
+    if ( ! is_object( $data ) || ! isset( $data->paymentId ) || ! is_string( $data->paymentId ) || $data->paymentId === '' ) {
+        http_response_code( 400 );
+        exit;
+    }
     $bancontactwero_paymentid = $data->paymentId;
     try {
         $bancontactwero_payment = $bancontactwero->retrievePayment( $bancontactwero_paymentid );
@@ -3746,23 +3765,31 @@ function eme_notification_bancontactwero() {
         http_response_code( 400 );
         exit;
     }
-	
+
     // ignore notifs that are not success
-    if ( $bancontactwero_payment->status !== 'SUCCEEDED') {
+    if ( ( $bancontactwero_payment->status ?? '' ) !== 'SUCCEEDED' ) {
         http_response_code( 200 );
         exit;
     }
 
-    $payment_id = $bancontactwero_payment->reference;
-    $payment    = eme_get_payment( $payment_id );
-    if ( !$payment ) {
+    $payment_id = isset( $bancontactwero_payment->reference ) && is_scalar( $bancontactwero_payment->reference ) ? (string) $bancontactwero_payment->reference : '';
+    $payment    = $payment_id !== '' ? eme_get_payment( $payment_id ) : false;
+    if ( ! $payment || $payment_id !== (string) $payment['id'] ) {
         // notif for payment that doesn't exist, let's quit
         http_response_code( 403 );
         exit;
     }
-    $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), eme_payment_currency( $payment ), $gateway );
-    if ( $bancontactwero_payment->amount >= $expected_price ) {
+    $expected_cur   = eme_payment_currency( $payment );
+    $expected_price = eme_payment_gateway_total( eme_get_payment_price( $payment_id ), $expected_cur, $gateway );
+    if ( ! eme_payment_currency_matches( $bancontactwero_payment->currency ?? null, $expected_cur ) ) {
+        error_log( 'EME notification_bancontactwero currency mismatch' );
+        http_response_code( 200 );
+        exit;
+    }
+    if ( eme_payment_amount_is_sufficient( $bancontactwero_payment->amount ?? null, $expected_price ) ) {
         eme_mark_payment_paid( $payment_id, 1, $gateway, $bancontactwero_paymentid );
+    } else {
+        error_log( "EME bancontactwero notification price mismatch for payment $payment_id: paid " . ( $bancontactwero_payment->amount ?? 'unknown' ) . ", expected $expected_price" );
     }
     http_response_code( 200 );
     exit;
@@ -4854,7 +4881,10 @@ function eme_ajax_get_bancontactwero_iban() {
         require_once EME_PLUGIN_DIR . 'payment_gateways/BancontactWero/src/Client.php';
     }
 
-    $pg_pid   = eme_sanitize_request( $_POST['pg_pid'] );
+    $pg_pid = isset( $_POST['pg_pid'] ) && is_string( $_POST['pg_pid'] ) ? eme_sanitize_request( $_POST['pg_pid'] ) : '';
+    if ( $pg_pid === '' ) {
+        wp_die();
+    }
     $mode     = get_option( 'eme_bancontactwero_env' );
     $bancontactwero = new \BancontactWero\Client( $api_key );
     if ( preg_match( '/sandbox/', $mode ) ) {

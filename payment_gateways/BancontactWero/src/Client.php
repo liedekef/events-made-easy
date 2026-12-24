@@ -108,7 +108,8 @@ class Client {
     }
 
     public function setCacheDir($dir) {
-        $this->cacheDir = rtrim($dir, '/');
+        $dir            = is_string($dir) ? rtrim($dir, "/\\") : '';
+        $this->cacheDir = $dir !== '' ? $dir : null;
         return $this;
     }
 
@@ -172,13 +173,29 @@ class Client {
         return $this->getPayment( $paymentId );
     }
     public function getPayment( $paymentId ) {
-        $response = $this->makeRequest( 'GET', $this->getEndpoint( '/payments/' . $paymentId ) );
+        $paymentId = self::encodePaymentId( $paymentId );
+        $response  = $this->makeRequest( 'GET', $this->getEndpoint( '/payments/' . $paymentId ) );
 
         if ( empty( $response->paymentId ) ) {
             throw new RetrievePaymentFailedException( $response->message ?: 'failed to retrieve payment' );
         }
 
         return $response;
+    }
+
+    private static function validatePaymentId( $paymentId ) {
+        if ( ! is_string( $paymentId ) && ! is_int( $paymentId ) ) {
+            throw new \InvalidArgumentException( 'Payment ID must be a non-empty string' );
+        }
+        $paymentId = (string) $paymentId;
+        if ( $paymentId === '' || preg_match( '/[\x00-\x1F\x7F]/', $paymentId ) ) {
+            throw new \InvalidArgumentException( 'Payment ID must be a non-empty string without control characters' );
+        }
+        return $paymentId;
+    }
+
+    private static function encodePaymentId( $paymentId ) {
+        return rawurlencode( self::validatePaymentId( $paymentId ) );
     }
 
     /**
@@ -288,6 +305,7 @@ class Client {
      * @throws RefundFailedException
      */
     public function refundPayment($paymentId, $amount, $currency = 'EUR', $description = '', $idempotencyKey = null, $refundUrl = null) {
+        $paymentId = self::validatePaymentId($paymentId);
         // Convert description to SEPA compliant format
         $description = self::convertToSEPA($description, 140);
 
@@ -337,7 +355,8 @@ class Client {
      * @return  object  Response object by BancontactWero
      */
     public function getRefundIban( $paymentId ) {
-        $response = $this->makeRequest( 'GET', $this->getEndpoint( '/payments/' . $paymentId . '/debtor/refundIban' ) );
+        $paymentId = self::encodePaymentId( $paymentId );
+        $response  = $this->makeRequest( 'GET', $this->getEndpoint( '/payments/' . $paymentId . '/debtor/refundIban' ) );
 
         if ( empty( $response->iban ) ) {
             throw new GetRefundIbanFailedException( $response->message ?: 'failed to get IBAN number' );
@@ -464,8 +483,17 @@ class Client {
      * @throws \Exception on errors or malformed data
      */
     public function verifyWebhookSignature($payload, $headers) {
-        $signatureHeader = $headers['Signature'] ?? null;
-        if (!$signatureHeader) {
+        if ( ! is_array( $headers ) ) {
+            $headers = [];
+        }
+        $normalizedHeaders = [];
+        foreach ( $headers as $name => $value ) {
+            if ( is_string( $name ) ) {
+                $normalizedHeaders[ strtolower( $name ) ] = $value;
+            }
+        }
+        $signatureHeader = $normalizedHeaders['signature'] ?? null;
+        if ( ! is_string( $signatureHeader ) || $signatureHeader === '' ) {
             throw new \Exception("Missing Signature header");
         }
 
@@ -554,21 +582,119 @@ class Client {
         return true;
     }
 
+    private function getCacheDir() {
+        if ( $this->cacheDir !== null ) {
+            $dir = realpath( $this->cacheDir );
+            if ( $dir === false || ! is_dir( $dir ) || ! is_writable( $dir ) ) {
+                return null;
+            }
+            $stat = @lstat( $dir );
+            if ( $stat === false || ( $stat['mode'] & 0022 ) !== 0 ) {
+                return null;
+            }
+            return $dir;
+        }
+
+        if ( empty( $this->apiKey ) || ! function_exists( 'posix_geteuid' ) ) {
+            return null;
+        }
+        $uid       = posix_geteuid();
+        $cacheName = 'bancontactwero-' . substr( hash( 'sha256', (string) $this->apiKey . "\0" . __DIR__ . "\0" . $uid ), 0, 32 );
+        $dir       = rtrim( sys_get_temp_dir(), DIRECTORY_SEPARATOR ) . DIRECTORY_SEPARATOR . $cacheName;
+        if ( is_link( $dir ) ) {
+            return null;
+        }
+        if ( ! file_exists( $dir ) ) {
+            @mkdir( $dir, 0700 );
+        }
+        if ( is_link( $dir ) || ! is_dir( $dir ) ) {
+            return null;
+        }
+        $stat = @lstat( $dir );
+        if ( $stat === false || ( $stat['mode'] & 0170000 ) !== 0040000 || ( $stat['uid'] ?? null ) !== $uid ) {
+            return null;
+        }
+        if ( ( $stat['mode'] & 0077 ) !== 0 ) {
+            @chmod( $dir, 0700 );
+            $stat = @lstat( $dir );
+            if ( $stat === false || ( $stat['mode'] & 0077 ) !== 0 || ( $stat['uid'] ?? null ) !== $uid ) {
+                return null;
+            }
+        }
+        if ( ! is_writable( $dir ) ) {
+            return null;
+        }
+        return realpath( $dir ) ?: null;
+    }
+
+    private function getCacheFilePath() {
+        $cacheDir = $this->getCacheDir();
+        if ( $cacheDir === null ) {
+            return null;
+        }
+        $environment = $this->environment === self::ENVIRONMENT_PROD ? 'prod' : 'test';
+        return $cacheDir . DIRECTORY_SEPARATOR . "jwks_{$environment}.json";
+    }
+
+    private static function getCacheFileStat( $cacheFile ) {
+        $stat = @lstat( $cacheFile );
+        if ( $stat === false || ( $stat['mode'] & 0170000 ) !== 0100000 || ( $stat['mode'] & 0022 ) !== 0 ) {
+            return false;
+        }
+        if ( function_exists( 'posix_geteuid' ) && isset( $stat['uid'] ) && $stat['uid'] !== posix_geteuid() ) {
+            return false;
+        }
+        return $stat;
+    }
+
+    private static function readCacheFile( $cacheFile ) {
+        if ( self::getCacheFileStat( $cacheFile ) === false ) {
+            return null;
+        }
+        $content = @file_get_contents( $cacheFile );
+        return $content === false ? null : $content;
+    }
+
+    private static function writeCacheFile( $cacheFile, $content ) {
+        $cacheDir = dirname( $cacheFile );
+        $tmpFile  = @tempnam( $cacheDir, 'jwks_' );
+        if ( $tmpFile === false ) {
+            return false;
+        }
+        if ( realpath( dirname( $tmpFile ) ) !== realpath( $cacheDir ) ) {
+            @unlink( $tmpFile );
+            return false;
+        }
+        @chmod( $tmpFile, 0600 );
+        $written = @file_put_contents( $tmpFile, $content, LOCK_EX );
+        if ( $written !== strlen( $content ) ) {
+            @unlink( $tmpFile );
+            return false;
+        }
+        @chmod( $tmpFile, 0600 );
+        if ( ! @rename( $tmpFile, $cacheFile ) ) {
+            @unlink( $tmpFile );
+            return false;
+        }
+        @chmod( $cacheFile, 0600 );
+        return true;
+    }
+
     private function getJWKS($forceRefresh = false) {
-        $cacheDir = $this->cacheDir ?: sys_get_temp_dir();
-        $cacheFile = $cacheDir . "/payconiq_jwks_{$this->environment}.json";
+        $cacheFile     = $this->getCacheFilePath();
+        $cacheFileStat = $cacheFile !== null ? self::getCacheFileStat( $cacheFile ) : false;
 
         // Anti-abuse: don't allow forced refresh more than once per hour
-        if ($cacheDir && $forceRefresh && file_exists($cacheFile) && (time() - filemtime($cacheFile)) < 3600) {
+        if ( $cacheFile !== null && $forceRefresh && $cacheFileStat !== false && ( time() - $cacheFileStat['mtime'] ) < 3600 ) {
             $forceRefresh = false;
         }
 
         // Use cache if valid and not forcing refresh
-        if ($cacheDir && !$forceRefresh && file_exists($cacheFile) && (time() - filemtime($cacheFile)) < self::JWKS_CACHE_TTL) {
-            $jwksContent = @file_get_contents($cacheFile);
-            if ($jwksContent !== false) {
-                $jwks = json_decode($jwksContent, true);
-                if (isset($jwks['keys'])) {
+        if ( $cacheFile !== null && ! $forceRefresh && $cacheFileStat !== false && ( time() - $cacheFileStat['mtime'] ) < self::JWKS_CACHE_TTL ) {
+            $jwksContent = self::readCacheFile( $cacheFile );
+            if ( $jwksContent !== null ) {
+                $jwks = json_decode( $jwksContent, true );
+                if ( isset( $jwks['keys'] ) ) {
                     return $jwks['keys'];
                 }
                 // If cache is corrupt, fall through to fetch
@@ -578,25 +704,26 @@ class Client {
         // Attempt to fetch fresh JWKS
         $jwksContent = null;
         try {
-            $jwksContent = self::fetchUrl($this->jwksUrl);
-            $jwks = json_decode($jwksContent, true);
-            if (!isset($jwks['keys'])) {
+            $jwksContent = self::fetchUrl( $this->jwksUrl );
+            $jwks        = json_decode( $jwksContent, true );
+            if ( ! isset( $jwks['keys'] ) ) {
                 throw new \Exception("Invalid JWKS format");
             }
             // Save successful response
-            if ($cacheDir)
-                @file_put_contents($cacheFile, $jwksContent, LOCK_EX);
+            if ( $cacheFile !== null ) {
+                self::writeCacheFile( $cacheFile, $jwksContent );
+            }
             return $jwks['keys'];
         } catch (\Exception $e) {
             // Log the fetch failure
             error_log("BancontactWero JWKS fetch failed: " . $e->getMessage());
 
             // Fallback: if any cache exists (even stale), try to use it
-            if ($cacheDir && file_exists($cacheFile)) {
-                $fallbackContent = @file_get_contents($cacheFile);
-                if ($fallbackContent !== false) {
-                    $fallbackJwks = json_decode($fallbackContent, true);
-                    if (isset($fallbackJwks['keys'])) {
+            if ( $cacheFile !== null ) {
+                $fallbackContent = self::readCacheFile( $cacheFile );
+                if ( $fallbackContent !== null ) {
+                    $fallbackJwks = json_decode( $fallbackContent, true );
+                    if ( isset( $fallbackJwks['keys'] ) ) {
                         // Log that we're using stale keys
                         error_log("Using stale BancontactWero JWKS due to fetch failure");
                         return $fallbackJwks['keys'];

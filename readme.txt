@@ -103,6 +103,9 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
+= 3.4.0 (2026/12/) =
+* Small payment gateway fixes
+
 = 3.4.0 (2026/12/23) =
 * Simplified Stripe API (the php SDK became too large)
   WARNING: if using the old example from the docs to create your own stripe gateway, update your code (see the doc: https://www.e-dynamics.be/wordpress/eme-docs/adding-eme-extensions/)

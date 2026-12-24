@@ -3778,8 +3778,11 @@ function eme_notification_bancontactwero() {
         $headers['Signature'] = $signature_header;
     }
     if ( ! is_string( $signature_header ) || $signature_header === '' ) {
+        // it happened in the past that notifications arrived with signature, so just log it for now
         error_log( 'EME bancontactwero notification: no Signature header present' );
     } else {
+        // for now only log issues with the signature, bancontact is not 100% reliable for that right now
+        // we'll keep this for some months, once all ok in the logs we'll switch it on permanently
         try {
             if ( ! $bancontactwero->verifyWebhookSignature( is_string( $payload ) ? $payload : '', $headers ) ) {
                 error_log( 'EME bancontactwero notification: signature verification failed' );

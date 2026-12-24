@@ -293,7 +293,7 @@ class WM_Notification
     $key .= $this->sys_trans_date . $secret_key . $this->payer_purse;
     $key .= $this->payer_wm;
     // we use strtoupper() because of the differences between PHP and ASP...
-    if ($this->hash == strtoupper(md5($key)))
+    if (hash_equals(strtoupper(md5($key)), strtoupper((string) $this->hash)))
     {
       return WM_RES_OK;
     }

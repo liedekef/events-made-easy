@@ -139,9 +139,17 @@ class EME_PayPal_Client {
     }
 
     public function verify_webhook_signature( $payload, $headers ) {
-        $required = ['Paypal-Transmission-Id', 'Paypal-Transmission-Time', 'Paypal-Transmission-Sig', 'Paypal-Cert-Url', 'Paypal-Auth-Algo'];
+        if ( ! is_array( $headers ) ) {
+            $headers = [];
+        }
+        $normalized_headers = [];
+        foreach ( $headers as $name => $value ) {
+            $normalized_headers[ strtolower( (string) $name ) ] = $value;
+        }
+
+        $required = ['paypal-transmission-id', 'paypal-transmission-time', 'paypal-transmission-sig', 'paypal-cert-url', 'paypal-auth-algo'];
         foreach ( $required as $h ) {
-            if ( ! isset( $headers[ $h ] ) ) {
+            if ( ! isset( $normalized_headers[ $h ] ) ) {
                 // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
                 throw new Exception( "Missing header: $h" );
             }
@@ -154,11 +162,11 @@ class EME_PayPal_Client {
         }
 
         $verify_data = [
-            'transmission_id'   => $headers['Paypal-Transmission-Id'],
-            'transmission_time' => $headers['Paypal-Transmission-Time'],
-            'cert_url'          => $headers['Paypal-Cert-Url'],
-            'auth_algo'         => $headers['Paypal-Auth-Algo'],
-            'transmission_sig'  => $headers['Paypal-Transmission-Sig'],
+            'transmission_id'   => $normalized_headers['paypal-transmission-id'],
+            'transmission_time' => $normalized_headers['paypal-transmission-time'],
+            'cert_url'          => $normalized_headers['paypal-cert-url'],
+            'auth_algo'         => $normalized_headers['paypal-auth-algo'],
+            'transmission_sig'  => $normalized_headers['paypal-transmission-sig'],
             'webhook_id'        => $webhook_id,
             'webhook_event'     => json_decode( $payload, true ),
         ];

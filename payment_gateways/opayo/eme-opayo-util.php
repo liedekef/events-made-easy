@@ -100,7 +100,7 @@ class SagepayUtil
         }
         $strIn = pack('H*', $hex);
 
-        return openssl_decrypt( pack( 'H*', substr( $strIn, 1 ) ), 'aes-128-cbc', $password, OPENSSL_RAW_DATA, $password );
+        return openssl_decrypt( $strIn, 'aes-128-cbc', $password, OPENSSL_RAW_DATA, $password );
     }
 
     /**
@@ -132,28 +132,6 @@ class SagepayUtil
         return substr($queryString, 0, -1 * $delimiterLength);
     }
 
-    static public function arrayToQueryStringRemovingSensitiveData(array $data,array $nonSensitiveDataKey, $delimiter = '&', $urlencoded = false)
-    {
-        $queryString = '';
-        $delimiterLength = strlen($delimiter);
-
-        // Parse each value pairs and concate to query string
-        foreach ($data as $name => $value)
-        {
-           if (!in_array($name, $nonSensitiveDataKey)){
-				$value=MASK_FOR_HIDDEN_FIELDS;
-		   }
-		   else if ($urlencoded){
-				$value = urlencode($value);
-		   }
-           	// Apply urlencode if it is required
-            	
-           $queryString .= $name . '=' . $value . $delimiter;
-        }
-
-        // remove the last delimiter
-        return substr($queryString, 0, -1 * $delimiterLength);
-    }
     /**
      * Convert string to data array.
      *
@@ -178,31 +156,6 @@ class SagepayUtil
 
             // Implode others as value for $key
             $queryArray[$key] = implode('=', $keyValue);
-        }
-        return $queryArray;
-    }
-
-   static public function queryStringToArrayRemovingSensitiveData($data, $delimeter = "&", $nonSensitiveDataKey)
-    {  
-        // Explode query by delimiter
-        $pairs = explode($delimeter, $data);
-        $queryArray = array();
-
-        // Explode pairs by "="
-        foreach ($pairs as $pair)
-        {
-            $keyValue = explode('=', $pair);
-            // Use first value as key
-            $key = array_shift($keyValue);
-            if (in_array($key, $nonSensitiveDataKey)){
-			  $keyValue = explode('=', $pair);
-			}
-			else{
-			  $keyValue = array(MASK_FOR_HIDDEN_FIELDS);
-			}
-		    // Implode others as value for $key
-			$queryArray[$key] = implode('=', $keyValue);
-    		
         }
         return $queryArray;
     }

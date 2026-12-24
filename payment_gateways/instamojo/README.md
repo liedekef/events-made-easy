@@ -26,7 +26,7 @@ The payment request ID is stored in `pg_pid` after creation so completion can ch
 
 ## Webhook
 
-Instamojo POSTs fields including `payment_request_id`, `payment_id`, `status`, `amount` and `mac`. EME validates the MAC (`sha1` HMAC over the sorted `key|value` data, excluding `mac`, using the configured salt and a constant-time comparison), ignores notifications that are not `status=Credit`, looks up the EME payment by the stored payment request ID, verifies amount/currency, and marks it paid with the actual Instamojo payment ID.
+Instamojo POSTs fields including `payment_request_id`, `payment_id`, `status`, `amount` and `mac`. EME validates the MAC (`sha1` HMAC over the values sorted by key and joined with `|`, excluding `mac`, using the configured salt and a constant-time comparison), ignores notifications that are not `status=Credit`, looks up the EME payment by the stored payment request ID, verifies amount/currency, and marks it paid with the actual Instamojo payment ID.
 
 Note: the v1.1 status response nests the payment under `payment_request.payment`; the client also accepts a top-level `payment` object for compatibility.
 

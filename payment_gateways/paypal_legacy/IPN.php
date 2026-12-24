@@ -110,45 +110,27 @@ class IPN {
 	// returns true if Paypal says verified
 	protected function ipn_postback($req) {
 
-		// split the paypal url
-		$url_parsed=parse_url($this->paypal_url);
+		// add the ipn validation cmd and post everything back to PayPal
+		$req = 'cmd=_notify-validate' . $req;
 
-		// connect to paypal
-		$socket = fsockopen("ssl://".$url_parsed['host'],443,$err_num,$err_str,30);
+		$response = wp_remote_post($this->paypal_url, array(
+			'timeout' => 30,
+			'headers' => array('Content-Type' => 'application/x-www-form-urlencoded'),
+			'body'    => $req,
+		));
 
-		if(!$socket) {
+		if (is_wp_error($response)) {
 			// could not open the connection. Log it and return
-			$this->write_log('WARNING: failed connection to Paypal',"Error establishing connection to paypal\n\nfsockopen error no. $err_num: $err_str");
+			$this->write_log('WARNING: failed connection to Paypal', $response->get_error_message());
 			return false;
+		}
 
+		// check Paypals response
+		if (wp_remote_retrieve_response_code($response) == 200 && trim(wp_remote_retrieve_body($response)) === 'VERIFIED') {
+			return true;
 		} else {
-
-			// connected, add the ipn validation cmd and post everything back to PayPal
-			$req = 'cmd=_notify-validate' . $req;
-			$header = "POST ".$url_parsed['path']." HTTP/1.1\r\n";
-			$header .= "Host: ".$url_parsed['host']."\r\n";
-			$header .= "Connection: close\r\n";
-			$header .= "Content-Type: application/x-www-form-urlencoded\r\n";
-			$header .= "Content-Length: " . strlen($req) . "\r\n\r\n";
-			fputs($socket, $header . $req);
-
-			// loop through the response from the server and assign it to a variable
-			$res = "";
-			while(!feof($socket)) {
-				$res .= fgets($socket, 1024);
-			}
-
-			// close connection
-			fclose($socket);
-
-			// check Paypals response
-			if (preg_match("/VERIFIED/i",$res)) {
-				return true;
-			} else {
-				$this->write_log('WARNING: invalid IPN detected', $this->pretty_ipn);
-				return false;
-			}
-
+			$this->write_log('WARNING: invalid IPN detected', $this->pretty_ipn);
+			return false;
 		}
 
 	}

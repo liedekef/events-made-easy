@@ -3752,13 +3752,43 @@ function eme_notification_bancontactwero() {
 	$payload = @file_get_contents( 'php://input' );
 
     // do not trust the notification, retrieve the payment from bancontactwero and check it
-    // extra reason for not using signature verification is that bancontactwero seems to have servers that don't provide it
     $data = is_string( $payload ) ? json_decode( $payload ) : null;
     if ( ! is_object( $data ) || ! isset( $data->paymentId ) || ! is_string( $data->paymentId ) || $data->paymentId === '' ) {
         http_response_code( 400 );
         exit;
     }
     $bancontactwero_paymentid = $data->paymentId;
+
+    $headers = array();
+    if ( function_exists( 'getallheaders' ) ) {
+        $request_headers = getallheaders();
+        if ( is_array( $request_headers ) ) {
+            $headers = $request_headers;
+        }
+    }
+    $signature_header = null;
+    foreach ( $headers as $name => $value ) {
+        if ( is_string( $name ) && strcasecmp( $name, 'Signature' ) === 0 ) {
+            $signature_header = $value;
+            break;
+        }
+    }
+    if ( ( ! is_string( $signature_header ) || $signature_header === '' ) && isset( $_SERVER['HTTP_SIGNATURE'] ) ) {
+        $signature_header     = $_SERVER['HTTP_SIGNATURE'];
+        $headers['Signature'] = $signature_header;
+    }
+    if ( ! is_string( $signature_header ) || $signature_header === '' ) {
+        error_log( 'EME bancontactwero notification: no Signature header present' );
+    } else {
+        try {
+            if ( ! $bancontactwero->verifyWebhookSignature( is_string( $payload ) ? $payload : '', $headers ) ) {
+                error_log( 'EME bancontactwero notification: signature verification failed' );
+            }
+        } catch ( Exception $e ) {
+            error_log( 'EME bancontactwero notification: signature verification failed: ' . $e->getMessage() );
+        }
+    }
+
     try {
         $bancontactwero_payment = $bancontactwero->retrievePayment( $bancontactwero_paymentid );
     } catch ( Exception $e ) {

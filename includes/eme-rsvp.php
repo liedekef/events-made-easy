@@ -5722,12 +5722,7 @@ function eme_registration_seats_form_table( $pending = 0 ) {
 <?php
         $scope_default = $used_field_id ? 'all' : 'future';
         foreach ( $scope_names as $key => $value ) {
-            $selected = '';
-            if ( $key == $scope_default ) {
-                $selected = "selected='selected'";
-            }
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $selected is hardcoded selected attribute
-            echo "<option value='".esc_attr($key)."' $selected>".esc_html($value)."</option>  ";
+            echo "<option value='".esc_attr($key)."'" . selected($key, $scope_default, false) . ">".esc_html($value)."</option>  ";
         }
 ?>
         </select>

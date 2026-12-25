@@ -2501,6 +2501,7 @@ function eme_dyndata_people_ajax() {
                 } else {
                     $entered_val = false;
                 }
+                $entered_val = eme_sanitize_request( $entered_val );
 
                 if ( $entered_val === false ) {
                     foreach ( $answers as $answer ) {

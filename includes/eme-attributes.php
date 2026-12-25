@@ -112,11 +112,7 @@ function eme_attributes_form( $eme_array ) {
 								echo "<option value='".esc_attr($name)."'>".esc_html($name)." (" . esc_html__( 'Not defined in templates', 'events-made-easy' ) . ')</option>';
 							}
 							foreach ( $attributes as $attribute ) {
-								if ( $attribute == $name ) {
-									echo "<option selected='selected'>" . esc_html( $attribute ) . '</option>';
-								} else {
-									echo '<option>' . esc_html( $attribute ) . '</option>';
-								}
+								echo "<option" . selected( $attribute, $name, false ) . ">" . esc_html( $attribute ) . '</option>';
 							}
 							?>
 						</select>

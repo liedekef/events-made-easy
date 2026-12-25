@@ -6342,11 +6342,7 @@ function eme_events_table( $message = '', $active_tab = '' ) {
 <?php
     $scope_default = $used_field_id ? 'all' : 'future';
     foreach ( $scope_names as $key => $value ) {
-        $selected = '';
-        if ( $key == $scope_default ) {
-            $selected = "selected='selected'";
-        }
-        echo "<option value='".esc_attr($key)."' $selected>".esc_html($value)."</option>"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $selected is hardcoded
+        echo "<option value='".esc_attr($key)."'" . selected($key, $scope_default, false) . ">".esc_html($value)."</option>";
     }
 ?>
         </select>
@@ -6431,11 +6427,7 @@ function eme_events_table( $message = '', $active_tab = '' ) {
         <select id="recurrences_scope" name="scope">
 <?php
     foreach ( $recurrence_scope_names as $key => $value ) {
-        $selected = '';
-        if ( $key == 'ongoing' ) {
-            $selected = "selected='selected'";
-        }
-        echo "<option value='".esc_attr($key)."' $selected>".esc_html($value)."</option>"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $selected is hardcoded
+        echo "<option value='".esc_attr($key)."'" . selected($key, 'ongoing', false) . ">".esc_html($value)."</option>";
     }
 ?>
         </select>
@@ -6472,11 +6464,7 @@ function eme_events_table( $message = '', $active_tab = '' ) {
         <select id="trash_scope" name="scope">
 <?php
     foreach ( $scope_names as $key => $value ) {
-        $selected = '';
-        if ( $key == 'all' ) {
-            $selected = "selected='selected'";
-        }
-        echo "<option value='".esc_attr($key)."' $selected>".esc_html($value)."</option>"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $selected is hardcoded
+        echo "<option value='".esc_attr($key)."'" . selected($key, 'all', false) . ">".esc_html($value)."</option>";
     }
 ?>
         </select>
@@ -8608,10 +8596,8 @@ function eme_meta_box_div_event_location( $event ) {
 <?php
         $selected_location = $location_0;
         foreach ( $locations as $tmp_location ) {
-            $selected = '';
             if ( isset( $location['location_id'] ) && $tmp_location['location_id'] == $location['location_id'] ) {
                 $selected_location = $location;
-                $selected          = "selected='selected' ";
             }
 ?>
         <option value="<?php echo esc_attr( $tmp_location['location_id'] ); ?>" <?php selected( isset( $location['location_id'] ) && $tmp_location['location_id'] == $location['location_id'] ); ?>><?php echo esc_html( eme_translate( $tmp_location['location_name'] ) ); ?></option>
@@ -9071,15 +9057,9 @@ function eme_meta_box_div_event_rsvp( $event, $pdf_templates_array ) {
         <td><input id="price" type="text" size="8" name="price" style="field-sizing: content; min-width: 100px; max-width: 500px;" title="<?php esc_attr_e( 'For multiprice events, separate the values by \'||\'', 'events-made-easy' ); ?>" value="<?php echo esc_html( $event['price'] ); ?>">
             <select id="currency" name="currency">
 <?php
+    $selected_currency = $event['currency'] ? $event['currency'] : get_option( 'eme_default_currency' );
     foreach ( $currency_array as $key => $value ) {
-        if ( $event['currency'] && ( $event['currency'] == $key ) ) {
-            $selected = "selected='selected'";
-        } elseif ( ! $event['currency'] && ( $key == get_option( 'eme_default_currency' ) ) ) {
-            $selected = "selected='selected'";
-        } else {
-            $selected = '';
-        }
-        echo "<option value='".esc_attr($key)."' $selected>".esc_html($value)."</option>"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $selected is hardcoded
+        echo "<option value='".esc_attr($key)."'" . selected($key, $selected_currency, false) . ">".esc_html($value)."</option>";
     }
 ?>
             </select>

@@ -649,12 +649,11 @@ function eme_fs_getstatusselect( $more ) {
 }
 
 function eme_fs_getbinaryselect( $name, $field_id, $default ) {
-    $selected_yes = $default == 1 ? "selected='selected'" : '';
-    $selected_no  = $default != 1 ? "selected='selected'" : '';
-    $val  = "<select name='" . esc_attr( $name ) . "' id='" . esc_attr( $field_id ) . "' class='eme_snapselect'>";
-    $val .= "<option value='0' $selected_no>"  . esc_html__( 'No',  'events-made-easy' ) . '</option>';
-    $val .= "<option value='1' $selected_yes>" . esc_html__( 'Yes', 'events-made-easy' ) . '</option>';
-    $val .= '</select>';
+    $selected = ( $default == 1 ) ? '1' : '0';
+    $val      = "<select name='" . esc_attr( $name ) . "' id='" . esc_attr( $field_id ) . "' class='eme_snapselect'>";
+    $val     .= "<option value='0'" . selected( $selected, '0', false ) . ">"  . esc_html__( 'No',  'events-made-easy' ) . '</option>';
+    $val     .= "<option value='1'" . selected( $selected, '1', false ) . ">" . esc_html__( 'Yes', 'events-made-easy' ) . '</option>';
+    $val     .= '</select>';
     return $val;
 }
 

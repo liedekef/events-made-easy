@@ -176,6 +176,8 @@ function eme_add_multibooking_form( $events, $template_id_header = 0, $template_
             $form_html .= "<input type='hidden' name='simple_multibooking' value='1'>";
         } else {
             $form_html .= "<input type='hidden' name='eme_multibooking_tpl_id' value='$template_id_entry'>";
+            $tpl_ids    = join( ',', array_map( 'intval', [ $template_id_header, $template_id_entry, $multiprice_template_id_entry, $template_id_footer ] ) );
+            $form_html .= "<input type='hidden' name='eme_form_tpls' value='$tpl_ids'><input type='hidden' name='eme_form_sig' value='" . wp_hash( "eme_form_tpls $tpl_ids" ) . "'>";
         }
     }
     if ( $eme_register_empty_seats ) {
@@ -2255,18 +2257,7 @@ function eme_get_booking_post_answers( $booking, $include_dynamicdata = 1 ) {
                     // to store it, we make it a simple "multi" string using eme_convert_array2multi, so later on when we need to parse the values
                     // (when editing a booking), we can re-convert it to an array with eme_convert_multi2array (see eme_formfields.php)
 
-                    // for extra_charge fields that return an array, verify the values
-                    if ( $formfield['extra_charge'] && eme_is_multifield( $formfield['field_type'] ) ) {
-                        if (!is_array($value)) {
-                            $values  = [ $value ];
-                        } else {
-                            $values  = $value;
-                        }
-                        if ( ! empty( array_diff( $values, eme_convert_multi2array( $formfield['field_values'] ) ) ) ) {
-                            // values found that are not defined: use the max!
-                            $value = max( me_convert_multi2array( $formfield['field_values'] ) );
-                        }
-                    }
+                    $value = eme_check_extra_charge_value( $formfield, $value );
 
                     if ( is_array( $value ) ) {
                         $value = eme_convert_array2multi( $value );
@@ -2320,18 +2311,7 @@ function eme_get_booking_post_answers( $booking, $include_dynamicdata = 1 ) {
                             // to store it, we make it a simple "multi" string using eme_convert_array2multi, so later on when we need to parse the values
                             // (when editing a booking), we can re-convert it to an array with eme_convert_multi2array (see eme_formfields.php)
 
-                            // for extra_charge fields that return an array, verify the values
-                            if ( $formfield['extra_charge'] && eme_is_multifield( $formfield['field_type'] ) ) {
-                                if (!is_array($value)) {
-                                    $values  = [ $value ];
-                                } else {
-                                    $values  = $value;
-                                }
-                                if ( ! empty( array_diff( $values, eme_convert_multi2array( $formfield['field_values'] ) ) ) ) {
-                                    // values found that are not defined: use the max!
-                                    $value = max( me_convert_multi2array( $formfield['field_values'] ) );
-                                }
-                            }
+                            $value = eme_check_extra_charge_value( $formfield, $value );
 
                             if ( is_array( $value ) ) {
                                 $value = eme_convert_array2multi( $value );
@@ -2358,6 +2338,7 @@ function eme_get_booking_post_answers( $booking, $include_dynamicdata = 1 ) {
                                 'grouping_id'   => intval($group_id),
                                 'occurence_id'  => intval($occurence_id),
                                 'eme_grouping'  => intval($group_id),
+                                'dynamic'       => true,
                                 'occurence'     => intval($occurence_id),
                                 'type'          => $type,
                                 'related_id'    => $related_id,
@@ -2383,18 +2364,7 @@ function eme_get_booking_post_answers( $booking, $include_dynamicdata = 1 ) {
                 // to store it, we make it a simple "multi" string using eme_convert_array2multi, so later on when we need to parse the values
                 // (when editing a booking), we can re-convert it to an array with eme_convert_multi2array (see eme_formfields.php)
 
-                // for extra_charge fields that return an array, verify the values
-                if ( $formfield['extra_charge'] && eme_is_multifield( $formfield['field_type'] ) ) {
-                    if (!is_array($value)) {
-                        $values  = [ $value ];
-                    } else {
-                        $values  = $value;
-                    }
-                    if ( ! empty( array_diff( $values, eme_convert_multi2array( $formfield['field_values'] ) ) ) ) {
-                        // values found that are not defined: use the max!
-                        $value = max( me_convert_multi2array( $formfield['field_values'] ) );
-                    }
-                }
+                $value = eme_check_extra_charge_value( $formfield, $value );
 
                 if ( is_array( $value ) ) {
                     $value = eme_convert_array2multi( $value );
@@ -2459,10 +2429,20 @@ function eme_store_booking_answers( $booking, $do_update = 1 ) {
     $booking['booking_id']=$booking_id;
 
     $answer_ids_seen = [];
+    $seen            = [];
+    $allowed         = null;
     $found_answers   = eme_get_booking_post_answers( $booking );
     foreach ( $found_answers as $answer ) {
-        if ( $answer['extra_charge'] && is_numeric( $answer['answer'] ) ) {
-            $extra_charge += $answer['answer'];
+        if ( $answer['extra_charge'] ) {
+            $amount = eme_extra_charge_amount( $answer['answer'] );
+            // a reduction only counts once, and only for a field the visitor was really shown
+            if ( $amount < 0 && ! eme_is_admin_request() ) {
+                $allowed = $allowed ?? eme_allowed_reduction_keys( $booking );
+                if ( ! eme_use_reduction( $answer, $allowed, $seen ) ) {
+                    $amount = 0;
+                }
+            }
+            $extra_charge += $amount;
         }
         if ( $do_update ) {
             $answer_id = eme_get_answerid( $all_answers, $answer['related_id'], $answer['type'], $answer['field_id'], $answer['eme_grouping'], $answer['occurence'] );

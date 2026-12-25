@@ -1131,22 +1131,22 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
         ];
         return $res;
     }
-    if ( ! empty( $_POST['transferto_membershipid'] ) ) {
-        $orig_membership_id = $membership_id;
-        $membership_id      = intval( $_POST['transferto_membershipid'] );
-        // move all data from the original membership in $_POST to the new membership id too, so other membership code (like eme_store_member_answers) can work as expected with the new membership id
-        foreach ( array_keys($_POST) as $key ) {
-            $key = eme_sanitize_request( $key );
-            if ( is_array( $_POST[ $key ] ) && isset( $_POST[ $key ][ $orig_membership_id ] ) ) {
-                $_POST[ $key ][ $membership_id ] = eme_sanitize_request( $_POST[ $key ][ $orig_membership_id ] );
-            }
-        }
-        $transfer = 1;
-    }
-
     $eme_is_admin_request = eme_is_admin_request();
     if ( $eme_is_admin_request) {
         check_admin_referer( 'eme_admin', 'eme_admin_nonce' );
+
+        if ( ! empty( $_POST['transferto_membershipid'] ) ) {
+            $orig_membership_id = $membership_id;
+            $membership_id      = intval( $_POST['transferto_membershipid'] );
+            // move all data from the original membership in $_POST to the new membership id too, so other membership code (like eme_store_member_answers) can work as expected with the new membership id
+            foreach ( array_keys($_POST) as $key ) {
+                $key = eme_sanitize_request( $key );
+                if ( is_array( $_POST[ $key ] ) && isset( $_POST[ $key ][ $orig_membership_id ] ) ) {
+                    $_POST[ $key ][ $membership_id ] = eme_sanitize_request( $_POST[ $key ][ $orig_membership_id ] );
+                }
+            }
+            $transfer = 1;
+        }
 
         if ( isset( $_POST['status'] ) ) {
             $member['status'] = intval( $_POST['status'] );
@@ -3986,95 +3986,17 @@ function eme_dyndata_member_ajax() {
                 } else {
                     $grouping = intval( $condition['grouping'] );
                 }
-                if ( $condition['field'] == '#_GROUPS' ) {
-                    // the groups of the person these details match (if we may use that person), no wp id involved.
-                    // No match means a new person, and a new person has no groups.
-                    $group_person = eme_get_usable_person_by_post( current_user_can( get_option( 'eme_cap_edit_members' ) ) );
-                    $group_names  = $group_person ? eme_get_persongroup_names( $group_person['person_id'] ) : [];
-                    $entered_val  = join( ',', array_map( 'esc_html', $group_names ) );
-                } else {
-                    // indicate "1" to make sure the answers are taken from the POST, and not from the existing member
-                    $entered_val = eme_replace_member_placeholders( $condition['field'], $membership, $member, 'html', '', 1 );
+                $entered_val = eme_dyndata_member_entered( $condition, $membership, $member );
+                $occurrences = eme_dyndata_occurrences( $condition, $entered_val );
+                if ( $occurrences === null ) {
+                    continue;
                 }
-
-                if ( $condition['condition'] == 'eq' && $entered_val == $condition['condval'] ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    $form_html .= eme_replace_dynamic_membership_formfields_placeholders( $membership, $member, $template, $grouping );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
+                $template   = eme_get_template_format( $condition['template_id'] );
+                $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
+                for ( $i = 0; $i < $occurrences; $i++ ) {
+                    $form_html .= eme_replace_dynamic_membership_formfields_placeholders( $membership, $member, $template, $grouping, $i );
                 }
-                if ( $condition['condition'] == 'ne' && $entered_val != $condition['condval'] ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    $form_html .= eme_replace_dynamic_membership_formfields_placeholders( $membership, $member, $template, $grouping );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'contains' && strpos( $entered_val, $condition['condval'] ) !== false ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    $form_html .= eme_replace_dynamic_membership_formfields_placeholders( $membership, $member, $template, $grouping );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'notcontains' && strpos( $entered_val, $condition['condval'] ) === false ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    $form_html .= eme_replace_dynamic_membership_formfields_placeholders( $membership, $member, $template, $grouping );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'incsv' && ( in_array( $condition['condval'], explode( ',', $entered_val ) ) || in_array( $condition['condval'], explode( ', ', $entered_val ) ) ) ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    $form_html .= eme_replace_dynamic_membership_formfields_placeholders( $membership, $member, $template, $grouping );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'notincsv' && ! ( in_array( $condition['condval'], explode( ',', $entered_val ) ) || in_array( $condition['condval'], explode( ', ', $entered_val ) ) ) ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    $form_html .= eme_replace_dynamic_membership_formfields_placeholders( $membership, $member, $template, $grouping );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'lt' && $entered_val < $condition['condval'] ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    if ( $condition['repeat'] ) {
-                        $entered_val          = intval( $entered_val );
-                        $condition['condval'] = intval( $condition['condval'] );
-                        for ( $i = $entered_val;$i < $condition['condval'];$i++ ) {
-                            $form_html .= eme_replace_dynamic_membership_formfields_placeholders( $membership, $member, $template, $grouping, $i - $entered_val );
-                        }
-                    } else {
-                        $form_html .= eme_replace_dynamic_membership_formfields_placeholders( $membership, $member, $template, $grouping );
-                    }
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'gt' && $entered_val > $condition['condval'] ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    if ( $condition['repeat'] ) {
-                        $entered_val          = intval( $entered_val );
-                        $condition['condval'] = intval( $condition['condval'] );
-                        for ( $i = $condition['condval'];$i < $entered_val;$i++ ) {
-                            $form_html .= eme_replace_dynamic_membership_formfields_placeholders( $membership, $member, $template, $grouping, $i - $condition['condval'] );
-                        }
-                    } else {
-                        $form_html .= eme_replace_dynamic_membership_formfields_placeholders( $membership, $member, $template, $grouping );
-                    }
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'ge' && $entered_val >= $condition['condval'] ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    if ( $condition['repeat'] ) {
-                        $entered_val          = intval( $entered_val );
-                        $condition['condval'] = intval( $condition['condval'] );
-                        for ( $i = $condition['condval'];$i <= $entered_val;$i++ ) {
-                            $form_html .= eme_replace_dynamic_membership_formfields_placeholders( $membership, $member, $template, $grouping, $i - $condition['condval'] );
-                        }
-                    } else {
-                        $form_html .= eme_replace_dynamic_membership_formfields_placeholders( $membership, $member, $template, $grouping );
-                    }
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
+                $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
             }
         }
     }
@@ -4101,18 +4023,7 @@ function eme_get_member_post_answers( $member, $include_dynamicdata = 1, $origin
                             // for multivalue fields like checkbox, the value is in fact an array
                             // to store it, we make it a simple "multi" string using eme_convert_array2multi, so later on when we need to parse the values
                             // (when editing a member), we can re-convert it to an array with eme_convert_multi2array (see eme_formfields.php)
-                            // for extra_charge fields that return an array, verify the values
-                            if ( $formfield['extra_charge'] && eme_is_multifield( $formfield['field_type'] ) ) {
-                                if (!is_array($value)) {
-                                    $values  = [ $value ];
-                                } else {
-                                    $values  = $value;
-                                }
-                                if ( ! empty( array_diff( $values, eme_convert_multi2array( $formfield['field_values'] ) ) ) ) {
-                                    // values found that are not defined: use the max!
-                                    $value = max( eme_convert_multi2array( $formfield['field_values'] ) );
-                                }
-                            }
+                            $value = eme_check_extra_charge_value( $formfield, $value );
 
                             if ( is_array( $value ) ) {
                                 $value = eme_convert_array2multi( $value );
@@ -4142,6 +4053,7 @@ function eme_get_member_post_answers( $member, $include_dynamicdata = 1, $origin
                                 'grouping_id'   => $group_id,
                                 'occurence_id'  => $occurence_id,
                                 'eme_grouping'  => $group_id,
+                                'dynamic'       => true,
                                 'occurence'     => $occurence_id,
                                 'type'          => $type,
                                 'related_id'    => $related_id,
@@ -4168,18 +4080,7 @@ function eme_get_member_post_answers( $member, $include_dynamicdata = 1, $origin
                     // for multivalue fields like checkbox, the value is in fact an array
                     // to store it, we make it a simple "multi" string using eme_convert_array2multi, so later on when we need to parse the values
                     // (when editing a booking), we can re-convert it to an array with eme_convert_multi2array (see eme_formfields.php)
-                    // for extra_charge fields that return an array, verify the values
-                    if ( $formfield['extra_charge'] && eme_is_multifield( $formfield['field_type'] ) ) {
-                        if (!is_array($value)) {
-                            $values  = [ $value ];
-                        } else {
-                            $values  = $value;
-                        }
-                        if ( ! empty( array_diff( $values, eme_convert_multi2array( $formfield['field_values'] ) ) ) ) {
-                            // values found that are not defined: use the max!
-                            $value = max( eme_convert_multi2array( $formfield['field_values'] ) );
-                        }
-                    }
+                    $value = eme_check_extra_charge_value( $formfield, $value );
                     if ( is_array( $value ) ) {
                         $value = eme_convert_array2multi( $value );
                     }
@@ -4225,18 +4126,7 @@ function eme_get_member_post_answers( $member, $include_dynamicdata = 1, $origin
                 // for multivalue fields like checkbox, the value is in fact an array
                 // to store it, we make it a simple "multi" string using eme_convert_array2multi, so later on when we need to parse the values
                 // (when editing a booking), we can re-convert it to an array with eme_convert_multi2array (see eme_formfields.php)
-                // for extra_charge fields that return an array, verify the values
-                if ( $formfield['extra_charge'] && eme_is_multifield( $formfield['field_type'] ) ) {
-                    if (!is_array($value)) {
-                        $values  = [ $value ];
-                    } else {
-                        $values  = $value;
-                    }
-                    if ( ! empty( array_diff( $values, eme_convert_multi2array( $formfield['field_values'] ) ) ) ) {
-                        // values found that are not defined: use the max!
-                        $value = max( eme_convert_multi2array( $formfield['field_values'] ) );
-                    }
-                }
+                $value = eme_check_extra_charge_value( $formfield, $value );
                 if ( is_array( $value ) ) {
                     $value = eme_convert_array2multi( $value );
                 }
@@ -4298,10 +4188,20 @@ function eme_store_member_answers( $member, $do_update = 1, $original_post_membe
     $person_id = $member['person_id'];
 
     $answer_ids_seen = [];
+    $seen            = [];
+    $allowed         = null;
     $found_answers   = eme_get_member_post_answers( member: $member, original_post_memberdata: $original_post_memberdata );
     foreach ( $found_answers as $answer ) {
-        if ( $answer['extra_charge'] && is_numeric( $answer['answer'] ) ) {
-            $extra_charge += $answer['answer'];
+        if ( $answer['extra_charge'] ) {
+            $amount = eme_extra_charge_amount( $answer['answer'] );
+            // a reduction only counts once, and only for a field the visitor was really shown
+            if ( $amount < 0 && ! eme_is_admin_request() ) {
+                $allowed = $allowed ?? eme_allowed_member_reduction_keys( $member );
+                if ( ! eme_use_reduction( $answer, $allowed, $seen ) ) {
+                    $amount = 0;
+                }
+            }
+            $extra_charge += $amount;
         }
         if ( $do_update ) {
             $answer_id = eme_get_answerid( $all_answers, $answer['related_id'], $answer['type'], $answer['field_id'], $answer['eme_grouping'], $answer['occurence'] );
@@ -8143,3 +8043,40 @@ function eme_get_membership_cf_answers_groupingids( $membership_id ) {
 }
 
 ?>
+
+function eme_dyndata_member_entered( $condition, $membership, $member ) {
+    if ( $condition['field'] == '#_GROUPS' ) {
+        // the groups of the person these details match (if we may use that person), no wp id involved.
+        // No match means a new person, and a new person has no groups.
+        $group_person = eme_get_usable_person_by_post( current_user_can( get_option( 'eme_cap_edit_members' ) ) );
+        $group_names  = $group_person ? eme_get_persongroup_names( $group_person['person_id'] ) : [];
+        return join( ',', array_map( 'esc_html', $group_names ) );
+    }
+    // indicate "1" to make sure the answers are taken from the POST, and not from the existing member
+    return eme_replace_member_placeholders( $condition['field'], $membership, $member, 'html', '', 1 );
+}
+
+// the fields (field_id) and dynamic fields (grouping-occurrence-field_id) shown to this visitor
+function eme_allowed_member_reduction_keys( $member ) {
+    $membership = eme_get_membership( $member['membership_id'] );
+    if ( empty( $membership ) ) {
+        return [];
+    }
+    if ( ! eme_is_empty_string( $membership['properties']['member_form_text'] ) ) {
+        $format = $membership['properties']['member_form_text'];
+    } elseif ( ! empty( $membership['properties']['member_form_tpl'] ) ) {
+        $format = eme_get_template_format( $membership['properties']['member_form_tpl'] );
+    } else {
+        $format = '';
+    }
+
+    // a fake person id, so conditions are evaluated on the posted data (as when rendering)
+    $member['person_id'] = -1;
+    $member['member_id'] = 0;
+    return eme_reduction_keys(
+        $format,
+        $membership['properties']['dyndata'] ?? [],
+        $_POST['dynamic_member'][ $member['membership_id'] ] ?? [], // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only counted
+        fn( $condition ) => eme_dyndata_member_entered( $condition, $membership, $member )
+    );
+}

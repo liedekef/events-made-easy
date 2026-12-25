@@ -106,6 +106,7 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 = 3.4.2 (2026/12/) =
 * Fix for GHSA-rw7x-fcpm-8pjr
   Credit for flagging: errnex
+* Fix for extra charge issue, credit goes to PhantomTee
 
 = 3.4.1 (2026/12/25) =
 * Small payment gateway fixes

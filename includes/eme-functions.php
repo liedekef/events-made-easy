@@ -2616,95 +2616,17 @@ function eme_dyndata_rsvp_ajax() {
                     $grouping = intval( $condition['grouping'] );
                 }
 
-                if ( $condition['field'] == '#_GROUPS' ) {
-                    // the groups of the person these details match (if we may use that person), no wp id involved.
-                    // No match means a new person, and a new person has no groups.
-                    $group_person = eme_get_usable_person_by_post( $can_book_for_others );
-                    $group_names  = $group_person ? eme_get_persongroup_names( $group_person['person_id'] ) : [];
-                    $entered_val  = join( ',', array_map( 'esc_html', $group_names ) );
-                } else {
-                    // indicate "1" to make sure the answers are taken from the POST, and not from the existing member
-                    $entered_val = eme_replace_booking_placeholders( $condition['field'], $event, $fake_booking, 0, 'html', '', 1 );
+                $entered_val = eme_dyndata_rsvp_entered( $condition, $event, $fake_booking, $can_book_for_others );
+                $occurrences = eme_dyndata_occurrences( $condition, $entered_val );
+                if ( $occurrences === null ) {
+                    continue;
                 }
-
-                if ( $condition['condition'] == 'eq' && $entered_val == $condition['condval'] ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    $form_html .= eme_replace_dynamic_rsvp_formfields_placeholders( $event, $fake_booking, $template, $grouping );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
+                $template   = eme_get_template_format( $condition['template_id'] );
+                $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
+                for ( $i = 0; $i < $occurrences; $i++ ) {
+                    $form_html .= eme_replace_dynamic_rsvp_formfields_placeholders( $event, $fake_booking, $template, $grouping, $i );
                 }
-                if ( $condition['condition'] == 'ne' && $entered_val != $condition['condval'] ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    $form_html .= eme_replace_dynamic_rsvp_formfields_placeholders( $event, $fake_booking, $template, $grouping );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'contains' && strpos( $entered_val, $condition['condval'] ) !== false ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    $form_html .= eme_replace_dynamic_rsvp_formfields_placeholders( $event, $fake_booking, $template, $grouping );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'notcontains' && strpos( $entered_val, $condition['condval'] ) === false ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    $form_html .= eme_replace_dynamic_rsvp_formfields_placeholders( $event, $fake_booking, $template, $grouping );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'incsv' && ( in_array( $condition['condval'], explode( ',', $entered_val ) ) || in_array( $condition['condval'], explode( ', ', $entered_val ) ) ) ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    $form_html .= eme_replace_dynamic_rsvp_formfields_placeholders( $event, $fake_booking, $template, $grouping );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'notincsv' && ! ( in_array( $condition['condval'], explode( ',', $entered_val ) ) || in_array( $condition['condval'], explode( ', ', $entered_val ) ) ) ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    $form_html .= eme_replace_dynamic_rsvp_formfields_placeholders( $event, $fake_booking, $template, $grouping );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'lt' && $entered_val < $condition['condval'] ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    if ( $condition['repeat'] ) {
-                        $entered_val          = intval( $entered_val );
-                        $condition['condval'] = intval( $condition['condval'] );
-                        for ( $i = $entered_val;$i < $condition['condval'];$i++ ) {
-                            $form_html .= eme_replace_dynamic_rsvp_formfields_placeholders( $event, $fake_booking, $template, $grouping, $i - $entered_val );
-                        }
-                    } else {
-                        $form_html .= eme_replace_dynamic_rsvp_formfields_placeholders( $event, $fake_booking, $template, $grouping );
-                    }
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'gt' && $entered_val > $condition['condval'] ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    if ( $condition['repeat'] ) {
-                        $entered_val          = intval( $entered_val );
-                        $condition['condval'] = intval( $condition['condval'] );
-                        for ( $i = $condition['condval'];$i < $entered_val;$i++ ) {
-                            $form_html .= eme_replace_dynamic_rsvp_formfields_placeholders( $event, $fake_booking, $template, $grouping, $i - $condition['condval'] );
-                        }
-                    } else {
-                        $form_html .= eme_replace_dynamic_rsvp_formfields_placeholders( $event, $fake_booking, $template, $grouping );
-                    }
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
-                if ( $condition['condition'] == 'ge' && $entered_val >= $condition['condval'] ) {
-                    $template   = eme_get_template_format( $condition['template_id'] );
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_header'] ) );
-                    if ( $condition['repeat'] ) {
-                        $entered_val          = intval( $entered_val );
-                        $condition['condval'] = intval( $condition['condval'] );
-                        for ( $i = $condition['condval'];$i <= $entered_val;$i++ ) {
-                            $form_html .= eme_replace_dynamic_rsvp_formfields_placeholders( $event, $fake_booking, $template, $grouping, $i - $condition['condval'] );
-                        }
-                    } else {
-                        $form_html .= eme_replace_dynamic_rsvp_formfields_placeholders( $event, $fake_booking, $template, $grouping );
-                    }
-                    $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
-                }
+                $form_html .= eme_replace_generic_placeholders( eme_get_template_format( $condition['template_id_footer'] ) );
             }
         }
     }
@@ -5108,4 +5030,159 @@ function eme_sanitize_placeholder_output( $replacement, $target, $esc_html = fal
         $replacement = eme_neutralize_template_syntax( $replacement, $target );
     }
     return $replacement;
+}
+
+function eme_dyndata_rsvp_entered( $condition, $event, $booking, $can_book_for_others ) {
+    if ( $condition['field'] == '#_GROUPS' ) {
+        // the groups of the person these details match (if we may use that person), no wp id involved.
+        // No match means a new person, and a new person has no groups.
+        $group_person = eme_get_usable_person_by_post( $can_book_for_others );
+        $group_names  = $group_person ? eme_get_persongroup_names( $group_person['person_id'] ) : [];
+        return join( ',', array_map( 'esc_html', $group_names ) );
+    }
+    // indicate "1" to make sure the answers are taken from the POST, and not from the existing member
+    return eme_replace_booking_placeholders( $condition['field'], $event, $booking, 0, 'html', '', 1 );
+}
+
+// null: condition not met, otherwise the number of times the template is shown
+function eme_dyndata_occurrences( $condition, $entered_val ) {
+    $val = $condition['condval'];
+    $met = match ( $condition['condition'] ) {
+        'eq'          => $entered_val == $val,
+        'ne'          => $entered_val != $val,
+        'lt'          => $entered_val < $val,
+        'gt'          => $entered_val > $val,
+        'ge'          => $entered_val >= $val,
+        'contains'    => strpos( $entered_val, $val ) !== false,
+        'notcontains' => strpos( $entered_val, $val ) === false,
+        'incsv'       => in_array( $val, explode( ',', $entered_val ) ) || in_array( $val, explode( ', ', $entered_val ) ),
+        'notincsv'    => ! ( in_array( $val, explode( ',', $entered_val ) ) || in_array( $val, explode( ', ', $entered_val ) ) ),
+        default       => false,
+    };
+    if ( ! $met ) {
+        return null;
+    }
+    if ( empty( $condition['repeat'] ) ) {
+        return 1;
+    }
+    return match ( $condition['condition'] ) {
+        'lt'    => max( 0, intval( $val ) - intval( $entered_val ) ),
+        'gt'    => max( 0, intval( $entered_val ) - intval( $val ) ),
+        'ge'    => max( 0, intval( $entered_val ) - intval( $val ) + 1 ),
+        default => 1,
+    };
+}
+
+function eme_check_extra_charge_value( $formfield, $value ) {
+    if ( ! $formfield['extra_charge'] || eme_is_admin_request() ) {
+        return $value;
+    }
+    if ( eme_is_multifield( $formfield['field_type'] ) ) {
+        $allowed = eme_convert_multi2array( $formfield['field_values'] );
+        $values  = array_unique( (array) $value );
+        $multi   = in_array( $formfield['field_type'], [ 'dropdown_multi', 'checkbox', 'checkbox_vertical' ] );
+        if ( array_diff( $values, $allowed ) || ( ! $multi && count( $values ) > 1 ) ) {
+            return max( $allowed );
+        }
+        return $multi ? $values : reset( $values );
+    }
+    if ( in_array( $formfield['field_type'], [ 'hidden', 'readonly' ] ) ) {
+        $fixed = eme_translate( $formfield['field_tags'] );
+        return empty( $fixed ) ? $formfield['field_values'] : $fixed;
+    }
+    // free input: never allow a reduction
+    if ( is_array( $value ) ) {
+        return '';
+    }
+    return is_numeric( $value ) ? max( 0, $value ) : $value;
+}
+
+function eme_extra_charge_amount( $answer ) {
+    $amount = 0;
+    foreach ( eme_convert_multi2array( $answer ) as $part ) {
+        if ( is_numeric( $part ) ) {
+            $amount += $part;
+        }
+    }
+    return $amount;
+}
+
+// the fields (field_id) and dynamic fields (grouping-occurrence-field_id) shown to this visitor
+function eme_allowed_reduction_keys( $booking ) {
+    $event = eme_get_event( $booking['event_id'] );
+    if ( empty( $event ) ) {
+        return [];
+    }
+    $formats = [];
+    if ( empty( $_POST['eme_is_multibooking'] ) ) {
+        if ( ! eme_is_empty_string( $event['event_registration_form_format'] ) ) {
+            $formats[] = $event['event_registration_form_format'];
+        } elseif ( $event['event_properties']['event_registration_form_format_tpl'] > 0 ) {
+            $formats[] = eme_get_template_format( $event['event_properties']['event_registration_form_format_tpl'] );
+        } else {
+            $formats[] = get_option( 'eme_registration_form_format' );
+        }
+    } elseif ( isset( $_POST['eme_form_tpls'], $_POST['eme_form_sig'] ) ) {
+        $tpl_ids = eme_sanitize_request( $_POST['eme_form_tpls'] );
+        if ( is_string( $tpl_ids ) && hash_equals( wp_hash( "eme_form_tpls $tpl_ids" ), (string) eme_sanitize_request( $_POST['eme_form_sig'] ) ) ) {
+            foreach ( array_filter( array_map( 'intval', explode( ',', $tpl_ids ) ) ) as $tpl_id ) {
+                $formats[] = eme_get_template_format( $tpl_id );
+            }
+        }
+    }
+
+    // a fake person id, so conditions are evaluated on the posted data (as when rendering)
+    $booking['person_id']  = -1;
+    $booking['booking_id'] = 0;
+    return eme_reduction_keys(
+        join( ' ', $formats ),
+        $event['event_properties']['rsvp_dyndata'] ?? [],
+        $_POST['dynamic_bookings'][ $booking['event_id'] ] ?? [], // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only counted
+        fn( $condition ) => eme_dyndata_rsvp_entered( $condition, $event, $booking, eme_user_can_book_for_others( $event ) )
+    );
+}
+
+function eme_reduction_keys( $format, $conditions, $posted, $entered ) {
+    $allowed = [];
+    foreach ( eme_format_field_ids( $format ) as $field_id ) {
+        $allowed[ $field_id ] = true;
+    }
+    foreach ( $conditions as $count => $condition ) {
+        if ( empty( $condition['field'] ) ) {
+            continue;
+        }
+        $grouping = empty( $condition['grouping'] ) ? $count : intval( $condition['grouping'] );
+        // more occurrences than posted can't matter, so cap the loop
+        $occurrences = min( count( $posted[ $grouping ] ?? [] ), (int) eme_dyndata_occurrences( $condition, $entered( $condition ) ) );
+        $field_ids   = eme_format_field_ids( eme_get_template_format( $condition['template_id'] ) );
+        for ( $i = 0; $i < $occurrences; $i++ ) {
+            foreach ( $field_ids as $field_id ) {
+                $allowed[ "$grouping-$i-$field_id" ] = true;
+            }
+        }
+    }
+    return $allowed;
+}
+
+// true the first time an allowed field or dynamic occurrence is seen
+function eme_use_reduction( $answer, $allowed, &$seen ) {
+    $key = empty( $answer['dynamic'] ) ? $answer['field_id'] : "{$answer['eme_grouping']}-{$answer['occurence']}-{$answer['field_id']}";
+    if ( isset( $seen[ $key ] ) || ! isset( $allowed[ $key ] ) ) {
+        return false;
+    }
+    $seen[ $key ] = true;
+    return true;
+}
+
+// all field ids used in a form format, via #_FIELD{id} or #_FIELD{name}
+function eme_format_field_ids( $format ) {
+    preg_match_all( '/#(?:REQ)?_(?:RESP)?FIELD\{([^{}]+)\}/', (string) $format, $matches );
+    $ids = [];
+    foreach ( $matches[1] as $ref ) {
+        $formfield = eme_get_formfield( $ref );
+        if ( ! empty( $formfield ) ) {
+            $ids[] = intval( $formfield['field_id'] );
+        }
+    }
+    return array_unique( $ids );
 }

@@ -806,8 +806,10 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
         $entered_val = apply_filters( 'eme_field_value_filter', $formfield, $field_name, $entered_val );
     }
 
-    if ( ! is_array( $entered_val ) && eme_is_multi( $entered_val ) ) {
-        $entered_val = eme_convert_multi2array( $entered_val );
+    // only these field types work with an array of values, all others keep the value as is (it may legitimately contain '||')
+    $is_array_field = in_array( $formfield['field_type'], [ 'checkbox', 'checkbox_vertical' ] ) || ( $formfield['field_type'] == 'dropdown_multi' && $force_single != 1 );
+    if ( $is_array_field && ! is_array( $entered_val ) ) {
+        $entered_val = eme_convert_multi2array( (string) $entered_val );
     }
 
     if ( $ro ) {
@@ -878,10 +880,10 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
         case 'url':
             # for text fields
             $value = eme_neutralize_scalar( $entered_val );
-            if ( empty( $value ) ) {
+            if ( $value === '' ) {
                 $value = eme_translate( $field_tags );
             }
-            if ( empty( $value ) ) {
+            if ( $value === '' ) {
                 $value = $field_values;
             }
             $value = esc_attr( $value );
@@ -908,10 +910,10 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             break;
         case 'readonly':
             $value = eme_neutralize_scalar( $entered_val );
-            if ( empty( $value ) ) {
+            if ( $value === '' ) {
                 $value = eme_translate( $field_tags );
             }
-            if ( empty( $value ) ) {
+            if ( $value === '' ) {
                 $value = $field_values;
             }
             $value = esc_attr( $value );
@@ -934,11 +936,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             $new_attrs = eme_merge_classes_into_attrs('eme_snapselect', $field_attributes) . ' ' . $disabled;
             $html = eme_ui_select( $entered_val, $field_name, $my_arr, '', $required, '', $new_attrs );
             if ( $ro ) {
-                $vals = is_array( $entered_val ) ? $entered_val : [ $entered_val ];
-                foreach ( $vals as $v ) {
-                    $v = eme_neutralize_scalar( $v );
-                    $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( $v ) . "'>";
-                }
+                $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( eme_neutralize_scalar( $entered_val ) ) . "'>";
             }
             break;
         case 'dropdown_multi':
@@ -963,20 +961,21 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
                 $html = eme_ui_multiselect( $entered_val, $field_name, $my_arr, 5, '', $required, '', $new_attrs );
             }
             if ( $ro ) {
+                $hidden_name = $force_single == 1 ? $field_name : $field_name . '[]';
                 $vals = is_array( $entered_val ) ? $entered_val : [ $entered_val ];
                 foreach ( $vals as $v ) {
                     $v = eme_neutralize_scalar( $v );
-                    $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( $v ) . "'>";
+                    $html .= "<input type='hidden' name='" . esc_attr( $hidden_name ) . "' value='" . esc_attr( $v ) . "'>";
                 }
             }
             break;
         case 'textarea':
             # textarea
             $value = eme_neutralize_scalar( $entered_val );
-            if ( empty( $value ) ) {
+            if ( $value === '' ) {
                 $value = eme_translate( $field_tags );
             }
-            if ( empty( $value ) ) {
+            if ( $value === '' ) {
                 $value = $field_values;
             }
             $value = esc_html( $value );
@@ -993,11 +992,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             }
             $html = eme_ui_radio( $entered_val, $field_name, $my_arr, true, $required, '', $field_attributes . ' ' . $disabled );
             if ( $ro ) {
-                $vals = is_array( $entered_val ) ? $entered_val : [ $entered_val ];
-                foreach ( $vals as $v ) {
-                    $v = eme_neutralize_scalar( $v );
-                    $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( $v ) . "'>";
-                }
+                $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( eme_neutralize_scalar( $entered_val ) ) . "'>";
             }
             break;
         case 'radiobox_vertical':
@@ -1011,11 +1006,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             }
             $html = eme_ui_radio( $entered_val, $field_name, $my_arr, false, $required, '', $field_attributes . ' ' . $disabled );
             if ( $ro ) {
-                $vals = is_array( $entered_val ) ? $entered_val : [ $entered_val ];
-                foreach ( $vals as $v ) {
-                    $v = eme_neutralize_scalar( $v );
-                    $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( $v ) . "'>";
-                }
+                $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( eme_neutralize_scalar( $entered_val ) ) . "'>";
             }
             break;
         case 'checkbox':
@@ -1038,10 +1029,11 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
                 $html .= '</div>';
             }
             if ( $ro ) {
+                $hidden_name = $field_name . '[]';
                 $vals = is_array( $entered_val ) ? $entered_val : [ $entered_val ];
                 foreach ( $vals as $v ) {
                     $v = eme_neutralize_scalar( $v );
-                    $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( $v ) . "'>";
+                    $html .= "<input type='hidden' name='" . esc_attr( $hidden_name ) . "' value='" . esc_attr( $v ) . "'>";
                 }
             }
             break;
@@ -1065,10 +1057,11 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
                 $html .= '</div>';
             }
             if ( $ro ) {
+                $hidden_name = $field_name . '[]';
                 $vals = is_array( $entered_val ) ? $entered_val : [ $entered_val ];
                 foreach ( $vals as $v ) {
                     $v = eme_neutralize_scalar( $v );
-                    $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( $v ) . "'>";
+                    $html .= "<input type='hidden' name='" . esc_attr( $hidden_name ) . "' value='" . esc_attr( $v ) . "'>";
                 }
             }
             break;
@@ -1182,7 +1175,6 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             if ( empty( $dateformat ) ) {
                 $dateformat = EME_WP_DATE_FORMAT .' '. EME_WP_TIME_FORMAT;
             }
-            $dateformat = $field_attributes;
             if ( $ro ) {
                 $html .= "<input $required_att readonly='readonly' type='text' name='{$field_name}' id='{$field_name}' value='$value' class='eme_formfield $class'>";
             } else {
@@ -1213,7 +1205,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             if ( $ro ) {
                 $html .= "<input $required_att readonly='readonly' type='text' name='{$field_name}' id='{$field_name}' value='$value' class='eme_formfield $class'>";
             } else {
-                $html .= "<input $required_att readonly='readonly' $disabled type='text' name='{$field_name}' id='{$field_name}' data-date='$js_value' data-format='$dateformat' class='eme_formfield_ftime $class'>";
+                $html .= "<input $required_att readonly='readonly' $disabled type='text' name='{$field_name}' id='{$field_name}' data-date='$js_value' data-format='$dateformat' class='eme_formfield eme_formfield_ftime $class'>";
             }
             break;
         case 'datalist':

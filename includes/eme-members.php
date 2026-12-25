@@ -8042,8 +8042,6 @@ function eme_get_membership_cf_answers_groupingids( $membership_id ) {
     return $wpdb->get_col( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 }
 
-?>
-
 function eme_dyndata_member_entered( $condition, $membership, $member ) {
     if ( $condition['field'] == '#_GROUPS' ) {
         // the groups of the person these details match (if we may use that person), no wp id involved.

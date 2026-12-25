@@ -227,7 +227,7 @@ function eme_person_shortcode( $atts ) {
     $random_id = isset( $_GET['prid'] ) ? eme_sanitize_request( $_GET['prid'] ) : '';
     if ( ! empty( $random_id ) && isset( $_GET['eme_frontend_nonce'] ) && wp_verify_nonce( eme_sanitize_request( $_GET['eme_frontend_nonce'] ), 'eme_person_' . $random_id ) ) {
         $person = eme_get_person_by_randomid( $random_id );
-    } elseif ( ! empty( $atts['person_id'] ) ) {²
+    } elseif ( ! empty( $atts['person_id'] ) ) {
         $person = eme_get_person( intval( $atts['person_id'] ) );
     } elseif ( is_user_logged_in() ) {
         $wp_id  = get_current_user_id();

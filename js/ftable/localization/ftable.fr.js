@@ -32,9 +32,9 @@ FTable.setMessages({
     printTable: '🖨️  Print',
     cloneRecord: 'Clone Record',
     resetSorting: 'Réinitialiser le tri',
-    resetTable: "Réinitialiser le tableau",
+    resetTable: 'Réinitialiser le tableau',
     resetTableConfirm: 'Cela réinitialisera la visibilité des colonnes, la largeur des colonnes et la taille de la page à leurs valeurs par défaut. Voulez-vous continuer ?',
     resetTableTooltip: "Réinitialise la visibilité des colonnes, la largeur des colonnes et la taille de la page aux valeurs par défaut. Le tri n'est pas affecté.",
     resetSearch: 'Réinitialiser',
-    columnSelectButton: "⊞ Colonnes'
+    columnSelectButton: '⊞ Colonnes'
 });

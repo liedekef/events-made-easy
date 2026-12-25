@@ -103,13 +103,15 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
+= 3.4.2 (2026/12/) =
+* Fix for GHSA-rw7x-fcpm-8pjr
+  Credit for flagging: errnex
+
 = 3.4.1 (2026/12/25) =
 * Small payment gateway fixes
 * Make sure no shortcodes can get injected and interpreted via input
   Credit for flagging: Locutus
 * Added pagination support to locations
-* Fix for GHSA-rw7x-fcpm-8pjr
-  Credit for flagging: errnex
 
 = 3.4.0 (2026/12/23) =
 * Simplified Stripe API (the php SDK became too large)

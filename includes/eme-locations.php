@@ -1043,10 +1043,12 @@ function eme_get_locations_by_distance( $longitude, $latitude, $distance, $locat
     return $locations;
 }
 
-function eme_get_locations( $eventful = false, $scope = 'all', $category = '', $notcategory = '', $limit = 0, $ignore_filter = false, $random_order = false, $author = '', $contact_person = '' ) {
+function eme_get_locations( $eventful = false, $scope = 'all', $category = '', $notcategory = '', $limit = 0, $ignore_filter = false, $random_order = false, $author = '', $contact_person = '', $offset = 0 ) {
     global $wpdb;
     $locations_table = EME_DB_PREFIX . EME_LOCATIONS_TBNAME;
     $locations       = [];
+    $limit           = intval( $limit );
+    $offset          = max( 0, intval( $offset ) );
 
     $location_id_arr = [];
     $location_id     = '';
@@ -1160,6 +1162,11 @@ function eme_get_locations( $eventful = false, $scope = 'all', $category = '', $
             }
             // sort on the key (name/id pair)
             ksort( $locations );
+            if ( $limit > 0 ) {
+                $locations = array_slice( $locations, $offset, $limit );
+            } elseif ( $offset > 0 ) {
+                $locations = array_slice( $locations, $offset );
+            }
         }
     } else {
         $conditions = [];
@@ -1250,16 +1257,18 @@ function eme_get_locations( $eventful = false, $scope = 'all', $category = '', $
             $where = ' AND ' . $where;
         }
 
+        $limit_sql = '';
         if ( $limit > 0 ) {
-            $limit = " LIMIT $limit";
-        } else {
-            $limit = '';
+            $limit_sql = " LIMIT $limit";
+            if ( $offset > 0 ) {
+                $limit_sql .= " OFFSET $offset";
+            }
         }
 
         if ( $random_order ) {
-            $sql = "SELECT * FROM $locations_table WHERE location_name != '' $where ORDER BY RAND() $limit";
+            $sql = "SELECT * FROM $locations_table WHERE location_name != '' $where ORDER BY RAND() $limit_sql";
         } else {
-            $sql = "SELECT * FROM $locations_table WHERE location_name != '' $where ORDER BY location_name $limit";
+            $sql = "SELECT * FROM $locations_table WHERE location_name != '' $where ORDER BY location_name $limit_sql";
         }
 
         $sql_md5 = md5( $sql );
@@ -2075,6 +2084,7 @@ function eme_get_location_shortcode( $atts ) {
 }
 
 function eme_get_locations_shortcode( $atts ) {
+    global $post;
     eme_enqueue_frontend();
     // normalize attribute keys, lowercase
     $atts = array_change_key_case( (array) $atts, CASE_LOWER );
@@ -2090,6 +2100,8 @@ function eme_get_locations_shortcode( $atts ) {
             'contact_person'     => '',
             'scope'              => 'all',
             'limit'              => 0,
+            'offset'             => 0,
+            'paging'             => 0,
             'template_id'        => 0,
             'template_id_header' => 0,
             'template_id_footer' => 0,
@@ -2100,8 +2112,84 @@ function eme_get_locations_shortcode( $atts ) {
     $eventful      = filter_var( $atts['eventful'], FILTER_VALIDATE_BOOLEAN );
     $ignore_filter = filter_var( $atts['ignore_filter'], FILTER_VALIDATE_BOOLEAN );
     $random_order  = filter_var( $atts['random_order'], FILTER_VALIDATE_BOOLEAN );
+    $paging        = filter_var( $atts['paging'], FILTER_VALIDATE_BOOLEAN );
+    if ( $random_order ) {
+        $paging = false;
+    }
+    $limit = intval( $atts['limit'] );
+    if ( $paging && $limit <= 0 ) {
+        $limit = 10;
+    }
+    $offset = max( 0, intval( $atts['offset'] ) );
+    if ( $paging && isset( $_GET['eme_offset'] ) ) {
+        $offset = max( 0, intval( $_GET['eme_offset'] ) );
+    }
+    $query_limit = ( $paging && $limit > 0 ) ? $limit + 1 : $limit;
 
-    $locations = eme_get_locations( eventful: $eventful, scope: $atts['scope'], category: $atts['category'], notcategory: $atts['notcategory'], limit: $atts['limit'], ignore_filter: $ignore_filter, random_order: $random_order, author: $atts['author'], contact_person: $atts['contact_person'] );
+    $locations = eme_get_locations( eventful: $eventful, scope: $atts['scope'], category: $atts['category'], notcategory: $atts['notcategory'], limit: $query_limit, ignore_filter: $ignore_filter, random_order: $random_order, author: $atts['author'], contact_person: $atts['contact_person'], offset: $offset );
+    if ( $paging && $limit > 0 && empty( $locations ) && $offset > 0 ) {
+        $offset    = 0;
+        $locations = eme_get_locations( eventful: $eventful, scope: $atts['scope'], category: $atts['category'], notcategory: $atts['notcategory'], limit: $query_limit, ignore_filter: $ignore_filter, random_order: $random_order, author: $atts['author'], contact_person: $atts['contact_person'], offset: $offset );
+    }
+
+    $locations_count   = count( $locations );
+    $pagination_top    = '';
+    $pagination_bottom = '';
+    if ( $paging && $limit > 0 ) {
+        $has_next_page = $locations_count > $limit;
+        if ( $has_next_page ) {
+            $locations = array_slice( $locations, 0, $limit );
+        }
+        $id_base          = preg_replace( '/\D/', '_', microtime( 1 ) );
+        $id_base          = wp_rand() . '_' . $id_base;
+        $page_number      = floor( $offset / $limit ) + 1;
+        $prev_text        = __( 'Previous page', 'events-made-easy' );
+        $next_text        = __( 'Next page', 'events-made-easy' );
+        $nav_hidden_class = "style='visibility:hidden;'";
+        $pagination_top   = "<div id='div_locations-pagination-top_$id_base' class='locations-pagination-top'> ";
+        if ( $has_next_page || $offset > 0 ) {
+            $this_page_url = get_permalink( $post->ID ?? 0 );
+            $eme_filters   = [
+                'eme_eventAction'     => 1,
+                'eme_cat_filter'      => 1,
+                'eme_loc_filter'      => 1,
+                'eme_city_filter'     => 1,
+                'eme_state_filter'    => 1,
+                'eme_country_filter'  => 1,
+                'eme_scope_filter'    => 1,
+                'eme_author_filter'   => 1,
+                'eme_contact_filter'  => 1,
+            ];
+            foreach ( $_REQUEST as $key => $item ) {
+                $key  = eme_sanitize_request( $key );
+                $item = eme_sanitize_request( $item );
+                if ( isset( $eme_filters[ $key ] ) || preg_match( '/^eme_customfield_filter\d+$/', $key ) ) {
+                    if ( is_array( $item ) ) {
+                        $item = join( ',', $item );
+                    }
+                    if ( ! empty( $item ) ) {
+                        $this_page_url = add_query_arg( [ $key => $item ], $this_page_url );
+                    }
+                }
+            }
+            $backward = $offset - $limit;
+            $forward  = $offset + $limit;
+            if ( $backward < 0 ) {
+                $pagination_top .= "<a class='eme_nav_left' $nav_hidden_class href='#'>&lt;&lt; $prev_text</a>";
+            } else {
+                $pagination_top .= "<a class='eme_nav_left' href='" . esc_url( add_query_arg( [ 'eme_offset' => $backward ], $this_page_url ) ) . "'>&lt;&lt; $prev_text</a>";
+            }
+            if ( $has_next_page ) {
+                $pagination_top .= "<a class='eme_nav_right' href='" . esc_url( add_query_arg( [ 'eme_offset' => $forward ], $this_page_url ) ) . "'>$next_text &gt;&gt;</a>";
+            } else {
+                $pagination_top .= "<a class='eme_nav_right' $nav_hidden_class href='#'>$next_text &gt;&gt;</a>";
+            }
+            // translators: %d is the page number
+            $pagination_top .= "<span class='eme_nav_center'>" . sprintf( __( 'Page %d', 'events-made-easy' ), $page_number ) . '</span>';
+        }
+        $pagination_top   .= '</div>';
+        $pagination_bottom = str_replace( 'locations-pagination-top', 'locations-pagination-bottom', $pagination_top );
+    }
 
     $format            = '';
     $eme_format_header = '';
@@ -2136,6 +2224,9 @@ function eme_get_locations_shortcode( $atts ) {
         $output .= eme_replace_locations_placeholders( $format, $location );
     }
     $output = $eme_format_header . $output . $eme_format_footer;
+    if ( $paging ) {
+        $output = $pagination_top . $output . $pagination_bottom;
+    }
     return $output;
 }
 

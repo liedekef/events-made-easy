@@ -168,19 +168,19 @@ msgstr ""
 msgid "Select state"
 msgstr "Välj stat/provins"
 
-#: includes/eme-rsvp.php:5261
+#: includes/eme-rsvp.php:5249
 msgid "Transfer this booking to this person"
 msgstr ""
 
-#: includes/eme-rsvp.php:5259
+#: includes/eme-rsvp.php:5247
 msgid "Transfer booking to person"
 msgstr ""
 
-#: includes/eme-rsvp.php:5257
+#: includes/eme-rsvp.php:5245
 msgid "Transfer this booking to this event"
 msgstr ""
 
-#: includes/eme-rsvp.php:5252
+#: includes/eme-rsvp.php:5240
 msgid "Transfer booking to event"
 msgstr ""
 
@@ -477,7 +477,7 @@ msgid "Filter trash"
 msgstr ""
 
 #: includes/eme-events.php:6361
-#: includes/eme-rsvp.php:5744
+#: includes/eme-rsvp.php:5732
 msgid "Extra filters"
 msgstr ""
 
@@ -492,10 +492,10 @@ msgstr ""
 #: includes/eme-import.php:478
 #: includes/eme-import.php:581
 #: includes/eme-locations.php:212
-#: includes/eme-members.php:6564
-#: includes/eme-members.php:6787
+#: includes/eme-members.php:6464
+#: includes/eme-members.php:6687
 #: includes/eme-people.php:834
-#: includes/eme-rsvp.php:5505
+#: includes/eme-rsvp.php:5493
 msgid "Invalid file type. Please upload a CSV file."
 msgstr ""
 
@@ -737,8 +737,8 @@ msgstr "Gå till https://console.cloud.google.com/security/recaptcha för att h�
 msgid "The conflicting page can be edited <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>."
 msgstr "Den konflikterande sidan kan redigeras <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">här</a>."
 
-#: includes/eme-formfields.php:2383
-#: includes/eme-formfields.php:2427
+#: includes/eme-formfields.php:2375
+#: includes/eme-formfields.php:2419
 msgid "Select"
 msgstr "Välj"
 
@@ -746,21 +746,21 @@ msgstr "Välj"
 msgid "Confirm delete"
 msgstr "Bekräfta borttagning"
 
-#: includes/eme-members.php:7682
+#: includes/eme-members.php:7582
 msgid "Occurrence deleted and remaining occurrences renumbered."
 msgstr "Förekomst borttagen och återstående förekomster omnumrerade."
 
-#: includes/eme-members.php:7663
+#: includes/eme-members.php:7563
 msgid "Invalid parameters"
 msgstr "Ogiltiga parametrar"
 
 #: includes/eme-locations.php:3765
-#: includes/eme-members.php:7652
+#: includes/eme-members.php:7552
 msgid "No permission"
 msgstr "Ingen behörighet"
 
-#: includes/eme-formfields.php:2031
-#: includes/eme-formfields.php:2032
+#: includes/eme-formfields.php:2023
+#: includes/eme-formfields.php:2024
 msgid "Delete this group"
 msgstr "Ta bort denna grupp"
 
@@ -768,7 +768,7 @@ msgstr "Ta bort denna grupp"
 msgid "Are you sure you want to delete this group? This cannot be undone."
 msgstr "Är du säker på att du vill ta bort denna grupp? Detta kan inte ångras."
 
-#: includes/eme-rsvp.php:5872
+#: includes/eme-rsvp.php:5860
 msgid "RSVP and generic fields"
 msgstr "RSVP och allmänna fält"
 
@@ -796,7 +796,7 @@ msgstr "Markera detta alternativ om du vill använda hCaptcha på boknings-/avbr
 msgid "Send emails to members upon changes being made?"
 msgstr "Sänd e-post till medlemmar vid ändringar?"
 
-#: includes/eme-functions.php:3902
+#: includes/eme-functions.php:3824
 msgid "Invalid column name!"
 msgstr "Ogiltigt kolumnnamn!"
 
@@ -918,65 +918,65 @@ msgstr "Godkänn valda uppgiftsanmälningar"
 msgid "Send reminders for task signups"
 msgstr "Skicka påminnelser för uppgiftsanmälningar"
 
-#: includes/eme-rsvp.php:7272
+#: includes/eme-rsvp.php:7260
 msgid "Attendance noted."
 msgstr "Närvaro noterad."
 
-#: includes/eme-rsvp.php:6771
-#: includes/eme-rsvp.php:6784
-#: includes/eme-rsvp.php:6797
+#: includes/eme-rsvp.php:6759
+#: includes/eme-rsvp.php:6772
+#: includes/eme-rsvp.php:6785
 msgid "Nothing done."
 msgstr "Inget gjort."
 
 #: includes/eme-events.php:6296
-#: includes/eme-rsvp.php:5885
+#: includes/eme-rsvp.php:5873
 msgid "Event fields"
 msgstr ""
 
-#: includes/eme-rsvp.php:5816
+#: includes/eme-rsvp.php:5804
 msgid "Send emails to contact person too?"
 msgstr ""
 
-#: includes/eme-rsvp.php:5804
+#: includes/eme-rsvp.php:5792
 msgid "Mark person as present (attendance record)"
 msgstr "Markera person som närvarande (närvaroregister)"
 
-#: includes/eme-rsvp.php:5799
+#: includes/eme-rsvp.php:5787
 msgid "Send the configured reminder mail for approved bookings"
 msgstr "Skicka det konfigurerade påminnelsemeddelandet för godkända bokningar"
 
-#: includes/eme-rsvp.php:5791
-#: includes/eme-rsvp.php:5809
+#: includes/eme-rsvp.php:5779
+#: includes/eme-rsvp.php:5797
 msgid "Remove selected persons from group"
 msgstr "Ta bort valda personer från grupp"
 
-#: includes/eme-rsvp.php:5790
-#: includes/eme-rsvp.php:5808
+#: includes/eme-rsvp.php:5778
+#: includes/eme-rsvp.php:5796
 msgid "Add selected persons to group"
 msgstr "Lägg till valda personer i grupp"
 
-#: includes/eme-rsvp.php:5781
+#: includes/eme-rsvp.php:5769
 msgid "Send the configured reminder mail for pending bookings"
 msgstr "Skicka det konfigurerade påminnelsemeddelandet för väntande bokningar"
 
 #: includes/eme-events.php:10271
-#: includes/eme-rsvp.php:5255
+#: includes/eme-rsvp.php:5243
 msgid "Select an event"
 msgstr "Välj ett evenemang"
 
-#: includes/eme-rsvp.php:1754
+#: includes/eme-rsvp.php:1764
 msgid "The location does not allow this many people to be present at the same time."
 msgstr "Platsen tillåter inte så många personer att vara närvarande samtidigt."
 
-#: includes/eme-rsvp.php:959
+#: includes/eme-rsvp.php:961
 msgid "No valid membership found."
 msgstr ""
 
 #: includes/eme-rsvp.php:105
-#: includes/eme-rsvp.php:815
-#: includes/eme-rsvp.php:1252
-#: includes/eme-rsvp.php:1445
-#: includes/eme-rsvp.php:1453
+#: includes/eme-rsvp.php:817
+#: includes/eme-rsvp.php:1254
+#: includes/eme-rsvp.php:1447
+#: includes/eme-rsvp.php:1478
 msgid "Not allowed"
 msgstr "Inte tillåtet"
 
@@ -1629,29 +1629,29 @@ msgstr "Hej,<br><br>Detta e-postmeddelande bekräftar att du har avprenumererat 
 msgid "Unsubscription confirmation"
 msgstr "Avprenumerationsbekräftelse"
 
-#: includes/eme-members.php:7404
+#: includes/eme-members.php:7304
 #: includes/eme-people.php:5774
 msgid "There was a problem adding the group"
 msgstr ""
 
-#: includes/eme-members.php:7299
-#: includes/eme-rsvp.php:6619
+#: includes/eme-members.php:7199
+#: includes/eme-rsvp.php:6607
 msgid "Get IBAN"
 msgstr "Hämta IBAN"
 
-#: includes/eme-members.php:7143
+#: includes/eme-members.php:7043
 msgid "No membership form has been defined for this membership, a simple default will be used."
 msgstr "Inget medlemskapsformulär har definierats för detta medlemskap, en enkel standardmall kommer att användas."
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6938
+#: includes/eme-members.php:6838
 msgid "Not imported (no matching person found): %s"
 msgstr "Inte importerat (ingen matchande person hittad): %s"
 
 #. translators: %s is the CSV row data
 #. translators: %s is the CSV row data that failed to import
-#: includes/eme-members.php:6631
-#: includes/eme-members.php:6854
+#: includes/eme-members.php:6531
+#: includes/eme-members.php:6754
 #: includes/eme-people.php:905
 msgid "Not imported (both email and lastname are empty): %s"
 msgstr "Inte importerat (både e-post och efternamn är tomma): %s"
@@ -1935,23 +1935,23 @@ msgstr "Hantera helglista"
 msgid "Add a new list of holidays"
 msgstr "Lägg till en ny helglista"
 
-#: includes/eme-functions.php:4915
+#: includes/eme-functions.php:4837
 msgid "All selected columns are used for sorting"
 msgstr "Alla valda kolumner används för sortering"
 
-#: includes/eme-functions.php:4913
+#: includes/eme-functions.php:4835
 msgid "Use Ctrl-click to sort on multiple columns"
 msgstr "Använd Ctrl-klick för att sortera på flera kolumner"
 
-#: includes/eme-functions.php:4854
+#: includes/eme-functions.php:4776
 msgid "Basic EME Captcha"
 msgstr "Grundläggande EME CAPTCHA"
 
-#: includes/eme-functions.php:4852
+#: includes/eme-functions.php:4774
 msgid "Friendly Captcha"
 msgstr "Friendly Captcha"
 
-#: includes/eme-functions.php:4850
+#: includes/eme-functions.php:4772
 msgid "Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile"
 
@@ -1997,8 +1997,8 @@ msgstr "Skapa evenemang"
 msgid "Sorry, but you're not allowed to submit new events."
 msgstr "Tyvärr, men du har inte tillåtelse att skicka in nya evenemang."
 
-#: includes/eme-formfields.php:1776
-#: includes/eme-formfields.php:3259
+#: includes/eme-formfields.php:1768
+#: includes/eme-formfields.php:3251
 msgid "Remember me?"
 msgstr ""
 
@@ -2293,13 +2293,13 @@ msgstr "Ditt evenemang verkar bara ha ett pris, så du kan inte använda #_SEATS
 #. translators: %d is the number of tasks
 #: includes/eme-events.php:7013
 #: includes/eme-events.php:10628
-#: includes/eme-rsvp.php:6549
+#: includes/eme-rsvp.php:6537
 msgid "Task Info: %d tasks"
 msgstr "Uppgiftsinformation: %d uppgifter"
 
 #: includes/eme-events.php:6978
 #: includes/eme-events.php:10596
-#: includes/eme-rsvp.php:6500
+#: includes/eme-rsvp.php:6488
 msgid "Max (from location):"
 msgstr "Max (från plats):"
 
@@ -2307,10 +2307,10 @@ msgstr "Max (från plats):"
 #: includes/eme-events.php:6980
 #: includes/eme-events.php:10595
 #: includes/eme-events.php:10598
-#: includes/eme-members.php:7268
+#: includes/eme-members.php:7168
 #: includes/eme-recurrence.php:773
-#: includes/eme-rsvp.php:6499
-#: includes/eme-rsvp.php:6502
+#: includes/eme-rsvp.php:6487
+#: includes/eme-rsvp.php:6490
 msgid "Max:"
 msgstr "Max:"
 
@@ -2545,7 +2545,7 @@ msgstr ""
 #: includes/eme-members.php:1782
 #: includes/eme-people.php:2038
 #: includes/eme-people.php:2567
-#: includes/eme-rsvp.php:5260
+#: includes/eme-rsvp.php:5248
 msgid "Select a person"
 msgstr "Välj en person"
 
@@ -2628,10 +2628,10 @@ msgstr[1] ""
 #. translators: %1$s is the field name, %2$s is the CSV row data
 #: includes/eme-events.php:6149
 #: includes/eme-events.php:6153
-#: includes/eme-members.php:6650
-#: includes/eme-members.php:6656
-#: includes/eme-members.php:6662
-#: includes/eme-members.php:6668
+#: includes/eme-members.php:6550
+#: includes/eme-members.php:6556
+#: includes/eme-members.php:6562
+#: includes/eme-members.php:6568
 #: includes/eme-people.php:918
 msgid "Not imported (field %1$s not valid): %2$s"
 msgstr ""
@@ -2639,7 +2639,7 @@ msgstr ""
 #. translators: %1$d is the number of inserts, %2$d is the number of updates, %3$d is the number of errors
 #: includes/eme-events.php:6258
 #: includes/eme-locations.php:389
-#: includes/eme-members.php:6771
+#: includes/eme-members.php:6671
 #: includes/eme-people.php:980
 msgid "Import finished: %1$d inserts, %2$d updates, %3$d errors"
 msgstr "Import slutförd: %1$d insättningar, %2$d uppdateringar, %3$d fel"
@@ -2652,35 +2652,35 @@ msgstr "Här kan du definiera extra HTML-fot, inga platshållare kan användas."
 msgid "Here you can define extra html headers, no placeholders can be used."
 msgstr "Här kan du definiera extra HTML-rubriker, inga platshållare kan användas."
 
-#: includes/eme-functions.php:3458
+#: includes/eme-functions.php:3380
 msgid "Unknown upload error"
 msgstr "Okänt uppladdningsfel"
 
-#: includes/eme-functions.php:3457
+#: includes/eme-functions.php:3379
 msgid "File upload stopped by extension"
 msgstr "Filuppladningen stoppades av tillägget"
 
-#: includes/eme-functions.php:3456
+#: includes/eme-functions.php:3378
 msgid "Failed to write file to disk"
 msgstr "Misslyckades med att skriva filen till disk"
 
-#: includes/eme-functions.php:3455
+#: includes/eme-functions.php:3377
 msgid "Missing a temporary folder"
 msgstr "En mapplig temporär mapp saknas"
 
-#: includes/eme-functions.php:3454
+#: includes/eme-functions.php:3376
 msgid "No file was uploaded"
 msgstr "Ingen fil laddades upp"
 
-#: includes/eme-functions.php:3453
+#: includes/eme-functions.php:3375
 msgid "The uploaded file was only partially uploaded"
 msgstr "Filen laddades bara delvis upp"
 
-#: includes/eme-functions.php:3452
+#: includes/eme-functions.php:3374
 msgid "The uploaded file exceeds the MAX_FILE_SIZE directive that was specified in the HTML form"
 msgstr "Den uppladdade filen överskrider direktivet MAX_FILE_SIZE som angavs i HTML-formuläret"
 
-#: includes/eme-functions.php:3451
+#: includes/eme-functions.php:3373
 msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini"
 msgstr "Den uppladdade filen överskrider direktivet upload_max_filesize i php.ini"
 
@@ -2761,37 +2761,37 @@ msgstr "Minsta antalet platser att boka får inte vara större än högsta antal
 msgid "on behalf of %s"
 msgstr "på uppdrag av %s"
 
-#: includes/eme-rsvp.php:5626
+#: includes/eme-rsvp.php:5614
 msgid "Erronous entries"
 msgstr "Felaktiga poster"
 
-#: includes/eme-rsvp.php:5623
+#: includes/eme-rsvp.php:5611
 msgid "Ignored entries"
 msgstr "Ignorerade poster"
 
 #. translators: %1$d is the number of entries marked as paid, %2$d is the number ignored, %3$d is the number of errors
-#: includes/eme-rsvp.php:5621
+#: includes/eme-rsvp.php:5609
 msgid "Import finished: %1$d entries marked as paid, %2$d ignored, %3$d errors"
 msgstr "Import klar: %1$d poster markerade som betalade, %2$d ignorerade, %3$d fel"
 
 #. translators: %1$s is the amount paid, %2$s is the expected amount, %3$s is the CSV row data
-#: includes/eme-rsvp.php:5616
+#: includes/eme-rsvp.php:5604
 msgid "Amount paid (%1$s) is not equal to the expected amount (%2$s): %3$s"
 msgstr "Betalat belopp (%1$s) matchar inte det förväntade beloppet (%2$s): %3$s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-rsvp.php:5609
+#: includes/eme-rsvp.php:5597
 msgid "Already paid in full: %s"
 msgstr "Redan fullt betald: %s"
 
 #. translators: %1$s is the field name, %2$s is the CSV row data
-#: includes/eme-rsvp.php:5599
-#: includes/eme-rsvp.php:5603
+#: includes/eme-rsvp.php:5587
+#: includes/eme-rsvp.php:5591
 msgid "Field %1$s not valid: %2$s"
 msgstr "Fält %1$s inte giltigt: %2$s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-rsvp.php:5595
+#: includes/eme-rsvp.php:5583
 msgid "No linked payment found: %s"
 msgstr "Ingen kopplad betalning hittad: %s"
 
@@ -2800,7 +2800,7 @@ msgid "Click here to edit that person"
 msgstr "Klicka här för att redigera den personen"
 
 #. translators: %d is the payment ID
-#: includes/eme-members.php:7283
+#: includes/eme-members.php:7183
 msgid "This is based on the payment ID of the member: %d"
 msgstr "Detta är baserat på medlemmens betalnings-ID: %d"
 
@@ -2816,7 +2816,7 @@ msgstr "Ändra"
 msgid "Change the date of the listed tasks by this many days"
 msgstr "Ändra datumet för de listade uppgifterna med så här många dagar"
 
-#: includes/eme-rsvp.php:5685
+#: includes/eme-rsvp.php:5673
 msgid "Manage trashed bookings"
 msgstr "Hantera borttagna bokningar"
 
@@ -2842,7 +2842,7 @@ msgstr "Uppladdning av flera filer"
 msgid "File upload"
 msgstr "Filuppladdning"
 
-#: includes/eme-rsvp.php:6411
+#: includes/eme-rsvp.php:6399
 msgid "Anonymous"
 msgstr "Anonym"
 
@@ -2992,33 +2992,33 @@ msgstr "Adressrad 2"
 msgid "Address line 1"
 msgstr "Adressrad 1"
 
-#: includes/eme-formfields.php:2471
-#: includes/eme-formfields.php:2826
+#: includes/eme-formfields.php:2463
+#: includes/eme-formfields.php:2818
 msgid "Discount code"
 msgstr "Rabattkod"
 
-#: includes/eme-formfields.php:1374
+#: includes/eme-formfields.php:1366
 msgid "Cancel reason"
 msgstr "Avbokningsorsak"
 
-#: includes/eme-formfields.php:898
+#: includes/eme-formfields.php:900
 msgid "This is a hidden field, but in the backend it is shown as text so an admin can see its value and optionally change it"
 msgstr "Detta är ett dolt fält, men i back-end visas det som text så att en administratör kan se värdet och eventuellt ändra det."
 
 #: includes/eme-events.php:10168
-#: includes/eme-formfields.php:1663
+#: includes/eme-formfields.php:1655
 #: includes/eme-gdpr.php:463
 #: includes/eme-gdpr.php:607
 #: includes/eme-locations.php:640
 #: includes/eme-people.php:1042
 #: includes/eme-people.php:1217
 #: includes/eme-people.php:2613
-#: includes/eme-rsvp.php:1589
+#: includes/eme-rsvp.php:1599
 #: payment_gateways/braintree/braintree-api.php:20
 msgid "Postal code"
 msgstr "Postnummer"
 
-#: includes/eme-members.php:5500
+#: includes/eme-members.php:5400
 msgid "Limit access to EME people that are members of the following groups"
 msgstr "Begränsa åtkomst till EME-personer som är medlemmar i följande grupper"
 
@@ -3068,8 +3068,8 @@ msgstr "Permalänkprefixet som används för kalendern. Om tomt används evenema
 msgid "Calendar permalink prefix"
 msgstr "Kalenderns permalänkprefix"
 
-#: includes/eme-formfields.php:3229
-#: includes/eme-formfields.php:3242
+#: includes/eme-formfields.php:3221
+#: includes/eme-formfields.php:3234
 msgid "Newsletter concerning new events"
 msgstr "Nyhetsbrev om nya evenemang"
 
@@ -3165,7 +3165,7 @@ msgid "Happy birthday #_PERSONFIRSTNAME"
 msgstr "Grattis på födelsedagen #_PERSONFIRSTNAME"
 
 #. translators: %1$d is the number of head-of-family accounts, %2$d is the number of family members
-#: includes/eme-members.php:7157
+#: includes/eme-members.php:7057
 msgid "%1$d head of the family accounts + %2$d family members"
 msgstr "%1$d familjeöverhuvudkonton + %2$d familjemedlemmar"
 
@@ -3224,11 +3224,11 @@ msgstr "Ställ in GDPR-godkännande till nej"
 msgid "GDPR modification date"
 msgstr "GDPR-ändringsdatum"
 
-#: includes/eme-rsvp.php:5772
+#: includes/eme-rsvp.php:5760
 msgid "Restore booking and mark pending and awaiting user confirmation"
 msgstr "Återställ bokning och markera som väntande och inväntar användarbekräftelse"
 
-#: includes/eme-rsvp.php:6591
+#: includes/eme-rsvp.php:6579
 msgid "(Awaiting user confirmation)"
 msgstr "(Inväntar användarbekräftelse)"
 
@@ -3339,7 +3339,7 @@ msgstr "inte lika med"
 #: includes/eme-events.php:6972
 #: includes/eme-events.php:10588
 #: includes/eme-events.php:10590
-#: includes/eme-rsvp.php:6495
+#: includes/eme-rsvp.php:6483
 msgid "Absent:"
 msgstr "Frånvarande:"
 
@@ -3349,8 +3349,8 @@ msgstr "Frånvarande:"
 #: includes/eme-events.php:10581
 #: includes/eme-events.php:10631
 #: includes/eme-events.php:10633
-#: includes/eme-rsvp.php:6490
-#: includes/eme-rsvp.php:6551
+#: includes/eme-rsvp.php:6478
+#: includes/eme-rsvp.php:6539
 msgid "Pending:"
 msgstr "Väntande:"
 
@@ -3362,7 +3362,7 @@ msgstr "Tillåt bara bokningar som görs om någon besöker evenemanget via inbj
 msgid "Public?"
 msgstr "Publik?"
 
-#: includes/eme-formfields.php:1787
+#: includes/eme-formfields.php:1779
 msgid "Group is not public"
 msgstr "Gruppen är inte publik"
 
@@ -3374,7 +3374,7 @@ msgstr "Personer borttagna från grupp."
 msgid "If no payment method is selected, the \"Member Added Message\" will be shown. Otherwise the \"Member Added Message\" will be shown and after some seconds the user gets redirected to the payment page (see the generic EME settings on the redirection timeout and more payment settings)."
 msgstr "Om ingen betalningsmetod är vald kommer \"Medlem tillagd-meddelandet\" att visas. Annars kommer \"Medlem tillagd-meddelandet\" att visas och efter några sekunder omdirigeras användaren till betalningssidan (se EME:s allmänna inställningar för omdirigeringstidsgräns och fler betalningsinställningar)."
 
-#: includes/eme-formfields.php:1784
+#: includes/eme-formfields.php:1776
 msgid "Group does not exist"
 msgstr "Gruppen finns inte"
 
@@ -3416,8 +3416,8 @@ msgstr "Inga betalningsmetoder är konfigurerade ännu. Gå till EME-betalningsi
 
 #: includes/eme-mailer.php:2432
 #: includes/eme-mailer.php:2757
-#: includes/eme-rsvp.php:889
-#: includes/eme-rsvp.php:905
+#: includes/eme-rsvp.php:891
+#: includes/eme-rsvp.php:907
 msgid "Please select at least one event."
 msgstr "Vänligen välj minst ett evenemang."
 
@@ -3594,7 +3594,7 @@ msgid "If your event uses a discount of type code and you want the dynamic price
 msgstr "Om ditt evenemang använder en rabatt av typen kod och du vill att det dynamiska priset (med #_DYNAMICPRICE) ska uppdateras med hänsyn till den rabatten, kryssa också för detta alternativ."
 
 #: includes/eme-events.php:6666
-#: includes/eme-formfields.php:3772
+#: includes/eme-formfields.php:3764
 msgid "Dynamic data"
 msgstr "Dynamiska data"
 
@@ -3980,7 +3980,7 @@ msgstr "Ingen sådan plats"
 #: includes/eme-events.php:4895
 #: includes/eme-mailer.php:2449
 #: includes/eme-payments.php:167
-#: includes/eme-rsvp.php:5669
+#: includes/eme-rsvp.php:5657
 msgid "No such event"
 msgstr "Inget sådant evenemang"
 
@@ -3997,7 +3997,7 @@ msgstr "Tid (Javascript)"
 #: includes/eme-people.php:5069
 #: includes/eme-people.php:5154
 #: includes/eme-rsvp.php:166
-#: includes/eme-rsvp.php:832
+#: includes/eme-rsvp.php:834
 #: includes/eme-tasks.php:1655
 msgid "Javascript is required for this form to work properly"
 msgstr "Javascript krävs för att detta formulär ska fungera korrekt"
@@ -4027,7 +4027,7 @@ msgstr "Markera detta alternativ om du vill använda Friendly Captcha på boknin
 msgid "Use hCaptcha for forms?"
 msgstr "Använd hCaptcha för formulär?"
 
-#: includes/eme-functions.php:4848
+#: includes/eme-functions.php:4770
 msgid "hCaptcha"
 msgstr "hCaptcha"
 
@@ -4091,7 +4091,7 @@ msgstr "EME:s SEO-permalänksinställningar står i konflikt med sig själva (pe
 msgid "The language should correspond to one of the WordPress languages you want to support, or leave it empty as a default or fallback. Some examples are: nl, fr, en, de"
 msgstr "Språket ska motsvara ett av de WordPress-språk du vill stödja, eller lämna tomt som standard eller reserv. Några exempel är: nl, fr, en, de"
 
-#: includes/eme-rsvp.php:607
+#: includes/eme-rsvp.php:609
 msgid "Bookings CSV"
 msgstr "Bokningar CSV"
 
@@ -4167,7 +4167,7 @@ msgstr "Burundianska Franc"
 msgid "Used discount codes"
 msgstr "Använda rabattkoder"
 
-#: includes/eme-rsvp.php:5263
+#: includes/eme-rsvp.php:5251
 msgid "Has the booking been paid?"
 msgstr "Har bokningen betalats?"
 
@@ -4202,7 +4202,7 @@ msgstr "Ställ in massutskick till ja"
 msgid "Filter on group"
 msgstr "Filtrera på grupp"
 
-#: includes/eme-members.php:7234
+#: includes/eme-members.php:7134
 msgid "Head of the family: "
 msgstr "Familjeöverhuvud: "
 
@@ -4240,7 +4240,7 @@ msgstr "Om du vill, välj en befintlig person att överföra denna medlem till"
 #: includes/eme-people.php:4746
 #: includes/eme-people.php:5040
 #: includes/eme-people.php:5125
-#: includes/eme-rsvp.php:1514
+#: includes/eme-rsvp.php:1524
 msgid "Please enter a valid email address"
 msgstr "Vänligen ange en giltig e-postadress"
 
@@ -4260,7 +4260,7 @@ msgstr "Betalning misslyckades"
 msgid "Payment success"
 msgstr "Betalning lyckades"
 
-#: includes/eme-members.php:5224
+#: includes/eme-members.php:5124
 msgid "Members CSV"
 msgstr "Medlemmar CSV"
 
@@ -4303,7 +4303,7 @@ msgstr "Klicka här för att ändra informationen för denna person"
 msgid "Hi,<br><br>Please find below the info needed to change the personal info for each matching person<br>#_CHANGE_PERSON_INFO<br><br>Yours faithfully,<br>#_CONTACTPERSON"
 msgstr "Hej,<br><br>Vänligen hitta nedan den information som behövs för att ändra den personliga informationen för varje matchande person<br>#_CHANGE_PERSON_INFO<br><br>Med vänlig hälsning,<br>#_CONTACTPERSON"
 
-#: includes/eme-members.php:7237
+#: includes/eme-members.php:7137
 msgid "(head of the family)"
 msgstr "(familjeöverhuvud)"
 
@@ -4365,15 +4365,15 @@ msgstr "Välj bara en mall om du vill åsätta standardinställningarna:"
 msgid "Main family account for"
 msgstr "Huvudfamiljkonto för"
 
-#: includes/eme-formfields.php:3366
+#: includes/eme-formfields.php:3358
 msgid "Save personal info"
 msgstr "Spara personlig information"
 
-#: includes/eme-formfields.php:2808
+#: includes/eme-formfields.php:2800
 msgid "In the backend you can't add or edit family member info, use the frontend form for that."
 msgstr "I back-end kan du inte lägga till eller redigera familjemedlemsinformation, använd front-end-formuläret för det."
 
-#: includes/eme-formfields.php:3381
+#: includes/eme-formfields.php:3373
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME and #_FIRSTNAME placeholders."
 msgstr "Alla obligatoriska fält finns inte i formuläret. Vi behöver åtminstone #_LASTNAME och #_FIRSTNAME platshållare."
 
@@ -4771,30 +4771,30 @@ msgstr "Du har registrerat dig för denna uppgift"
 msgid "Conflict with info from other person, please use another lastname, firstname or email"
 msgstr "Konflikt med information från en annan person, använd ett annat efternamn, förnamn eller e-post"
 
-#: includes/eme-formfields.php:1627
-#: includes/eme-formfields.php:3448
+#: includes/eme-formfields.php:1619
+#: includes/eme-formfields.php:3440
 #: includes/eme-people.php:1049
 #: includes/eme-people.php:1224
 #: includes/eme-people.php:2647
-#: includes/eme-rsvp.php:1595
+#: includes/eme-rsvp.php:1605
 msgid "Place of birth"
 msgstr "Födelseort"
 
-#: includes/eme-formfields.php:1618
-#: includes/eme-formfields.php:3458
+#: includes/eme-formfields.php:1610
+#: includes/eme-formfields.php:3450
 #: includes/eme-people.php:1048
 #: includes/eme-people.php:1223
 #: includes/eme-people.php:2633
-#: includes/eme-rsvp.php:1592
+#: includes/eme-rsvp.php:1602
 msgid "Date of birth"
 msgstr "Födelsedatum"
 
-#: includes/eme-members.php:7466
-#: includes/eme-members.php:7536
+#: includes/eme-members.php:7366
+#: includes/eme-members.php:7436
 msgid "Content of subject or body was empty, no mail has been sent."
 msgstr "Innehållet i ämnesraden eller brödtexten var tomt, inget e-postmeddelande har skickats."
 
-#: includes/eme-members.php:7229
+#: includes/eme-members.php:7129
 #: includes/eme-people.php:5476
 msgid "(family member)"
 msgstr "(familjemedlem)"
@@ -4881,17 +4881,17 @@ msgstr "Evenemangbeskrivningen. Denna används även i HTML-metataggar och Googl
 msgid "Event description"
 msgstr "Evenemangbeskrivning"
 
-#: includes/eme-formfields.php:3695
+#: includes/eme-formfields.php:3687
 msgid "Warning: there are already answers entered based on this condition, changing or removing this condition might lead to unwanted side effects."
 msgstr "Varning: det finns redan svar inmatade baserade på detta villkor, ändring eller borttagning av detta villkor kan leda till oönskade bipåverkan."
 
-#: includes/eme-formfields.php:3663
+#: includes/eme-formfields.php:3655
 #: includes/eme-tasks.php:1027
 #: includes/eme-todos.php:202
 msgid "Reorder"
 msgstr "Ändra ordning"
 
-#: includes/eme-formfields.php:3712
+#: includes/eme-formfields.php:3704
 msgid "Index"
 msgstr "Index"
 
@@ -4975,8 +4975,8 @@ msgstr "EME-personer"
 msgid "If the min and max number of seats to book are identical, then the field to choose the number of seats to book will be hidden."
 msgstr "Om minsta och största antalet platser att boka är identiska kommer fältet för att välja antal platser att boka att döljas."
 
-#: includes/eme-rsvp.php:5789
-#: includes/eme-rsvp.php:5807
+#: includes/eme-rsvp.php:5777
+#: includes/eme-rsvp.php:5795
 msgid "Send booking related email to selected bookings"
 msgstr "Skicka bokningsrelaterat e-postmeddelande till valda bokningar"
 
@@ -4997,22 +4997,22 @@ msgstr "Inget efternamn"
 
 #: includes/eme-categories.php:697
 #: includes/eme-events.php:10517
-#: includes/eme-formfields.php:3892
+#: includes/eme-formfields.php:3884
 #: includes/eme-holidays.php:426
 #: includes/eme-locations.php:3468
-#: includes/eme-members.php:7120
+#: includes/eme-members.php:7020
 #: includes/eme-people.php:5580
 #: includes/eme-templates.php:464
 msgid "No name"
 msgstr "Inget namn"
 
 #: includes/eme-members.php:3368
-#: includes/eme-rsvp.php:5843
+#: includes/eme-rsvp.php:5831
 msgid "Please select a body template"
 msgstr "Välj en innehållsmall"
 
 #: includes/eme-members.php:3367
-#: includes/eme-rsvp.php:5842
+#: includes/eme-rsvp.php:5830
 msgid "Select a subject template"
 msgstr "Välj en ämnesmall"
 
@@ -5023,9 +5023,9 @@ msgstr "Skicka medlemskapsrelaterat e-postmeddelande till valda medlemmar"
 #: includes/eme-mailer.php:3978
 #: includes/eme-members.php:3348
 #: includes/eme-people.php:2012
-#: includes/eme-rsvp.php:5775
-#: includes/eme-rsvp.php:5788
-#: includes/eme-rsvp.php:5806
+#: includes/eme-rsvp.php:5763
+#: includes/eme-rsvp.php:5776
+#: includes/eme-rsvp.php:5794
 #: includes/eme-tasks.php:688
 msgid "Send generic email to selected persons"
 msgstr "Skicka allmänt e-postmeddelande till valda personer"
@@ -5035,7 +5035,7 @@ msgstr "Skicka allmänt e-postmeddelande till valda personer"
 msgid "There's only one country defined, but the language of the country is not empty and doesn't match the WordPress detected language (%s), meaning it won't show up when editing people. Either add extra countries or correct the language of this country."
 msgstr "Det finns bara ett land definierat, men landets språk är inte tomt och matchar inte det av WordPress identifierade språket (%s), vilket innebär att det inte visas vid redigering av personer. Lägg till fler länder eller korrigera språket för detta land."
 
-#: includes/eme-formfields.php:2991
+#: includes/eme-formfields.php:2983
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME and #_EMAIL placeholders."
 msgstr "Alla obligatoriska fält finns inte i formuläret. Vi behöver åtminstone #_LASTNAME och #_EMAIL platshållare."
 
@@ -5083,7 +5083,7 @@ msgstr "Webbplatsnyckel för Google reCAPTCHA"
 msgid "Use Google reCAPTCHA for forms?"
 msgstr "Använd Google reCAPTCHA för formulär?"
 
-#: includes/eme-functions.php:4846
+#: includes/eme-functions.php:4768
 msgid "Google reCAPTCHA"
 msgstr "Google reCAPTCHA"
 
@@ -5146,23 +5146,23 @@ msgid "RSVP notifications are not activated, so these emails will not be sent. G
 msgstr "OSA-notifieringar är inte aktiverade, så dessa e-postmeddelanden kommer inte att skickas. Gå till e-postinställningarna för att aktivera detta om så önskas."
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6933
+#: includes/eme-members.php:6833
 msgid "Not imported (member does not exist): %s"
 msgstr "Inte importerad (medlem finns inte): %s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6880
+#: includes/eme-members.php:6780
 msgid "Not imported (person does not exist): %s"
 msgstr "Inte importerad (personen finns inte): %s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6763
+#: includes/eme-members.php:6663
 msgid "Not imported (problem inserting the member in the db): %s"
 msgstr "Inte importerad (problem med att infoga medlemmen i databasen): %s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-members.php:6708
-#: includes/eme-members.php:6886
+#: includes/eme-members.php:6608
+#: includes/eme-members.php:6786
 msgid "Not imported (membership does not exist): %s"
 msgstr "Inte importerad (medlemskap finns inte): %s"
 
@@ -5183,7 +5183,7 @@ msgstr "Inte importerat (problem vid insättning av personen i databasen): %s"
 
 #. translators: %s is the CSV row data
 #. translators: %s is the CSV row data that failed to import
-#: includes/eme-members.php:6701
+#: includes/eme-members.php:6601
 #: includes/eme-people.php:946
 msgid "Not imported (problem updating the person in the db): %s"
 msgstr "Inte importerat (problem vid uppdatering av personen i databasen): %s"
@@ -5199,8 +5199,8 @@ msgstr "För typerna 'Date (JS)', 'Datetime (JS)' och 'Time (JS)' kan du valfrit
 #. translators: %s is the CSV row data
 #: includes/eme-events.php:6254
 #: includes/eme-locations.php:385
-#: includes/eme-members.php:6644
-#: includes/eme-members.php:6867
+#: includes/eme-members.php:6544
+#: includes/eme-members.php:6767
 msgid "Not imported (not all required fields are present): %s"
 msgstr "Ej importerat (inte alla obligatoriska fält finns): %s"
 
@@ -5242,18 +5242,18 @@ msgstr "Först läst den"
 msgid "Change personal info"
 msgstr "Ändra personlig information"
 
-#: includes/eme-formfields.php:1718
-#: includes/eme-formfields.php:3218
+#: includes/eme-formfields.php:1710
+#: includes/eme-formfields.php:3210
 msgid "You can change your email in your WP profile."
 msgstr "Du kan ändra din e-postadress i din WP-profil."
 
-#: includes/eme-formfields.php:1609
-#: includes/eme-formfields.php:3208
+#: includes/eme-formfields.php:1601
+#: includes/eme-formfields.php:3200
 msgid "You can change your first name in your WP profile."
 msgstr "Du kan ändra ditt förnamn i din WP-profil."
 
-#: includes/eme-formfields.php:1588
-#: includes/eme-formfields.php:3195
+#: includes/eme-formfields.php:1580
+#: includes/eme-formfields.php:3187
 msgid "You can change your last name in your WP profile."
 msgstr "Du kan ändra ditt efternamn i din WP-profil."
 
@@ -5321,7 +5321,7 @@ msgstr "Lägg till en bild (1x1 transparent pixel) i HTML-e-postmeddelanden så 
 msgid "Read tracking"
 msgstr "Spåra läsning"
 
-#: includes/eme-members.php:5899
+#: includes/eme-members.php:5799
 msgid "expired"
 msgstr "löpt ut"
 
@@ -5337,8 +5337,8 @@ msgstr "Kategoriers permalänkprefix"
 msgid "The permalink prefix used for locations. You can mention multiple prefixes separated by \",\" (just make sure they do not conflict with something else)."
 msgstr "Permalänkprefixet som används för platser. Du kan ange flera prefix separerade med \",\" (se till att de inte konfliktar med något annat)."
 
-#: includes/eme-members.php:5507
-#: includes/eme-members.php:5513
+#: includes/eme-members.php:5407
+#: includes/eme-members.php:5413
 msgid "Access denied message template"
 msgstr "Mall för meddelande om nekad åtkomst"
 
@@ -5435,15 +5435,15 @@ msgstr "Kontroll av medlemskap"
 msgid "The format of the text shown when the QR code of an active member is scanned by a person with sufficient rights. All member and membership placeholders can be used."
 msgstr "Formatet på texten som visas när QR-koden för en aktiv medlem skannas av en person med tillräckliga rättigheter. Alla medlems- och medlemskapsplatshållare kan användas."
 
-#: includes/eme-members.php:5823
-#: includes/eme-members.php:5845
-#: includes/eme-members.php:5879
-#: includes/eme-members.php:5905
+#: includes/eme-members.php:5723
+#: includes/eme-members.php:5745
+#: includes/eme-members.php:5779
+#: includes/eme-members.php:5805
 msgid "no end date"
 msgstr "inget slutdatum"
 
 #: includes/eme-mailer.php:3503
-#: includes/eme-rsvp.php:5256
+#: includes/eme-rsvp.php:5244
 msgid "Check this box to search through all events and not just future ones."
 msgstr "Markera denna ruta för att söka igenom alla evenemang och inte bara kommande."
 
@@ -5513,8 +5513,8 @@ msgstr "Valfritt deltagande datum och tid:"
 msgid "WARNING: This might throw of the limit parameter for the eme_events shortcode if that parameter is used: in case the option to hide RSVP ended events is selected, the number of events shown might be less than indicated with the limit option."
 msgstr "VARNING: Detta kan störa gränsparametern för eme_events-kortkoden om den parametern används: om alternivet att dölja avslutade OSA-evenemang är valt kan antalet visade evenemang vara mindre än angivet med gränsalternativet."
 
-#: includes/eme-functions.php:3541
-#: includes/eme-functions.php:3603
+#: includes/eme-functions.php:3463
+#: includes/eme-functions.php:3525
 msgid "Illegal filename."
 msgstr "Ogiltigt filnamn."
 
@@ -5746,7 +5746,7 @@ msgstr "CSV lista innehåller inte"
 #. translators: %d is the number of waiting list seats
 #: includes/eme-events.php:6985
 #: includes/eme-events.php:10603
-#: includes/eme-rsvp.php:6508
+#: includes/eme-rsvp.php:6496
 msgid "(%d waiting list seats included)"
 msgstr "(%d platser på väntelistan inkluderade)"
 
@@ -5824,33 +5824,33 @@ msgstr "Återstår"
 msgid "Online only"
 msgstr "Endast online"
 
-#: includes/eme-rsvp.php:7186
+#: includes/eme-rsvp.php:7174
 msgid "There was a problem refunding the payment, please check your logs."
 msgstr "Det uppstod ett problem med återbetalningen, kontrollera dina loggar."
 
-#: includes/eme-rsvp.php:6946
-#: includes/eme-rsvp.php:7051
-#: includes/eme-rsvp.php:7317
+#: includes/eme-rsvp.php:6934
+#: includes/eme-rsvp.php:7039
+#: includes/eme-rsvp.php:7305
 msgid "The action has been executed successfully but there were some problems sending mail and refunding the payment."
 msgstr "Åtgärden har körts lyckades men det fanns vissa problem med att skicka e-post och återbetala betalningen."
 
-#: includes/eme-rsvp.php:6943
-#: includes/eme-rsvp.php:7048
-#: includes/eme-rsvp.php:7314
+#: includes/eme-rsvp.php:6931
+#: includes/eme-rsvp.php:7036
+#: includes/eme-rsvp.php:7302
 msgid "The action has been executed successfully but there were some problems refunding the payment."
 msgstr "Åtgärden har körts lyckades men det fanns vissa problem med att återbetala betalningen."
 
-#: includes/eme-rsvp.php:5836
-#: includes/eme-rsvp.php:5837
+#: includes/eme-rsvp.php:5824
+#: includes/eme-rsvp.php:5825
 msgid "Partial payment amount"
 msgstr "Delbetalningsbelopp"
 
-#: includes/eme-rsvp.php:5829
+#: includes/eme-rsvp.php:5817
 msgid "Refund if possible?"
 msgstr "Återbetalning om möjligt?"
 
-#: includes/eme-rsvp.php:5785
-#: includes/eme-rsvp.php:5803
+#: includes/eme-rsvp.php:5773
+#: includes/eme-rsvp.php:5791
 msgid "Partial payment"
 msgstr "Delbetalning"
 
@@ -5898,7 +5898,7 @@ msgstr "Events Made Easy uppladdade filer kopplade till personen"
 msgid "%1$d emails sent, %2$d emails failed"
 msgstr "%1$d e-postmeddelanden skickade, %2$d e-postmeddelanden misslyckades"
 
-#: includes/eme-members.php:5497
+#: includes/eme-members.php:5397
 msgid "Allow access after the membership has been active for this many days (drip content):"
 msgstr "Tillåt åtkomst efter att medlemskapet har varit aktivt i så här många dagar (drip-innehåll):"
 
@@ -5932,7 +5932,7 @@ msgstr "Att koppla en EME-person med en WP-användare kommer inte att tillåtas 
 msgid "Since this person is linked to a WP user, this field is read-only"
 msgstr "Eftersom denna person är länkad till en WP-användare, är detta fält inte skrivbart"
 
-#: includes/eme-members.php:5514
+#: includes/eme-members.php:5414
 msgid "The format of the text shown if access to the page is denied. If left empty, a default message will be shown."
 msgstr "Formatet på texten som visas om åtkomst till sidan nekas. Om lämnas tomt visas ett standardmeddelande."
 
@@ -5948,7 +5948,7 @@ msgstr "Meddelande om nekad sidåtkomst"
 msgid "Membership options"
 msgstr "Alternativ för medlemskap"
 
-#: includes/eme-members.php:5491
+#: includes/eme-members.php:5391
 msgid "Limit access to EME members of"
 msgstr "Begränsa åtkomst till EME-medlemmar i"
 
@@ -5981,8 +5981,8 @@ msgstr "Maximalt antal tillgängliga platser för detta evenemang. Ange 0 för i
 #: includes/eme-members.php:3378
 #: includes/eme-people.php:2051
 #: includes/eme-people.php:2056
-#: includes/eme-rsvp.php:5848
-#: includes/eme-rsvp.php:5853
+#: includes/eme-rsvp.php:5836
+#: includes/eme-rsvp.php:5841
 msgid "Select an optional footer template"
 msgstr "Välj en valfri sidfotsmall"
 
@@ -5990,8 +5990,8 @@ msgstr "Välj en valfri sidfotsmall"
 #: includes/eme-members.php:3376
 #: includes/eme-people.php:2049
 #: includes/eme-people.php:2054
-#: includes/eme-rsvp.php:5846
-#: includes/eme-rsvp.php:5851
+#: includes/eme-rsvp.php:5834
+#: includes/eme-rsvp.php:5839
 msgid "Select an optional header template"
 msgstr "Välj en valfri sidhuvudsmall"
 
@@ -6080,12 +6080,12 @@ msgid "Payment failed for your booking for #_EVENTNAME, please try again."
 msgstr "Betalningen misslyckades för din bokning av #_EVENTNAME, försök igen."
 
 #: includes/eme-members.php:3476
-#: includes/eme-rsvp.php:5755
+#: includes/eme-rsvp.php:5743
 msgid "Filter on payment GW id"
 msgstr "Filtrera på betalnings-GW-ID"
 
 #: includes/eme-members.php:3475
-#: includes/eme-rsvp.php:5754
+#: includes/eme-rsvp.php:5742
 msgid "Filter on payment id"
 msgstr "Filtrera på betalnings-ID"
 
@@ -6452,21 +6452,21 @@ msgstr "Du har inte behörighet att hantera grupper!"
 msgid "You have no right to update this person!"
 msgstr "Du har inte behörighet att uppdatera denna person!"
 
-#: includes/eme-rsvp.php:5689
+#: includes/eme-rsvp.php:5677
 msgid "Manage approved bookings"
 msgstr "Hantera godkända bokningar"
 
-#: includes/eme-rsvp.php:5687
+#: includes/eme-rsvp.php:5675
 msgid "Manage pending bookings"
 msgstr "Hantera väntande bokningar"
 
 #. translators: %s is the event name
-#: includes/eme-rsvp.php:5678
+#: includes/eme-rsvp.php:5666
 msgid "Manage approved bookings for %s"
 msgstr "Hantera godkända bokningar till %s"
 
 #. translators: %s is the event name
-#: includes/eme-rsvp.php:5675
+#: includes/eme-rsvp.php:5663
 msgid "Manage pending bookings for %s"
 msgstr "Hantera väntande bokningar till %s"
 
@@ -6601,8 +6601,8 @@ msgstr "Meddelandetext väntande bokning"
 msgid "Booking Made or Approved Email"
 msgstr "Meddelandetext ny eller godkänd bokning"
 
-#: includes/eme-rsvp.php:5778
-#: includes/eme-rsvp.php:5796
+#: includes/eme-rsvp.php:5766
+#: includes/eme-rsvp.php:5784
 msgid "Delete booking (move to trash)"
 msgstr "Radera bokning (flytta till papperskorgen)"
 
@@ -6685,7 +6685,7 @@ msgstr "Kontrollera deltagande"
 msgid "The difference with location attributes is that attributes need to be defined in your format first and can only be text, here you can first create custom fields of any kind which allows more freedom."
 msgstr "Skillnaden mot platsattribut är att attribut behöver definieras i ditt format först och endast kan vara text, här kan du först skapa anpassade fält av valfri typ vilket ger större frihet."
 
-#: includes/eme-formfields.php:1585
+#: includes/eme-formfields.php:1577
 msgid "Notice: since you're logged in as a person with the right to edit or author this event, the 'Last name' field is also an autocomplete field so you can select existing people if desired. Or just clear the field and start typing."
 msgstr "Obs: eftersom du är inloggad som en person med behörighet att redigera detta event så är fältet ”Efternamn” också ett autoifyllnadsfält så att du kan välja befintliga personer ifall så önskas. Eller bara töm fältet och börja skriv."
 
@@ -6896,7 +6896,7 @@ msgstr "Sökbar eller sorteringsbar"
 msgid "Here custom fields of type 'locations' are shown."
 msgstr "Här visas anpassade fält av typen ”platser”."
 
-#: includes/eme-formfields.php:1411
+#: includes/eme-formfields.php:1403
 msgid "Not all required fields are present in the form. We need at least #_CANCEL_PAYMENT_LINE and #_SUBMIT (or similar) placeholders."
 msgstr "Alla obligatoriska fält finns inte i formuläret. Vi behöver åtminstone #_CANCEL_PAYMENT_LINE och #_SUBMIT (eller liknande) platshållare."
 
@@ -7041,11 +7041,11 @@ msgstr "OSA avbokningsstopp innan event startar"
 msgid "You can pay via %s. If you wish to do so, click the button below."
 msgstr "Du kan betala via %s. Om du vill göra det, klicka på knappen nedan."
 
-#: includes/eme-functions.php:3498
+#: includes/eme-functions.php:3420
 msgid "Failure creating upload dir, please check your permissions."
 msgstr "Fel vid skapande av mapp för uppladdning, vänligen kontrollera dina behörigheter."
 
-#: includes/eme-rsvp.php:1471
+#: includes/eme-rsvp.php:1455
 msgid "WP membership required to continue"
 msgstr "WP-medlemskap behövs för att fortsätta"
 
@@ -7348,44 +7348,44 @@ msgstr "Denna valfria mall används för att sända en PDF-bilaga i e-postmeddel
 msgid "Membership card PDF template"
 msgstr "PDF-mall för medlemskort"
 
-#: includes/eme-rsvp.php:5798
+#: includes/eme-rsvp.php:5786
 msgid "Resend the mail for approved bookings"
 msgstr "Skicka igen meddelandet för godkända bokningar"
 
-#: includes/eme-rsvp.php:5795
+#: includes/eme-rsvp.php:5783
 msgid "Make booking pending"
 msgstr "Markera som inväntar granskning"
 
-#: includes/eme-rsvp.php:5787
-#: includes/eme-rsvp.php:5805
+#: includes/eme-rsvp.php:5775
+#: includes/eme-rsvp.php:5793
 msgid "Put booking on the waitinglist"
 msgstr "Lägg bokningen på kölistan"
 
-#: includes/eme-rsvp.php:5786
+#: includes/eme-rsvp.php:5774
 msgid "Move booking off the waitinglist"
 msgstr "Flytta bokningen från kölistan"
 
-#: includes/eme-rsvp.php:5780
+#: includes/eme-rsvp.php:5768
 msgid "Resend the mail for pending bookings"
 msgstr "Skicka igen meddelandet för väntande bokningar"
 
-#: includes/eme-rsvp.php:5777
+#: includes/eme-rsvp.php:5765
 msgid "Approve booking"
 msgstr "Godkänn bokning"
 
-#: includes/eme-rsvp.php:5774
+#: includes/eme-rsvp.php:5762
 msgid "Restore booking and mark approved"
 msgstr "Återställ bokning och markera som godkänd"
 
-#: includes/eme-rsvp.php:5773
+#: includes/eme-rsvp.php:5761
 msgid "Restore booking and mark pending"
 msgstr "Återställ bokning och markera som inväntar granskning"
 
-#: includes/eme-rsvp.php:5771
+#: includes/eme-rsvp.php:5759
 msgid "Permanently delete booking"
 msgstr "Permanent borttagning av bokning"
 
-#: includes/eme-rsvp.php:5763
+#: includes/eme-rsvp.php:5751
 msgid "Filter bookings"
 msgstr "Filtrera bokningar"
 
@@ -7393,23 +7393,23 @@ msgstr "Filtrera bokningar"
 msgid "Pending Bookings"
 msgstr "Bokningar som inväntar granskning"
 
-#: includes/eme-rsvp.php:5266
+#: includes/eme-rsvp.php:5254
 msgid "Warning: the event related to this booking has been removed, editing is no longer allowed!"
 msgstr "Varning: eventet kopplat till denna bokning har tagits bort, ändringar tillåts inte längre!"
 
-#: includes/eme-rsvp.php:5251
+#: includes/eme-rsvp.php:5239
 msgid "Send emails for changed booking?"
 msgstr "Sänd e-post för ändrad bokning"
 
-#: includes/eme-rsvp.php:5242
+#: includes/eme-rsvp.php:5230
 msgid "Edit booking"
 msgstr "Redigera bokning"
 
-#: includes/eme-rsvp.php:5209
+#: includes/eme-rsvp.php:5197
 msgid "Send emails for new booking?"
 msgstr "Sänd e-post för ny bokning?"
 
-#: includes/eme-rsvp.php:5203
+#: includes/eme-rsvp.php:5191
 msgid "Add booking"
 msgstr "Lägg till bokning"
 
@@ -7428,7 +7428,7 @@ msgid "Only pending bookings"
 msgstr "Endast bokningar som inväntar granskning"
 
 #: includes/eme-events.php:10698
-#: includes/eme-rsvp.php:6525
+#: includes/eme-rsvp.php:6513
 msgid "Add booking for this event"
 msgstr "Lägg till bokning till detta event"
 
@@ -7715,10 +7715,10 @@ msgstr "Inga problem funna"
 #: includes/eme-cleanup.php:403
 #: includes/eme-events.php:10183
 #: includes/eme-formfields.php:773
-#: includes/eme-formfields.php:1368
-#: includes/eme-formfields.php:1713
-#: includes/eme-formfields.php:3215
-#: includes/eme-formfields.php:3421
+#: includes/eme-formfields.php:1360
+#: includes/eme-formfields.php:1705
+#: includes/eme-formfields.php:3207
+#: includes/eme-formfields.php:3413
 #: includes/eme-gdpr.php:118
 #: includes/eme-gdpr.php:192
 #: includes/eme-gdpr.php:308
@@ -7743,10 +7743,10 @@ msgstr "E-post"
 
 #: includes/eme-cleanup.php:402
 #: includes/eme-events.php:10181
-#: includes/eme-formfields.php:1356
-#: includes/eme-formfields.php:1581
-#: includes/eme-formfields.php:3192
-#: includes/eme-formfields.php:3392
+#: includes/eme-formfields.php:1348
+#: includes/eme-formfields.php:1573
+#: includes/eme-formfields.php:3184
+#: includes/eme-formfields.php:3384
 #: includes/eme-gdpr.php:237
 #: includes/eme-gdpr.php:457
 #: includes/eme-gdpr.php:583
@@ -8186,24 +8186,24 @@ msgstr "Om det inte verkar hända något när du klickar på Uppdatera, kontroll
 msgid "Hint: when searching for custom field values, you can optionally limit which custom fields you want to search in the \"Custom fields to filter on\" select-box shown."
 msgstr "Tips: när du söker efter värden i anpassade fält, kan du om du önskar begränsa vilka anpassade fält du söker i genom kryssrutan ”Anpassade fält att filtrera på”."
 
-#: includes/eme-formfields.php:3162
+#: includes/eme-formfields.php:3154
 msgid "Not all required fields are present in the form. We need at least #_EMAIL and #_SUBMIT (or similar) placeholders."
 msgstr "Inte alla obligatoriska fält finns med i formuläret. Vi behöver åtminstone #_EMAIL och #_SUBMIT (eller motsvarande) platshållare."
 
-#: includes/eme-formfields.php:2692
-#: includes/eme-formfields.php:3312
+#: includes/eme-formfields.php:2684
+#: includes/eme-formfields.php:3304
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME, #_FIRSTNAME, #_EMAIL and #_SUBMIT (or similar) placeholders."
 msgstr "Alla obligatoriska fält finns inte i formuläret. Vi behöver åtminstone #_LASTNAME, #_FIRSTNAME, #_EMAIL och #_SUBMIT (eller motsvarande) platshållare."
 
-#: includes/eme-formfields.php:2600
+#: includes/eme-formfields.php:2592
 msgid "Check that the placeholder #_PASSWORD is present in the form."
 msgstr "Kontrollera att platshållaren #_PASSWORD finns med i formuläret."
 
-#: includes/eme-formfields.php:2594
+#: includes/eme-formfields.php:2586
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME, #_EMAIL, #_SEATS and #_SUBMIT (or similar) placeholders."
 msgstr "Alla obligatoriska fält finns inte i formuläret. Vi behöver åtminstone #_LASTNAME, #_EMAIL, #_SEATS, #_SUBMIT (eller motsvarande) platshållare."
 
-#: includes/eme-formfields.php:2405
+#: includes/eme-formfields.php:2397
 msgid "By using #_SEATS{xx}, you are using multiple seat categories in your RSVP template, but you have not defined a price for each category in your event RSVP settings. Please correct the event RSVP settings."
 msgstr "Genom att använda #_SEATS{xx} använder du multipla kategorier i din OSA-mall, men du har inte definierat ett pris för varje kategori i dina OSA-inställningar för eventet. Vänligen korrigera eventets OSA-inställningar."
 
@@ -8343,8 +8343,8 @@ msgstr "Ogiltig landskod"
 msgid "Custom Fields"
 msgstr "Anpassade fält"
 
-#: includes/eme-members.php:5610
-#: includes/eme-rsvp.php:1655
+#: includes/eme-members.php:5510
+#: includes/eme-rsvp.php:1665
 msgid "You did not enter a valid discount code"
 msgstr "Du angav inte en giltig rabattkod"
 
@@ -8357,7 +8357,7 @@ msgid "The following bookings have been cancelled:"
 msgstr "Följande bokningar har avbokats:"
 
 #: includes/eme-events.php:10700
-#: includes/eme-rsvp.php:6527
+#: includes/eme-rsvp.php:6515
 msgid "Password protected"
 msgstr "Lösenordsskyddad"
 
@@ -8366,8 +8366,8 @@ msgstr "Lösenordsskyddad"
 msgid "Filter on member status"
 msgstr "Filtrera på medlemsstatus"
 
-#: includes/eme-rsvp.php:6865
-#: includes/eme-rsvp.php:6984
+#: includes/eme-rsvp.php:6853
+#: includes/eme-rsvp.php:6972
 msgid "Hint: for a booking on the waiting list, the only allowed action is to move it off the waiting list."
 msgstr "Tips: för en registrering på kölistan är den enda tillåtna handlingen att flytta den från kölistan."
 
@@ -8453,7 +8453,7 @@ msgstr "Felmeddelande"
 msgid "Empty email"
 msgstr "Tomt e-postmeddelanden"
 
-#: includes/eme-rsvp.php:5268
+#: includes/eme-rsvp.php:5256
 msgid "Warning: the price of the event has changed compared to this booking, the new price will be taken into account for changes!"
 msgstr "Varning: priset på eventet har ändrats jämfört med denna bokning, det nya priset kommer att användas vid ändringar!"
 
@@ -8477,32 +8477,32 @@ msgstr "Medlem tillagd, men det var vissa problem med att ladda upp filer"
 msgid "The location details have changed. Please verify the coordinates and press Save when done"
 msgstr "Detaljerna för platsen har ändrats. Vänligen verifiera koordinaterna och välj sedan att Spara"
 
-#: includes/eme-functions.php:3644
+#: includes/eme-functions.php:3566
 msgid "Errors encountered while uploading files"
 msgstr "Fel påträffades vid uppladdning av filer"
 
-#: includes/eme-functions.php:3575
-#: includes/eme-functions.php:3637
+#: includes/eme-functions.php:3497
+#: includes/eme-functions.php:3559
 msgid "Upload failed."
 msgstr "Uppladdning misslyckades."
 
-#: includes/eme-functions.php:3569
-#: includes/eme-functions.php:3631
+#: includes/eme-functions.php:3491
+#: includes/eme-functions.php:3553
 msgid "Incorrect file type."
 msgstr "Felaktig filtyp."
 
-#: includes/eme-functions.php:3553
-#: includes/eme-functions.php:3615
+#: includes/eme-functions.php:3475
+#: includes/eme-functions.php:3537
 msgid "File too large."
 msgstr "För stor fil."
 
-#: includes/eme-functions.php:3547
-#: includes/eme-functions.php:3609
+#: includes/eme-functions.php:3469
+#: includes/eme-functions.php:3531
 msgid "File already exists."
 msgstr "Filen finns redan"
 
-#: includes/eme-functions.php:3533
-#: includes/eme-functions.php:3595
+#: includes/eme-functions.php:3455
+#: includes/eme-functions.php:3517
 msgid "File upload is required."
 msgstr "Filuppladdning krävs."
 
@@ -8578,10 +8578,10 @@ msgstr "Om du väljer ”Personfält” och använder detta fält i OSA- eller m
 #: includes/eme-import.php:486
 #: includes/eme-import.php:589
 #: includes/eme-locations.php:224
-#: includes/eme-members.php:6576
-#: includes/eme-members.php:6798
+#: includes/eme-members.php:6476
+#: includes/eme-members.php:6698
 #: includes/eme-people.php:847
-#: includes/eme-rsvp.php:5518
+#: includes/eme-rsvp.php:5506
 msgid "Problem accessing the uploaded the file, maybe some security issue?"
 msgstr "Problem att komma åt den uppladdade filen, kan vara något säkerhetsproblem?"
 
@@ -8601,11 +8601,11 @@ msgstr "Ta bort persondata (och flytta till papperskorg)"
 msgid "Restore selected persons"
 msgstr "Återställ markerade personer"
 
-#: includes/eme-rsvp.php:5703
+#: includes/eme-rsvp.php:5691
 msgid "Show trash content"
 msgstr "Visa innehållet i papperskorgen"
 
-#: includes/eme-rsvp.php:5701
+#: includes/eme-rsvp.php:5689
 msgid "Show regular content"
 msgstr "Visa vanliga innehållet"
 
@@ -8645,7 +8645,7 @@ msgstr "Du har valt att inte få e-post i framtiden. Är du säker på detta?"
 #: includes/eme-events.php:6360
 #: includes/eme-events.php:6436
 #: includes/eme-events.php:6473
-#: includes/eme-rsvp.php:5740
+#: includes/eme-rsvp.php:5728
 #: includes/eme-tasks.php:672
 msgid "Filter on end date"
 msgstr "Filtrera efter slutdatum"
@@ -8665,7 +8665,8 @@ msgstr "Alternativ för e-postutskick"
 msgid "Member of group(s)"
 msgstr "Medlem i grupp(er)"
 
-#: includes/eme-rsvp.php:1365
+#: includes/eme-rsvp.php:1367
+#: includes/eme-rsvp.php:1509
 msgid "Incorrect password given"
 msgstr "Felaktigt lösenord angivet"
 
@@ -8673,8 +8674,8 @@ msgstr "Felaktigt lösenord angivet"
 msgid "Please select the groups you wish to unsubscribe from."
 msgstr "Vänligen välj de grupper du vill avsluta prenumeration för."
 
-#: includes/eme-formfields.php:3029
-#: includes/eme-formfields.php:3277
+#: includes/eme-formfields.php:3021
+#: includes/eme-formfields.php:3269
 msgid "Subscribe"
 msgstr "Prenumerera"
 
@@ -8732,12 +8733,12 @@ msgstr "Din prenumeration har avbrutits."
 #: includes/eme-gdpr.php:131
 #: includes/eme-gdpr.php:205
 #: includes/eme-gdpr.php:321
-#: includes/eme-members.php:5567
+#: includes/eme-members.php:5467
 #: includes/eme-payments.php:4795
 #: includes/eme-people.php:4996
 #: includes/eme-people.php:5082
-#: includes/eme-rsvp.php:866
-#: includes/eme-rsvp.php:1178
+#: includes/eme-rsvp.php:868
+#: includes/eme-rsvp.php:1180
 #: includes/eme-tasks.php:1945
 msgid "Bot detected. If you believe you've received this message in error please contact the site owner."
 msgstr "Bot upptäckt. Om du anser att du får detta meddelande felaktig, vänligen kontakta webbplatsinnehavaren."
@@ -8893,7 +8894,7 @@ msgstr "Ingen sådan stat"
 msgid "Country deleted!"
 msgstr "Landet är borttaget!"
 
-#: includes/eme-members.php:7577
+#: includes/eme-members.php:7477
 msgid "No corresponding persons found."
 msgstr "Inga motsvarande personer kan hittas"
 
@@ -8947,7 +8948,7 @@ msgstr "Felaktig alpha-3 kod"
 msgid "Incorrect alpha-2 code"
 msgstr "Felaktif alpha-2 kod"
 
-#: includes/eme-functions.php:3937
+#: includes/eme-functions.php:3859
 msgid "No such record"
 msgstr "Ingen sådan post"
 
@@ -8981,8 +8982,8 @@ msgstr "Personer har tagits bort."
 #: includes/eme-discounts.php:266
 #: includes/eme-people.php:2043
 #: includes/eme-people.php:2046
-#: includes/eme-rsvp.php:5856
-#: includes/eme-rsvp.php:5859
+#: includes/eme-rsvp.php:5844
+#: includes/eme-rsvp.php:5847
 msgid "Select a group"
 msgstr "Välj en grupp"
 
@@ -8993,34 +8994,34 @@ msgstr "Lägg till i gruppen"
 
 #: includes/eme-members.php:3352
 #: includes/eme-people.php:2029
-#: includes/eme-rsvp.php:5793
-#: includes/eme-rsvp.php:5811
+#: includes/eme-rsvp.php:5781
+#: includes/eme-rsvp.php:5799
 msgid "HTML output"
 msgstr "HTML utdata"
 
 #. translators: %d is the discount group ID
-#: includes/eme-formfields.php:2486
-#: includes/eme-formfields.php:2841
+#: includes/eme-formfields.php:2478
+#: includes/eme-formfields.php:2833
 #: includes/eme-people.php:1364
 #: includes/eme-people.php:1684
 msgid "Applied discount group %d no longer exists"
 msgstr "Använd rabattgrupp %d finns inte längre"
 
 #. translators: %s is the discount group name
-#: includes/eme-formfields.php:2485
-#: includes/eme-formfields.php:2840
+#: includes/eme-formfields.php:2477
+#: includes/eme-formfields.php:2832
 #: includes/eme-people.php:1361
 #: includes/eme-people.php:1681
 msgid "Discountgroup %s"
 msgstr "Rabattgrupp %s"
 
-#: includes/eme-formfields.php:2480
-#: includes/eme-formfields.php:2835
+#: includes/eme-formfields.php:2472
+#: includes/eme-formfields.php:2827
 msgid "Enter a fixed discount value if wanted"
 msgstr "Ange ett fast rabattvärde om så önskas"
 
-#: includes/eme-formfields.php:2476
-#: includes/eme-formfields.php:2831
+#: includes/eme-formfields.php:2468
+#: includes/eme-formfields.php:2823
 msgid "Enter a new fixed discount value if wanted, or leave as is to keep the calculated value %s based on the following applied discounts:"
 msgstr "Ange ett nytt fast rabattvärde om så önskas, eller lämna som det är för att behålla det beräknade värdet %s baserat på följande tillämpade rabatter:"
 
@@ -9073,7 +9074,7 @@ msgid "Add selected events to category"
 msgstr "Lägg till valda event till kategori"
 
 #: includes/eme-events.php:6351
-#: includes/eme-rsvp.php:5731
+#: includes/eme-rsvp.php:5719
 msgid "Events without category"
 msgstr "Event utan kategori"
 
@@ -9149,17 +9150,17 @@ msgstr "Medlemmar i dynamisk grupp"
 msgid "Dynamic group of people"
 msgstr "Dynamisk grupp av personer"
 
-#: includes/eme-members.php:7407
+#: includes/eme-members.php:7307
 #: includes/eme-people.php:5777
 msgid "Please enter a name for the group"
 msgstr "Vänligen ange ett namn för gruppen"
 
-#: includes/eme-members.php:7402
+#: includes/eme-members.php:7302
 #: includes/eme-people.php:5772
 msgid "Dynamic group added"
 msgstr "Dynamisk grupp tillagd"
 
-#: includes/eme-members.php:7389
+#: includes/eme-members.php:7289
 #: includes/eme-people.php:5760
 msgid "(Dynamic)"
 msgstr "(Dynamisk)"
@@ -9334,8 +9335,8 @@ msgid "If left empty, a default message will be shown."
 msgstr "Om det lämnas tomt kommer ett standardmeddelande att visas."
 
 #: includes/eme-formfields.php:759
-#: includes/eme-formfields.php:2437
-#: includes/eme-formfields.php:3098
+#: includes/eme-formfields.php:2429
+#: includes/eme-formfields.php:3090
 msgid "Password"
 msgstr "Lösenord"
 
@@ -9512,8 +9513,8 @@ msgstr "Välj bild att använda som bild för personen"
 msgid "Permission needed to execute cleanup actions, manage cron settings and import actions. Default: %s"
 msgstr "Behörighet som krävs för att utföra rensningsåtgärder, hantera cron-inställningar och importåtgärder. Standard: %s"
 
-#: includes/eme-members.php:6558
-#: includes/eme-members.php:6781
+#: includes/eme-members.php:6458
+#: includes/eme-members.php:6681
 msgid "Access denied"
 msgstr "Åtkomst nekad"
 
@@ -9773,7 +9774,7 @@ msgstr "Vänligen välj en person att sända förhandsgranskningen till."
 msgid "Please enter a name for the event"
 msgstr "Vänligen ange ett namn för evenemanget"
 
-#: includes/eme-rsvp.php:5488
+#: includes/eme-rsvp.php:5476
 msgid "During the time of your change, some free seats were taken leaving not enough free seats available anymore"
 msgstr "Under tiden det tog att ändra har några platser blivit upptagna, vilket gör att det inte längre finns tillräckligt med lediga platser."
 
@@ -9906,74 +9907,74 @@ msgstr "Behörighet som behövs för att hantera medlemmar och medlemskap. Stand
 msgid "Use EME captcha for forms?"
 msgstr "Använd EME-captcha för formulär?"
 
-#: includes/eme-members.php:7619
-#: includes/eme-members.php:7781
-#: includes/eme-rsvp.php:6865
-#: includes/eme-rsvp.php:6899
-#: includes/eme-rsvp.php:6934
-#: includes/eme-rsvp.php:6984
-#: includes/eme-rsvp.php:7003
-#: includes/eme-rsvp.php:7039
-#: includes/eme-rsvp.php:7110
-#: includes/eme-rsvp.php:7152
-#: includes/eme-rsvp.php:7188
-#: includes/eme-rsvp.php:7305
+#: includes/eme-members.php:7519
+#: includes/eme-members.php:7681
+#: includes/eme-rsvp.php:6853
+#: includes/eme-rsvp.php:6887
+#: includes/eme-rsvp.php:6922
+#: includes/eme-rsvp.php:6972
+#: includes/eme-rsvp.php:6991
+#: includes/eme-rsvp.php:7027
+#: includes/eme-rsvp.php:7098
+#: includes/eme-rsvp.php:7140
+#: includes/eme-rsvp.php:7176
+#: includes/eme-rsvp.php:7293
 #: includes/eme-tasks.php:2390
 #: includes/eme-tasks.php:2416
 #: includes/eme-tasks.php:2440
 msgid "There was a problem executing the desired action, please check your logs."
 msgstr "Det uppstod ett problem med att utföra det du önskade, vänligen kolla dina loggar."
 
-#: includes/eme-members.php:7616
-#: includes/eme-members.php:7778
-#: includes/eme-rsvp.php:6862
-#: includes/eme-rsvp.php:6896
-#: includes/eme-rsvp.php:6940
-#: includes/eme-rsvp.php:6981
-#: includes/eme-rsvp.php:7045
-#: includes/eme-rsvp.php:7107
-#: includes/eme-rsvp.php:7149
-#: includes/eme-rsvp.php:7192
-#: includes/eme-rsvp.php:7311
+#: includes/eme-members.php:7516
+#: includes/eme-members.php:7678
+#: includes/eme-rsvp.php:6850
+#: includes/eme-rsvp.php:6884
+#: includes/eme-rsvp.php:6928
+#: includes/eme-rsvp.php:6969
+#: includes/eme-rsvp.php:7033
+#: includes/eme-rsvp.php:7095
+#: includes/eme-rsvp.php:7137
+#: includes/eme-rsvp.php:7180
+#: includes/eme-rsvp.php:7299
 msgid "The action has been executed successfully but there were some problems while sending mail."
 msgstr "Handlingen har utförts men det var problem med att sända e-post."
 
-#: includes/eme-members.php:7613
-#: includes/eme-members.php:7639
-#: includes/eme-members.php:7744
-#: includes/eme-members.php:7775
-#: includes/eme-members.php:7800
-#: includes/eme-members.php:7817
-#: includes/eme-rsvp.php:6859
-#: includes/eme-rsvp.php:6893
-#: includes/eme-rsvp.php:6937
-#: includes/eme-rsvp.php:6978
-#: includes/eme-rsvp.php:7000
-#: includes/eme-rsvp.php:7042
-#: includes/eme-rsvp.php:7104
-#: includes/eme-rsvp.php:7146
-#: includes/eme-rsvp.php:7195
-#: includes/eme-rsvp.php:7257
-#: includes/eme-rsvp.php:7308
+#: includes/eme-members.php:7513
+#: includes/eme-members.php:7539
+#: includes/eme-members.php:7644
+#: includes/eme-members.php:7675
+#: includes/eme-members.php:7700
+#: includes/eme-members.php:7717
+#: includes/eme-rsvp.php:6847
+#: includes/eme-rsvp.php:6881
+#: includes/eme-rsvp.php:6925
+#: includes/eme-rsvp.php:6966
+#: includes/eme-rsvp.php:6988
+#: includes/eme-rsvp.php:7030
+#: includes/eme-rsvp.php:7092
+#: includes/eme-rsvp.php:7134
+#: includes/eme-rsvp.php:7183
+#: includes/eme-rsvp.php:7245
+#: includes/eme-rsvp.php:7296
 #: includes/eme-tasks.php:2387
 #: includes/eme-tasks.php:2413
 #: includes/eme-tasks.php:2437
 msgid "The action has been executed successfully."
 msgstr "Handlingen har utförts."
 
-#: includes/eme-members.php:7587
+#: includes/eme-members.php:7487
 msgid "Members deleted."
 msgstr "Medlemmarna borttagna."
 
-#: includes/eme-members.php:7521
+#: includes/eme-members.php:7421
 msgid "Memberships deleted."
 msgstr "Medlemskap borttagna."
 
-#: includes/eme-members.php:7134
+#: includes/eme-members.php:7034
 msgid "Edit membership"
 msgstr "Redigera medlemskap"
 
-#: includes/eme-members.php:5590
+#: includes/eme-members.php:5490
 msgid "No membership selected"
 msgstr "Inget medlemskap valt"
 
@@ -9991,8 +9992,8 @@ msgstr ""
 
 #: includes/eme-members.php:3351
 #: includes/eme-people.php:2028
-#: includes/eme-rsvp.php:5792
-#: includes/eme-rsvp.php:5810
+#: includes/eme-rsvp.php:5780
+#: includes/eme-rsvp.php:5798
 msgid "PDF output"
 msgstr "PDF-utmatning"
 
@@ -10124,8 +10125,8 @@ msgstr "Format på texten som visas efter att någon börjat prenumerera. Om bla
 #: includes/eme-members.php:3377
 #: includes/eme-people.php:2050
 #: includes/eme-people.php:2055
-#: includes/eme-rsvp.php:5847
-#: includes/eme-rsvp.php:5852
+#: includes/eme-rsvp.php:5835
+#: includes/eme-rsvp.php:5840
 msgid "Please select a template"
 msgstr "Vänligen välj en mall"
 
@@ -10201,17 +10202,17 @@ msgid "If you want, select an existing person to become a member"
 msgstr "Om du vill, gör en befintlig person till medlem"
 
 #: includes/eme-members.php:1719
-#: includes/eme-rsvp.php:5243
+#: includes/eme-rsvp.php:5231
 msgid "Click on this link to edit the corresponding person info"
 msgstr "Klicka på denna länk för att redigera motsvarande persons info."
 
 #: includes/eme-members.php:840
 #: includes/eme-members.php:1696
 #: includes/eme-members.php:1828
-#: includes/eme-members.php:7233
-#: includes/eme-members.php:7242
-#: includes/eme-members.php:7243
-#: includes/eme-members.php:7244
+#: includes/eme-members.php:7133
+#: includes/eme-members.php:7142
+#: includes/eme-members.php:7143
+#: includes/eme-members.php:7144
 msgid "Edit member"
 msgstr "Redigera medlem"
 
@@ -10382,51 +10383,51 @@ msgstr "Utgånget"
 msgid "Active"
 msgstr "Aktiv"
 
-#: includes/eme-formfields.php:3776
+#: includes/eme-formfields.php:3768
 msgid "The selected template will be shown several times if the repeat option is used (based on the number of times the field is different from the condition value. This is not used for the 'equal to' condition selector."
 msgstr "Den valda mallen kommer att visas flera gånger om upprepningsvalet används (baserat på antal gånger fältet skiljer från villkorsvärdet). Detta används inte för valet ”lika med”."
 
-#: includes/eme-formfields.php:3775
+#: includes/eme-formfields.php:3767
 msgid "The 'Field' parameter is to be filled out with any valid placeholder allowed in the form."
 msgstr "Parametern ”Fält” ska fyllas med valfri giltig platshållare som tillåts i formuläret."
 
-#: includes/eme-formfields.php:3774
+#: includes/eme-formfields.php:3766
 msgid "This will additionally show the selected template in the form if the condition is met."
 msgstr "Detta kommer som tillägg visa den valda mallen i formuläret ifall villkoret uppfylls."
 
-#: includes/eme-formfields.php:3715
+#: includes/eme-formfields.php:3707
 msgid "Repeat"
 msgstr "Upprepa"
 
-#: includes/eme-formfields.php:3685
+#: includes/eme-formfields.php:3677
 msgid "Footer template"
 msgstr "Mall för sidfot"
 
-#: includes/eme-formfields.php:3683
+#: includes/eme-formfields.php:3675
 msgid "Header template"
 msgstr "Mall för sidhuvud"
 
-#: includes/eme-formfields.php:3679
+#: includes/eme-formfields.php:3671
 msgid "Condition value"
 msgstr "Villkorsvärde"
 
-#: includes/eme-formfields.php:3678
+#: includes/eme-formfields.php:3670
 msgid "Condition"
 msgstr "Villkor"
 
-#: includes/eme-formfields.php:3677
+#: includes/eme-formfields.php:3669
 msgid "Field"
 msgstr "Fält"
 
-#: includes/eme-formfields.php:3707
+#: includes/eme-formfields.php:3699
 msgid "Dynamically show fields based on a number of conditions"
 msgstr "Visa fält dynamiskt baserat på ett antal villkor"
 
-#: includes/eme-formfields.php:2900
+#: includes/eme-formfields.php:2892
 msgid "Become member"
 msgstr "Bli medlem"
 
-#: includes/eme-formfields.php:2896
+#: includes/eme-formfields.php:2888
 msgid "Update member"
 msgstr "Uppdatera medlem"
 
@@ -10483,7 +10484,7 @@ msgid "Only show this field if the person is member of the selected group. Leave
 msgstr "Visa bara detta fält ifall personen är medlem i den markerade gruppen. Lämna blank för att lägga till detta fält på alla personer."
 
 #: includes/eme-formfields.php:401
-#: includes/eme-formfields.php:3713
+#: includes/eme-formfields.php:3705
 msgid "Field condition"
 msgstr "Fältvillkor"
 
@@ -10623,9 +10624,9 @@ msgstr "Syfte"
 msgid "Add a new event"
 msgstr "Lägg till ett nytt event"
 
-#: includes/eme-formfields.php:3930
-#: includes/eme-formfields.php:3940
-#: includes/eme-functions.php:3922
+#: includes/eme-formfields.php:3922
+#: includes/eme-formfields.php:3932
+#: includes/eme-functions.php:3844
 msgid "Records deleted!"
 msgstr "Poster borttagna!"
 
@@ -10651,7 +10652,7 @@ msgstr "Skapa kategori"
 msgid "Clear"
 msgstr "Rensa"
 
-#: includes/eme-rsvp.php:5205
+#: includes/eme-rsvp.php:5193
 msgid "Be aware: the overbooking option is set."
 msgstr "Notera: överbokning är valt."
 
@@ -10675,7 +10676,7 @@ msgstr "E-post kopplat till OSA"
 msgid "RSVP form"
 msgstr "OSA-formulär"
 
-#: includes/eme-formfields.php:3240
+#: includes/eme-formfields.php:3232
 #: includes/eme-tasks.php:661
 #: includes/eme-templates.php:43
 msgid "All"
@@ -10687,7 +10688,7 @@ msgstr "Alla"
 #: includes/eme-import.php:460
 #: includes/eme-import.php:563
 #: includes/eme-import.php:633
-#: includes/eme-members.php:6945
+#: includes/eme-members.php:6845
 msgid "Import finished: %1$d inserts, %2$d errors"
 msgstr "Import slutförd: %1$d insättningar, %2$d fel"
 
@@ -10695,19 +10696,19 @@ msgstr "Import slutförd: %1$d insättningar, %2$d fel"
 msgid "Test mail settings"
 msgstr "Testa e-postinställningar"
 
-#: includes/eme-rsvp.php:5784
-#: includes/eme-rsvp.php:5802
+#: includes/eme-rsvp.php:5772
+#: includes/eme-rsvp.php:5790
 msgid "Mark unpaid"
 msgstr "Markera som obetald"
 
 #: includes/eme-events.php:10239
-#: includes/eme-rsvp.php:5783
-#: includes/eme-rsvp.php:5801
+#: includes/eme-rsvp.php:5771
+#: includes/eme-rsvp.php:5789
 msgid "Mark paid"
 msgstr "Markera som betald"
 
-#: includes/eme-rsvp.php:1215
-#: includes/eme-rsvp.php:1228
+#: includes/eme-rsvp.php:1217
+#: includes/eme-rsvp.php:1230
 msgid "No event id detected"
 msgstr "Inget event-id upptäckt"
 
@@ -10736,19 +10737,19 @@ msgstr "Vänligen vänta"
 msgid "This booking is on a waitinglist, payment is not possible."
 msgstr "Bokningen är på kölistan, betalning är inte möjligt."
 
-#: includes/eme-formfields.php:3778
+#: includes/eme-formfields.php:3770
 msgid "Use the placeholder #_DYNAMICDATA to show the dynamic forms in your form."
 msgstr "Använd platshållaren #_DYNAMICDATA för att visa de dynamiska formulären i ditt formulär."
 
-#: includes/eme-formfields.php:3777
+#: includes/eme-formfields.php:3769
 msgid "The selected template can contain html and also have placeholders for custom form fields (no other placeholders allowed)."
 msgstr "Den valda mallen kan innehålla html och även ha platshållare för anpassade formulärfält (inga andra platshållare tillåts)."
 
-#: includes/eme-formfields.php:3692
+#: includes/eme-formfields.php:3684
 msgid "Add new condition"
 msgstr "Lägg till ny förutsättning"
 
-#: includes/eme-formfields.php:3684
+#: includes/eme-formfields.php:3676
 msgid "Template"
 msgstr "Mall"
 
@@ -10762,7 +10763,7 @@ msgstr "Skicka förhandsgranskning av e-post"
 msgid "Enter a test recipient"
 msgstr "Ange en testmottagare"
 
-#: includes/eme-rsvp.php:1614
+#: includes/eme-rsvp.php:1624
 msgid "Massmail"
 msgstr "Massutskick"
 
@@ -10780,9 +10781,9 @@ msgstr "Massutskick av e-post"
 msgid "Because mail queueing is not activated, the newsletter functionality is not available."
 msgstr "Eftersom e-postköer inte är aktiverat, finns inte nyhetsbrevsfunktionen tillgänglig."
 
-#: includes/eme-members.php:5802
+#: includes/eme-members.php:5702
 #: includes/eme-people.php:463
-#: includes/eme-rsvp.php:6596
+#: includes/eme-rsvp.php:6584
 msgid "Never"
 msgstr "Aldrig"
 
@@ -10800,7 +10801,7 @@ msgstr "E-post till alla personer som är registrerade i EME"
 msgid "Warning: using this functionality to send emails to attendees can result in a php timeout, so not everybody will receive the mail then. This depends on the number of attendees, the load on the server, ... . If this happens, activate and configure mail queueing."
 msgstr "Varning: att använda denna funktion för att sända e-post till deltagare kan resultera i en php-timeout så att inte alla för sina e-postmeddelanden. Detta beror på antalet deltagare, lasten på servern, … . Om detta händer, aktivera och konfigurera e-postköer."
 
-#: includes/eme-formfields.php:3275
+#: includes/eme-formfields.php:3267
 msgid "Unsubscribe"
 msgstr "Avsluta prenumeration"
 
@@ -10825,10 +10826,10 @@ msgstr "Importera"
 #: includes/eme-import.php:481
 #: includes/eme-import.php:584
 #: includes/eme-locations.php:215
-#: includes/eme-members.php:6567
-#: includes/eme-members.php:6790
+#: includes/eme-members.php:6467
+#: includes/eme-members.php:6690
 #: includes/eme-people.php:837
-#: includes/eme-rsvp.php:5508
+#: includes/eme-rsvp.php:5496
 msgid "Problem detected while uploading the file"
 msgstr "Ett problem upptäcktes vid uppladdning av filen"
 
@@ -10983,8 +10984,8 @@ msgstr "Platsens kartkoordinater är tomma! Vänligen redigera platsen och korri
 msgid "No categories defined."
 msgstr "Inga kategorier definierade."
 
-#: includes/eme-rsvp.php:1839
-#: includes/eme-rsvp.php:1866
+#: includes/eme-rsvp.php:1849
+#: includes/eme-rsvp.php:1876
 msgid "Warning: there was a problem sending you the booking mail, please contact the site administrator to sort this out."
 msgstr "Varning: det var problem med att skicka registreringsmeddelandet, vänligen kontakta webbplatsadministratören för att reda ut detta."
 
@@ -10996,7 +10997,7 @@ msgstr "Tid för eventet"
 msgid "Verify SMTP certificates?"
 msgstr "Verifiera SMTP-certifikat?"
 
-#: includes/eme-rsvp.php:6588
+#: includes/eme-rsvp.php:6576
 msgid "(On waitinglist)"
 msgstr "(På kölistan)"
 
@@ -11008,7 +11009,7 @@ msgstr "Antal platser som anses vara kölistan."
 msgid "Waitinglist seats"
 msgstr "Platser på väntelistan"
 
-#: includes/eme-rsvp.php:1422
+#: includes/eme-rsvp.php:1424
 msgid "Please select at least one seat."
 msgstr "Välj minst en plats."
 
@@ -11066,7 +11067,7 @@ msgstr "Nytt återkommande event tillagt med %d tillfällen"
 #: includes/eme-events.php:6359
 #: includes/eme-events.php:6435
 #: includes/eme-events.php:6472
-#: includes/eme-rsvp.php:5739
+#: includes/eme-rsvp.php:5727
 #: includes/eme-tasks.php:671
 msgid "Filter on start date"
 msgstr "Filtrera efter startdatum"
@@ -11175,7 +11176,7 @@ msgstr "Använd formuläret nedan för att sända ett testmeddelande"
 msgid "Mark paid and approve"
 msgstr "Markera som betald och godkänn"
 
-#: includes/eme-rsvp.php:5753
+#: includes/eme-rsvp.php:5741
 msgid "Filter on unique nbr"
 msgstr "Filtrera på unikt nummer"
 
@@ -11184,7 +11185,7 @@ msgstr "Filtrera på unikt nummer"
 #: includes/eme-people.php:2105
 #: includes/eme-people.php:2112
 #: includes/eme-people.php:2370
-#: includes/eme-rsvp.php:5742
+#: includes/eme-rsvp.php:5730
 msgid "Filter on person"
 msgstr "Filtrera på person"
 
@@ -11210,7 +11211,7 @@ msgstr "Skriv ut"
 msgid "CSV"
 msgstr "CSV"
 
-#: includes/eme-functions.php:4909
+#: includes/eme-functions.php:4831
 msgid "Hint: right-click on the column headers to show/hide columns"
 msgstr "Tips: högerklicka på kolumnrubrikerna för att visa/dölja kolumner"
 
@@ -11236,22 +11237,22 @@ msgstr "Ta bort allt lagrat EME data vid uppgradering eller avaktivering?"
 #: includes/eme-mailer.php:2466
 #: includes/eme-mailer.php:2728
 #: includes/eme-mailer.php:2898
-#: includes/eme-members.php:7563
-#: includes/eme-members.php:7642
-#: includes/eme-members.php:7803
-#: includes/eme-rsvp.php:1311
-#: includes/eme-rsvp.php:5484
-#: includes/eme-rsvp.php:7228
-#: includes/eme-rsvp.php:7248
+#: includes/eme-members.php:7463
+#: includes/eme-members.php:7542
+#: includes/eme-members.php:7703
+#: includes/eme-rsvp.php:1313
+#: includes/eme-rsvp.php:5472
+#: includes/eme-rsvp.php:7216
+#: includes/eme-rsvp.php:7236
 msgid "There were some problems while sending mail."
 msgstr "Problem uppstod när e-post skulle sändas."
 
 #: includes/eme-cleanup.php:401
 #: includes/eme-events.php:10182
-#: includes/eme-formfields.php:1362
-#: includes/eme-formfields.php:1605
-#: includes/eme-formfields.php:3205
-#: includes/eme-formfields.php:3402
+#: includes/eme-formfields.php:1354
+#: includes/eme-formfields.php:1597
+#: includes/eme-formfields.php:3197
+#: includes/eme-formfields.php:3394
 #: includes/eme-gdpr.php:237
 #: includes/eme-gdpr.php:458
 #: includes/eme-gdpr.php:587
@@ -11268,15 +11269,15 @@ msgstr "Problem uppstod när e-post skulle sändas."
 #: includes/eme-people.php:1943
 #: includes/eme-people.php:2522
 #: includes/eme-rsvp.php:85
-#: includes/eme-rsvp.php:1572
+#: includes/eme-rsvp.php:1582
 msgid "First name"
 msgstr "Förnamn"
 
-#: includes/eme-rsvp.php:740
+#: includes/eme-rsvp.php:742
 msgid "Title\\Date"
 msgstr "Titel\\Datum"
 
-#: includes/eme-rsvp.php:568
+#: includes/eme-rsvp.php:570
 msgid "Attendees CSV"
 msgstr "Deltagare CSV"
 
@@ -11286,12 +11287,12 @@ msgid "Bookings for"
 msgstr "Bokningar till"
 
 #. translators: %d is the discount ID
-#: includes/eme-formfields.php:2496
-#: includes/eme-formfields.php:2851
-#: includes/eme-members.php:5753
+#: includes/eme-formfields.php:2488
+#: includes/eme-formfields.php:2843
+#: includes/eme-members.php:5653
 #: includes/eme-people.php:1380
 #: includes/eme-people.php:1700
-#: includes/eme-rsvp.php:3876
+#: includes/eme-rsvp.php:3864
 msgid "Applied discount %d no longer exists"
 msgstr "Använd rabatt %d finns inte längre "
 
@@ -11502,8 +11503,8 @@ msgstr "Redigerat listan på helgdagar"
 msgid "You have no right to update holidays!"
 msgstr "Du har inte behörighet att uppdatera helgdagar!"
 
-#: includes/eme-formfields.php:2502
-#: includes/eme-formfields.php:2857
+#: includes/eme-formfields.php:2494
+#: includes/eme-formfields.php:2849
 msgid "Only one discount field can be used in the admin backend, the others are not rendered"
 msgstr "Endast ett rabattfält kan användas i admingränssnittet, de andra kommer inte att sammanställas"
 
@@ -11598,12 +11599,12 @@ msgid "Bookings found for this event, so not possible to convert to a recurring 
 msgstr "Bokningar finns för detta event, går inte att konvertera till ett återkommande event."
 
 #: includes/eme-countries.php:912
-#: includes/eme-functions.php:3952
+#: includes/eme-functions.php:3874
 msgid "Insert failed: "
 msgstr "Tillägg misslyckades:"
 
 #: includes/eme-countries.php:910
-#: includes/eme-functions.php:3950
+#: includes/eme-functions.php:3872
 msgid "Update failed: "
 msgstr "Uppdatering misslyckades:"
 
@@ -11627,13 +11628,13 @@ msgstr "Uppdatering misslyckades:"
 #: includes/eme-events.php:10815
 #: includes/eme-events.php:10823
 #: includes/eme-events.php:11183
-#: includes/eme-formfields.php:3856
-#: includes/eme-formfields.php:3911
-#: includes/eme-formfields.php:3922
-#: includes/eme-formfields.php:3943
-#: includes/eme-functions.php:3886
-#: includes/eme-functions.php:3925
-#: includes/eme-functions.php:3968
+#: includes/eme-formfields.php:3848
+#: includes/eme-formfields.php:3903
+#: includes/eme-formfields.php:3914
+#: includes/eme-formfields.php:3935
+#: includes/eme-functions.php:3808
+#: includes/eme-functions.php:3847
+#: includes/eme-functions.php:3890
 #: includes/eme-holidays.php:408
 #: includes/eme-holidays.php:447
 #: includes/eme-locations.php:3379
@@ -11661,11 +11662,11 @@ msgstr "Uppdatering misslyckades:"
 #: includes/eme-mailer.php:3949
 #: includes/eme-mailer.php:3993
 #: includes/eme-mailer.php:4048
-#: includes/eme-members.php:7074
-#: includes/eme-members.php:7202
-#: includes/eme-members.php:7342
-#: includes/eme-members.php:7424
-#: includes/eme-members.php:7506
+#: includes/eme-members.php:6974
+#: includes/eme-members.php:7102
+#: includes/eme-members.php:7242
+#: includes/eme-members.php:7324
+#: includes/eme-members.php:7406
 #: includes/eme-options.php:150
 #: includes/eme-payments.php:4905
 #: includes/eme-people.php:4387
@@ -11678,15 +11679,15 @@ msgstr "Uppdatering misslyckades:"
 #: includes/eme-people.php:5904
 #: includes/eme-recurrence.php:676
 #: includes/eme-recurrence.php:846
-#: includes/eme-rsvp.php:1352
-#: includes/eme-rsvp.php:1440
-#: includes/eme-rsvp.php:5190
-#: includes/eme-rsvp.php:5197
-#: includes/eme-rsvp.php:5228
-#: includes/eme-rsvp.php:5235
-#: includes/eme-rsvp.php:5289
-#: includes/eme-rsvp.php:6169
-#: includes/eme-rsvp.php:6193
+#: includes/eme-rsvp.php:1354
+#: includes/eme-rsvp.php:1442
+#: includes/eme-rsvp.php:5178
+#: includes/eme-rsvp.php:5185
+#: includes/eme-rsvp.php:5216
+#: includes/eme-rsvp.php:5223
+#: includes/eme-rsvp.php:5277
+#: includes/eme-rsvp.php:6157
+#: includes/eme-rsvp.php:6181
 #: includes/eme-tasks.php:2189
 #: includes/eme-tasks.php:2342
 #: includes/eme-tasks.php:2353
@@ -11736,10 +11737,10 @@ msgstr "Rabatter"
 #: includes/eme-import.php:509
 #: includes/eme-import.php:612
 #: includes/eme-locations.php:255
-#: includes/eme-members.php:6605
-#: includes/eme-members.php:6827
+#: includes/eme-members.php:6505
+#: includes/eme-members.php:6727
 #: includes/eme-people.php:877
-#: includes/eme-rsvp.php:5548
+#: includes/eme-rsvp.php:5536
 msgid "Not all required fields present."
 msgstr "Alla obligatoriska fält finns inte med."
 
@@ -12001,7 +12002,7 @@ msgstr "Är du säker på att du vill ta bort denna fil?"
 
 #: events-manager.php:369
 #: includes/eme-events.php:10120
-#: includes/eme-formfields.php:3714
+#: includes/eme-formfields.php:3706
 #: includes/eme-options.php:1719
 msgid "Templates"
 msgstr "Mallar"
@@ -12102,9 +12103,9 @@ msgstr "Välj event"
 #: includes/eme-mailer.php:2464
 #: includes/eme-mailer.php:2717
 #: includes/eme-mailer.php:2890
-#: includes/eme-members.php:7560
-#: includes/eme-rsvp.php:7225
-#: includes/eme-rsvp.php:7245
+#: includes/eme-members.php:7460
+#: includes/eme-rsvp.php:7213
+#: includes/eme-rsvp.php:7233
 msgid "The mail has been sent."
 msgstr "E-postmeddelandet har skickats"
 
@@ -12114,11 +12115,11 @@ msgid "Please enter both subject and message for the mail to be sent."
 msgstr "Vänligen ange både ärenderad och meddelandetext att sända."
 
 #. translators: %d is the payment ID of the booking
-#: includes/eme-rsvp.php:6604
+#: includes/eme-rsvp.php:6592
 msgid "This is based on the payment ID of the booking: %d"
 msgstr "Detta baseras på betalnings-ID för bokningen: %d"
 
-#: includes/eme-rsvp.php:6408
+#: includes/eme-rsvp.php:6396
 msgid "Click the name of the booker in order to see and/or edit the details of the booker."
 msgstr "Klicka på namnet på bokaren för att se och/eller ändra på bokarens detaljer."
 
@@ -12131,8 +12132,8 @@ msgstr "Klicka på namnet på bokaren för att se och/eller ändra på bokarens 
 #: includes/eme-events.php:10573
 #: includes/eme-events.php:10637
 #: includes/eme-events.php:10639
-#: includes/eme-rsvp.php:6463
-#: includes/eme-rsvp.php:6553
+#: includes/eme-rsvp.php:6451
+#: includes/eme-rsvp.php:6541
 msgid "Approved:"
 msgstr "Godkänd:"
 
@@ -12144,7 +12145,7 @@ msgstr "Pris för event"
 msgid "Booker"
 msgstr "Bokare"
 
-#: includes/eme-rsvp.php:5822
+#: includes/eme-rsvp.php:5810
 msgid "Send emails to attendees upon changes being made?"
 msgstr "Sänd e-post till deltagare vid gjorda ändringar?"
 
@@ -12155,23 +12156,23 @@ msgstr "Sänd e-post till deltagare vid gjorda ändringar?"
 msgid "Event"
 msgstr "Event"
 
-#: includes/eme-rsvp.php:5473
+#: includes/eme-rsvp.php:5461
 msgid "Booking updated"
 msgstr "Bokningen är uppdaterad"
 
 #: includes/eme-events.php:1629
 #: includes/eme-events.php:1732
-#: includes/eme-rsvp.php:4112
-#: includes/eme-rsvp.php:4138
+#: includes/eme-rsvp.php:4100
+#: includes/eme-rsvp.php:4126
 msgid "Cancel booking"
 msgstr "Avboka"
 
-#: includes/eme-rsvp.php:3699
+#: includes/eme-rsvp.php:3687
 msgid "No bookings found."
 msgstr "Inga bokningar funna."
 
-#: includes/eme-rsvp.php:3601
-#: includes/eme-rsvp.php:3652
+#: includes/eme-rsvp.php:3589
+#: includes/eme-rsvp.php:3640
 msgid "No responses yet!"
 msgstr "Inga svar än!"
 
@@ -12194,31 +12195,31 @@ msgstr "Inväntar granskning"
 msgid "Approved"
 msgstr "Godkänd"
 
-#: includes/eme-rsvp.php:1712
+#: includes/eme-rsvp.php:1722
 msgid "Booking cannot be made: not enough seats available!"
 msgstr "Bokning kan inte göras: för få platser lediga!"
 
-#: includes/eme-rsvp.php:1688
-#: includes/eme-rsvp.php:1690
-#: includes/eme-rsvp.php:1693
-#: includes/eme-rsvp.php:1697
+#: includes/eme-rsvp.php:1698
+#: includes/eme-rsvp.php:1700
+#: includes/eme-rsvp.php:1703
+#: includes/eme-rsvp.php:1707
 msgid "Please enter a correct number of seats to reserve"
 msgstr "Vänligen ange ett korrekt antal platser att reservera"
 
 #. translators: %s is the list of missing required field names
-#: includes/eme-rsvp.php:1645
+#: includes/eme-rsvp.php:1655
 msgid "Please make sure all of the following required fields are filled out: %s"
 msgstr "Vänligen se till att alla följande obligatoriska fält är ifyllda: %s"
 
-#: includes/eme-rsvp.php:1485
+#: includes/eme-rsvp.php:1470
 msgid "Please fill out your last name"
 msgstr "Vänligen fyll i ditt efternamn"
 
-#: includes/eme-rsvp.php:1314
+#: includes/eme-rsvp.php:1316
 msgid "There are no bookings associated to this name and email"
 msgstr "Det finns inga bokningar kopplade till detta namn och e-post"
 
-#: includes/eme-rsvp.php:1309
+#: includes/eme-rsvp.php:1311
 msgid "Booking deleted"
 msgstr "Bokning borttagen"
 
@@ -12232,13 +12233,13 @@ msgstr "Bokning borttagen"
 #: includes/eme-gdpr.php:370
 #: includes/eme-gdpr.php:379
 #: includes/eme-members.php:1243
-#: includes/eme-members.php:5160
-#: includes/eme-members.php:5579
+#: includes/eme-members.php:5060
+#: includes/eme-members.php:5479
 #: includes/eme-payments.php:4805
 #: includes/eme-people.php:5006
 #: includes/eme-people.php:5093
-#: includes/eme-rsvp.php:878
-#: includes/eme-rsvp.php:1190
+#: includes/eme-rsvp.php:880
+#: includes/eme-rsvp.php:1192
 #: includes/eme-tasks.php:1957
 msgid "Form tampering detected. If you believe you've received this message in error please contact the site owner."
 msgstr "Upptäckte ett försök att manipulera formuläret. Om du anser att du felaktigt fått detta meddelande, vänligen kontakta webbplatsinnehavaren."
@@ -12397,7 +12398,7 @@ msgstr "Uppdatera person"
 #: includes/eme-people.php:1045
 #: includes/eme-people.php:1220
 #: includes/eme-people.php:2623
-#: includes/eme-rsvp.php:1605
+#: includes/eme-rsvp.php:1615
 msgid "Country"
 msgstr "Land"
 
@@ -12409,19 +12410,19 @@ msgstr "Land"
 #: includes/eme-people.php:1044
 #: includes/eme-people.php:1219
 #: includes/eme-people.php:2628
-#: includes/eme-rsvp.php:1600
+#: includes/eme-rsvp.php:1610
 msgid "State"
 msgstr "Stat"
 
 #: includes/eme-events.php:10167
-#: includes/eme-formfields.php:1654
+#: includes/eme-formfields.php:1646
 #: includes/eme-gdpr.php:462
 #: includes/eme-gdpr.php:603
 #: includes/eme-locations.php:632
 #: includes/eme-people.php:1041
 #: includes/eme-people.php:1216
 #: includes/eme-people.php:2618
-#: includes/eme-rsvp.php:1586
+#: includes/eme-rsvp.php:1596
 msgid "City"
 msgstr "Ort"
 
@@ -13822,14 +13823,14 @@ msgid "Pay via %s"
 msgstr "Betala med %s"
 
 #: includes/eme-events.php:10111
-#: includes/eme-formfields.php:2340
-#: includes/eme-formfields.php:3016
-#: includes/eme-formfields.php:3091
+#: includes/eme-formfields.php:2332
+#: includes/eme-formfields.php:3008
+#: includes/eme-formfields.php:3083
 #: includes/eme-options.php:39
 #: includes/eme-people.php:1060
 #: includes/eme-people.php:1260
 #: includes/eme-people.php:1610
-#: includes/eme-rsvp.php:1609
+#: includes/eme-rsvp.php:1619
 msgid "Comment"
 msgstr "Kommentera"
 
@@ -13844,8 +13845,8 @@ msgid "Seats"
 msgstr "Platser"
 
 #: includes/eme-events.php:10184
-#: includes/eme-formfields.php:1727
-#: includes/eme-formfields.php:3412
+#: includes/eme-formfields.php:1719
+#: includes/eme-formfields.php:3404
 #: includes/eme-gdpr.php:466
 #: includes/eme-gdpr.php:619
 #: includes/eme-options.php:37
@@ -13853,7 +13854,7 @@ msgstr "Platser"
 #: includes/eme-people.php:1222
 #: includes/eme-people.php:1557
 #: includes/eme-people.php:4787
-#: includes/eme-rsvp.php:1565
+#: includes/eme-rsvp.php:1575
 msgid "Phone number"
 msgstr "Telefonnummer"
 
@@ -13917,7 +13918,7 @@ msgstr "Din gatuadress"
 #: includes/eme-events.php:10122
 #: includes/eme-locations.php:2675
 #: includes/eme-mailer.php:2039
-#: includes/eme-rsvp.php:6450
+#: includes/eme-rsvp.php:6438
 msgid "Edit"
 msgstr "Redigera"
 
@@ -14131,11 +14132,11 @@ msgstr "Privat"
 msgid "Public"
 msgstr "Publikt"
 
-#: includes/eme-formfields.php:2597
+#: includes/eme-formfields.php:2589
 msgid "Since this is a multiprice event, make sure you changed the setting 'Booking Form' for the event to include #_SEATS{xx} placeholders for each price."
 msgstr "Eftersom detta event är multipris, se till att du ändrat inställningen ”Registreringsformulär” för eventet så att platshållaren #_SEATS{xx} finns för varje pris."
 
-#: includes/eme-formfields.php:2567
+#: includes/eme-formfields.php:2559
 msgid "Update booking"
 msgstr "Uppdatera bokning"
 
@@ -14743,7 +14744,7 @@ msgstr "Anse registreringar som kräver granskning som tillgängliga platser fö
 #: includes/eme-events.php:10073
 #: includes/eme-events.php:10698
 #: includes/eme-options.php:1435
-#: includes/eme-rsvp.php:6525
+#: includes/eme-rsvp.php:6513
 msgid "RSVP"
 msgstr "OSA"
 
@@ -14899,7 +14900,7 @@ msgstr "Daglig"
 
 #: includes/eme-attendances.php:258
 #: includes/eme-events.php:10728
-#: includes/eme-rsvp.php:6567
+#: includes/eme-rsvp.php:6555
 msgid "All day"
 msgstr "Heldag"
 
@@ -14917,14 +14918,14 @@ msgstr "Förhandsgranska event"
 
 #: includes/eme-events.php:6991
 #: includes/eme-events.php:10609
-#: includes/eme-rsvp.php:6515
+#: includes/eme-rsvp.php:6503
 #: includes/eme-tasks.php:2307
 msgid "CSV export"
 msgstr "CSV-export"
 
 #: includes/eme-events.php:6990
 #: includes/eme-events.php:10608
-#: includes/eme-rsvp.php:6514
+#: includes/eme-rsvp.php:6502
 msgid "Printable view"
 msgstr "Utskriftsvänlig vy"
 
@@ -14934,7 +14935,7 @@ msgstr "Gratis:"
 
 #: includes/eme-events.php:6931
 #: includes/eme-events.php:10540
-#: includes/eme-rsvp.php:6460
+#: includes/eme-rsvp.php:6448
 msgid "RSVP Info: "
 msgstr "OSA info:"
 
@@ -14952,7 +14953,7 @@ msgid "Category"
 msgstr "Kategori"
 
 #: includes/eme-events.php:10524
-#: includes/eme-rsvp.php:6453
+#: includes/eme-rsvp.php:6441
 #: includes/eme-tasks.php:2305
 msgid "Edit event"
 msgstr "Redigera event"
@@ -14976,7 +14977,7 @@ msgid "Location"
 msgstr "Plats"
 
 #: includes/eme-events.php:10082
-#: includes/eme-formfields.php:3903
+#: includes/eme-formfields.php:3895
 msgid "Copy"
 msgstr "Kopiera"
 
@@ -15026,7 +15027,7 @@ msgstr "Ta bort valda e-postmeddelanden"
 #: includes/eme-people.php:2011
 #: includes/eme-people.php:2378
 #: includes/eme-people.php:2411
-#: includes/eme-rsvp.php:5769
+#: includes/eme-rsvp.php:5757
 #: includes/eme-tasks.php:687
 #: includes/eme-templates.php:182
 msgid "Bulk Actions"
@@ -15039,7 +15040,7 @@ msgid "Filter"
 msgstr "Filter"
 
 #: includes/eme-events.php:6350
-#: includes/eme-rsvp.php:5730
+#: includes/eme-rsvp.php:5718
 msgid "All categories"
 msgstr "Alla kategorier"
 
@@ -15052,20 +15053,20 @@ msgid "Event Status"
 msgstr "Eventstatus"
 
 #: includes/eme-events.php:6274
-#: includes/eme-rsvp.php:5640
+#: includes/eme-rsvp.php:5628
 #: includes/eme-tasks.php:652
 msgid "Future events"
 msgstr "Kommande event"
 
 #: events-manager.php:362
 #: includes/eme-events.php:6273
-#: includes/eme-rsvp.php:5639
+#: includes/eme-rsvp.php:5627
 #: includes/eme-tasks.php:651
 msgid "All events"
 msgstr "Alla event"
 
 #: includes/eme-events.php:6272
-#: includes/eme-rsvp.php:5638
+#: includes/eme-rsvp.php:5626
 #: includes/eme-tasks.php:650
 msgid "Past events"
 msgstr "Tidigare event"
@@ -15249,7 +15250,7 @@ msgstr "Lägg till nytt event"
 #: includes/eme-people.php:2058
 #: includes/eme-people.php:2382
 #: includes/eme-people.php:2416
-#: includes/eme-rsvp.php:5861
+#: includes/eme-rsvp.php:5849
 #: includes/eme-tasks.php:699
 #: includes/eme-templates.php:185
 msgid "Apply"
@@ -15369,7 +15370,7 @@ msgstr "Inga attribut definierade ännu. Om du vill använda attribut behöver d
 
 #: includes/eme-attributes.php:119
 #: includes/eme-attributes.php:139
-#: includes/eme-formfields.php:3692
+#: includes/eme-formfields.php:3684
 #: includes/eme-seatlayouts.php:523
 #: includes/eme-tasks.php:1062
 #: includes/eme-todos.php:220
@@ -15399,19 +15400,19 @@ msgstr "Lägg till attribut här"
 
 #: includes/eme-discounts.php:1572
 #: includes/eme-discounts.php:1573
-#: includes/eme-formfields.php:1742
-#: includes/eme-formfields.php:1756
-#: includes/eme-formfields.php:3895
-#: includes/eme-formfields.php:3897
-#: includes/eme-formfields.php:3898
-#: includes/eme-formfields.php:3899
+#: includes/eme-formfields.php:1734
+#: includes/eme-formfields.php:1748
+#: includes/eme-formfields.php:3887
+#: includes/eme-formfields.php:3889
+#: includes/eme-formfields.php:3890
+#: includes/eme-formfields.php:3891
 #: includes/eme-fs.php:654
 #: includes/eme-gdpr.php:453
 #: includes/eme-gdpr.php:454
 #: includes/eme-gdpr.php:575
 #: includes/eme-gdpr.php:576
 #: includes/eme-locations.php:3504
-#: includes/eme-members.php:7280
+#: includes/eme-members.php:7180
 #: includes/eme-people.php:448
 #: includes/eme-people.php:452
 #: includes/eme-people.php:456
@@ -15430,8 +15431,8 @@ msgstr "Lägg till attribut här"
 #: includes/eme-people.php:5511
 #: includes/eme-people.php:5512
 #: includes/eme-people.php:5583
-#: includes/eme-rsvp.php:4184
-#: includes/eme-rsvp.php:6605
+#: includes/eme-rsvp.php:4172
+#: includes/eme-rsvp.php:6593
 #: includes/eme-ui-helpers.php:152
 #: includes/eme-ui-helpers.php:182
 #: includes/eme-ui-helpers.php:290
@@ -15440,19 +15441,19 @@ msgstr "Nej"
 
 #: includes/eme-discounts.php:1572
 #: includes/eme-discounts.php:1573
-#: includes/eme-formfields.php:1741
-#: includes/eme-formfields.php:1755
-#: includes/eme-formfields.php:3895
-#: includes/eme-formfields.php:3897
-#: includes/eme-formfields.php:3898
-#: includes/eme-formfields.php:3899
+#: includes/eme-formfields.php:1733
+#: includes/eme-formfields.php:1747
+#: includes/eme-formfields.php:3887
+#: includes/eme-formfields.php:3889
+#: includes/eme-formfields.php:3890
+#: includes/eme-formfields.php:3891
 #: includes/eme-fs.php:655
 #: includes/eme-gdpr.php:453
 #: includes/eme-gdpr.php:454
 #: includes/eme-gdpr.php:575
 #: includes/eme-gdpr.php:576
 #: includes/eme-locations.php:3504
-#: includes/eme-members.php:7280
+#: includes/eme-members.php:7180
 #: includes/eme-people.php:448
 #: includes/eme-people.php:452
 #: includes/eme-people.php:456
@@ -15471,8 +15472,8 @@ msgstr "Nej"
 #: includes/eme-people.php:5511
 #: includes/eme-people.php:5512
 #: includes/eme-people.php:5583
-#: includes/eme-rsvp.php:4184
-#: includes/eme-rsvp.php:6605
+#: includes/eme-rsvp.php:4172
+#: includes/eme-rsvp.php:6593
 #: includes/eme-ui-helpers.php:151
 #: includes/eme-ui-helpers.php:181
 #: includes/eme-ui-helpers.php:291
@@ -15516,19 +15517,19 @@ msgstr ""
 msgid "Show statistics"
 msgstr ""
 
-#: includes/eme-rsvp.php:1670
+#: includes/eme-rsvp.php:1680
 msgid "An invitation is required to use the discount you entered"
 msgstr ""
 
 #: includes/eme-members.php:1318
 #: includes/eme-members.php:1344
-#: includes/eme-rsvp.php:1497
+#: includes/eme-rsvp.php:1490
 #: includes/eme-tasks.php:2038
 msgid "The name and email address you entered do not match your account."
 msgstr ""
 
 #: includes/eme-events.php:4471
-#: includes/eme-members.php:5311
+#: includes/eme-members.php:5211
 #: includes/eme-people.php:271
 msgid "The shortcode parameters are not correct."
 msgstr ""
@@ -15711,19 +15712,19 @@ msgstr ""
 msgid "Seat layout"
 msgstr ""
 
-#: includes/eme-formfields.php:2350
+#: includes/eme-formfields.php:2342
 msgid "The seat layout for this event has not been defined."
 msgstr ""
 
-#: includes/eme-rsvp.php:1392
+#: includes/eme-rsvp.php:1394
 msgid "Seat selection is not available when booking multiple events at once."
 msgstr ""
 
-#: includes/eme-rsvp.php:5308
+#: includes/eme-rsvp.php:5296
 msgid "A booking with selected seats cannot be transferred to another event."
 msgstr ""
 
-#: includes/eme-rsvp.php:5456
+#: includes/eme-rsvp.php:5444
 msgid "The seats could not be updated, please try again."
 msgstr ""
 
@@ -16032,7 +16033,7 @@ msgstr ""
 msgid "The event name is missing!"
 msgstr ""
 
-#: includes/eme-rsvp.php:1240
+#: includes/eme-rsvp.php:1242
 msgid "RSVP is not active for this event."
 msgstr ""
 
@@ -16040,12 +16041,12 @@ msgstr ""
 msgid "Disable RSVP cancellation"
 msgstr ""
 
-#: includes/eme-rsvp.php:821
-#: includes/eme-rsvp.php:1264
+#: includes/eme-rsvp.php:823
+#: includes/eme-rsvp.php:1266
 msgid "Cancelling an RSVP is not allowed for this event."
 msgstr ""
 
-#: includes/eme-rsvp.php:1202
+#: includes/eme-rsvp.php:1204
 msgid "You need to be logged in in order to be able to cancel all your bookings for this event."
 msgstr ""
 

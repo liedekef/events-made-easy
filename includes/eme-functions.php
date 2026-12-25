@@ -5087,6 +5087,11 @@ function eme_neutralize_template_syntax( $value, $target = 'html' ) {
     return $value;
 }
 
+// for form field values: always returns a string, arrays/null become ''
+function eme_neutralize_scalar( $value ) {
+    return is_scalar( $value ) ? eme_neutralize_template_syntax( (string) $value ) : '';
+}
+
 function eme_sanitize_placeholder_output( $replacement, $target, $esc_html = false, $neutralize = true ) {
     if ( $target == 'html' || $target == 'htmlmail' ) {
         $replacement = eme_kses( $replacement );

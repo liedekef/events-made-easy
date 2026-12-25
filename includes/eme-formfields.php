@@ -877,7 +877,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
         case 'tel':
         case 'url':
             # for text fields
-            $value = is_string( $entered_val ) ? eme_neutralize_template_syntax( $entered_val ) : '';
+            $value = eme_neutralize_scalar( $entered_val );
             if ( empty( $value ) ) {
                 $value = eme_translate( $field_tags );
             }
@@ -901,13 +901,13 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             }
             break;
         case 'password':
-            $value = is_string( $entered_val ) ? eme_neutralize_template_syntax( $entered_val ) : '';
+            $value = eme_neutralize_scalar( $entered_val );
             $value = esc_attr( $value );
             $new_attrs = eme_merge_classes_into_attrs('eme_passwordfield', $field_attributes);
             $html = "<input $readonly $required_att type='text' autocomplete='off' name='$field_name' id='$field_name' value='$value' $new_attrs>";
             break;
         case 'readonly':
-            $value = is_string( $entered_val ) ? eme_neutralize_template_syntax( $entered_val ) : '';
+            $value = eme_neutralize_scalar( $entered_val );
             if ( empty( $value ) ) {
                 $value = eme_translate( $field_tags );
             }
@@ -936,7 +936,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             if ( $ro ) {
                 $vals = is_array( $entered_val ) ? $entered_val : [ $entered_val ];
                 foreach ( $vals as $v ) {
-                    $v = is_string( $v ) ? eme_neutralize_template_syntax( $v ) : '';
+                    $v = eme_neutralize_scalar( $v );
                     $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( $v ) . "'>";
                 }
             }
@@ -965,14 +965,14 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             if ( $ro ) {
                 $vals = is_array( $entered_val ) ? $entered_val : [ $entered_val ];
                 foreach ( $vals as $v ) {
-                    $v = is_string( $v ) ? eme_neutralize_template_syntax( $v ) : '';
+                    $v = eme_neutralize_scalar( $v );
                     $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( $v ) . "'>";
                 }
             }
             break;
         case 'textarea':
             # textarea
-            $value = is_string( $entered_val ) ? eme_neutralize_template_syntax( $entered_val ) : '';
+            $value = eme_neutralize_scalar( $entered_val );
             if ( empty( $value ) ) {
                 $value = eme_translate( $field_tags );
             }
@@ -995,7 +995,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             if ( $ro ) {
                 $vals = is_array( $entered_val ) ? $entered_val : [ $entered_val ];
                 foreach ( $vals as $v ) {
-                    $v = is_string( $v ) ? eme_neutralize_template_syntax( $v ) : '';
+                    $v = eme_neutralize_scalar( $v );
                     $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( $v ) . "'>";
                 }
             }
@@ -1013,7 +1013,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             if ( $ro ) {
                 $vals = is_array( $entered_val ) ? $entered_val : [ $entered_val ];
                 foreach ( $vals as $v ) {
-                    $v = is_string( $v ) ? eme_neutralize_template_syntax( $v ) : '';
+                    $v = eme_neutralize_scalar( $v );
                     $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( $v ) . "'>";
                 }
             }
@@ -1040,7 +1040,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             if ( $ro ) {
                 $vals = is_array( $entered_val ) ? $entered_val : [ $entered_val ];
                 foreach ( $vals as $v ) {
-                    $v = is_string( $v ) ? eme_neutralize_template_syntax( $v ) : '';
+                    $v = eme_neutralize_scalar( $v );
                     $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( $v ) . "'>";
                 }
             }
@@ -1067,7 +1067,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             if ( $ro ) {
                 $vals = is_array( $entered_val ) ? $entered_val : [ $entered_val ];
                 foreach ( $vals as $v ) {
-                    $v = is_string( $v ) ? eme_neutralize_template_syntax( $v ) : '';
+                    $v = eme_neutralize_scalar( $v );
                     $html .= "<input type='hidden' name='" . esc_attr( $field_name ) . "' value='" . esc_attr( $v ) . "'>";
                 }
             }
@@ -1138,7 +1138,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             break;
         case 'date_js':
             # for date JS field
-            $value = is_string( $entered_val ) ? eme_neutralize_template_syntax( $entered_val ) : '';
+            $value = eme_neutralize_scalar( $entered_val );
             if ( empty( $value ) ) {
                 $value = eme_translate( $field_tags );
             }
@@ -1163,7 +1163,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             break;
         case 'datetime_js':
             # for datetime JS field
-            $value = is_string( $entered_val ) ? eme_neutralize_template_syntax( $entered_val ) : '';
+            $value = eme_neutralize_scalar( $entered_val );
             if ( empty( $value ) ) {
                 $value = eme_translate( $field_tags );
             }
@@ -1176,7 +1176,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             }
             $value    = esc_attr( $value );
             $js_value = eme_js_datetime( $value, EME_TIMEZONE );
-            $js_value = is_string( $js_value ) ? eme_neutralize_template_syntax( $js_value ) : '';
+            $js_value = eme_neutralize_scalar( $js_value );
             $js_value = esc_attr( $js_value );
             $dateformat = $formfield['field_attributes'];
             if ( empty( $dateformat ) ) {
@@ -1191,7 +1191,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             break;
         case 'time_js':
             # for time JS field
-            $value = is_string( $entered_val ) ? eme_neutralize_template_syntax( $entered_val ) : '';
+            $value = eme_neutralize_scalar( $entered_val );
             if ( empty( $value ) ) {
                 $value = eme_translate( $field_tags );
             }
@@ -1204,7 +1204,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             }
             $value    = esc_attr( $value );
             $js_value = eme_js_datetime( $value, EME_TIMEZONE );
-            $js_value = is_string( $js_value ) ? eme_neutralize_template_syntax( $js_value ) : '';
+            $js_value = eme_neutralize_scalar( $js_value );
             $js_value = esc_attr( $js_value );
             $dateformat = $formfield['field_attributes'];
             if ( empty( $dateformat ) ) {
@@ -1218,7 +1218,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
             break;
         case 'datalist':
             # for text fields
-            $value = is_string( $entered_val ) ? eme_neutralize_template_syntax( $entered_val ) : '';
+            $value = eme_neutralize_scalar( $entered_val );
             $value = esc_attr( $value );
             $html  = "<input $readonly $required_att type='text' list='list_$field_name' name='$field_name' id='$field_name' value='$value' $field_attributes>";
             // now the datalist
@@ -3386,7 +3386,7 @@ function eme_replace_membership_familyformfields_placeholders( $format, $counter
         '/#_(NAME|LASTNAME)(\{.+?\})?$/' => function( $result, $matches, $ctx ) use ( $counter, $dynamic_field_class_basic ) {
             $postvar_arr = [ 'familymember', $counter, 'lastname' ];
             $entered_val = eme_getValueFromPath( $_POST, $postvar_arr );
-            $entered_val = is_string( $entered_val ) ? eme_neutralize_template_syntax( eme_sanitize_request( $entered_val ) ) : '';
+            $entered_val = eme_neutralize_scalar( eme_sanitize_request( $entered_val ) );
             $placeholder_text = isset( $matches[2] )
                 ? eme_translate( substr( $matches[2], 1, -1 ) )
                 : __( 'Last name', 'events-made-easy' );
@@ -3396,7 +3396,7 @@ function eme_replace_membership_familyformfields_placeholders( $format, $counter
         '/#_FIRSTNAME(\{.+?\})?$/' => function( $result, $matches, $ctx ) use ( $counter, $dynamic_field_class_basic ) {
             $postvar_arr = [ 'familymember', $counter, 'firstname' ];
             $entered_val = eme_getValueFromPath( $_POST, $postvar_arr );
-            $entered_val = is_string( $entered_val ) ? eme_neutralize_template_syntax( eme_sanitize_request( $entered_val ) ) : '';
+            $entered_val = eme_neutralize_scalar( eme_sanitize_request( $entered_val ) );
             $placeholder_text = isset( $matches[1] )
                 ? eme_translate( substr( $matches[1], 1, -1 ) )
                 : __( 'First name', 'events-made-easy' );
@@ -3406,7 +3406,7 @@ function eme_replace_membership_familyformfields_placeholders( $format, $counter
         '/#_(PHONE|HTML5_PHONE)(\{.+?\})?$/' => function( $result, $matches, $ctx ) use ( $counter, $dynamic_field_class_basic ) {
             $postvar_arr = [ 'familymember', $counter, 'phone' ];
             $entered_val = eme_getValueFromPath( $_POST, $postvar_arr );
-            $entered_val = is_string( $entered_val ) ? eme_neutralize_template_syntax( eme_sanitize_request( $entered_val ) ) : '';
+            $entered_val = eme_neutralize_scalar( eme_sanitize_request( $entered_val ) );
             $placeholder_text = isset( $matches[2] )
                 ? eme_translate( substr( $matches[2], 1, -1 ) )
                 : __( 'Phone number', 'events-made-easy' );
@@ -3415,7 +3415,7 @@ function eme_replace_membership_familyformfields_placeholders( $format, $counter
         '/#_(EMAIL|HTML5_EMAIL)(\{.+?\})?$/' => function( $result, $matches, $ctx ) use ( $counter, $dynamic_field_class_basic ) {
             $postvar_arr = [ 'familymember', $counter, 'email' ];
             $entered_val = eme_getValueFromPath( $_POST, $postvar_arr );
-            $entered_val = is_string( $entered_val ) ? eme_neutralize_template_syntax( eme_sanitize_request( $entered_val ) ) : '';
+            $entered_val = eme_neutralize_scalar( eme_sanitize_request( $entered_val ) );
             $placeholder_text = isset( $matches[2] )
                 ? eme_translate( substr( $matches[2], 1, -1 ) )
                 : __( 'Email', 'events-made-easy' );
@@ -3442,7 +3442,7 @@ function eme_replace_membership_familyformfields_placeholders( $format, $counter
         '/#_BIRTHPLACE(\{.+?\})?/' => function( $result, $matches, $ctx ) use ( $counter, $dynamic_field_class_basic ) {
             $postvar_arr = [ 'familymember', $counter, 'birthplace' ];
             $entered_val = eme_getValueFromPath( $_POST, $postvar_arr );
-            $entered_val = is_string( $entered_val ) ? eme_neutralize_template_syntax( eme_sanitize_request( $entered_val ) ) : '';
+            $entered_val = eme_neutralize_scalar( eme_sanitize_request( $entered_val ) );
             $placeholder_text = isset( $matches[1] )
                 ? eme_translate( substr( $matches[1], 1, -1 ) )
                 : __( 'Place of birth', 'events-made-easy' );
@@ -3452,7 +3452,7 @@ function eme_replace_membership_familyformfields_placeholders( $format, $counter
             $fieldname   = "familymember[$counter][birthdate]";
             $postvar_arr = [ 'familymember', $counter, 'birthdate' ];
             $entered_val = eme_getValueFromPath( $_POST, $postvar_arr );
-            $entered_val = is_string( $entered_val ) ? eme_neutralize_template_syntax( eme_sanitize_request( $entered_val ) ) : '';
+            $entered_val = eme_neutralize_scalar( eme_sanitize_request( $entered_val ) );
             $placeholder_text = isset( $matches[1] )
                 ? eme_translate( substr( $matches[1], 1, -1 ) )
                 : __( 'Date of birth', 'events-made-easy' );

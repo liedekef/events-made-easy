@@ -36,5 +36,5 @@ FTable.setMessages({
     resetTableConfirm: 'Cela réinitialisera la visibilité des colonnes, la largeur des colonnes et la taille de la page à leurs valeurs par défaut. Voulez-vous continuer ?',
     resetTableTooltip: "Réinitialise la visibilité des colonnes, la largeur des colonnes et la taille de la page aux valeurs par défaut. Le tri n'est pas affecté.",
     resetSearch: 'Réinitialiser',
-    columnSelectButton: "⊞ Colonnes'
+    columnSelectButton: "⊞ Colonnes"
 });

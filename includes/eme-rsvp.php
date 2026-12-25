@@ -1446,24 +1446,6 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
             continue;
         }
 
-        // frontend only: the event status must allow this visitor to book and rsvp must be open
-        // (the backend can book outside those limits)
-        if ( ! $eme_is_admin_request ) {
-            if ( ! eme_event_status_bookable_in_frontend( $event ) ) {
-                $form_html .= __( 'Not allowed', 'events-made-easy' );
-                continue;
-            }
-            $rsvp_status = eme_event_rsvp_status( $event );
-            if ( $rsvp_status != 1 ) {
-                if ( $rsvp_status == 0 ) {
-                    $form_html .= eme_translate( get_option( 'eme_rsvp_not_yet_allowed_string' ) );
-                } else {
-                    $form_html .= eme_translate( get_option( 'eme_rsvp_no_longer_allowed_string' ) );
-                }
-                continue;
-            }
-        }
-
         $registration_wp_users_only = $event['registration_wp_users_only'];
         if ( $registration_wp_users_only ) {
             // we should never get here, but be safe anyway
@@ -1472,6 +1454,7 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
                 continue;
             }
         }
+
         if ( isset( $_POST['lastname'] ) && isset( $_POST['email'] ) ) {
             $bookerLastName = eme_sanitize_request( $_POST['lastname'] );
             if ( isset( $_POST['firstname'] ) ) {
@@ -1486,20 +1469,45 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
             // to be backwards compatible, don't require bookerFirstName here: it can be empty for forms that just use #_NAME
             continue;
         }
-        // a valid invite link for these exact booking details also allows booking for somebody else
-        $invite_allows_booking  = eme_invite_allows_booking_for( $event['event_id'], $bookerLastName, $bookerFirstName, $bookerEmail );
-        $allow_book_for_others  = $allow_book_for_others || $invite_allows_booking;
-
-        // events for wp users only: those who may not book for somebody else can only book for their own person
-        // (or, when they don't have one yet, for a new one that will be linked to their wp user)
-        if ( $registration_wp_users_only && ! $eme_is_admin_request && ! $allow_book_for_others &&
-            ! eme_person_is_own_or_new_for_user( $bookerLastName, $bookerFirstName, $bookerEmail ) ) {
-            $form_html .= __( 'The name and email address you entered do not match your account.', 'events-made-easy' );
-            continue;
-        }
 
         // things we check in the frontend only
         if ( ! $eme_is_admin_request ) {
+            if ( ! eme_event_status_bookable_in_frontend( $event ) ) {
+                $form_html .= __( 'Not allowed', 'events-made-easy' );
+                continue;
+            }
+
+            // a valid invite link for these exact booking details also allows booking for somebody else
+            $invite_allows_booking  = eme_invite_allows_booking_for( $event['event_id'], $bookerLastName, $bookerFirstName, $bookerEmail );
+            $allow_book_for_others  = $allow_book_for_others || $invite_allows_booking;
+
+            // events for wp users only: those who may not book for somebody else can only book for their own person
+            // (or, when they don't have one yet, for a new one that will be linked to their wp user)
+            if ( $registration_wp_users_only && ! $allow_book_for_others &&
+                ! eme_person_is_own_or_new_for_user( $bookerLastName, $bookerFirstName, $bookerEmail ) ) {
+                $form_html .= __( 'The name and email address you entered do not match your account.', 'events-made-easy' );
+                continue;
+            }
+
+            $rsvp_status = eme_event_rsvp_status( $event );
+            if ( $rsvp_status != 1 ) {
+                if ( $rsvp_status == 0 ) {
+                    $form_html .= eme_translate( get_option( 'eme_rsvp_not_yet_allowed_string' ) );
+                } else {
+                    $form_html .= eme_translate( get_option( 'eme_rsvp_no_longer_allowed_string' ) );
+                }
+                continue;
+            }
+
+            $stored_password = $event['event_properties']['rsvp_password'];
+            if ( ! eme_is_empty_string( $stored_password) ) {
+                $submitted_password = isset( $_POST['rsvp_password'] ) && is_string( $_POST['rsvp_password'] ) ? eme_sanitize_request( $_POST['rsvp_password'] ) : '';
+                // Check if password is empty or if passwords don't match
+                if ( empty( $submitted_password ) || ! hash_equals( $stored_password, $submitted_password ) ) {
+                    $form_html .= __( 'Incorrect password given', 'events-made-easy' );
+                    continue;
+                }
+            }
             // an invite-only event isn't just a form-rendering restriction: the booking itself must
             // come from a valid invite link for this event and must be for the invited person
             if ( $event['event_properties']['invite_only'] && ! $invite_allows_booking ) {
@@ -1673,7 +1681,7 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
                     }
                 }
             }
-        }
+        } // end checks only in frontend
 
         if ( has_filter( 'eme_eval_booking_filter' ) ) {
             $eval_filter_return = apply_filters( 'eme_eval_booking_filter', $event );

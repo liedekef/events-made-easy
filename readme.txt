@@ -108,6 +108,8 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 * Make sure no shortcodes can get injected and interpreted via input
   Credit for flagging: Locutus
 * Added pagination support to locations
+* Fix for GHSA-rw7x-fcpm-8pjr
+  Credit for flagging: errnex
 
 = 3.4.0 (2026/12/23) =
 * Simplified Stripe API (the php SDK became too large)

@@ -224,10 +224,10 @@ function eme_person_shortcode( $atts ) {
     );
     $person = [];
     // the GET param prid (person randomid) overrides person_id if present
-    if ( isset( $_GET['prid'] ) && isset( $_GET['eme_frontend_nonce'] ) && wp_verify_nonce( eme_sanitize_request($_GET['eme_frontend_nonce']), 'eme_frontend' ) ) {
-        $random_id = eme_sanitize_request( $_GET['prid'] );
-        $person    = eme_get_person_by_randomid( $random_id );
-    } elseif ( !empty($atts['person_id']) ) {
+    $random_id = isset( $_GET['prid'] ) ? eme_sanitize_request( $_GET['prid'] ) : '';
+    if ( ! empty( $random_id ) && isset( $_GET['eme_frontend_nonce'] ) && wp_verify_nonce( eme_sanitize_request( $_GET['eme_frontend_nonce'] ), 'eme_person_' . $random_id ) ) {
+        $person = eme_get_person_by_randomid( $random_id );
+    } elseif ( ! empty( $atts['person_id'] ) ) {²
         $person = eme_get_person( intval( $atts['person_id'] ) );
     } elseif ( is_user_logged_in() ) {
         $wp_id  = get_current_user_id();
@@ -691,7 +691,7 @@ function eme_get_people_placeholder_handler_definitions() {
                 $person['random_id'] = eme_random_id();
                 $person_id           = eme_db_update_person( $person['person_id'], $person );
             }
-            $my_nonce = wp_create_nonce( 'eme_frontend' );
+            $my_nonce = wp_create_nonce( 'eme_person_' . $person['random_id'] );
             $replacement = $person['random_id']."&eme_frontend_nonce=$my_nonce";
             return eme_sanitize_placeholder_output( $replacement, $ctx['target'], true );
         },

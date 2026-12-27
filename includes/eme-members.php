@@ -1414,28 +1414,34 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
                         // now for the familymembers, we need to do this before we send out the newMember mail, otherwise the info
                         // concerning related family members (#_FAMILYCOUNT and #_FAMILYMEMBERS) is not correctly replaced
                         $fields_to_copy          = [ 'start_date', 'end_date', 'paid', 'payment_date', 'status', 'status_automatic', 'reminder', 'reminder_date', 'pg', 'pg_pid' ];
-                        if ( isset( $_POST['familymember'] ) ) {
+                        if ( ! empty( $membership['properties']['family_membership'] ) && ! empty( $_POST['familymember'] ) ) {
                             foreach ( wp_unslash( $_POST['familymember'] ) as $familymember ) {
-                                $familymember = eme_sanitize_request($familymember);
+                                $familymember           = eme_sanitize_request( $familymember );
                                 $familymember_person_id = eme_add_familymember_from_frontend( $person_id, $familymember );
+                                // an array means validation failed, empty means the person could not be saved
+                                if ( is_array( $familymember_person_id ) || empty( $familymember_person_id ) ) {
+                                    continue;
+                                }
                                 $familymember_id = eme_is_member( $familymember_person_id, $membership_id );
+                                // only the backend may move an existing membership into a family: the frontend
+                                // caller only knows a name and email, that does not prove he may change it
+                                if ( $familymember_id && ! $eme_is_admin_request ) {
+                                    continue;
+                                }
+                                // never take member columns from the submitted data, only the custom field answers
+                                $family_row = array_filter( $familymember, fn( $key ) => preg_match( '/^FIELD\d+$/', $key ), ARRAY_FILTER_USE_KEY );
+                                $family_row['related_member_id'] = $member_id;
+                                foreach ( $fields_to_copy as $field_to_copy ) {
+                                    $family_row[ $field_to_copy ] = $member[ $field_to_copy ];
+                                }
                                 if ( $familymember_id ) {
-                                    $familymember['member_id']         = $familymember_id;
-                                    $familymember['related_member_id'] = $member_id;
-                                    foreach ( $fields_to_copy as $field_to_copy ) {
-                                        $familymember[ $field_to_copy ] = $member[ $field_to_copy ];
-                                    }
                                     // just to be sure, the next 2 fields only need to be present for the master account, not family members
-                                    $familymember['payment_id'] = 0;
-                                    $familymember['unique_nbr'] = '';
-                                    eme_db_update_member( $familymember_id, $familymember, $membership );
+                                    $family_row['payment_id'] = 0;
+                                    $family_row['unique_nbr'] = '';
+                                    eme_db_update_member( $familymember_id, $family_row, $membership );
                                 } else {
-                                    $familymember['person_id']         = $familymember_person_id;
-                                    $familymember['related_member_id'] = $member_id;
-                                    foreach ( $fields_to_copy as $field_to_copy ) {
-                                        $familymember[ $field_to_copy ] = $member[ $field_to_copy ];
-                                    }
-                                    eme_db_insert_member( $familymember, $membership );
+                                    $family_row['person_id'] = $familymember_person_id;
+                                    eme_db_insert_member( $family_row, $membership );
                                 }
                             }
                         }

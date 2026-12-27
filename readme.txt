@@ -103,6 +103,11 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
+= 3.4.4 (2026/12/) =
+* Use wp_send_json_* calls where possible
+* More checks when adding family members from frontend
+  Credit goes to: Ugur Celik (ucsurf)
+
 = 3.4.3 (2026/12/25) =
 * Fix typo
 

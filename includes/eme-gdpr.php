@@ -130,6 +130,7 @@ function eme_gdpr_approve_ajax() {
 		$gdpr_subject = eme_translate( get_option( 'eme_gdpr_approve_subject' ) );
 		$gdpr_body    = eme_translate( get_option( 'eme_gdpr_approve_body' ) );
 		$gdpr_body    = str_replace( '#_GDPR_APPROVE_URL', $gdpr_link, $gdpr_body );
+		$gdpr_body    = str_replace( '#_CONTACTPERSON', eme_sanitize_placeholder_output($contact_name, $mail_text_html, true), $gdpr_body );
 		$gdpr_body    = eme_replace_generic_placeholders( $gdpr_body, $mail_text_html );
 		eme_queue_fastmail( $gdpr_subject, $gdpr_body, $contact_email, $contact_name, $email, '', $contact_email, $contact_name );
 	}
@@ -211,6 +212,7 @@ function eme_cpi_request_ajax() {
 			$change_body = str_replace( '#_CHANGE_PERSON_URL', $change_info, $change_body );
 		}
 		$change_body = str_replace( '#_CHANGE_PERSON_INFO', $change_info, $change_body );
+		$change_body = str_replace( '#_CONTACTPERSON', eme_sanitize_placeholder_output($contact_name, $mail_text_html, true), $change_body);
 		$change_body = eme_replace_generic_placeholders( $change_body, $mail_text_html );
 		eme_queue_fastmail( $change_subject, $change_body, $contact_email, $contact_name, $email, $first_person_name, $contact_email, $contact_name );
 	}

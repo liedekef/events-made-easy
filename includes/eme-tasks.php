@@ -2375,32 +2375,32 @@ function eme_ajax_event_tasks_snapselect() {
 
 add_action( 'wp_ajax_eme_assign_task_signup', 'eme_ajax_assign_task_signup' );
 function eme_ajax_assign_task_signup() {
-	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-	if ( ! current_user_can( get_option( 'eme_cap_manage_task_signups' ) ) ) {
-		wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
-	}
-	eme_mark_backend_request();
+    check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
+    if ( ! current_user_can( get_option( 'eme_cap_manage_task_signups' ) ) ) {
+        wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
+    }
+    eme_mark_backend_request();
 
-	$task_id   = intval( $_POST['task_id'] ?? 0 );
-	$person_id = intval( $_POST['person_id'] ?? 0 );
+    $task_id   = intval( $_POST['task_id'] ?? 0 );
+    $person_id = intval( $_POST['person_id'] ?? 0 );
 
-	if ( ! $task_id || ! $person_id ) {
-		wp_send_json_error( eme_message_error_div( __( 'Please select a task and a person.', 'events-made-easy' ) ) );
-	}
+    if ( ! $task_id || ! $person_id ) {
+        wp_send_json_error( eme_message_error_div( __( 'Please select a task and a person.', 'events-made-easy' ) ) );
+    }
 
-	$task = eme_get_task( $task_id );
-	if ( ! $task ) {
-		wp_send_json_error( eme_message_error_div( __( 'Invalid task.', 'events-made-easy' ) ) );
-	}
-	$person = eme_get_person( $person_id );
-	if ( ! $person ) {
-		wp_send_json_error( eme_message_error_div( __( 'Invalid person.', 'events-made-easy' ) ) );
-	}
+    $task = eme_get_task( $task_id );
+    if ( ! $task ) {
+        wp_send_json_error( eme_message_error_div( __( 'Invalid task.', 'events-made-easy' ) ) );
+    }
+    $person = eme_get_person( $person_id );
+    if ( ! $person ) {
+        wp_send_json_error( eme_message_error_div( __( 'Invalid person.', 'events-made-easy' ) ) );
+    }
 
-	$existing = eme_count_person_task_signups( $task_id, $person_id );
-	if ( $existing > 0 ) {
-		wp_send_json_error( eme_message_error_div( __( 'This person is already signed up for this task.', 'events-made-easy' ) ) );
-	}
+    $existing = eme_count_person_task_signups( $task_id, $person_id );
+    if ( $existing > 0 ) {
+        wp_send_json_error( eme_message_error_div( __( 'This person is already signed up for this task.', 'events-made-easy' ) ) );
+    }
 
     /* No overlap check or full check in the admin
     $allow_overlap = $event['event_properties']['task_allow_overlap'];
@@ -2409,32 +2409,32 @@ function eme_ajax_assign_task_signup() {
         wp_die();
     }
 
-	if ( $task['spaces'] > 0 ) {
-		$approved = eme_count_task_approved_signups( $task_id );
-		if ( $approved >= $task['spaces'] ) {
-			print wp_json_encode( [ 'Result' => 'ERROR', 'Message' => '<div class="error"><p>' . esc_html__( 'This task is full.', 'events-made-easy' ) . '</p></div>' ] );
-			wp_die();
-		}
-	}
+    if ( $task['spaces'] > 0 ) {
+        $approved = eme_count_task_approved_signups( $task_id );
+        if ( $approved >= $task['spaces'] ) {
+            print wp_json_encode( [ 'Result' => 'ERROR', 'Message' => '<div class="error"><p>' . esc_html__( 'This task is full.', 'events-made-easy' ) . '</p></div>' ] );
+            wp_die();
+        }
+    }
      */
 
-	$signup = [
-		'task_id'       => $task_id,
-		'person_id'     => $person_id,
-		'event_id'      => $task['event_id'],
-		'signup_status' => 1,
-	];
+    $signup = [
+        'task_id'       => $task_id,
+        'person_id'     => $person_id,
+        'event_id'      => $task['event_id'],
+        'signup_status' => 1,
+    ];
 
-	$signup_id = eme_db_insert_task_signup( $signup );
-	if ( $signup_id ) {
+    $signup_id = eme_db_insert_task_signup( $signup );
+    if ( $signup_id ) {
         // re-get the signup, since the random id is now in it too (and contains other fields)
         $signup = eme_get_task_signup($signup_id);
         eme_email_tasksignup_action( $signup, 'new' );
-		wp_send_json_success( eme_message_ok_div( __( 'Task assigned successfully.', 'events-made-easy' ) ) );
-	} else {
-		wp_send_json_error( eme_message_error_div( __( 'There was a problem assigning the task.', 'events-made-easy' ) ) );
-	}
-	wp_die();
+        wp_send_json_success( eme_message_ok_div( __( 'Task assigned successfully.', 'events-made-easy' ) ) );
+    } else {
+        wp_send_json_error( eme_message_error_div( __( 'There was a problem assigning the task.', 'events-made-easy' ) ) );
+    }
+    wp_die();
 }
 
 ?>

@@ -103,6 +103,10 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
+= 3.4.5 (2026/12/) =
+* add CONTACTPERSON to gdpr mail placeholders
+* better internal security checks
+
 = 3.4.4 (2026/12/27) =
 * Use wp_send_json* calls where possible
 * More checks when adding family members from frontend

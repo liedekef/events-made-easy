@@ -669,10 +669,10 @@ function eme_ajax_recurrences_list() {
     global $wpdb;
 
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    header( 'Content-type: application/json; charset=utf-8' );
     if ( ! current_user_can( get_option( 'eme_cap_list_events' ) ) ) {
         wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
+    eme_mark_backend_request();
 
     $eme_date_obj       = new emeExpressiveDate( 'now', EME_TIMEZONE );
     $today              = $eme_date_obj->getDate();
@@ -834,6 +834,7 @@ function eme_ajax_manage_recurrences() {
         if ( ! eme_is_integer_array( $ids_arr ) || ! current_user_can( get_option( 'eme_cap_edit_events' ) ) ) {
             wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
         }
+        eme_mark_backend_request();
 
         switch ( $do_action ) {
         case 'deleteRecurrences':

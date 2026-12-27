@@ -3221,6 +3221,7 @@ function eme_ajax_locations_autocomplete( $no_wp_die = 0 ) {
                 ! current_user_can( get_option( 'eme_cap_edit_events' ) ) ) {
                 wp_die();
             }
+            eme_mark_backend_request();
         } elseif ( $eme_frontend_nonce_valid && ! eme_fs_can_submit_event() ) {
             wp_die();
         }
@@ -3301,6 +3302,7 @@ function eme_ajax_render_location_balloon() {
             ! current_user_can( get_option( 'eme_cap_edit_events' ) ) ) {
             wp_send_json_error( 'Unauthorized', 403 );
         }
+        eme_mark_backend_request();
     } elseif ( isset( $_REQUEST['eme_frontend_nonce'] ) ) {
         check_ajax_referer( 'eme_frontend', 'eme_frontend_nonce' );
         if ( ! eme_fs_can_submit_event() ) {
@@ -3363,11 +3365,11 @@ function eme_ajax_locations_list() {
     global $wpdb;
 
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    header( 'Content-type: application/json; charset=utf-8' );
 
     if ( ! current_user_can( get_option( 'eme_cap_list_locations' ) ) ){
             wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
+    eme_mark_backend_request();
 
     $table         = EME_DB_PREFIX . EME_LOCATIONS_TBNAME;
     $answers_table = EME_DB_PREFIX . EME_ANSWERS_TBNAME;
@@ -3518,7 +3520,9 @@ function eme_ajax_locations_list() {
 function eme_ajax_manage_locations() {
     $current_userid = get_current_user_id();
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    header( 'Content-type: application/json; charset=utf-8' );
+    if ( current_user_can( get_option( 'eme_cap_edit_locations' ) ) || current_user_can( get_option( 'eme_cap_author_locations' ) ) ) {
+        eme_mark_backend_request();
+    }
     $message = '';
     if ( isset( $_POST['do_action'] ) ) {
         $do_action = eme_sanitize_request( $_POST['do_action'] );
@@ -3546,7 +3550,6 @@ function eme_ajax_chooselocation_snapselect() {
     $table = EME_DB_PREFIX . EME_LOCATIONS_TBNAME;
 
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    header( 'Content-type: application/json; charset=utf-8' );
     if ( ! current_user_can( get_option( 'eme_cap_list_locations' ) ) ) {
         wp_die();
     }
@@ -3582,8 +3585,7 @@ function eme_ajax_chooselocation_snapselect() {
     $hasMore = count($records) > $pagesize;
     if ($hasMore)
         $records = array_slice($records, 0, $pagesize);
-    print wp_json_encode( [ 'Records' => $records, 'hasMore' => $hasMore ] );
-    wp_die();
+    wp_send_json( [ 'Records' => $records, 'hasMore' => $hasMore ] );
 }
 add_action( 'wp_ajax_eme_chooselocation_snapselect', 'eme_ajax_chooselocation_snapselect' );
 

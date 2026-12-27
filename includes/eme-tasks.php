@@ -1885,7 +1885,6 @@ function eme_replace_tasksignup_placeholders( $format, $signup, $person, $event,
 add_action( 'wp_ajax_eme_tasks', 'eme_tasks_ajax' );
 add_action( 'wp_ajax_nopriv_eme_tasks', 'eme_tasks_ajax' );
 function eme_tasks_ajax() {
-    eme_mark_frontend_request();
     // check for spammers as early as possible
     if ( ! isset( $_POST['honeypot_check'] ) || ! empty( $_POST['honeypot_check'] ) ) {
         $message = __( "Bot detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
@@ -1939,6 +1938,16 @@ function eme_tasks_ajax() {
     foreach ( wp_unslash( $_POST['eme_task_signups'] ) as $event_id => $task_id_arr ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         $event_id              = intval( $event_id );
         $event                 = eme_get_event( $event_id );
+        // same visibility rules as the signup list: never drafts or trash, private only when logged in
+        $allowed_statuses = [ EME_EVENT_STATUS_PUBLIC, EME_EVENT_STATUS_UNLISTED ];
+        if ( $booker_wp_id ) {
+            $allowed_statuses[] = EME_EVENT_STATUS_PRIVATE;
+        }
+        if ( empty( $event ) || empty( $event['event_tasks'] ) || ! in_array( intval( $event['event_status'] ), $allowed_statuses, true ) ) {
+            $message .= __( 'Signup is not possible for this event', 'events-made-easy' ) . '<br>';
+            $nok      = 1;
+            continue;
+        }
         $allow_overlap         = $event['event_properties']['task_allow_overlap'];
         $registered_users_only = $event['event_properties']['task_registered_users_only'];
         $only_one_signup_pp    = $event['event_properties']['task_only_one_signup_pp'];
@@ -2082,7 +2091,6 @@ function eme_ajax_task_signups_list() {
     global $wpdb;
 
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    header( 'Content-type: application/json; charset=utf-8' );
     if ( ! current_user_can( get_option( 'eme_cap_manage_task_signups' ) ) ) {
         wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
@@ -2240,6 +2248,7 @@ function eme_ajax_manage_task_signups() {
     if ( ! current_user_can( get_option( 'eme_cap_manage_task_signups' ) ) ) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
+    eme_mark_backend_request();
 
     if ( isset( $_REQUEST['do_action'] ) ) {
         $ids_arr   = explode( ',', eme_sanitize_request( $_REQUEST['id'] ?? '' ) );
@@ -2330,7 +2339,6 @@ function eme_count_pending_tasksignups() {
 add_action( 'wp_ajax_eme_event_tasks_snapselect', 'eme_ajax_event_tasks_snapselect' );
 function eme_ajax_event_tasks_snapselect() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    header( 'Content-type: application/json; charset=utf-8' );
     if ( ! current_user_can( get_option( 'eme_cap_manage_task_signups' ) ) ) {
         wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
     }
@@ -2338,8 +2346,7 @@ function eme_ajax_event_tasks_snapselect() {
     $event_id = intval( $_REQUEST['event_id'] ?? 0 );
     $q        = strtolower( eme_sanitize_request( $_REQUEST['q'] ?? '' ) );
     if ( ! $event_id ) {
-        print wp_json_encode( [ 'Records' => [], 'hasMore' => false ] );
-        wp_die();
+        wp_send_json( [ 'Records' => [], 'hasMore' => false ] );
     }
 
     $tasks = eme_get_event_tasks( $event_id );
@@ -2363,17 +2370,16 @@ function eme_ajax_event_tasks_snapselect() {
         }
     }
 
-    print wp_json_encode( [ 'Records' => $records, 'hasMore' => false ] );
-    wp_die();
+    wp_send_json( [ 'Records' => $records, 'hasMore' => false ] );
 }
 
 add_action( 'wp_ajax_eme_assign_task_signup', 'eme_ajax_assign_task_signup' );
 function eme_ajax_assign_task_signup() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-	header( 'Content-type: application/json; charset=utf-8' );
 	if ( ! current_user_can( get_option( 'eme_cap_manage_task_signups' ) ) ) {
 		wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
 	}
+	eme_mark_backend_request();
 
 	$task_id   = intval( $_POST['task_id'] ?? 0 );
 	$person_id = intval( $_POST['person_id'] ?? 0 );

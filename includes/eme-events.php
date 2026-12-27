@@ -10326,10 +10326,10 @@ function eme_ajax_events_list() {
     global $wpdb;
 
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    header( 'Content-type: application/json; charset=utf-8' );
     if ( ! current_user_can( get_option( 'eme_cap_list_events' ) ) ) {
         wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
+    eme_mark_backend_request();
     $wp_id = get_current_user_id();
 
     $PageSize   = intval( $_POST['jtPageSize'] ?? 0 );
@@ -10721,7 +10721,6 @@ function eme_ajax_events_list() {
 
 function eme_ajax_manage_events() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    header( 'Content-type: application/json; charset=utf-8' );
 
     if ( isset( $_POST['do_action'] ) ) {
         $do_action = eme_sanitize_request( $_POST['do_action'] );
@@ -10742,6 +10741,7 @@ function eme_ajax_manage_events() {
                 wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
             }
         }
+        eme_mark_backend_request();
 
         switch ( $do_action ) {
         case 'deleteEvents':
@@ -11078,7 +11078,6 @@ function eme_get_cf_event_ids( $val, $field_id, $is_multi = 0 ) {
 add_action( 'wp_ajax_eme_events_snapselect', 'eme_ajax_events_snapselect' );
 function eme_ajax_events_snapselect() {
     // snapselect gives us paging, but currently we ignore it here and return everything we can
-    header( 'Content-type: application/json; charset=utf-8' );
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_list_events' ) ) ) {
         wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
@@ -11116,8 +11115,7 @@ function eme_ajax_events_snapselect() {
     $hasMore = count($records) > $pagesize;
     if ($hasMore)
         $records = array_slice($records, 0, $pagesize);
-    print wp_json_encode( [ 'Records' => $records, 'hasMore' => $hasMore ] );
-    wp_die();
+    wp_send_json( [ 'Records' => $records, 'hasMore' => $hasMore ] );
 }
 
 function eme_get_event_cf_answers_groupingids( $event_id ) {

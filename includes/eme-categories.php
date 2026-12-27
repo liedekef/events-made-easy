@@ -656,7 +656,6 @@ add_action( 'wp_ajax_eme_manage_categories', 'eme_ajax_action_manage_categories'
 function eme_ajax_action_categories_list() {
     global $wpdb;
 
-    header( 'Content-type: application/json; charset=utf-8' );
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 
     if ( !current_user_can( get_option( 'eme_cap_categories' ) )) {
@@ -687,7 +686,6 @@ function eme_ajax_action_categories_list() {
 
 function eme_ajax_action_manage_categories() {
     global $wpdb;
-    header( 'Content-type: application/json; charset=utf-8' );
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 
     if ( !current_user_can( get_option( 'eme_cap_categories' ) )) {

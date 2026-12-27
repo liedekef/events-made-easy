@@ -202,6 +202,7 @@ function eme_ajax_attendances_list() {
 	}
 
 	if ( current_user_can( get_option( 'eme_cap_list_attendances' ) ) ) {
+        eme_mark_backend_request();
 		if ( ! empty( $prepare_values ) ) {
 			$prepared_sql         = $wpdb->prepare( "SELECT COUNT(*) FROM $table $where", $prepare_values ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		} else {

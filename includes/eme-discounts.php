@@ -1520,7 +1520,6 @@ add_action( 'wp_ajax_eme_dgroups_snapselect', 'eme_ajax_dgroups_snapselect' );
 function eme_ajax_discounts_list() {
 	global $wpdb;
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    header( 'Content-type: application/json; charset=utf-8' );
 	$table        = EME_DB_PREFIX . EME_DISCOUNTS_TBNAME;
 	// The toolbar search input
 	$q           = eme_sanitize_request( $_POST['q'] ?? [] );
@@ -1582,7 +1581,6 @@ function eme_ajax_discounts_list() {
 function eme_ajax_discountgroups_list() {
 	global $wpdb;
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    header( 'Content-type: application/json; charset=utf-8' );
 	$table        = EME_DB_PREFIX . EME_DISCOUNTGROUPS_TBNAME;
 	// The toolbar search input
 	$q           = eme_sanitize_request( $_POST['q'] ?? [] );
@@ -1657,8 +1655,7 @@ function eme_ajax_discounts_snapselect() {
     $hasMore = count($records) > $pagesize;
     if ($hasMore)
         $records = array_slice($records, 0, $pagesize);
-    print wp_json_encode( [ 'Records' => $records, 'hasMore' => $hasMore ] );
-	wp_die();
+    wp_send_json( [ 'Records' => $records, 'hasMore' => $hasMore ] );
 }
 
 function eme_ajax_dgroups_snapselect() {
@@ -1693,8 +1690,7 @@ function eme_ajax_dgroups_snapselect() {
     $hasMore = count($records) > $pagesize;
     if ($hasMore)
         $records = array_slice($records, 0, $pagesize);
-    print wp_json_encode( [ 'Records' => $records, 'hasMore' => $hasMore ] );
-	wp_die();
+    wp_send_json( [ 'Records' => $records, 'hasMore' => $hasMore ] );
 }
 
 function eme_ajax_manage_discounts() {

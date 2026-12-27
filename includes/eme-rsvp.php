@@ -862,7 +862,6 @@ function eme_cancel_bookings_form_shortcode( $atts ) {
 add_action( 'wp_ajax_eme_add_bookings', 'eme_add_bookings_ajax' );
 add_action( 'wp_ajax_nopriv_eme_add_bookings', 'eme_add_bookings_ajax' );
 function eme_add_bookings_ajax() {
-    eme_mark_frontend_request();
     // check for spammers as early as possible
     if ( ! isset( $_POST['honeypot_check'] ) || ! empty( $_POST['honeypot_check'] ) ) {
         $form_html = __( "Bot detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
@@ -1073,7 +1072,6 @@ function eme_add_bookings_ajax() {
 
 add_action( 'wp_ajax_eme_cancel_bookings', 'eme_cancel_bookings_ajax' );
 function eme_cancel_bookings_ajax() {
-    eme_mark_frontend_request();
     // check for spammers as early as possible
     if ( ! isset( $_POST['honeypot_check'] ) || ! empty( $_POST['honeypot_check'] ) ) {
         $form_html = __( "Bot detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
@@ -5895,7 +5893,6 @@ function eme_ajax_bookings_list() {
     global $wpdb;
 
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    header( 'Content-type: application/json; charset=utf-8' );
     if ( ! (
         current_user_can( get_option( 'eme_cap_registrations' ) ) ||
         current_user_can( get_option( 'eme_cap_author_registrations' ) ) ||
@@ -5904,6 +5901,7 @@ function eme_ajax_bookings_list() {
     ) ) {
     wp_die();
     }
+    eme_mark_backend_request();
 
     $bookings_table = EME_DB_PREFIX . EME_BOOKINGS_TBNAME;
     $events_table   = EME_DB_PREFIX . EME_EVENTS_TBNAME;
@@ -6431,6 +6429,7 @@ function eme_ajax_manage_bookings() {
     ) {
         wp_die();
     }
+    eme_mark_backend_request();
 
     $booking_ids = eme_sanitize_request( $_POST['booking_ids'] );
     $ids_arr     = explode( ',', $booking_ids );
@@ -6445,23 +6444,18 @@ function eme_ajax_manage_bookings() {
         switch ( $do_action ) {
         case 'markpaidandapprove':
             // shortcut button to do 2 things at once, mail will always be sent
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_rsvp_markpaidandapprove( $ids_arr );
             break;
         case 'approveBooking':
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_rsvp_approve( $ids_arr, $do_action, $send_mail );
             break;
         case 'deleteBooking':
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_rsvp_delete( $ids_arr );
             break;
         case 'trashBooking':
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_rsvp_trash( $ids_arr, $do_action, $send_mail, $refund );
             break;
         case 'partialPayment':
-            header( 'Content-type: application/json; charset=utf-8' );
             $amount = eme_sanitize_request( $_POST['partial_amount'] ?? 0 );
             if ( count( $ids_arr ) == 1 && is_numeric( $amount ) ) {
                 $booking_id = $ids_arr[0];
@@ -6469,15 +6463,12 @@ function eme_ajax_manage_bookings() {
             }
             break;
         case 'markPaid':
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_mark_booking_paid( $ids_arr, 'paidBooking', $send_mail );
             break;
         case 'markUnpaid':
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_mark_booking_unpaid( $ids_arr, 'updateBooking', $send_mail, $refund );
             break;
         case 'resendApprovedBooking':
-            header( 'Content-type: application/json; charset=utf-8' );
             $send_to_contact_too = intval( $_POST['send_to_contact_too'] ?? 0 );
             if ($send_to_contact_too) {
                 eme_ajax_action_resend_booking_mail( $ids_arr, 'approvedBooking' );
@@ -6486,39 +6477,30 @@ function eme_ajax_manage_bookings() {
             }
             break;
         case 'resendPendingBooking':
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_resend_booking_mail( $ids_arr, 'pendingBooking' );
             break;
         case 'sendBookingReminder':
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_resend_booking_mail( $ids_arr, 'reminderBooking' );
             break;
         case 'sendPendingBookingReminder':
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_resend_booking_mail( $ids_arr, 'reminderPendingBooking' );
             break;
         case 'userConfirmBooking':
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_mark_userconfirm( $booking_ids, $do_action );
             break;
         case 'pendingBooking':
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_mark_pending( $ids_arr, $do_action, $send_mail, $refund );
             break;
         case 'noteAttendance':
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_mark_attendance( $ids_arr, $do_action );
             break;
         case 'unsetwaitinglistBooking':
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_remove_waitinglist( $ids_arr, $do_action, $send_mail );
             break;
         case 'setwaitinglistBooking':
-            header( 'Content-type: application/json; charset=utf-8' );
             eme_ajax_action_move_waitinglist( $ids_arr, $do_action, $send_mail, $refund );
             break;
         case 'rsvpMails':
-            header( 'Content-type: application/json; charset=utf-8' );
             $template_id_subject = intval( $_POST['rsvpmail_template_subject'] ?? 0 );
             $template_id         = intval( $_POST['rsvpmail_template'] ?? 0 );
             if ( $template_id_subject && $template_id ) {

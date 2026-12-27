@@ -2287,8 +2287,13 @@ add_action( 'wp_ajax_nopriv_eme_calc_bookingprice', 'eme_calc_bookingprice_ajax'
 function eme_calc_bookingprice_ajax() {
     // has an extra frontend nonce set (even if executed in the backend)
     check_ajax_referer( 'eme_frontend', 'eme_frontend_nonce' );
+    if ( isset( $_POST['eme_admin_nonce'] ) ) {
+        check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
+        if ( current_user_can( get_option( 'eme_cap_registrations' ) ) || current_user_can( get_option( 'eme_cap_author_registrations' ) ) ) {
+            eme_mark_backend_request();
+        }
+    }
 
-    header( 'Content-type: application/json; charset=utf-8' );
     // first detect multibooking
     $event_ids = [];
     if ( isset( $_POST['bookings'] ) ) {
@@ -2309,8 +2314,7 @@ function eme_calc_bookingprice_ajax() {
     }
 
     $result = eme_localized_price( $total, $cur );
-    echo wp_json_encode( [ 'total' => $result ] );
-    wp_die();
+    wp_send_json( [ 'total' => $result ] );
 }
 
 add_action( 'wp_ajax_eme_calc_bookingprice_detail', 'eme_calc_bookingprice_detail_ajax' );
@@ -2318,8 +2322,13 @@ add_action( 'wp_ajax_nopriv_eme_calc_bookingprice_detail', 'eme_calc_bookingpric
 function eme_calc_bookingprice_detail_ajax() {
     // has an extra frontend nonce set (even if executed in the backend)
     check_ajax_referer( 'eme_frontend', 'eme_frontend_nonce' );
+    if ( isset( $_POST['eme_admin_nonce'] ) ) {
+        check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
+        if ( current_user_can( get_option( 'eme_cap_registrations' ) ) || current_user_can( get_option( 'eme_cap_author_registrations' ) ) ) {
+            eme_mark_backend_request();
+        }
+    }
 
-    header( 'Content-type: application/json; charset=utf-8' );
     // first detect multibooking
     $event_ids = [];
     if ( isset( $_POST['bookings'] ) ) {
@@ -2357,8 +2366,7 @@ function eme_calc_bookingprice_detail_ajax() {
         }
     }
 
-    echo wp_json_encode( [ 'total' => $result ] );
-    wp_die();
+    wp_send_json( [ 'total' => $result ] );
 }
 
 // the people dyndata only gets called from the backend, so we use wp ajax and check the admin nonce
@@ -2368,6 +2376,7 @@ function eme_dyndata_people_ajax() {
     if ( ! current_user_can( get_option( 'eme_cap_access_people' ) ) ) {
         wp_die();
     }
+    eme_mark_backend_request();
     // for new persons, the id=0
     if ( isset( $_POST['person_id'] ) ) {
         $person_id = intval( $_POST['person_id'] );
@@ -2458,17 +2467,14 @@ function eme_dyndata_rsvp_ajax() {
     // has an extra frontend nonce set (even if executed in the backend)
     check_ajax_referer( 'eme_frontend', 'eme_frontend_nonce' );
 
-    header( 'Content-type: application/json; charset=utf-8' );
 
     $backend_request = false;
     // the backend forms post an admin nonce, the frontend forms don't: without it this is a frontend
     // request, whatever the (forgeable) referer says
-    if ( ! isset( $_POST['eme_admin_nonce'] ) ) {
-        eme_mark_frontend_request();
-    } else {
-        // nonce present: we already check it
-        check_admin_referer( "eme_admin", 'eme_admin_nonce' );
-        if (eme_is_admin_request()) {
+    if ( isset( $_POST['eme_admin_nonce'] ) ) {
+        check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
+        if ( current_user_can( get_option( 'eme_cap_registrations' ) ) || current_user_can( get_option( 'eme_cap_author_registrations' ) ) ) {
+            eme_mark_backend_request();
             $backend_request = true;
         }
     }
@@ -3551,37 +3557,19 @@ function eme_replaceiframe( $text ) {
 }
 
 function eme_is_admin_request() {
-    // The referer used below is sent by the client, so it can be forged: a logged-in user can post to
-    // admin-ajax.php with a referer pointing to the admin area. The handlers of the frontend form submits
-    // therefore mark themselves as frontend (see eme_mark_frontend_request), after which nothing
-    // the client sends can make the request count as a backend request.
-    if ( defined( 'EME_FRONTEND_REQUEST' ) ) {
-        return false;
+    // An AJAX request can't prove which page sent it, so it counts as a frontend request unless the
+    // handler declared it a backend request, after checking the nonce and the capability
+    if ( wp_doing_ajax() ) {
+        return defined( 'EME_BACKEND_REQUEST' );
     }
-
-    // Get admin URL and referrer.
-    $admin_url = strtolower( admin_url() );
-    $referrer  = strtolower( wp_get_referer() );
-
-    // Check if this is a admin request. If true, it
-    // could also be a AJAX request from the frontend.
-    if ( is_user_logged_in() && is_admin() ) {
-        // Check if the user comes from an admin page.
-        if ( 0 === strpos( $referrer, $admin_url ) ) {
-            return true;
-        } else {
-            // Check for AJAX requests.
-            return ! wp_doing_ajax();
-        }
-    } else {
-        return false;
-    }
+    // only says the request runs under wp-admin, this is not a permission check
+    return is_user_logged_in() && is_admin();
 }
 
-// to be called first thing in the handlers of the frontend form submits (bookings, members, tasks)
-function eme_mark_frontend_request() {
-    if ( ! defined( 'EME_FRONTEND_REQUEST' ) ) {
-        define( 'EME_FRONTEND_REQUEST', true );
+// to be called by AJAX handlers of backend screens, after their nonce and capability checks
+function eme_mark_backend_request() {
+    if ( ! defined( 'EME_BACKEND_REQUEST' ) ) {
+        define( 'EME_BACKEND_REQUEST', true );
     }
 }
 
@@ -4830,7 +4818,7 @@ function eme_dyndata_occurrences( $condition, $entered_val ) {
         'gt'    => max( 0, intval( $entered_val ) - intval( $val ) ),
         'ge'    => max( 0, intval( $entered_val ) - intval( $val ) + 1 ),
         default => 1,
-    };
+    } );
 }
 
 function eme_check_extra_charge_value( $formfield, $value ) {

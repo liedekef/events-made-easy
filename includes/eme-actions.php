@@ -6,7 +6,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // the early init runs before theme functions.php is loaded, so we only call things that don't call custom filters
 function eme_actions_early_init() {
-    $eme_is_admin_request = eme_is_admin_request();
     if ( isset( $_GET['eme_captcha'] ) && $_GET['eme_captcha'] === 'generate' ) {
         if ( ! isset( $_GET['f'], $_GET['ts'], $_GET['eme_ctoken'] ) ||
              ! is_string( $_GET['f'] ) || ! is_string( $_GET['ts'] ) || ! is_string( $_GET['eme_ctoken'] ) ) {
@@ -72,60 +71,51 @@ function eme_actions_early_init() {
 
     if ( isset( $_POST['eme_ajax_action'] ) && $_POST['eme_ajax_action'] == 'task_autocomplete_people' && isset( $_POST['task_lastname'] ) ) {
         check_ajax_referer( 'eme_frontend', 'eme_frontend_nonce' );
-        $no_wp_die = 1;
         if ( is_user_logged_in() && isset( $_POST['eme_event_ids'] ) ) {
             $event = eme_get_event( intval( $_POST['eme_event_ids'][0] ) );
             if ( ! empty( $event ) && current_user_can( get_option( 'eme_cap_manage_task_signups' ) ) ) {
-                eme_ajax_people_autocomplete( $no_wp_die );
+                eme_ajax_people_autocomplete();
             }
         }
         exit;
     }
 
     if ( isset( $_POST['eme_ajax_action'] ) && $_POST['eme_ajax_action'] == 'rsvp_autocomplete_people' && isset( $_POST['lastname'] ) ) {
-        $no_wp_die = 1;
 
-        if ( isset( $_POST['event_id'] ) && $eme_is_admin_request ) {
+        if ( isset( $_POST['event_id'] ) && isset( $_POST['eme_admin_nonce'] ) ) {
             check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
             // this is the case for new registrations in the backend
             $event_id = intval( $_POST['event_id'] );
             $event    = eme_get_event( $event_id );
             if ( eme_user_can_book_for_others( $event ) ) {
-                eme_ajax_people_autocomplete( $no_wp_die, $event['registration_wp_users_only'] );
+                eme_ajax_people_autocomplete( $event['registration_wp_users_only'] );
             }
-        } elseif ( isset( $_POST['booking_id'] ) && $eme_is_admin_request ) {
+        } elseif ( isset( $_POST['booking_id'] ) && isset( $_POST['eme_admin_nonce'] ) ) {
             check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
             // this is the case for updating a registration in the backend
             $booking_id = intval( $_POST['booking_id'] );
             $event      = eme_get_event_by_booking_id( $booking_id );
             if ( eme_user_can_book_for_others( $event ) ) {
-                eme_ajax_people_autocomplete( $no_wp_die, $event['registration_wp_users_only'] );
+                eme_ajax_people_autocomplete( $event['registration_wp_users_only'] );
             }
         } elseif ( isset( $_POST['membership_id'] ) && is_user_logged_in() ) {
             if ( ( ! isset( $_POST['eme_admin_nonce'] ) && ! isset( $_POST['eme_frontend_nonce'] ) ) ||
                 ( isset( $_POST['eme_admin_nonce'] ) && ! wp_verify_nonce( $_POST['eme_admin_nonce'], 'eme_admin' ) ) ||
                 ( isset( $_POST['eme_frontend_nonce'] ) && ! wp_verify_nonce( $_POST['eme_frontend_nonce'], 'eme_frontend' ) ) ) {
-                header( 'Content-type: application/json; charset=utf-8' );
-                echo wp_json_encode( __( 'Access denied!', 'events-made-easy' ) );
-                if ( wp_doing_ajax() ) {
-                    wp_die( -1, 403 );
-                } else {
-                    die( '-1' );
-                }
+                wp_send_json( __( 'Access denied!', 'events-made-easy' ), 403 );
             }
             if ( current_user_can( get_option( 'eme_cap_edit_members' ) ) ) {
                 $membership = eme_get_membership( intval( $_POST['membership_id'] ) );
-                eme_ajax_people_autocomplete( $no_wp_die, $membership['properties']['registration_wp_users_only'] );
+                eme_ajax_people_autocomplete( $membership['properties']['registration_wp_users_only'] );
             }
         } elseif ( is_user_logged_in() && isset( $_POST['eme_event_ids'] ) ) {
             check_ajax_referer( 'eme_frontend', 'eme_frontend_nonce' );
             $event          = eme_get_event( intval( $_POST['eme_event_ids'][0] ) );
             if ( ! empty( $event ) && eme_user_can_book_for_others( $event ) ) {
-                eme_ajax_people_autocomplete( $no_wp_die, $event['registration_wp_users_only'] );
+                eme_ajax_people_autocomplete( $event['registration_wp_users_only'] );
             }
         } else {
-            header( 'Content-type: application/json; charset=utf-8' );
-            echo wp_json_encode( [] );
+            wp_send_json( [] );
         }
         exit;
     }
@@ -690,6 +680,7 @@ function eme_del_upload_ajax() {
     if ( ! (current_user_can( get_option( 'eme_cap_edit_people' ) ) || current_user_can( get_option( 'eme_cap_edit_members' ) ) ) ) {
         wp_die();
     }
+    eme_mark_backend_request();
 
     if ( isset( $_POST['id'] ) && isset( $_POST['name'] ) && isset( $_POST['type'] ) && isset( $_POST['random_id'] ) && isset( $_POST['field_id'] ) && isset( $_POST['extra_id'] ) ) {
         foreach ( [ 'id', 'name', 'type', 'random_id', 'field_id', 'extra_id' ] as $key ) {
@@ -832,6 +823,7 @@ function eme_jodit_preview_render() {
     if (!current_user_can( get_option( 'eme_cap_edit_events' ) ) ) {
         wp_send_json_error('Unauthorized', 403);
     }
+    eme_mark_backend_request();
 
     if ( empty( $_POST['html'] ) || ! is_string( $_POST['html'] ) ) {
         wp_send_json_error('No HTML received.');

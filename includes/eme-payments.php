@@ -4892,8 +4892,7 @@ function eme_ajax_get_bancontactwero_iban() {
     $ajaxResult['iban'] = $iban;
     $payment = eme_get_payment_by_pg_pid( $pg_pid );
     $ajaxResult['payment_id'] = $payment['id']; 
-    print wp_json_encode( $ajaxResult );
-    wp_die();
+    wp_send_json( $ajaxResult );
 }
 
 function echo_configured_pg($pg) {

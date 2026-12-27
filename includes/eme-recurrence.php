@@ -671,11 +671,7 @@ function eme_ajax_recurrences_list() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     header( 'Content-type: application/json; charset=utf-8' );
     if ( ! current_user_can( get_option( 'eme_cap_list_events' ) ) ) {
-        $ajaxResult                = [];
-        $ajaxResult['Result']  = 'ERROR';
-        $ajaxResult['Message'] = __( 'Access denied!', 'events-made-easy' );
-        print wp_json_encode( $ajaxResult );
-        wp_die();
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
 
     $eme_date_obj       = new emeExpressiveDate( 'now', EME_TIMEZONE );
@@ -824,17 +820,11 @@ function eme_ajax_recurrences_list() {
         $rows[]                  = $record;
     }
 
-    $ajaxResult                     = [];
-    $ajaxResult['Result']           = 'OK';
-    $ajaxResult['Records']          = $rows;
-    $ajaxResult['TotalRecordCount'] = $recurrences_count;
-    print wp_json_encode( $ajaxResult );
-    wp_die();
+    wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recurrences_count ] );
 }
 
 function eme_ajax_manage_recurrences() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    $ajaxResult = [];
     if ( isset( $_POST['do_action'] ) ) {
         $do_action          = eme_sanitize_request( $_POST['do_action'] );
         $rec_new_start_date = eme_sanitize_request( $_POST['rec_new_start_date'] );
@@ -842,10 +832,7 @@ function eme_ajax_manage_recurrences() {
         $ids                = eme_sanitize_request( $_POST['recurrence_id'] );
         $ids_arr            = explode( ',', $ids );
         if ( ! eme_is_integer_array( $ids_arr ) || ! current_user_can( get_option( 'eme_cap_edit_events' ) ) ) {
-            $ajaxResult['Result']      = 'ERROR';
-            $ajaxResult['htmlmessage'] = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
-            print wp_json_encode( $ajaxResult );
-            wp_die();
+            wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
         }
 
         switch ( $do_action ) {
@@ -866,9 +853,7 @@ function eme_ajax_manage_recurrences() {
             break;
         }
     } else {
-        $ajaxResult['Result']      = 'ERROR';
-        $ajaxResult['htmlmessage'] = eme_message_error_div( __( 'No action defined!', 'events-made-easy' ) );
-        print wp_json_encode( $ajaxResult );
+        wp_send_json_error( eme_message_error_div( __( 'No action defined!', 'events-made-easy' ) ) );
     }
     wp_die();
 }
@@ -877,10 +862,7 @@ function eme_ajax_action_recurrences_delete( $ids_arr ) {
     foreach ( $ids_arr as $recurrence_id ) {
         eme_db_delete_recurrence( $recurrence_id );
     }
-    $ajaxResult            = [];
-    $ajaxResult['Result']  = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Recurrences deleted and events moved to trash', 'events-made-easy' ) );
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div( __( 'Recurrences deleted and events moved to trash', 'events-made-easy' ) ) );
 }
 
 function eme_ajax_action_recurrences_status( $ids_arr, $status ) {
@@ -888,10 +870,7 @@ function eme_ajax_action_recurrences_status( $ids_arr, $status ) {
         $events_ids = eme_get_recurrence_eventids( $recurrence_id );
         eme_change_event_status( $events_ids, $status );
     }
-    $ajaxResult            = [];
-    $ajaxResult['Result']  = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Recurrences status updated', 'events-made-easy' ) );
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div( __( 'Recurrences status updated', 'events-made-easy' ) ) );
 }
 
 function eme_ajax_action_recurrences_extend( $ids_arr, $rec_new_start_date, $rec_new_end_date ) {
@@ -921,9 +900,6 @@ function eme_ajax_action_recurrences_extend( $ids_arr, $rec_new_start_date, $rec
             unset( $event );
         }
     }
-    $ajaxResult            = [];
-    $ajaxResult['Result']  = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Start and end date adjusted for the selected recurrences', 'events-made-easy' ) );
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div( __( 'Start and end date adjusted for the selected recurrences', 'events-made-easy' ) ) );
 }
 

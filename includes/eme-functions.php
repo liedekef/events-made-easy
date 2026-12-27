@@ -406,65 +406,35 @@ function eme_check_captcha( $properties = [], $remove_captcha_if_ok = 0 ) {
         $captcha_res = eme_check_recaptcha();
         if ( ! $captcha_res ) {
             $message = esc_html__( 'Please check the Google reCAPTCHA box', 'events-made-easy' );
-            echo wp_json_encode(
-                [
-                    'Result'      => 'NOK',
-                    'htmlmessage' => $message,
-                ]
-            );
-            wp_die();
+            wp_send_json_error( $message );
         }
     }
     if ( ( ! empty( $properties ) && $selected_captcha == 'hcaptcha' ) || ( empty( $properties ) && isset( $configured_captchas['hcaptcha'] ) ) ) {
         $captcha_res = eme_check_hcaptcha();
         if ( ! $captcha_res ) {
             $message = esc_html__( 'Please check the hCaptcha box', 'events-made-easy' );
-            echo wp_json_encode(
-                [
-                    'Result'      => 'NOK',
-                    'htmlmessage' => $message,
-                ]
-            );
-            wp_die();
+            wp_send_json_error( $message );
         }
     }
     if ( ( ! empty( $properties ) && $selected_captcha == 'cfcaptcha' ) || ( empty( $properties ) && isset( $configured_captchas['cfcaptcha'] ) ) ) {
         $captcha_res = eme_check_cfcaptcha();
         if ( ! $captcha_res ) {
             $message = esc_html__( 'Please check the Cloudflare Turnstile box', 'events-made-easy' );
-            echo wp_json_encode(
-                [
-                    'Result'      => 'NOK',
-                    'htmlmessage' => $message,
-                ]
-            );
-            wp_die();
+            wp_send_json_error( $message );
         }
     }
     if ( ( ! empty( $properties ) && $selected_captcha == 'friendlycaptcha' ) || ( empty( $properties ) && isset( $configured_captchas['friendlycaptcha'] ) ) ) {
         $captcha_res = eme_check_friendlycaptcha();
         if ( ! $captcha_res ) {
             $message = esc_html__( 'Please check the Friendly Captcha box', 'events-made-easy' );
-            echo wp_json_encode(
-                [
-                    'Result'      => 'NOK',
-                    'htmlmessage' => $message,
-                ]
-            );
-            wp_die();
+            wp_send_json_error( $message );
         }
     }
     if ( ( ! empty( $properties ) && $selected_captcha == 'captcha' ) || ( empty( $properties ) && isset( $configured_captchas['captcha'] ) ) ) {
         $captcha_res = eme_check_emecaptcha( $remove_captcha_if_ok );
         if ( ! $captcha_res ) {
             $message = esc_html__( 'You entered an incorrect code', 'events-made-easy' );
-            echo wp_json_encode(
-                [
-                    'Result'      => 'NOK',
-                    'htmlmessage' => $message,
-                ]
-            );
-            wp_die();
+            wp_send_json_error( $message );
         }
     }
     return $captcha_res;
@@ -2534,8 +2504,7 @@ function eme_dyndata_people_ajax() {
             $form_html .= '</table></div>';
         }
     }
-    echo wp_json_encode( [ 'Result' => $form_html ] );
-    wp_die();
+    wp_send_json_success( [ 'html' => $form_html ] );
 }
 
 add_action( 'wp_ajax_eme_dyndata_rsvp', 'eme_dyndata_rsvp_ajax' );
@@ -2630,8 +2599,7 @@ function eme_dyndata_rsvp_ajax() {
             }
         }
     }
-    echo wp_json_encode( [ 'Result' => do_shortcode( $form_html ) ] );
-    wp_die();
+    wp_send_json_success( [ 'html' => do_shortcode( $form_html ) ] );
 }
 
 # next is needed so WP doesn't strip rgb()-calls in style colors
@@ -3796,34 +3764,28 @@ function eme_ajax_record_list( $tablename, $cap ) {
 
         $sql                    = "SELECT * FROM $table $where $orderby $limit";
         $rows                   = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared
-        $fTableResult['Result'] = 'OK';
         if ( isset( $_REQUEST['options_list'] ) ) {
             $fTableResult['Options'] = $rows;
         } else {
             $fTableResult['Records']          = $rows;
             $fTableResult['TotalRecordCount'] = $recordCount;
         }
+        wp_send_json_success( $fTableResult );
     } else {
-        $fTableResult['Result']  = 'ERROR';
-        $fTableResult['Message'] = __( 'Access denied!', 'events-made-easy' );
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
-    print wp_json_encode( $fTableResult );
-    wp_die();
 }
 
 function eme_ajax_record_delete( $tablename, $cap, $postvar ) {
     global $wpdb;
     $table        = EME_DB_PREFIX . $tablename;
-    $fTableResult = [];
+    $message = '';
 
     if ( current_user_can( get_option( $cap ) ) && isset( $_POST[ $postvar ] ) ) {
         // Validate that the column name exists in the table
         $table_columns = eme_get_table_columns( $table );
         if ( ! in_array( $postvar, $table_columns ) ) {
-            $fTableResult['Result']      = 'ERROR';
-            $fTableResult['htmlmessage'] = eme_message_error_div( __( 'Invalid column name!', 'events-made-easy' ) );
-            print wp_json_encode( $fTableResult );
-            wp_die();
+            wp_send_json_error( eme_message_error_div( __( 'Invalid column name!', 'events-made-easy' ) ) );
         }
 
         // Get and sanitize the POST values
@@ -3840,14 +3802,11 @@ function eme_ajax_record_delete( $tablename, $cap, $postvar ) {
             $wpdb->query( $wpdb->prepare( $sql, ...$ids_arr_int ) );
         }
 
-        $fTableResult['Result']      = 'OK';
-        $fTableResult['htmlmessage'] = eme_message_ok_div( __( 'Records deleted!', 'events-made-easy' ) );
+        wp_send_json_success( eme_message_ok_div( __( 'Records deleted!', 'events-made-easy' ) ) );
     } else {
-        $fTableResult['Result']      = 'ERROR';
-        $fTableResult['htmlmessage'] = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
+        $message = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
+        wp_send_json_error( $message );
     }
-    print wp_json_encode( $fTableResult );
-    wp_die();
 }
 
 function eme_ajax_record_edit( $tablename, $cap, $id_column, $record, $record_function = '', $update = 0 ) {
@@ -3855,10 +3814,7 @@ function eme_ajax_record_edit( $tablename, $cap, $id_column, $record, $record_fu
     $table        = EME_DB_PREFIX . $tablename;
     $fTableResult = [];
     if ( ! $record ) {
-        $fTableResult['Result']  = 'Error';
-        $fTableResult['Message'] = __( 'No such record', 'events-made-easy' );
-        print wp_json_encode( $fTableResult );
-        wp_die();
+        wp_send_json_error( __( 'No such record', 'events-made-easy' ) );
     }
     if ( current_user_can( get_option( $cap ) ) ) {
         if ( $update ) {
@@ -3867,14 +3823,13 @@ function eme_ajax_record_edit( $tablename, $cap, $id_column, $record, $record_fu
             $wpdb->insert( $table, $record );
         }
         if ( $wpdb->last_error !== '' ) {
-            $fTableResult['Result'] = 'Error';
             if ( $update ) {
-                $fTableResult['Message'] = __( 'Update failed: ', 'events-made-easy' ) . $wpdb->last_error;
+                $message = __( 'Update failed: ', 'events-made-easy' ) . $wpdb->last_error;
             } else {
-                $fTableResult['Message'] = __( 'Insert failed: ', 'events-made-easy' ) . $wpdb->last_error;
+                $message = __( 'Insert failed: ', 'events-made-easy' ) . $wpdb->last_error;
             }
+            wp_send_json_error( $message );
         } else {
-            $fTableResult['Result'] = 'OK';
             if ( ! $update ) {
                 $record_id = $wpdb->insert_id;
                 if ( $record_function ) {
@@ -3884,14 +3839,12 @@ function eme_ajax_record_edit( $tablename, $cap, $id_column, $record, $record_fu
                 }
                 $fTableResult['Record'] = array_map( 'esc_html', $record );
             }
+            wp_send_json_success( $fTableResult );
         }
     } else {
-        $fTableResult['Result']  = 'Error';
-        $fTableResult['Message'] = __( 'Access denied!', 'events-made-easy' );
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
 
-    print wp_json_encode( $fTableResult );
-    wp_die();
 }
 
 function eme_str_split_unicode( $str, $l = 0 ) {

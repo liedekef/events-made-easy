@@ -11,7 +11,7 @@ function eme_postJSON(url, data, callback, onError = null, onFinally = null) {
         credentials: 'same-origin'
     })
         .then(r => r.json())
-        .then(callback)
+        .then(response => callback(eme_normalize_response(response)))
         .catch(err => {
             console.error('AJAX request failed');
             if (onError) onError(err);
@@ -46,11 +46,11 @@ function eme_submit_hidden_form(url, fields) {
 
 function eme_show_ftable_bulk_result(myftable, result) {
     if (result?.Result === 'ERROR') {
-        myftable.showError(result.htmlmessage);
+        myftable.showError(result.Message);
     } else if (result?.Result === 'WARNING') {
-        myftable.showWarning(result.htmlmessage);
+        myftable.showWarning(result.Message);
     } else {
-        myftable.showInfo(result?.htmlmessage);
+        myftable.showInfo(result?.Message);
     }
 }
 
@@ -66,7 +66,7 @@ function eme_load_membership_stats() {
     formData.append('membership_id', Array.from(select.selectedOptions).map(o => o.value).join(','));
     formData.append('eme_admin_nonce', emeadmin.translate_adminnonce);
     eme_postJSON(ajaxurl, formData, (response) => {
-        container.innerHTML = response.htmlmessage;
+        container.innerHTML = response.Message;
     });
 }
 

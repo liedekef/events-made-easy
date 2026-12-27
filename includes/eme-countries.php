@@ -723,7 +723,6 @@ function eme_ajax_countries_list() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     header( 'Content-type: application/json; charset=utf-8' );
 	$table        = EME_DB_PREFIX . EME_COUNTRIES_TBNAME;
-	$fTableResult = [];
 	// The toolbar search input
 	$q           = eme_sanitize_request( $_POST['q'] ?? [] );
 	$opt         = eme_sanitize_request( $_POST['opt'] ?? [] );
@@ -758,15 +757,10 @@ function eme_ajax_countries_list() {
 		foreach ( $rows as $key => $row ) {
 			$rows[ $key ]['name'] = "<a href='" . esc_url( wp_nonce_url( admin_url( 'admin.php?page=eme-countries&eme_admin_action=edit_country&id=' . $row['id'] ), 'eme_admin', 'eme_admin_nonce' ) ) . "'>" . $row['name'] . '</a>';
 		}
-		$fTableResult['Result']           = 'OK';
-		$fTableResult['Records']          = $rows;
-		$fTableResult['TotalRecordCount'] = $recordCount;
+		wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
 	} else {
-		$fTableResult['Result']  = 'ERROR';
-		$fTableResult['Message'] = __( 'Access denied!', 'events-made-easy' );
+		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
 	}
-	print wp_json_encode( $fTableResult );
-	wp_die();
 }
 
 function eme_ajax_states_list() {
@@ -775,7 +769,6 @@ function eme_ajax_states_list() {
     header( 'Content-type: application/json; charset=utf-8' );
 	$table           = EME_DB_PREFIX . EME_STATES_TBNAME;
 	$countries_table = EME_DB_PREFIX . EME_COUNTRIES_TBNAME;
-	$fTableResult    = [];
 	if ( current_user_can( get_option( 'eme_cap_settings' ) ) ) {
 		$sql         = "SELECT COUNT(*) FROM $table";
 		$recordCount = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name is a safe variable
@@ -787,24 +780,15 @@ function eme_ajax_states_list() {
 			$rows[ $key ]['name'] = "<a href='" . esc_url( wp_nonce_url( admin_url( 'admin.php?page=eme-countries&eme_admin_action=edit_state&id=' . $row['id'] ), 'eme_admin', 'eme_admin_nonce' ) ) . "'>" . $row['name'] . '</a>';
 		}
 
-		$fTableResult['Result']           = 'OK';
-		$fTableResult['Records']          = $rows;
-		$fTableResult['TotalRecordCount'] = $recordCount;
+		wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
 	} else {
-		$fTableResult['Result']  = 'ERROR';
-		$fTableResult['Message'] = __( 'Access denied!', 'events-made-easy' );
+		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
 	}
-	print wp_json_encode( $fTableResult );
-	wp_die();
 }
 function eme_ajax_manage_countries() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-	$fTableResult    = [];
 	if ( ! current_user_can( get_option( 'eme_cap_settings' ) ) ) {
-		$fTableResult['Result']      = 'ERROR';
-		$fTableResult['htmlmessage'] = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
-		print wp_json_encode( $fTableResult );
-		wp_die();
+		wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
 	}
     $do_action = eme_sanitize_request( $_REQUEST['do_action'] ?? '' );
     switch ( $do_action ) {
@@ -816,12 +800,8 @@ function eme_ajax_manage_countries() {
 }
 function eme_ajax_manage_states() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-	$fTableResult    = [];
 	if ( ! current_user_can( get_option( 'eme_cap_settings' ) ) ) {
-		$fTableResult['Result']      = 'ERROR';
-		$fTableResult['htmlmessage'] = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
-		print wp_json_encode( $fTableResult );
-		wp_die();
+		wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
 	}
     $do_action = eme_sanitize_request( $_REQUEST['do_action'] ?? '' );
     switch ( $do_action ) {
@@ -838,10 +818,7 @@ function eme_ajax_country_delete() {
 
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 	if ( ! current_user_can( get_option( 'eme_cap_settings' ) ) ) {
-		$fTableResult['Result']      = 'ERROR';
-		$fTableResult['htmlmessage'] = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
-		print wp_json_encode( $fTableResult );
-		wp_die();
+		wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
 	}
 	$ids_list = eme_sanitize_request($_POST['id']);
 	if ( eme_is_list_of_int( $ids_list ) ) {
@@ -850,19 +827,13 @@ function eme_ajax_country_delete() {
 		$wpdb->query( $wpdb->prepare( "DELETE FROM $countries_table WHERE id IN ($placeholders)", ...$ids_arr ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$wpdb->query( $wpdb->prepare( "UPDATE $states_table SET country_id=0 WHERE country_id IN ($placeholders)", ...$ids_arr ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
-	$fTableResult['Result']      = 'OK';
-	$fTableResult['htmlmessage'] = eme_message_ok_div( __( 'Country deleted!', 'events-made-easy' ) );
-	print wp_json_encode( $fTableResult );
-	wp_die();
+	wp_send_json_success( eme_message_ok_div( __( 'Country deleted!', 'events-made-easy' ) ) );
 }
 
 function eme_ajax_state_edit() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 	if ( ! current_user_can( get_option( 'eme_cap_settings' ) ) ) {
-		$fTableResult['Result']  = 'Error';
-		$fTableResult['Message'] = __( 'Access denied!', 'events-made-easy' );
-		print wp_json_encode( $fTableResult );
-		wp_die();
+		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
 	}
 	$fTableResult = [];
 
@@ -870,10 +841,7 @@ function eme_ajax_state_edit() {
 		$state  = eme_get_state( intval( $_POST['id'] ) );
 		$update = 1;
 		if ( ! $state ) {
-			$fTableResult['Result']  = 'Error';
-			$fTableResult['Message'] = __( 'No such state', 'events-made-easy' );
-			print wp_json_encode( $fTableResult );
-			wp_die();
+			wp_send_json_error( __( 'No such state', 'events-made-easy' ) );
 		}
 	} else {
 		$state  = eme_new_state();
@@ -885,18 +853,12 @@ function eme_ajax_state_edit() {
 		}
 	}
 	if ( strlen( $state['code'] ) != 2 ) {
-		$fTableResult['Result']  = 'Error';
-		$fTableResult['Message'] = __( 'Incorrect state code', 'events-made-easy' );
-		print wp_json_encode( $fTableResult );
-		wp_die();
+		wp_send_json_error( __( 'Incorrect state code', 'events-made-easy' ) );
 	} else {
 		$state['code'] = strtoupper( $state['code'] );
 	}
 	if ( empty( $state['country_id'] ) ) {
-		$fTableResult['Result']  = 'Error';
-		$fTableResult['Message'] = __( 'Incorrect country selection', 'events-made-easy' );
-		print wp_json_encode( $fTableResult );
-		wp_die();
+		wp_send_json_error( __( 'Incorrect country selection', 'events-made-easy' ) );
 	}
 
 	if ( $update ) {
@@ -905,24 +867,22 @@ function eme_ajax_state_edit() {
 		$res = eme_db_insert_state( $state );
 	}
 	if ( ! $res ) {
-		$fTableResult['Result'] = 'Error';
 		if ( $update ) {
-			$fTableResult['Message'] = __( 'Update failed: ', 'events-made-easy' );
+			$message = __( 'Update failed: ', 'events-made-easy' );
 		} else {
-			$fTableResult['Message'] = __( 'Insert failed: ', 'events-made-easy' );
+			$message = __( 'Insert failed: ', 'events-made-easy' );
 		}
+		wp_send_json_error( $message );
 	} else {
-		$fTableResult['Result'] = 'OK';
 		if ( ! $update ) {
 			$record = eme_get_state( $res );
 			// for the new record, we also need to provide the lang (as done in eme_get_states)
 			$record['lang']         = eme_get_state_lang( $res );
 			$fTableResult['Record'] = array_map( 'esc_html', $record );
 		}
+		wp_send_json_success( $fTableResult );
 	}
 
-	print wp_json_encode( $fTableResult );
-	wp_die();
 }
 
 // for both logged in and not logged in users
@@ -941,8 +901,6 @@ function eme_select_state_ajax() {
     }
 	$fTableResult['TotalRecordCount'] = count( $records );
 	$fTableResult['Records']          = $records;
-	print wp_json_encode( $fTableResult );
-	wp_die();
 }
 
 // for both logged in and not logged in users
@@ -961,6 +919,4 @@ function eme_select_country_ajax() {
 	}
 	$fTableResult['TotalRecordCount'] = count( $records );
 	$fTableResult['Records']          = $records;
-	print wp_json_encode( $fTableResult );
-	wp_die();
 }

@@ -176,7 +176,6 @@ function eme_ajax_attendances_list() {
 	global $wpdb;
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 	$table             = EME_DB_PREFIX . EME_ATTENDANCES_TBNAME;
-	$fTableResult      = [];
 	$time_format       = 1;
 	$search_type       = eme_sanitize_request( $_POST['search_type'] ?? '' );
 	$search_start_date = isset( $_POST['search_start_date'] ) && eme_is_date( $_POST['search_start_date'] ) ? $_POST['search_start_date'] : '';
@@ -271,15 +270,10 @@ function eme_ajax_attendances_list() {
 				$rows[ $key ]['related_name'] = __( 'Manual entry', 'events-made-easy' );
 			}
 		}
-		$fTableResult['Result']           = 'OK';
-		$fTableResult['Records']          = $rows;
-		$fTableResult['TotalRecordCount'] = $recordCount;
+		wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
 	} else {
-		$fTableResult['Result']  = 'ERROR';
-		$fTableResult['Message'] = __( 'Access denied!', 'events-made-easy' );
+		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
 	}
-	print wp_json_encode( $fTableResult );
-	wp_die();
 }
 
 function eme_ajax_manage_attendances() {
@@ -298,9 +292,6 @@ function eme_ajax_manage_attendances() {
 
 function eme_ajax_action_attendances_delete( $ids ) {
 	eme_delete_events( $ids );
-	$ajaxResult            = [];
-	$ajaxResult['Result']      = 'OK';
-	$ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Events deleted', 'events-made-easy' ) );
-	print wp_json_encode( $ajaxResult );
+	wp_send_json_success( eme_message_ok_div( __( 'Events deleted', 'events-made-easy' ) ) );
 }
 ?>

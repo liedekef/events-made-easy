@@ -786,7 +786,7 @@ function eme_fs_process_newevent() {
     }
 
     $res = [
-        'htmlmessage' => '',
+        'Message' => '',
         'waitperiod' => '',
         'redirect' => ''
     ];
@@ -854,19 +854,19 @@ function eme_fs_process_newevent() {
                     $res['redirect'] = eme_payment_url($payment);
                     $res['waitperiod'] = $eme_fs_options['redirect_timeout'];
                     if ($eme_fs_options['redirect_timeout'] != 0) {
-                        $res['htmlmessage'] = eme_replace_event_placeholders($eme_fs_options['success_message'], $event);
+                        $res['Message'] = eme_replace_event_placeholders($eme_fs_options['success_message'], $event);
                     }
                 } elseif (!empty($eme_fs_options['always_success_message'])) {
-                    $res['htmlmessage'] = eme_replace_event_placeholders($eme_fs_options['success_message'], $event);
+                    $res['Message'] = eme_replace_event_placeholders($eme_fs_options['success_message'], $event);
                 } elseif ((is_user_logged_in() && !in_array($event['event_status'], [ EME_EVENT_STATUS_DRAFT, EME_EVENT_STATUS_FS_DRAFT])) ||
                           $event['event_status'] == EME_EVENT_STATUS_PUBLIC) {
                     $res['redirect'] = eme_event_url($event);
                     $res['waitperiod'] = $eme_fs_options['redirect_timeout'];
                     if ($eme_fs_options['redirect_timeout'] != 0) {
-                        $res['htmlmessage'] = eme_replace_event_placeholders($eme_fs_options['success_message'], $event);
+                        $res['Message'] = eme_replace_event_placeholders($eme_fs_options['success_message'], $event);
                     }
                 } else {
-                    $res['htmlmessage'] = eme_replace_event_placeholders($eme_fs_options['success_message'], $event);
+                    $res['Message'] = eme_replace_event_placeholders($eme_fs_options['success_message'], $event);
                 }
             } else {
                 $eme_fs_event_errors[] = __('Database insert failed!','events-made-easy');
@@ -878,13 +878,13 @@ function eme_fs_process_newevent() {
 
     if (empty($eme_fs_event_errors)) {
         if (has_filter('eme_fs_event_insert_return_filter')) $res=apply_filters('eme_fs_event_insert_return_filter',$event, $res);
-        $res['Result'] = 'OK';
-        return $res;
+        // the public filter above documented htmlmessage, the JS reads Message
+        if ( isset( $res['htmlmessage'] ) ) {
+            $res['Message'] = $res['htmlmessage'];
+        }
+        wp_send_json_success( $res );
     } else {
-        return [
-            'Result'      => 'NOK',
-            'htmlmessage' => join('<br>',$eme_fs_event_errors)
-        ];
+        wp_send_json_error( join('<br>',$eme_fs_event_errors) );
     }
 }
 
@@ -929,36 +929,18 @@ function eme_frontend_submit_ajax() {
     // check for spammers as early as possible
     if ( ! isset( $_POST['honeypot_check'] ) || ! empty( $_POST['honeypot_check'] ) ) {
         $form_html = __( "Bot detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $form_html,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $form_html );
     }
     if ( ! isset( $_POST['eme_frontend_nonce'] ) || ! wp_verify_nonce( eme_sanitize_request($_POST['eme_frontend_nonce']), 'eme_frontend' ) ) {
         $form_html = __( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $form_html,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $form_html );
     }
 
     if ( ! eme_fs_can_submit_event() ) {
         $form_html = __("Sorry, but you're not allowed to submit new events.","events-made-easy");
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $form_html,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $form_html );
     }
 
-    echo wp_json_encode(eme_fs_process_newevent());
+    eme_fs_process_newevent();
     wp_die();
 }

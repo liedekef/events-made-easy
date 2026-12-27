@@ -1887,7 +1887,7 @@ function eme_mailingreport_list() {
 
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
 
     $table = EME_DB_PREFIX . EME_MQUEUE_TBNAME;
@@ -1949,11 +1949,7 @@ function eme_mailingreport_list() {
         }
         $records[] = $record;
     }
-    wp_send_json( [
-        'Result'           => 'OK',
-        'Records'          => $records,
-        'TotalRecordCount' => $recordCount,
-    ] );
+    wp_send_json_success( [ 'Records' => $records, 'TotalRecordCount' => $recordCount ] );
 }
 
 add_action( 'wp_ajax_eme_testmail',         'eme_ajax_testmail' );
@@ -1976,7 +1972,7 @@ function eme_ajax_mailings_list() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
 
     $limit    = eme_get_ftable_limit();
@@ -2071,17 +2067,13 @@ function eme_ajax_mailings_list() {
         $records[] = $record;
     }
 
-    wp_send_json( [
-        'Result'           => 'OK',
-        'Records'          => $records,
-        'TotalRecordCount' => $recordCount,
-    ] );
+    wp_send_json_success( [ 'Records' => $records, 'TotalRecordCount' => $recordCount ] );
 }
 
 function eme_ajax_manage_mailings() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
     $fTableResult = [];
     if ( isset( $_POST['do_action'] ) ) {
@@ -2094,8 +2086,7 @@ function eme_ajax_manage_mailings() {
                         eme_archive_mailing( $mailing_id );
                     }
                 }
-                $fTableResult['htmlmessage'] = eme_message_ok_div( __( 'Mailings archived', 'events-made-easy' ) );
-                $fTableResult['Result'] = 'OK';
+                wp_send_json_success( eme_message_ok_div( __( 'Mailings archived', 'events-made-easy' ) ) );
                 break;
             case 'deleteMailings':
                 $mailing_ids = explode( ',', eme_sanitize_request($_POST['mailing_ids']) );
@@ -2104,8 +2095,7 @@ function eme_ajax_manage_mailings() {
                         eme_delete_mailing( $mailing_id );
                     }
                 }
-                $fTableResult['htmlmessage'] = eme_message_ok_div( __( 'Mailings deleted', 'events-made-easy' ) );
-                $fTableResult['Result'] = 'OK';
+                wp_send_json_success( eme_message_ok_div( __( 'Mailings deleted', 'events-made-easy' ) ) );
                 break;
         }
     }
@@ -2119,7 +2109,7 @@ function eme_ajax_archivedmailings_list() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
 
     $limit    = eme_get_ftable_limit();
@@ -2165,17 +2155,13 @@ function eme_ajax_archivedmailings_list() {
         $records[] = $record;
     }
 
-    wp_send_json( [
-        'Result'           => 'OK',
-        'Records'          => $records,
-        'TotalRecordCount' => $recordCount,
-    ] );
+    wp_send_json_success( [ 'Records' => $records, 'TotalRecordCount' => $recordCount ] );
 }
 
 function eme_ajax_manage_archivedmailings() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
     $fTableResult = [];
     if ( isset( $_POST['do_action'] ) ) {
@@ -2188,8 +2174,7 @@ function eme_ajax_manage_archivedmailings() {
                         eme_delete_mailing( $mailing_id );
                     }
                 }
-                $fTableResult['htmlmessage'] = eme_message_ok_div( __( 'Mailings deleted', 'events-made-easy' ) );
-                $fTableResult['Result'] = 'OK';
+                wp_send_json_success( eme_message_ok_div( __( 'Mailings deleted', 'events-made-easy' ) ) );
                 break;
         }
     }
@@ -2201,7 +2186,7 @@ function eme_ajax_mails_list() {
 
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
 
     $table = EME_DB_PREFIX . EME_MQUEUE_TBNAME;
@@ -2274,17 +2259,13 @@ function eme_ajax_mails_list() {
         }
         $records[] = $record;
     }
-    wp_send_json( [
-        'Result'           => 'OK',
-        'Records'          => $records,
-        'TotalRecordCount' => $recordCount,
-    ] );
+    wp_send_json_success( [ 'Records' => $records, 'TotalRecordCount' => $recordCount ] );
 }
 
 function eme_ajax_manage_mails() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
     $fTableResult = [];
     if ( isset( $_POST['do_action'] ) ) {
@@ -2297,8 +2278,7 @@ function eme_ajax_manage_mails() {
                         eme_resend_mail( $mail_id );
                     }
                 }
-                $fTableResult['htmlmessage'] = eme_message_ok_div( __( 'Emails scheduled to be resend', 'events-made-easy' ) );
-                $fTableResult['Result'] = 'OK';
+                wp_send_json_success( eme_message_ok_div( __( 'Emails scheduled to be resend', 'events-made-easy' ) ) );
                 break;
             case 'deleteMails':
                 $mail_ids = explode( ',', eme_sanitize_request($_POST['mail_ids']) );
@@ -2307,8 +2287,7 @@ function eme_ajax_manage_mails() {
                         eme_delete_mail( $mail_id );
                     }
                 }
-                $fTableResult['htmlmessage'] = eme_message_ok_div( __( 'Emails deleted', 'events-made-easy' ) );
-                $fTableResult['Result'] = 'OK';
+                wp_send_json_success( eme_message_ok_div( __( 'Emails deleted', 'events-made-easy' ) ) );
                 break;
         }
     }
@@ -2318,14 +2297,12 @@ function eme_ajax_manage_mails() {
 function eme_ajax_testmail() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
-        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
 
     $testmail_to = eme_sanitize_email( $_POST['testmail_to'] );
     if ( ! eme_is_email( $testmail_to ) ) {
-        wp_send_json(
-            [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Please enter a valid email address', 'events-made-easy' ) ) ]
-        );
+        wp_send_json_error( eme_message_error_div( __( 'Please enter a valid email address', 'events-made-easy' ) ) );
     }
 
     $contact       = eme_get_contact();
@@ -2344,24 +2321,21 @@ function eme_ajax_testmail() {
         $extra_html .= nl2br( esc_html( $mail_res_arr[2] ) );
     }
     if ( $mail_res_arr[0] ) {
-        wp_send_json( [ 'Result' => 'OK',    'htmlmessage' => eme_message_ok_div( __( 'The mail has been sent.', 'events-made-easy' ) ) . ( $extra_html ? "<p>$extra_html</p>" : '' ) ] );
+        wp_send_json_success( eme_message_ok_div( __( 'The mail has been sent.', 'events-made-easy' ) ) . ( $extra_html ? "<p>$extra_html</p>" : '' ) );
     } else {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'There were some problems while sending mail.', 'events-made-easy' ) ) . ( $extra_html ? "<p>$extra_html</p>" : '' ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'There were some problems while sending mail.', 'events-made-easy' ) ) . ( $extra_html ? "<p>$extra_html</p>" : '' ) );
     }
 }
 
 function eme_ajax_previewmail() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_send_generic_mails' ) ) ) {
-        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
 
     $parsed = eme_parse_generic_mail_post();
     if ( isset( $parsed['error'] ) ) {
-        wp_send_json( [
-            'Result' => 'ERROR',
-            'htmlmessage' => eme_message_error_div( $parsed['error'] )
-        ] );
+        wp_send_json_error( eme_message_error_div( $parsed['error'] ) );
     }
 
     // Extract values
@@ -2378,7 +2352,7 @@ function eme_ajax_previewmail() {
 
     $preview_mail_to = intval( $_POST['send_previewmailto_id'] );
     if ( $preview_mail_to == 0 ) {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Please select a person to send the preview mail to.', 'events-made-easy' ) ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'Please select a person to send the preview mail to.', 'events-made-easy' ) ) );
     }
 
     $mail_text_html = get_option( 'eme_mail_send_html' ) ? 'htmlmail' : 'text';
@@ -2391,35 +2365,35 @@ function eme_ajax_previewmail() {
 
     $res = eme_send_mail( $mail_subject, $mail_message, $person['email'], $person_name, $contact_email, $contact_name, $contact_email, $contact_name, $attachment_ids_arr );
     if ( $res ) {
-        wp_send_json( [ 'Result' => 'OK',    'htmlmessage' => eme_message_ok_div( __( 'The mail has been sent.', 'events-made-easy' ) ) ] );
+        wp_send_json_success( eme_message_ok_div( __( 'The mail has been sent.', 'events-made-easy' ) ) );
     } else {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'There were some problems while sending mail.', 'events-made-easy' ) ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'There were some problems while sending mail.', 'events-made-easy' ) ) );
     }
 }
 
 function eme_ajax_genericmail() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_send_generic_mails' ) ) ) {
-        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
 
     $result = eme_send_generic_mail( $_POST );
-    wp_send_json( [ 'Result' => $result['success'] ? 'OK' : 'ERROR', 'htmlmessage' => $result['message'] ] );
+    if ( $result['success'] ) {
+        wp_send_json_success( $result['message'] );
+    }
+    wp_send_json_error( $result['message'] );
 }
 
 function eme_ajax_previeweventmail() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_send_other_mails' ) ) &&
          ! current_user_can( get_option( 'eme_cap_send_mails' ) ) ) {
-        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
 
     $parsed = eme_parse_event_mail_post();
     if ( isset( $parsed['error'] ) ) {
-        wp_send_json( [
-            'Result' => 'ERROR',
-            'htmlmessage' => eme_message_error_div( $parsed['error'] )
-        ] );
+        wp_send_json_error( eme_message_error_div( $parsed['error'] ) );
     }
 
     // Extract values
@@ -2429,7 +2403,7 @@ function eme_ajax_previeweventmail() {
 
     $event_ids = wp_parse_id_list( $_POST['event_ids'] ?? [] );
     if ( ! eme_is_integer_array( $event_ids ) ) {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Please select at least one event.', 'events-made-easy' ) ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'Please select at least one event.', 'events-made-easy' ) ) );
     }
 
     $attachment_ids_arr = [];
@@ -2439,14 +2413,14 @@ function eme_ajax_previeweventmail() {
 
     $preview_mail_to = intval( $_POST['send_previeweventmailto_id'] );
     if ( $preview_mail_to == 0 ) {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Please select a person to send the preview mail to.', 'events-made-easy' ) ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'Please select a person to send the preview mail to.', 'events-made-easy' ) ) );
     }
 
     $person      = eme_get_person( $preview_mail_to );
     $person_name = eme_format_full_name( $person['firstname'], $person['lastname'], $person['email'] );
     $event       = eme_get_event( $event_ids[0] );
     if ( empty( $event ) ) {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'No such event', 'events-made-easy' ) ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'No such event', 'events-made-easy' ) ) );
     }
 
     $contact        = eme_get_event_contact( $event );
@@ -2461,9 +2435,9 @@ function eme_ajax_previeweventmail() {
 
     $res = eme_send_mail( $mail_subject, $mail_message, $person['email'], $person_name, $contact_email, $contact_name, $contact_email, $contact_name, $attachment_ids_arr );
     if ( $res ) {
-        wp_send_json( [ 'Result' => 'OK',    'htmlmessage' => eme_message_ok_div( __( 'The mail has been sent.', 'events-made-easy' ) ) ] );
+        wp_send_json_success( eme_message_ok_div( __( 'The mail has been sent.', 'events-made-easy' ) ) );
     } else {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'There were some problems while sending mail.', 'events-made-easy' ) ) ] );
+        wp_send_json_error( eme_message_error_div( __( 'There were some problems while sending mail.', 'events-made-easy' ) ) );
     }
 }
 
@@ -2471,11 +2445,14 @@ function eme_ajax_eventmail() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_send_other_mails' ) ) &&
          ! current_user_can( get_option( 'eme_cap_send_mails' ) ) ) {
-        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
 
     $result = eme_send_event_mail( $_POST );
-    wp_send_json( [ 'Result' => $result['success'] ? 'OK' : 'ERROR', 'htmlmessage' => $result['message'] ] );
+    if ( $result['success'] ) {
+        wp_send_json_success( $result['message'] );
+    }
+    wp_send_json_error( $result['message'] );
 }
 
 /**

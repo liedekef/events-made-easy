@@ -431,7 +431,6 @@ function eme_ajax_templates_list() {
     header( 'Content-type: application/json; charset=utf-8' );
     $table          = EME_DB_PREFIX . EME_TEMPLATES_TBNAME;
     $template_types = eme_template_types();
-    $fTableResult   = [];
     $search_type    = eme_sanitize_request( $_POST['search_type'] ?? '' );
     $search_content = eme_sanitize_request( $_POST['search_content'] ?? '' );
     $search_name    = eme_sanitize_request( $_POST['search_name'] ?? '' );
@@ -474,15 +473,10 @@ function eme_ajax_templates_list() {
             $rows[] = $row;
         }
 
-        $fTableResult['Result']           = 'OK';
-        $fTableResult['Records']          = $rows;
-        $fTableResult['TotalRecordCount'] = $recordCount;
+        wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
     } else {
-        $fTableResult['Result']  = 'ERROR';
-        $fTableResult['Message'] = __( 'Access denied!', 'events-made-easy' );
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
-    print wp_json_encode( $fTableResult );
-    wp_die();
 }
 
 function eme_ajax_manage_templates() {
@@ -500,11 +494,11 @@ function eme_ajax_manage_templates() {
 }
 
 //function eme_ajax_get_template_plain() {
-//   $ajaxResult = [];
+//   $message = '';
 //   if (isset($_REQUEST['template_id']) && intval($_REQUEST['template_id'])>0) {
-//     $ajaxResult['htmlmessage']=eme_get_template_format_plain($_REQUEST['template_id']);
+//     $message =eme_get_template_format_plain($_REQUEST['template_id']);
 //   } else {
-//     $ajaxResult['htmlmessage']='';
+//     $message ='';
 //   }
 //   echo wp_json_encode($ajaxResult);
 //   wp_die();
@@ -521,14 +515,12 @@ function eme_ajax_get_template() {
     ) ) {
     wp_die();
     }
-    $ajaxResult = [];
     if ( isset( $_POST['template_id'] ) && intval( $_POST['template_id'] ) > 0 ) {
-        $ajaxResult['htmlmessage'] = eme_get_template_format( intval( $_POST['template_id'] ) );
+        $message = eme_get_template_format( intval( $_POST['template_id'] ) );
     } else {
-        $ajaxResult['htmlmessage'] = '';
+        $message = '';
     }
-    echo wp_json_encode( $ajaxResult ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
-    wp_die();
+    wp_send_json_success( $message );
 }
 
 ?>

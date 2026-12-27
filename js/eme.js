@@ -15,6 +15,16 @@ function eme_debounce(func, wait = 300) {
     };
 }
 
+// Flattens a wp_send_json_success/error reply ({success, data}) into the
+// {Result, Message, ...} shape, the same way ftable does for its own requests.
+// Anything else (WARNING replies, plain arrays) is returned untouched.
+function eme_normalize_response(res) {
+    if (typeof res?.success !== 'boolean' || 'Result' in res) return res;
+    const data = res.data && typeof res.data === 'object' && !Array.isArray(res.data) ? res.data : {};
+    if (typeof res.data === 'string') data.Message = res.data;
+    return { ...data, success: res.success, data: res.data, Result: res.success ? 'OK' : 'ERROR' };
+}
+
 function eme_getValue(element) {
     if (!element) return null;
     if (!element.multiple) return element.value;
@@ -642,7 +652,8 @@ function eme_ajax_form(form_id, action, okSel, errSel, submitBtn, extraParams = 
         body: alldata
     })
         .then(response => response.json())
-        .then(data => {
+        .then(response => {
+            const data = eme_normalize_response(response);
             restoreBtn();
 
             if (data.Result === "OK") {
@@ -650,8 +661,8 @@ function eme_ajax_form(form_id, action, okSel, errSel, submitBtn, extraParams = 
                     if (errEl) eme_toggle(errEl, false);
                 }
                 if (okSel) {
-                    if (okEl && data.htmlmessage && (!data.redirect || ( data.redirect && parseInt(data.waitperiod)>0 ) ) ) {
-                        okEl.innerHTML = data.htmlmessage;
+                    if (okEl && data.Message && (!data.redirect || ( data.redirect && parseInt(data.waitperiod)>0 ) ) ) {
+                        okEl.innerHTML = data.Message;
                         eme_toggle(okEl, true);
                     }
                 }
@@ -676,8 +687,8 @@ function eme_ajax_form(form_id, action, okSel, errSel, submitBtn, extraParams = 
                 eme_scrollToEl(okEl);
             } else {
                 if (errSel) {
-                    if (errEl && data.htmlmessage) {
-                        errEl.innerHTML = data.htmlmessage;
+                    if (errEl && data.Message) {
+                        errEl.innerHTML = data.Message;
                         eme_toggle(errEl, true);
                     }
                 }
@@ -787,7 +798,7 @@ function eme_dynamic_data_json(form_id, isBooking = true) {
             .then(response => response.json())
             .then(data => {
                 form.querySelectorAll('[type="submit"]').forEach(btn => eme_toggle(btn, true));
-                dataDiv.innerHTML = data.Result;
+                dataDiv.innerHTML = data.data.html;
                 eme_init_widgets(true);
                 eme_dynamic_price_json(form_id, isBooking);
             })
@@ -819,7 +830,7 @@ function eme_dynamic_familymemberdata_json(form_id) {
             .then(response => response.json())
             .then(data => {
                 form.querySelectorAll('[type="submit"]').forEach(btn => eme_toggle(btn, true));
-                dataDiv.innerHTML = data.Result;
+                dataDiv.innerHTML = data.data.html;
                 eme_init_widgets(true);
             })
             .catch(() => {

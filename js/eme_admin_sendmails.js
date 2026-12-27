@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             eme_postJSON(ajaxurl, formData, (data) => {
                 const messageDiv = EME.$(messageDivSelector);
-                messageDiv.innerHTML = data.htmlmessage;
+                messageDiv.innerHTML = data.Message;
                 eme_toggle(messageDiv, true);
 
                 if (data.Result === 'OK') {
@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             eme_postJSON(ajaxurl, formData, (data) => {
                 const messageDiv = EME.$(messageDivSelector);
-                messageDiv.innerHTML = data.htmlmessage;
+                messageDiv.innerHTML = data.Message;
                 eme_toggle(messageDiv, true);
                 setTimeout(() => { eme_toggle(messageDiv, false); }, 5000);
 
@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             eme_postJSON(ajaxurl, formData, (data) => {
                 const msg = EME.$('#testmail-result');
-                msg.innerHTML = data.htmlmessage;
+                msg.innerHTML = data.Message;
                 eme_toggle(msg, true);
                 if (data.Result === 'OK') form.reset();
                 testmailButton.textContent = emeadmin.translate_sendmail;
@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', function () {
             formData.append('template_id', select.value);
 
             eme_postJSON(ajaxurl, formData, (data) => {
-                setEditorContent(targetSelector, editorType, editorTarget, data.htmlmessage);
+                setEditorContent(targetSelector, editorType, editorTarget, data.Message);
             });
         });
     }

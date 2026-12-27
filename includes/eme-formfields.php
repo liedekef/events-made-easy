@@ -3843,16 +3843,11 @@ function eme_ajax_formfields_list() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     header( 'Content-type: application/json; charset=utf-8' );
     if ( ! current_user_can( get_option( 'eme_cap_list_events' ) ) ) {
-        $ajaxResult            = [];
-        $ajaxResult['Result']  = 'ERROR';
-        $ajaxResult['Message'] = __( 'Access denied!', 'events-made-easy' );
-        print wp_json_encode( $ajaxResult );
-        wp_die();
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
 
     $table              = EME_DB_PREFIX . EME_FORMFIELDS_TBNAME;
     $used_formfield_ids = eme_get_used_formfield_ids();
-    $fTableResult       = [];
     $search_type        = eme_sanitize_request( $_POST['search_type'] ?? '' );
     $search_purpose     = eme_sanitize_request( $_POST['search_purpose'] ?? '' );
     $search_name        = eme_sanitize_request( $_POST['search_name'] ?? '' );
@@ -3895,47 +3890,36 @@ function eme_ajax_formfields_list() {
             $rows[ $key ][ 'copy'] = "<button onclick='$copy_link' title='" . esc_attr__( 'Copy', 'events-made-easy' ) . "' class='ftable-command-button eme-copy-button'><span>copy</span></a>";
 
         }
-        $fTableResult['Result']           = 'OK';
-        $fTableResult['Records']          = $rows;
-        $fTableResult['TotalRecordCount'] = $recordCount;
+        wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
     } else {
-        $fTableResult['Result']  = 'ERROR';
-        $fTableResult['Message'] = __( 'Access denied!', 'events-made-easy' );
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
-    print wp_json_encode( $fTableResult );
-    wp_die();
 }
 
 function eme_ajax_manage_formfields() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    $fTableResult=[];
+    $message='';
     if (! current_user_can( get_option( 'eme_cap_forms' ) ) || !isset( $_REQUEST['field_id'] ) ) {
-        $fTableResult['Result']      = 'ERROR';
-        $fTableResult['htmlmessage'] = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
     $do_action = eme_sanitize_request( $_REQUEST['do_action'] ?? '' );
     switch ( $do_action ) {
     case 'deleteFormfield':
         // validation happens in the eme_delete_formfields function
         eme_delete_formfields( [ intval($_REQUEST['field_id']) ] );
-        $fTableResult['Result']      = 'OK';
-        $fTableResult['htmlmessage'] = eme_message_ok_div( __( 'Records deleted!', 'events-made-easy' ) );
-        print wp_json_encode( $fTableResult );
-        wp_die();
+        wp_send_json_success( eme_message_ok_div( __( 'Records deleted!', 'events-made-easy' ) ) );
         break;
     case 'deleteFormfields':
         $field_ids = explode( ',', eme_sanitize_request($_REQUEST['field_id']) );
         if (eme_is_integer_array( $field_ids)) {
             // validation happens in the eme_delete_formfields function
             eme_delete_formfields( $field_ids );
-            $fTableResult['Result']      = 'OK';
-            $fTableResult['htmlmessage'] = eme_message_ok_div( __( 'Records deleted!', 'events-made-easy' ) );
+            $message = eme_message_ok_div( __( 'Records deleted!', 'events-made-easy' ) );
+            wp_send_json_success( $message );
         } else {
-            $fTableResult['Result']      = 'ERROR';
-            $fTableResult['htmlmessage'] = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
+            $message = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
+            wp_send_json_error( $message );
         }
-        print wp_json_encode( $fTableResult );
-        wp_die();
         break;
     }
     wp_die();

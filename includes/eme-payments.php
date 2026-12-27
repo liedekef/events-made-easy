@@ -4793,23 +4793,11 @@ function eme_cancel_payment_ajax() {
     $payment_randomid = eme_sanitize_request( $_POST['eme_pmt_rndid'] );
     if ( ! isset( $_POST['honeypot_check'] ) || ! empty( $_POST['honeypot_check'] ) ) {
         $form_html = __( "Bot detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $form_html,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $form_html );
     }
     if ( empty( $_POST['eme_frontend_nonce'] ) || ! wp_verify_nonce( $_POST['eme_frontend_nonce'], "cancel payment $payment_randomid" ) ) {
         $form_html = __( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $form_html,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $form_html );
     }
 
     // check the captchas
@@ -4826,13 +4814,7 @@ function eme_cancel_payment_ajax() {
             // something found in trash: so already cancelled
             $form_html = __( 'Booking already cancelled', 'events-made-easy' );
         }
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $form_html,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $form_html );
     }
     // we need to know who did the booking, so get the first bookings person_id
     $person_ids       = eme_get_booking_personids( $booking_ids );
@@ -4881,13 +4863,7 @@ function eme_cancel_payment_ajax() {
     // eme_delete_payment($booking['payment_id']);
 
     eme_captcha_remove( $captcha_res );
-    echo wp_json_encode(
-        [
-            'Result'      => 'OK',
-            'htmlmessage' => $form_html,
-        ]
-    );
-    wp_die();
+    wp_send_json_success( $form_html );
 }
 
 function eme_ajax_get_bancontactwero_iban() {
@@ -4901,10 +4877,7 @@ function eme_ajax_get_bancontactwero_iban() {
         current_user_can( get_option( 'eme_cap_author_approve' ) ) ||
         current_user_can( get_option( 'eme_cap_list_members' ) )
     ) ) {
-        $ajaxResult['Result']      = 'Error';
-        $ajaxResult['htmlmessage'] = __( 'Access denied!', 'events-made-easy' );
-        print wp_json_encode( $ajaxResult );
-        wp_die();
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
     $api_key = get_option( "eme_bancontactwero_api_key" );
     if ( ! $api_key ) {

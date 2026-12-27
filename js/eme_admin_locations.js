@@ -274,7 +274,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             eme_postJSON(ajaxurl, data, function (result) {
                 if (result.Result === 'ERROR') {
-                    alert(result.htmlmessage);
+                    alert(result.Message);
                     button.disabled = false;
                     return;
                 }

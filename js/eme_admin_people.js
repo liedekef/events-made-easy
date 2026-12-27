@@ -376,8 +376,8 @@ document.addEventListener('DOMContentLoaded', function () {
         formData.append('eme_admin_nonce', emeadmin.translate_adminnonce);
 
         eme_postJSON(ajaxurl, formData, (data) => {
-            if (data && data.Result) {
-                EME.$('#eme_dynpersondata').innerHTML = data.Result;
+            if (data?.html) {
+                EME.$('#eme_dynpersondata').innerHTML = data.html;
                 eme_init_widgets(true);
             } else {
                 EME.$('#eme_dynpersondata').replaceChildren();
@@ -509,7 +509,7 @@ document.addEventListener('DOMContentLoaded', function () {
             eme_toggle(storeQueryDiv, false);
             const msg = EME.$('#people-message');
             if (msg) {
-                msg.innerHTML = data.htmlmessage;
+                msg.innerHTML = data.Message;
                 eme_toggle(msg, true);
                 setTimeout(() => eme_toggle(msg, false), 5000);
             }

@@ -576,7 +576,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         eme_postJSON(ajaxurl, fd, (data) => {
             if (data.Result !== 'OK') {
-                alert(data.htmlmessage);
+                alert(data.Message);
                 e.target.disabled    = false;
                 e.target.textContent = '✕';
                 return;

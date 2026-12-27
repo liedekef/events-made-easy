@@ -40,23 +40,11 @@ function eme_rpi_ajax() {
 	// check for spammers as early as possible
     if ( ! isset( $_POST['honeypot_check'] ) || ! empty( $_POST['honeypot_check'] ) ) {
         $form_html = __( "Bot detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $form_html,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $form_html );
     }
 	if ( ! isset( $_POST['eme_frontend_nonce'] ) || ! wp_verify_nonce( eme_sanitize_request($_POST['eme_frontend_nonce']), 'eme_frontend' ) ) {
 			$form_html = __( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-			echo wp_json_encode(
-			    [
-					'Result'      => 'NOK',
-					'htmlmessage' => $form_html,
-				]
-			);
-			wp_die();
+			wp_send_json_error( $form_html );
 	}
 
 	eme_check_captcha( remove_captcha_if_ok: 1 );
@@ -75,13 +63,7 @@ function eme_rpi_ajax() {
 		eme_queue_fastmail( $gdpr_subject, $gdpr_body, $contact_email, $contact_name, $email, '', $contact_email, $contact_name );
 	}
 	$form_html = __( 'Thank you for your request, an email will be sent with further info.', 'events-made-easy' );
-	echo wp_json_encode(
-	    [
-			'Result'      => 'OK',
-			'htmlmessage' => $form_html,
-		]
-	);
-	wp_die();
+	wp_send_json_success( $form_html );
 }
 
 function eme_rpi_shortcode( $atts ) {
@@ -129,23 +111,11 @@ function eme_gdpr_approve_ajax() {
 	// check for spammers as early as possible
     if ( ! isset( $_POST['honeypot_check'] ) || ! empty( $_POST['honeypot_check'] ) ) {
         $form_html = __( "Bot detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $form_html,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $form_html );
     }
 	if ( ! isset( $_POST['eme_frontend_nonce'] ) || ! wp_verify_nonce( eme_sanitize_request($_POST['eme_frontend_nonce']), 'eme_frontend' ) ) {
 		$form_html = __( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-		echo wp_json_encode(
-			[
-				'Result'      => 'NOK',
-				'htmlmessage' => $form_html,
-			]
-		);
-		wp_die();
+		wp_send_json_error( $form_html );
 	}
 
 	eme_check_captcha( remove_captcha_if_ok: 1 );
@@ -164,13 +134,7 @@ function eme_gdpr_approve_ajax() {
 		eme_queue_fastmail( $gdpr_subject, $gdpr_body, $contact_email, $contact_name, $email, '', $contact_email, $contact_name );
 	}
 	$form_html = __( 'Thank you for your request, an email will be sent with further info.', 'events-made-easy' );
-	echo wp_json_encode(
-		[
-			'Result'      => 'OK',
-			'htmlmessage' => $form_html,
-		]
-	);
-	wp_die();
+	wp_send_json_success( $form_html );
 }
 
 function eme_gdpr_approve_shortcode() {
@@ -203,23 +167,11 @@ function eme_cpi_request_ajax() {
 	// check for spammers as early as possible
     if ( ! isset( $_POST['honeypot_check'] ) || ! empty( $_POST['honeypot_check'] ) ) {
         $message = __( "Bot detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $message,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $message );
     }
 	if ( ! isset( $_POST['eme_frontend_nonce'] ) || ! wp_verify_nonce( eme_sanitize_request($_POST['eme_frontend_nonce']), 'eme_frontend' ) ) {
 		$message = __( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-		echo wp_json_encode(
-			[
-				'Result'      => 'NOK',
-				'htmlmessage' => $message,
-			]
-		);
-		wp_die();
+		wp_send_json_error( $message );
 	}
 
 	eme_check_captcha( remove_captcha_if_ok: 1 );
@@ -263,13 +215,7 @@ function eme_cpi_request_ajax() {
 		eme_queue_fastmail( $change_subject, $change_body, $contact_email, $contact_name, $email, $first_person_name, $contact_email, $contact_name );
 	}
 	$message = __( 'Thank you for your request, an email will be sent with further info.', 'events-made-easy' );
-	echo wp_json_encode(
-		[
-			'Result'      => 'OK',
-			'htmlmessage' => $message,
-		]
-	);
-	wp_die();
+	wp_send_json_success( $message );
 }
 
 function eme_cpi_shortcode( $atts ) {
@@ -319,46 +265,22 @@ function eme_cpi_ajax() {
 	// check for spammers as early as possible
     if ( ! isset( $_POST['honeypot_check'] ) || ! empty( $_POST['honeypot_check'] ) ) {
         $message = __( "Bot detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $message,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $message );
     }
 	if ( empty( $_POST['person_id'] ) ) {
 		$message = __( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-		echo wp_json_encode(
-			[
-				'Result'      => 'NOK',
-				'htmlmessage' => $message,
-			]
-		);
-		wp_die();
+		wp_send_json_error( $message );
 	}
 	$person_id = intval( $_POST['person_id'] );
 	if ( ! isset( $_POST['eme_frontend_nonce'] ) || ! wp_verify_nonce( eme_sanitize_request($_POST['eme_frontend_nonce']), "eme_frontend" ) ) {
 		$message = __( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-		echo wp_json_encode(
-			[
-				'Result'      => 'NOK',
-				'htmlmessage' => $message,
-			]
-		);
-		wp_die();
+		wp_send_json_error( $message );
 	}
 
 	$person = eme_get_person( $person_id );
 	if ( empty( $person ) ) {
 		$message = __( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-		echo wp_json_encode(
-			[
-				'Result'      => 'NOK',
-				'htmlmessage' => $message,
-			]
-		);
-		wp_die();
+		wp_send_json_error( $message );
 	}
 
 	$wp_id = intval( $person['wp_id'] );
@@ -368,22 +290,10 @@ function eme_cpi_ajax() {
 		// logged-in user owns this person
 	} elseif ( ! isset( $_POST['eme_cpi_nonce'] ) ) {
 		$message = __( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-		echo wp_json_encode(
-			[
-				'Result'      => 'NOK',
-				'htmlmessage' => $message,
-			]
-		);
-		wp_die();
+		wp_send_json_error( $message );
 	} elseif ( ! wp_verify_nonce( eme_sanitize_request( $_POST['eme_cpi_nonce'] ), "change_pi $person_id " . $person['email'] ) ) {
 		$message = __( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-		echo wp_json_encode(
-			[
-				'Result'      => 'NOK',
-				'htmlmessage' => $message,
-			]
-		);
-		wp_die();
+		wp_send_json_error( $message );
 	}
 
 	$captcha_res = eme_check_captcha();
@@ -397,13 +307,7 @@ function eme_cpi_ajax() {
 		$message  = __( 'Problem detected while updating person', 'events-made-easy' );
 		$message .= '<br>' . $add_update_message;
 	}
-	echo wp_json_encode(
-		[
-			'Result'      => 'OK',
-			'htmlmessage' => $message,
-		]
-	);
-	wp_die();
+	wp_send_json_success( $message );
 }
 
 function eme_cpi_form( $person_id ) {

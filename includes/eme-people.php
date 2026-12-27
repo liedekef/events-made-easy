@@ -4994,23 +4994,11 @@ function eme_subscribe_ajax() {
     // check for spammers as early as possible
     if ( ! isset( $_POST['honeypot_check'] ) || ! empty( $_POST['honeypot_check'] ) ) {
         $message = esc_html__( "Bot detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $message,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $message );
     }
     if ( ! isset( $_POST['eme_frontend_nonce'] ) || ! wp_verify_nonce( eme_sanitize_request($_POST['eme_frontend_nonce']), 'eme_frontend' ) ) {
         $message = esc_html__( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $message,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $message );
     }
 
     // verify captchas
@@ -5030,20 +5018,10 @@ function eme_subscribe_ajax() {
         }
         eme_sub_send_mail( $eme_lastname, $eme_firstname, $eme_email, $eme_email_groups );
         $message = esc_html__( 'A request for confirmation has been sent to the given email address.', 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'OK',
-                'htmlmessage' => $message,
-            ]
-        );
+        wp_send_json_success( $message );
     } else {
         $message = esc_html__( 'Please enter a valid email address', 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $message,
-            ]
-        );
+        wp_send_json_error( $message );
     }
     wp_die();
 }
@@ -5080,24 +5058,12 @@ add_action( 'wp_ajax_nopriv_eme_unsubscribe', 'eme_unsubscribe_ajax' );
 function eme_unsubscribe_ajax() {
     if ( ! isset( $_POST['honeypot_check'] ) || ! empty( $_POST['honeypot_check'] ) ) {
         $message = esc_html__( "Bot detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $message,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $message );
     }
     // check for spammers as early as possible
     if ( ! isset( $_POST['eme_frontend_nonce'] ) || ! wp_verify_nonce( eme_sanitize_request($_POST['eme_frontend_nonce']), 'eme_frontend' ) ) {
         $message = esc_html__( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $message,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $message );
     }
 
     // verify captchas
@@ -5115,20 +5081,10 @@ function eme_unsubscribe_ajax() {
         }
         eme_unsub_send_mail( $eme_email, $eme_email_groups );
         $message = esc_html__( 'A request for confirmation has been sent to the given email address.', 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'OK',
-                'htmlmessage' => $message,
-            ]
-        );
+        wp_send_json_success( $message );
     } else {
         $message = esc_html__( 'Please enter a valid email address', 'events-made-easy' );
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $message,
-            ]
-        );
+        wp_send_json_error( $message );
     }
     wp_die();
 }
@@ -5446,15 +5402,11 @@ function eme_ajax_people_list( ) {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     header( 'Content-type: application/json; charset=utf-8' );
     if ( ! current_user_can( get_option( 'eme_cap_list_people' ) ) ) {
-        $ajaxResult['Result']  = 'ERROR';
-        $ajaxResult['Message'] = esc_html__( 'Access denied!', 'events-made-easy' );
-        print wp_json_encode( $ajaxResult );
-        wp_die();
+        wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
     }
 
     $formfields = eme_get_formfields( '', 'people' );
 
-    $fTableResult = [];
     $limit        = eme_get_ftable_limit();
     $orderby      = eme_get_ftable_orderby();
     $search_terms = eme_json_decode_safe(eme_sanitize_request($_POST));
@@ -5538,11 +5490,7 @@ function eme_ajax_people_list( ) {
         }
         $records[] = $record;
     }
-    $fTableResult['Result']           = 'OK';
-    $fTableResult['Records']          = $records;
-    $fTableResult['TotalRecordCount'] = $recordCount;
-    print wp_json_encode( $fTableResult );
-    wp_die();
+    wp_send_json_success( [ 'Records' => $records, 'TotalRecordCount' => $recordCount ] );
 }
 
 function eme_ajax_groups_list() {
@@ -5553,12 +5501,8 @@ function eme_ajax_groups_list() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     header( 'Content-type: application/json; charset=utf-8' );
     if ( ! current_user_can( get_option( 'eme_cap_list_people' ) ) ) {
-        $ajaxResult['Result']  = 'ERROR';
-        $ajaxResult['Message'] = esc_html__( 'Access denied!', 'events-made-easy' );
-        print wp_json_encode( $ajaxResult );
-        wp_die();
+        wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
     }
-    $fTableResult = [];
     $sql          = "SELECT COUNT(*) FROM $table"; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
     $recordCount  = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 
@@ -5614,11 +5558,7 @@ function eme_ajax_groups_list() {
         }
         $records[] = $record;
     }
-    $fTableResult['Result']           = 'OK';
-    $fTableResult['Records']          = $records;
-    $fTableResult['TotalRecordCount'] = $recordCount;
-    print wp_json_encode( $fTableResult );
-    wp_die();
+    wp_send_json_success( [ 'Records' => $records, 'TotalRecordCount' => $recordCount ] );
 }
 
 /**
@@ -5749,10 +5689,7 @@ function eme_ajax_store_people_query() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     header( 'Content-type: application/json; charset=utf-8' );
     if ( ! current_user_can( get_option( 'eme_cap_list_people' ) ) ) {
-        $ajaxResult['Result']  = 'Error';
-        $ajaxResult['Message'] = esc_html__( 'Access denied!', 'events-made-easy' );
-        print wp_json_encode( $ajaxResult );
-        wp_die();
+        wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
     }
     if ( ! empty( $_POST['dynamicgroupname'] ) ) {
         $group         = [];
@@ -5769,46 +5706,34 @@ function eme_ajax_store_people_query() {
         $group['search_terms'] = eme_json_encode_safe( $search_terms );
         $new_group_id = eme_db_insert_group($group);
         if ($new_group_id) {
-            $fTableResult['htmlmessage'] = eme_message_ok_div( __( 'Dynamic group added', 'events-made-easy' ) );
+            wp_send_json_success( eme_message_ok_div( __( 'Dynamic group added', 'events-made-easy' ) ) );
         } else {
-            $fTableResult['htmlmessage'] = eme_message_error_div( __( 'There was a problem adding the group', 'events-made-easy' ) );
+            wp_send_json_error( eme_message_error_div( __( 'There was a problem adding the group', 'events-made-easy' ) ) );
         }
     } else {
-        $fTableResult['htmlmessage'] = eme_message_error_div( __( 'Please enter a name for the group', 'events-made-easy' ) );
+        wp_send_json_error( eme_message_error_div( __( 'Please enter a name for the group', 'events-made-easy' ) ) );
     }
-    print wp_json_encode( $fTableResult );
-    wp_die();
 }
 
 function eme_ajax_manage_people() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    $ajaxResult = [];
     if ( isset( $_POST['do_action'] ) ) {
         $do_action = eme_sanitize_request( $_POST['do_action'] );
         $ids       = eme_sanitize_request( $_POST['person_id'] );
         $ids_arr   = explode( ',', $ids );
         if ( ! eme_is_integer_array( $ids_arr ) ) {
-            $ajaxResult['Result']  = 'ERROR';
-            $ajaxResult['htmlmessage'] = eme_message_error_div(__( 'Access denied!', 'events-made-easy'));
-            print wp_json_encode( $ajaxResult );
-            wp_die();
+            wp_send_json_error( eme_message_error_div(__( 'Access denied!', 'events-made-easy')) );
         }
         if ( ! current_user_can( get_option( 'eme_cap_edit_people' ) ) ) {
             if ( current_user_can( get_option( 'eme_cap_author_person' ) ) ) {
                 $author_person_ids = eme_get_author_person_ids( $ids );
                 if ( count( $ids_arr ) != count( $author_person_ids ) ) {
-                    $ajaxResult['Result']  = 'ERROR';
-                    $ajaxResult['htmlmessage'] = eme_message_error_div(__( 'Access denied!', 'events-made-easy'));
-                    print wp_json_encode( $ajaxResult );
-                    wp_die();
+                    wp_send_json_error( eme_message_error_div(__( 'Access denied!', 'events-made-easy')) );
                 }
                 $ids     = implode( ',', $author_person_ids );
                 $ids_arr = $author_person_ids;
             } else {
-                $ajaxResult['Result']  = 'ERROR';
-                $ajaxResult['htmlmessage'] = eme_message_error_div(__( 'Access denied!', 'events-made-easy'));
-                print wp_json_encode( $ajaxResult );
-                wp_die();
+                wp_send_json_error( eme_message_error_div(__( 'Access denied!', 'events-made-easy')) );
             }
         }
 
@@ -5899,11 +5824,7 @@ function eme_ajax_manage_groups() {
     $do_action = eme_sanitize_request( $_REQUEST['do_action'] ?? '' );
     $ids       = eme_sanitize_request( $_REQUEST['group_id'] ?? '' );
     if ( ! eme_is_list_of_int( $ids ) || ! current_user_can( get_option( 'eme_cap_edit_people' ) ) ) {
-        $ajaxResult            = [];
-        $ajaxResult['Result']  = 'ERROR';
-        $ajaxResult['htmlmessage'] = eme_message_error_div(__( 'Access denied!', 'events-made-easy' ));
-        print wp_json_encode( $ajaxResult );
-        wp_die();
+        wp_send_json_error( eme_message_error_div(__( 'Access denied!', 'events-made-easy' )) );
     }
     switch ( $do_action ) {
     case 'deleteGroups':
@@ -5914,132 +5835,87 @@ function eme_ajax_manage_groups() {
 }
 
 function eme_ajax_action_untrash_people( $ids ) {
-    $ajaxResult = [];
     eme_untrash_people( $ids );
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'People recovered from trash bin.', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div(__( 'People recovered from trash bin.', 'events-made-easy' )) );
 }
 
 function eme_ajax_action_trash_people( $ids, $transferto_id=0 ) {
-    $ajaxResult = [];
     if ( ! empty( $transferto_id ) ) {
         eme_transfer_person_bookings( $ids, $transferto_id );
         eme_transfer_person_task_signups( $ids, $transferto_id );
     }
     eme_trash_people( $ids );
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'People moved to trash bin.', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div(__( 'People moved to trash bin.', 'events-made-easy' )) );
 }
 
 function eme_ajax_action_gdpr_trash_people( $ids ) {
-    $ajaxResult = [];
     eme_gdpr_trash_people( $ids );
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'Personal data removed and moved to trash bin.', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div(__( 'Personal data removed and moved to trash bin.', 'events-made-easy' )) );
 }
 
 function eme_ajax_action_gdpr_approve_people( $ids ) {
-    $ajaxResult = [];
     eme_update_people_gdpr( $ids );
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'GDPR approval set to "Yes" (make sure the selected persons are aware of this).', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div(__( 'GDPR approval set to "Yes" (make sure the selected persons are aware of this).', 'events-made-easy' )) );
 }
 
 function eme_ajax_action_gdpr_unapprove_people( $ids ) {
-    $ajaxResult = [];
     eme_update_people_gdpr( $ids, 0 );
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'GDPR approval set to "No" (make sure the selected persons are aware of this).', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div(__( 'GDPR approval set to "No" (make sure the selected persons are aware of this).', 'events-made-easy' )) );
 }
 
 function eme_ajax_action_set_massmail_people( $ids ) {
-    $ajaxResult = [];
     eme_update_people_massmail( $ids );
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'Massmail set to "Yes" (make sure the selected persons are aware of this).', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div(__( 'Massmail set to "Yes" (make sure the selected persons are aware of this).', 'events-made-easy' )) );
 }
 
 function eme_ajax_action_set_nomassmail_people( $ids ) {
-    $ajaxResult = [];
     eme_update_people_massmail( $ids, 0 );
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'Massmail set to "No" (make sure the selected persons are aware of this).', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div(__( 'Massmail set to "No" (make sure the selected persons are aware of this).', 'events-made-easy' )) );
 }
 
 function eme_ajax_action_set_bdemail_people( $ids ) {
-    $ajaxResult = [];
     eme_update_people_bdemail( $ids );
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'Birthday email set to "Yes".', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div(__( 'Birthday email set to "Yes".', 'events-made-easy' )) );
 }
 
 function eme_ajax_action_set_nobdemail_people( $ids ) {
-    $ajaxResult = [];
     eme_update_people_bdemail( $ids, 0 );
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'Birthday email set to "No".', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div(__( 'Birthday email set to "No".', 'events-made-easy' )) );
 }
 
 function eme_ajax_action_set_people_language( $ids ) {
-    $ajaxResult = [];
     $lang       = eme_sanitize_request( $_POST['language'] ?? '' );
     eme_update_people_language( $ids, $lang );
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'Language updated.', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div(__( 'Language updated.', 'events-made-easy' )) );
 }
 
 function eme_ajax_action_delete_people( $ids ) {
-    $ajaxResult = [];
     if ( ! empty( $_POST['transferto_id'] ) ) {
         $to_person_id = intval( $_POST['transferto_id'] );
         eme_transfer_person_bookings( $ids, $to_person_id );
         eme_transfer_person_task_signups( $ids, $to_person_id );
     }
     eme_delete_people( $ids );
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'People deleted.', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div(__( 'People deleted.', 'events-made-easy' )) );
 }
 
 function eme_ajax_action_add_people_to_group( $ids_arr, $group_id ) {
-    $ajaxResult = [];
     foreach ( $ids_arr as $person_id ) {
         eme_add_persongroups( $person_id, $group_id );
     }
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'People added to group.', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
-    wp_die();
+    wp_send_json_success( eme_message_ok_div(__( 'People added to group.', 'events-made-easy' )) );
 }
 
 function eme_ajax_action_delete_people_from_group( $ids_arr, $group_id ) {
-    $ajaxResult = [];
     foreach ( $ids_arr as $person_id ) {
         eme_delete_person_from_group( $person_id, $group_id );
     }
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'People removed from group.', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
-    wp_die();
+    wp_send_json_success( eme_message_ok_div(__( 'People removed from group.', 'events-made-easy' )) );
 }
 
 function eme_ajax_action_delete_groups( $ids ) {
-    $ajaxResult = [];
     eme_delete_groups( $ids );
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div(__( 'Groups deleted.', 'events-made-easy' ));
-    print wp_json_encode( $ajaxResult );
-    wp_die();
+    wp_send_json_success( eme_message_ok_div(__( 'Groups deleted.', 'events-made-easy' )) );
 }
 
 function eme_ajax_generate_people_pdf( $ids_arr, $template_id, $template_id_header = 0, $template_id_footer = 0 ) {

@@ -1522,7 +1522,6 @@ function eme_ajax_discounts_list() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     header( 'Content-type: application/json; charset=utf-8' );
 	$table        = EME_DB_PREFIX . EME_DISCOUNTS_TBNAME;
-	$fTableResult = [];
 	// The toolbar search input
 	$q           = eme_sanitize_request( $_POST['q'] ?? [] );
 	$opt         = eme_sanitize_request( $_POST['opt'] ?? [] );
@@ -1574,15 +1573,10 @@ function eme_ajax_discounts_list() {
             $row['name']         = "<a href='" . esc_url( wp_nonce_url( admin_url( 'admin.php?page=eme-discounts&eme_admin_action=edit_discount&id=' . $row['id'] ), 'eme_admin', 'eme_admin_nonce' ) ) . "'>" . $row['name'] . '</a>';
 		}
         unset($row);
-		$fTableResult['Result']           = 'OK';
-		$fTableResult['Records']          = $rows;
-		$fTableResult['TotalRecordCount'] = $recordCount;
+		wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
 	} else {
-		$fTableResult['Result']  = 'ERROR';
-		$fTableResult['Message'] = __( 'Access denied!', 'events-made-easy' );
+		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
 	}
-	print wp_json_encode( $fTableResult );
-	wp_die();
 }
 
 function eme_ajax_discountgroups_list() {
@@ -1590,7 +1584,6 @@ function eme_ajax_discountgroups_list() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     header( 'Content-type: application/json; charset=utf-8' );
 	$table        = EME_DB_PREFIX . EME_DISCOUNTGROUPS_TBNAME;
-	$fTableResult = [];
 	// The toolbar search input
 	$q           = eme_sanitize_request( $_POST['q'] ?? [] );
 	$opt         = eme_sanitize_request( $_POST['opt'] ?? [] );
@@ -1626,15 +1619,10 @@ function eme_ajax_discountgroups_list() {
 		foreach ( $rows as $key => $row ) {
 				$rows[ $key ]['name'] = "<a href='" . esc_url( wp_nonce_url( admin_url( 'admin.php?page=eme-discounts&eme_admin_action=edit_dgroup&id=' . $row['id'] ), 'eme_admin', 'eme_admin_nonce' ) ) . "'>" . $row['name'] . '</a>';
 		}
-		$fTableResult['Result']           = 'OK';
-		$fTableResult['Records']          = $rows;
-		$fTableResult['TotalRecordCount'] = $recordCount;
+		wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
 	} else {
-		$fTableResult['Result']  = 'ERROR';
-		$fTableResult['Message'] = __( 'Access denied!', 'events-made-easy' );
+		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
 	}
-	print wp_json_encode( $fTableResult );
-	wp_die();
 }
 
 function eme_ajax_discounts_snapselect() {
@@ -1714,13 +1702,12 @@ function eme_ajax_manage_discounts() {
 	if (! current_user_can( get_option( 'eme_cap_discounts' ) ) ) {
 		wp_die();
 	}
-	$ajaxResult           = [];
-	$ajaxResult['Result'] = 'OK';
+	$message           = '';
     $do_action = eme_sanitize_request( $_REQUEST['do_action'] ?? '' );
     switch ( $do_action ) {
     case 'deleteDiscounts':
         eme_ajax_record_delete( EME_DISCOUNTS_TBNAME, 'eme_cap_discounts', 'id' );
-        $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Discounts deleted', 'events-made-easy' ) );
+        $message = eme_message_ok_div( __( 'Discounts deleted', 'events-made-easy' ) );
         break;
     case 'changeValidFrom':
         $date    = eme_sanitize_request( $_REQUEST['new_validfrom'] ?? '' );
@@ -1730,7 +1717,7 @@ function eme_ajax_manage_discounts() {
                 eme_change_discount_validfrom( $discount_id, $date );
             }
         }
-        $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Date changed.', 'events-made-easy' ) );
+        $message = eme_message_ok_div( __( 'Date changed.', 'events-made-easy' ) );
         break;
     case 'changeValidTo':
         $date    = eme_sanitize_request( $_REQUEST['new_validto'] ?? '' );
@@ -1740,7 +1727,7 @@ function eme_ajax_manage_discounts() {
                 eme_change_discount_validto( $discount_id, $date );
             }
         }
-        $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Date changed.', 'events-made-easy' ) );
+        $message = eme_message_ok_div( __( 'Date changed.', 'events-made-easy' ) );
         break;
     case 'addToGroup':
         $group_id = intval( $_REQUEST['addtogroup'] ?? 0 );
@@ -1750,7 +1737,7 @@ function eme_ajax_manage_discounts() {
                 eme_add_discount_to_group( $discount_id, $group_id );
             }
         }
-        $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Discounts added to group.', 'events-made-easy' ) );
+        $message = eme_message_ok_div( __( 'Discounts added to group.', 'events-made-easy' ) );
         break;
     case 'removeFromGroup':
         $group_id = intval( $_REQUEST['removefromgroup'] ?? 0 );
@@ -1760,12 +1747,11 @@ function eme_ajax_manage_discounts() {
                 eme_remove_discount_from_group( $discount_id, $group_id );
             }
         }
-        $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Discounts removed from group.', 'events-made-easy' ) );
+        $message = eme_message_ok_div( __( 'Discounts removed from group.', 'events-made-easy' ) );
         break;
 
     }
-	print wp_json_encode( $ajaxResult );
-	wp_die();
+	wp_send_json_success( $message );
 }
 
 function eme_ajax_manage_discountgroups() {
@@ -1773,16 +1759,14 @@ function eme_ajax_manage_discountgroups() {
 	if (! current_user_can( get_option( 'eme_cap_discounts' ) ) ) {
 		wp_die();
 	}
-	$ajaxResult           = [];
-	$ajaxResult['Result'] = 'OK';
+	$message           = '';
     $do_action = eme_sanitize_request( $_REQUEST['do_action'] ?? '' );
     switch ( $do_action ) {
     case 'deleteDiscountGroups':
         eme_ajax_record_delete( EME_DISCOUNTGROUPS_TBNAME, 'eme_cap_discounts', 'id' );
-        $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Discount groups deleted.', 'events-made-easy' ) );
+        $message = eme_message_ok_div( __( 'Discount groups deleted.', 'events-made-easy' ) );
         break;
     }
-	print wp_json_encode( $ajaxResult );
-	wp_die();
+	wp_send_json_success( $message );
 }
 

@@ -10394,10 +10394,7 @@ function eme_ajax_events_list() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     header( 'Content-type: application/json; charset=utf-8' );
     if ( ! current_user_can( get_option( 'eme_cap_list_events' ) ) ) {
-        $fTableResult['Result']  = 'ERROR';
-        $fTableResult['Message'] = __( 'Access denied!', 'events-made-easy' );
-        print wp_json_encode( $fTableResult );
-        wp_die();
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
     $wp_id = get_current_user_id();
 
@@ -10777,9 +10774,7 @@ function eme_ajax_events_list() {
     }
 
     $ajaxResult                     = [];
-    $ajaxResult['Result']           = 'OK';
-    $ajaxResult['Records']          = $rows;
-    $ajaxResult['TotalRecordCount'] = $events_count;
+    wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $events_count ] );
     // for tabulator
     /*
         if ($PageSize>0) {
@@ -10788,41 +10783,29 @@ function eme_ajax_events_list() {
                 $ajaxResult['TotalPages'] = 1;
         }
      */
-    print wp_json_encode( $ajaxResult );
-    wp_die();
 }
 
 function eme_ajax_manage_events() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     header( 'Content-type: application/json; charset=utf-8' );
 
-    $ajaxResult = [];
     if ( isset( $_POST['do_action'] ) ) {
         $do_action = eme_sanitize_request( $_POST['do_action'] );
         $ids       = eme_sanitize_request( $_POST['event_id'] );
         $ids_arr   = array_map( 'intval', explode( ',', $ids ) );
         if ( ! eme_is_integer_array( $ids_arr ) ) {
-            $ajaxResult['Result']      = 'ERROR';
-            $ajaxResult['htmlmessage'] = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
-            print wp_json_encode( $ajaxResult );
-            wp_die();
+            wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
         }
         if ( ! current_user_can( get_option( 'eme_cap_edit_events' ) ) ) {
             if ( current_user_can( get_option( 'eme_cap_author_event' ) ) ) {
                 $author_event_ids = eme_get_author_event_ids( $ids );
                 if ( count( $ids_arr ) != count( $author_event_ids ) ) {
-                    $ajaxResult['Result']      = 'ERROR';
-                    $ajaxResult['htmlmessage'] = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
-                    print wp_json_encode( $ajaxResult );
-                    wp_die();
+                    wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
                 }
                 $ids     = implode( ',', $author_event_ids );
                 $ids_arr = $author_event_ids;
             } else {
-                $ajaxResult['Result']      = 'ERROR';
-                $ajaxResult['htmlmessage'] = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
-                print wp_json_encode( $ajaxResult );
-                wp_die();
+                wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
             }
         }
 
@@ -10855,43 +10838,29 @@ function eme_ajax_manage_events() {
             break;
         }
     } else {
-        $ajaxResult['Result']      = 'ERROR';
-        $ajaxResult['htmlmessage'] = eme_message_error_div( __( 'No action defined!', 'events-made-easy' ) );
-        print wp_json_encode( $ajaxResult );
+        wp_send_json_error( eme_message_error_div( __( 'No action defined!', 'events-made-easy' ) ) );
     }
     wp_die();
 }
 
 function eme_ajax_action_events_delete( $ids_arr ) {
     eme_delete_events( $ids_arr );
-    $ajaxResult            = [];
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Events deleted', 'events-made-easy' ) );
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div( __( 'Events deleted', 'events-made-easy' ) ) );
 }
 
 function eme_ajax_action_events_trash( $ids, $send_trashmails ) {
     eme_trash_events( $ids, $send_trashmails );
-    $ajaxResult            = [];
-    $ajaxResult['Result']  = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Events moved to the trash bin', 'events-made-easy' ) );
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div( __( 'Events moved to the trash bin', 'events-made-easy' ) ) );
 }
 
 function eme_ajax_action_events_untrash( $ids ) {
     eme_untrash_events( $ids );
-    $ajaxResult            = [];
-    $ajaxResult['Result']  = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Restored selected events to draft status', 'events-made-easy' ) );
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div( __( 'Restored selected events to draft status', 'events-made-easy' ) ) );
 }
 
 function eme_ajax_action_events_status( $ids_arr, $status ) {
-    $ajaxResult = [];
     eme_change_event_status( $ids_arr, $status );
-    $ajaxResult['Result']  = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Events status updated', 'events-made-easy' ) );
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div( __( 'Events status updated', 'events-made-easy' ) ) );
 }
 
 function eme_ajax_action_events_addcat( $ids, $category_id ) {
@@ -10904,9 +10873,7 @@ function eme_ajax_action_events_addcat( $ids, $category_id ) {
             WHERE event_id IN ($placeholders) AND (NOT FIND_IN_SET(%d,event_category_ids) OR event_category_ids IS NULL)", array_merge( [ $category_id ], $ids_arr, [ $category_id ] ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
         $wpdb->query( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
     }
-    $ajaxResult['Result']      = 'OK';
-    $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'Events added to category', 'events-made-easy' ) );
-    print wp_json_encode( $ajaxResult );
+    wp_send_json_success( eme_message_ok_div( __( 'Events added to category', 'events-made-easy' ) ) );
 }
 
 function eme_trash_events( $ids, $send_trashmails = 0 ) {
@@ -11180,8 +11147,7 @@ function eme_ajax_events_snapselect() {
     header( 'Content-type: application/json; charset=utf-8' );
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_list_events' ) ) ) {
-        print wp_json_encode( [ 'Result' => 'Error', 'Message' => esc_html__( 'Access denied!', 'events-made-easy' ) ] );
-        wp_die();
+        wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
     }
     $current_userid = get_current_user_id();
     $q              = strtolower( eme_sanitize_request( $_REQUEST['q'] ?? '' ) );

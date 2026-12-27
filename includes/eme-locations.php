@@ -3375,10 +3375,7 @@ function eme_ajax_locations_list() {
     header( 'Content-type: application/json; charset=utf-8' );
 
     if ( ! current_user_can( get_option( 'eme_cap_list_locations' ) ) ){
-            $ajaxResult['Result']  = 'ERROR';
-            $ajaxResult['Message'] = __( 'Access denied!', 'events-made-easy' );
-            print wp_json_encode( $ajaxResult );
-            wp_die();
+            wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
 
     $table         = EME_DB_PREFIX . EME_LOCATIONS_TBNAME;
@@ -3422,11 +3419,7 @@ function eme_ajax_locations_list() {
     if ( ! current_user_can( get_option( 'eme_cap_edit_locations' ) ) ) {
         $wp_id = get_current_user_id();
         if ( ! $wp_id ) {
-            $ajaxResult['Result']           = 'OK';
-            $ajaxResult['Records']          = [];
-            $ajaxResult['TotalRecordCount'] = 0;
-            print wp_json_encode( $ajaxResult );
-            wp_die();
+            wp_send_json_success( [ 'Records' => [], 'TotalRecordCount' => 0 ] );
         }
         $where_arr[] = $wpdb->prepare( 'location_author = %d', $wp_id );
     }
@@ -3437,7 +3430,6 @@ function eme_ajax_locations_list() {
 
     $formfields = eme_get_formfields( '', 'locations' );
 
-    $fTableResult = [];
     $limit    = eme_get_ftable_limit();
     $orderby  = eme_get_ftable_orderby();
 
@@ -3529,18 +3521,14 @@ function eme_ajax_locations_list() {
 
         $records[] = $record;
     }
-    $fTableResult['Result']           = 'OK';
-    $fTableResult['Records']          = $records;
-    $fTableResult['TotalRecordCount'] = $recordCount;
-    print wp_json_encode( $fTableResult );
-    wp_die();
+    wp_send_json_success( [ 'Records' => $records, 'TotalRecordCount' => $recordCount ] );
 }
 
 function eme_ajax_manage_locations() {
     $current_userid = get_current_user_id();
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     header( 'Content-type: application/json; charset=utf-8' );
-    $fTableResult = [];
+    $message = '';
     if ( isset( $_POST['do_action'] ) ) {
         $do_action = eme_sanitize_request( $_POST['do_action'] );
         switch ( $do_action ) {
@@ -3554,13 +3542,12 @@ function eme_ajax_manage_locations() {
                         eme_delete_location( intval( $location_id ), $to_id );
                     }
                 }
-                $fTableResult['Result']      = 'OK';
-                $fTableResult['htmlmessage'] = eme_message_ok_div( __( 'Locations deleted', 'events-made-easy' ) );
+                $message = eme_message_ok_div( __( 'Locations deleted', 'events-made-easy' ) );
+                wp_send_json_success( $message );
                 break;
         }
     }
-    print wp_json_encode( $fTableResult );
-    wp_die();
+    wp_send_json_error();
 }
 
 function eme_ajax_chooselocation_snapselect() {
@@ -3762,7 +3749,7 @@ add_action( 'wp_ajax_eme_resolve_location_coords', 'eme_ajax_resolve_location_co
 function eme_ajax_resolve_location_coords() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_cleanup' ) ) ) {
-        wp_send_json( [ 'Result' => 'ERROR', 'htmlmessage' => __( 'No permission', 'events-made-easy' ) ] );
+        wp_send_json_error( __( 'No permission', 'events-made-easy' ) );
     }
     global $wpdb;
     $table_name = EME_DB_PREFIX . EME_LOCATIONS_TBNAME;
@@ -3807,11 +3794,5 @@ function eme_ajax_resolve_location_coords() {
     );
     // still an upper bound (includes online-only rows), but no longer counts intentionally-blank manual entries
 
-    wp_send_json( [
-        'Result'    => 'OK',
-        'processed' => $processed,
-        'resolved'  => $resolved,
-        'failed'    => $failed,
-        'remaining' => $remaining,
-    ] );
+    wp_send_json_success( [ 'processed' => $processed, 'resolved' => $resolved, 'failed' => $failed, 'remaining' => $remaining ] );
 }

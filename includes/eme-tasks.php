@@ -1943,37 +1943,16 @@ function eme_tasks_ajax() {
     // check for spammers as early as possible
     if ( ! isset( $_POST['honeypot_check'] ) || ! empty( $_POST['honeypot_check'] ) ) {
         $message = __( "Bot detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $message,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $message );
     }
 
     if ( ! isset( $_POST['eme_frontend_nonce'] ) || ! wp_verify_nonce( eme_sanitize_request($_POST['eme_frontend_nonce']), 'eme_frontend' ) ) {
         $message = __( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $message,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $message );
     }
     if ( ! isset( $_POST['eme_task_signups'] ) || empty( $_POST['eme_task_signups'] ) ) {
         $message = __( 'Please select at least one task.', 'events-made-easy' );
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $message,
-            ]
-        );
-        wp_die();
+        wp_send_json_error( $message );
     }
 
     $captcha_res = eme_check_captcha();
@@ -2139,38 +2118,13 @@ function eme_tasks_ajax() {
         }
     }
 
-    // if some task signups were ok, but others not, show ok
-    if ( $ok && $nok ) {
-        //echo wp_json_encode(['Result'=>'OK','keep_form'=>1,'htmlmessage'=>$message]);
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
-        echo wp_json_encode(
-            [
-                'Result'      => 'OK',
-                'htmlmessage' => $message,
-            ]
-        );
-    } elseif ( $nok ) {
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
-        echo wp_json_encode(
-            [
-                'Result'      => 'NOK',
-                'htmlmessage' => $message,
-            ]
-        );
-    } elseif ( $ok ) {
-        //echo wp_json_encode(['Result'=>'OK','keep_form'=>1,'htmlmessage'=>$message]);
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() returns safe JSON
-        echo wp_json_encode(
-            [
-                'Result'      => 'OK',
-                'htmlmessage' => $message,
-            ]
-        );
-    }
-
-    // remove the captcha if ok
+    // remove the captcha if ok (before sending the response, since that ends the request)
     if ( $ok ) {
         eme_captcha_remove( $captcha_res );
+        // if some task signups were ok, but others not, show ok
+        wp_send_json_success( $message );
+    } elseif ( $nok ) {
+        wp_send_json_error( $message );
     }
     wp_die();
 }
@@ -2184,11 +2138,7 @@ function eme_ajax_task_signups_list() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     header( 'Content-type: application/json; charset=utf-8' );
     if ( ! current_user_can( get_option( 'eme_cap_manage_task_signups' ) ) ) {
-        $ajaxResult            = [];
-        $ajaxResult['Result']  = 'ERROR';
-        $ajaxResult['Message'] = __( 'Access denied!', 'events-made-easy' );
-        print wp_json_encode( $ajaxResult );
-        wp_die();
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
 
     $signups_table     = EME_DB_PREFIX . EME_TASK_SIGNUPS_TBNAME;
@@ -2197,7 +2147,6 @@ function eme_ajax_task_signups_list() {
     $people_table      = EME_DB_PREFIX . EME_PEOPLE_TBNAME;
     $answers_table     = EME_DB_PREFIX . EME_ANSWERS_TBNAME;
     $formfields_searchable = eme_get_searchable_formfields( 'tasksignup', 1 );
-    $fTableResult      = [];
     if (!empty($_REQUEST['search_eventid'] )) {
         $search_eventid    = intval( $_REQUEST['search_eventid'] );
         $search_name       = "";
@@ -2334,25 +2283,16 @@ function eme_ajax_task_signups_list() {
             $rows[$key] = $row;
         }
 
-        $fTableResult['Result']           = 'OK';
-        $fTableResult['Records']          = $rows;
-        $fTableResult['TotalRecordCount'] = $recordCount;
+        wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
     } else {
-        $fTableResult['Result']  = 'ERROR';
-        $fTableResult['Message'] = __( 'Access denied!', 'events-made-easy' );
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
-    print wp_json_encode( $fTableResult );
-    wp_die();
 }
 
 function eme_ajax_manage_task_signups() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_manage_task_signups' ) ) ) {
-        $ajaxResult            = [];
-        $ajaxResult['Result']      = 'ERROR';
-        $ajaxResult['htmlmessage'] = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
-        print wp_json_encode( $ajaxResult );
-        wp_die();
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
 
     if ( isset( $_REQUEST['do_action'] ) ) {
@@ -2382,15 +2322,11 @@ function eme_ajax_action_send_reminders( $ids_arr ) {
         if ( ! $res )
             $action_ok = 0;
     }
-    $ajaxResult = [];
     if ( $action_ok ) {
-        $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'The action has been executed successfully.', 'events-made-easy' ) );
-        $ajaxResult['Result']      = 'OK';
+        wp_send_json_success( eme_message_ok_div( __( 'The action has been executed successfully.', 'events-made-easy' ) ) );
     } else {
-        $ajaxResult['htmlmessage'] = eme_message_error_div( __( 'There was a problem executing the desired action, please check your logs.', 'events-made-easy' ) );
-        $ajaxResult['Result']      = 'ERROR';
+        wp_send_json_error( eme_message_error_div( __( 'There was a problem executing the desired action, please check your logs.', 'events-made-easy' ) ) );
     }
-    print wp_json_encode( $ajaxResult );
 }
 
 function eme_ajax_action_signup_approve( $ids_arr, $send_mail=1 ) {
@@ -2408,15 +2344,11 @@ function eme_ajax_action_signup_approve( $ids_arr, $send_mail=1 ) {
             }
         }
     }
-    $ajaxResult = [];
     if ( $action_ok ) {
-        $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'The action has been executed successfully.', 'events-made-easy' ) );
-        $ajaxResult['Result']      = 'OK';
+        wp_send_json_success( eme_message_ok_div( __( 'The action has been executed successfully.', 'events-made-easy' ) ) );
     } else {
-        $ajaxResult['htmlmessage'] = eme_message_error_div( __( 'There was a problem executing the desired action, please check your logs.', 'events-made-easy' ) );
-        $ajaxResult['Result']      = 'ERROR';
+        wp_send_json_error( eme_message_error_div( __( 'There was a problem executing the desired action, please check your logs.', 'events-made-easy' ) ) );
     }
-    print wp_json_encode( $ajaxResult );
 }
 
 function eme_ajax_action_signup_delete( $ids_arr, $send_mail=1 ) {
@@ -2432,15 +2364,11 @@ function eme_ajax_action_signup_delete( $ids_arr, $send_mail=1 ) {
             }
         }
     }
-    $ajaxResult = [];
     if ( $action_ok ) {
-        $ajaxResult['htmlmessage'] = eme_message_ok_div( __( 'The action has been executed successfully.', 'events-made-easy' ) );
-        $ajaxResult['Result']      = 'OK';
+        wp_send_json_success( eme_message_ok_div( __( 'The action has been executed successfully.', 'events-made-easy' ) ) );
     } else {
-        $ajaxResult['htmlmessage'] = eme_message_error_div( __( 'There was a problem executing the desired action, please check your logs.', 'events-made-easy' ) );
-        $ajaxResult['Result']      = 'ERROR';
+        wp_send_json_error( eme_message_error_div( __( 'There was a problem executing the desired action, please check your logs.', 'events-made-easy' ) ) );
     }
-    print wp_json_encode( $ajaxResult );
 }
 
 function eme_count_pending_tasksignups() {
@@ -2458,8 +2386,7 @@ function eme_ajax_event_tasks_snapselect() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     header( 'Content-type: application/json; charset=utf-8' );
     if ( ! current_user_can( get_option( 'eme_cap_manage_task_signups' ) ) ) {
-        print wp_json_encode( [ 'Result' => 'ERROR', 'Message' => esc_html__( 'Access denied!', 'events-made-easy' ) ] );
-        wp_die();
+        wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
     }
 
     $event_id = intval( $_REQUEST['event_id'] ?? 0 );
@@ -2499,46 +2426,41 @@ function eme_ajax_assign_task_signup() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 	header( 'Content-type: application/json; charset=utf-8' );
 	if ( ! current_user_can( get_option( 'eme_cap_manage_task_signups' ) ) ) {
-		print wp_json_encode( [ 'Result' => 'ERROR', 'Message' => esc_html__( 'Access denied!', 'events-made-easy' ) ] );
-		wp_die();
+		wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
 	}
 
 	$task_id   = intval( $_POST['task_id'] ?? 0 );
 	$person_id = intval( $_POST['person_id'] ?? 0 );
 
 	if ( ! $task_id || ! $person_id ) {
-		print wp_json_encode( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Please select a task and a person.', 'events-made-easy' ) ) ] );
-		wp_die();
+		wp_send_json_error( eme_message_error_div( __( 'Please select a task and a person.', 'events-made-easy' ) ) );
 	}
 
 	$task = eme_get_task( $task_id );
 	if ( ! $task ) {
-		print wp_json_encode( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Invalid task.', 'events-made-easy' ) ) ] );
-		wp_die();
+		wp_send_json_error( eme_message_error_div( __( 'Invalid task.', 'events-made-easy' ) ) );
 	}
 	$person = eme_get_person( $person_id );
 	if ( ! $person ) {
-		print wp_json_encode( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'Invalid person.', 'events-made-easy' ) ) ] );
-		wp_die();
+		wp_send_json_error( eme_message_error_div( __( 'Invalid person.', 'events-made-easy' ) ) );
 	}
 
 	$existing = eme_count_person_task_signups( $task_id, $person_id );
 	if ( $existing > 0 ) {
-		print wp_json_encode( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'This person is already signed up for this task.', 'events-made-easy' ) ) ] );
-		wp_die();
+		wp_send_json_error( eme_message_error_div( __( 'This person is already signed up for this task.', 'events-made-easy' ) ) );
 	}
 
     /* No overlap check or full check in the admin
     $allow_overlap = $event['event_properties']['task_allow_overlap'];
     if ( ! $allow_overlap && eme_check_task_signup_overlap( $task, $person_id ) ) {
-        print wp_json_encode( [ 'Result' => 'ERROR', 'htmlmessage' => '<div class="error"><p>' . esc_html__( 'Signup overlap with another task detected.', 'events-made-easy' ) . '</p></div>' ] );
+        print wp_json_encode( [ 'Result' => 'ERROR', 'Message' => '<div class="error"><p>' . esc_html__( 'Signup overlap with another task detected.', 'events-made-easy' ) . '</p></div>' ] );
         wp_die();
     }
 
 	if ( $task['spaces'] > 0 ) {
 		$approved = eme_count_task_approved_signups( $task_id );
 		if ( $approved >= $task['spaces'] ) {
-			print wp_json_encode( [ 'Result' => 'ERROR', 'htmlmessage' => '<div class="error"><p>' . esc_html__( 'This task is full.', 'events-made-easy' ) . '</p></div>' ] );
+			print wp_json_encode( [ 'Result' => 'ERROR', 'Message' => '<div class="error"><p>' . esc_html__( 'This task is full.', 'events-made-easy' ) . '</p></div>' ] );
 			wp_die();
 		}
 	}
@@ -2556,9 +2478,9 @@ function eme_ajax_assign_task_signup() {
         // re-get the signup, since the random id is now in it too (and contains other fields)
         $signup = eme_get_task_signup($signup_id);
         eme_email_tasksignup_action( $signup, 'new' );
-		print wp_json_encode( [ 'Result' => 'OK', 'htmlmessage' => eme_message_ok_div( __( 'Task assigned successfully.', 'events-made-easy' ) ) ] );
+		wp_send_json_success( eme_message_ok_div( __( 'Task assigned successfully.', 'events-made-easy' ) ) );
 	} else {
-		print wp_json_encode( [ 'Result' => 'ERROR', 'htmlmessage' => eme_message_error_div( __( 'There was a problem assigning the task.', 'events-made-easy' ) ) ] );
+		wp_send_json_error( eme_message_error_div( __( 'There was a problem assigning the task.', 'events-made-easy' ) ) );
 	}
 	wp_die();
 }

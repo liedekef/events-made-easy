@@ -228,11 +228,11 @@ document.addEventListener('DOMContentLoaded', function () {
             eme_postJSON(ajaxurl, formData, function(data) {
                 if (data.Result === 'ERROR') {
                     if (TaskSignupsTable) {
-                        TaskSignupsTable.showError(data.htmlmessage);
+                        TaskSignupsTable.showError(data.Message);
                     }
                 } else {
                     if (TaskSignupsTable) {
-                        TaskSignupsTable.showInfo(data.htmlmessage);
+                        TaskSignupsTable.showInfo(data.Message);
                         TaskSignupsTable.reload();
                     }
                     // Clear selections

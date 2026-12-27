@@ -673,12 +673,8 @@ function eme_ajax_action_categories_list() {
     header( 'Content-type: application/json; charset=utf-8' );
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 
-    $fTableResult = [];
     if ( !current_user_can( get_option( 'eme_cap_categories' ) )) {
-        $fTableResult['Result']  = 'ERROR';
-        $fTableResult['htmlmessage'] = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
-        print wp_json_encode( $fTableResult );
-        wp_die();
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
 
     $table = EME_DB_PREFIX . EME_CATEGORIES_TBNAME;
@@ -700,11 +696,7 @@ function eme_ajax_action_categories_list() {
         $record['category_name'] = "<a href='" . esc_url( wp_nonce_url( admin_url( 'admin.php?page=eme-categories&eme_admin_action=edit_category&category_id=' . $row['category_id'] ), 'eme_admin', 'eme_admin_nonce' ) ) . "'>" . esc_html( eme_translate( $row['category_name'] ) ) . '</a>';
         $records[] = $record;
     }
-    $fTableResult['Result']           = 'OK';
-    $fTableResult['Records']          = $records;
-    $fTableResult['TotalRecordCount'] = $recordCount;
-    print wp_json_encode( $fTableResult );
-    wp_die();
+    wp_send_json_success( [ 'Records' => $records, 'TotalRecordCount' => $recordCount ] );
 }
 
 function eme_ajax_action_manage_categories() {
@@ -712,12 +704,8 @@ function eme_ajax_action_manage_categories() {
     header( 'Content-type: application/json; charset=utf-8' );
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 
-    $fTableResult = [];
     if ( !current_user_can( get_option( 'eme_cap_categories' ) )) {
-        $fTableResult['Result']  = 'ERROR';
-        $fTableResult['htmlmessage'] = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
-        print wp_json_encode( $fTableResult );
-        wp_die();
+        wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
 
     $table = EME_DB_PREFIX . EME_CATEGORIES_TBNAME;
@@ -731,11 +719,9 @@ function eme_ajax_action_manage_categories() {
                 $placeholders = implode(',', array_fill(0, count($ids_arr), '%d'));
                 $wpdb->query($wpdb->prepare("DELETE FROM $table WHERE category_id IN ($placeholders)", ...$ids_arr)); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             }
-            $fTableResult['htmlmessage'] = eme_message_ok_div( __( 'Categories deleted', 'events-made-easy' ) );
-            $fTableResult['Result'] = 'OK';
+            wp_send_json_success( eme_message_ok_div( __( 'Categories deleted', 'events-made-easy' ) ) );
             break;
         }
     }
-    print wp_json_encode( $fTableResult );
-    wp_die();
+    wp_send_json_error();
 }

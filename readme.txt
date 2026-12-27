@@ -4,7 +4,7 @@ Donate link: https://www.e-dynamics.be/wordpress
 Tags: events, memberships, bookings, maps, payment gateways
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 3.4.3
+Stable tag: 3.4.4
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -103,10 +103,11 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
-= 3.4.4 (2026/12/) =
-* Use wp_send_json_* calls where possible
+= 3.4.4 (2026/12/27) =
+* Use wp_send_json* calls where possible
 * More checks when adding family members from frontend
   Credit goes to: Ugur Celik (ucsurf)
+* Remove old unused functions
 
 = 3.4.3 (2026/12/25) =
 * Fix typo

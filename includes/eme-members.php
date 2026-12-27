@@ -1119,11 +1119,14 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
     $member        = [];
     $payment_id    = 0;
     $membership_id = 0;
+    $membership    = [];
     $transfer      = 0;
     $ok            = 0;
     if ( ! empty( $_POST['membership_id'] ) ) {
         $membership_id = intval( $_POST['membership_id'] );
-    } else {
+        $membership    = eme_get_membership( $membership_id );
+    }
+    if ( empty( $membership) ) {
         $res = [
             0 => __( 'No valid membership selected!', 'events-made-easy' ),
             1 => 0,
@@ -1138,6 +1141,14 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
         if ( ! empty( $_POST['transferto_membershipid'] ) ) {
             $orig_membership_id = $membership_id;
             $membership_id      = intval( $_POST['transferto_membershipid'] );
+            $membership         = eme_get_membership( $membership_id );
+            if ( empty( $membership ) ) {
+                return [
+                    0 => __( 'No valid membership selected!', 'events-made-easy' ),
+                    1 => 0,
+                    2 => 0
+                ];
+            }
             // move all data from the original membership in $_POST to the new membership id too, so other membership code (like eme_store_member_answers) can work as expected with the new membership id
             foreach ( array_keys($_POST) as $key ) {
                 $key = eme_sanitize_request( $key );
@@ -1164,12 +1175,10 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
         }
         if ($_POST['status'] != EME_MEMBER_STATUS_EXPIRED) {
             if ( $transfer && ! eme_is_date( $post_start_date ) && eme_is_empty_date( $post_end_date ) ) {
-                $membership         = eme_get_membership( $membership_id );
                 $member['end_date'] = eme_get_next_end_date( $membership, $post_start_date );
             } elseif ( eme_is_date( $post_end_date ) ) {
                 $member['end_date'] = $post_end_date;
             } elseif ( eme_is_date( $post_start_date ) ) {
-                $membership         = eme_get_membership( $membership_id );
                 $member['end_date'] = eme_get_next_end_date( $membership, $post_start_date );
             }
         } else {
@@ -1215,6 +1224,13 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
                     return $res;
                 }
                 $related_member = eme_get_member( $member['related_member_id'] );
+                if ( empty( $related_member ) ) {
+                    return [
+                        0 => __( 'No such member', 'events-made-easy' ),
+                        1 => 0,
+                        2 => 0
+                    ];
+                }
                 // if the related member is also already related to someone else: stop here
                 if ( ! empty( $related_member['related_member_id'] ) ) {
                     $res = [
@@ -1227,7 +1243,7 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
                 $membership_id        = $related_member['membership_id'];
                 $member['start_date'] = $related_member['start_date'];
                 $member['end_date']   = $related_member['end_date'];
-                if ( eme_is_empty_date( $member['payment_date'] ) ) {
+                if ( eme_is_empty_date( $member['payment_date'] ?? '' ) ) {
                     $member['payment_date'] = $related_member['payment_date'];
                 }
                 $member['paid']             = $related_member['paid'];

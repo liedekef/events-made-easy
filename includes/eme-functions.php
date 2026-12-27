@@ -4824,7 +4824,8 @@ function eme_dyndata_occurrences( $condition, $entered_val ) {
     if ( empty( $condition['repeat'] ) ) {
         return 1;
     }
-    return match ( $condition['condition'] ) {
+    // the entered value comes from the visitor, so cap the number of repeats
+    return min( 500, match ( $condition['condition'] ) {
         'lt'    => max( 0, intval( $val ) - intval( $entered_val ) ),
         'gt'    => max( 0, intval( $entered_val ) - intval( $val ) ),
         'ge'    => max( 0, intval( $entered_val ) - intval( $val ) + 1 ),

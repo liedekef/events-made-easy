@@ -844,8 +844,7 @@ function eme_select_state_ajax() {
             'text' => $state['name'],
         ];
     }
-	$fTableResult['TotalRecordCount'] = count( $records );
-	$fTableResult['Records']          = $records;
+    wp_send_json( [ 'Records' => $records, 'TotalRecordCount' => count( $records ) ] );
 }
 
 // for both logged in and not logged in users
@@ -862,6 +861,5 @@ function eme_select_country_ajax() {
             'text' => $country['name'],
         ];
 	}
-	$fTableResult['TotalRecordCount'] = count( $records );
-	$fTableResult['Records']          = $records;
+    wp_send_json( [ 'Records' => $records, 'TotalRecordCount' => count( $records ) ] );
 }

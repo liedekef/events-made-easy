@@ -3203,9 +3203,11 @@ function eme_locations_search_ajax() {
     eme_ajax_locations_autocomplete( 1 );
 }
 
+add_action( 'wp_ajax_eme_autocomplete_locations', 'eme_ajax_locations_autocomplete' );
+add_action( 'wp_ajax_nopriv_eme_autocomplete_locations', 'eme_ajax_locations_autocomplete' );
 function eme_ajax_locations_autocomplete( $no_wp_die = 0 ) {
     header( 'Content-type: application/json; charset=utf-8' );
-    if ( $no_wp_die == 0 ) {
+    if ( ! $no_wp_die ) {
         $eme_admin_nonce_valid    = isset( $_REQUEST['eme_admin_nonce'] ) && wp_verify_nonce( $_REQUEST['eme_admin_nonce'], 'eme_admin' );
         $eme_frontend_nonce_valid = isset( $_REQUEST['eme_frontend_nonce'] ) && wp_verify_nonce( $_REQUEST['eme_frontend_nonce'], 'eme_frontend' );
         if ( ( ! isset( $_REQUEST['eme_admin_nonce'] ) && ! isset( $_REQUEST['eme_frontend_nonce'] ) ) ||
@@ -3288,8 +3290,7 @@ function eme_ajax_locations_autocomplete( $no_wp_die = 0 ) {
     }
 }
 
-add_action( 'wp_ajax_eme_autocomplete_locations', 'eme_ajax_locations_autocomplete' );
-add_action( 'wp_ajax_nopriv_eme_autocomplete_locations', 'eme_ajax_locations_autocomplete' );
+// the eme_ajax_render_location_balloon function is used to live render the balloon when editing a map
 add_action( 'wp_ajax_eme_render_location_balloon', 'eme_ajax_render_location_balloon' );
 add_action( 'wp_ajax_nopriv_eme_render_location_balloon', 'eme_ajax_render_location_balloon' );
 function eme_ajax_render_location_balloon() {
@@ -3336,6 +3337,9 @@ function eme_ajax_render_location_balloon() {
         foreach ( $names as $name ) {
             if ( isset( $_POST[ $name ] ) ) {
                 $location[ $key ] = eme_sanitize_request( $_POST[ $name ] );
+                if ( ! isset( $_REQUEST['eme_admin_nonce'] ) ) {
+                    $location[ $key ] = eme_neutralize_template_syntax( $location[ $key ] );
+                }
                 break;
             }
         }
@@ -3344,6 +3348,9 @@ function eme_ajax_render_location_balloon() {
     $props = $location['location_properties'];
     if ( isset( $_POST['eme_loc_prop_balloon_format'] ) ) {
         $props['balloon_format'] = eme_kses_request( $_POST['eme_loc_prop_balloon_format'] );
+        if ( ! isset( $_REQUEST['eme_admin_nonce'] ) ) {
+            $props['balloon_format'] = eme_neutralize_template_syntax( $props['balloon_format'] );
+        }
     }
     $location['location_properties'] = eme_init_location_props( $props );
 

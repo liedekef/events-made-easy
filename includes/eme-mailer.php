@@ -2061,7 +2061,6 @@ function eme_ajax_manage_mailings() {
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
-    $fTableResult = [];
     if ( isset( $_POST['do_action'] ) ) {
         $do_action = eme_sanitize_request( $_POST['do_action'] );
         switch ( $do_action ) {
@@ -2085,7 +2084,7 @@ function eme_ajax_manage_mailings() {
                 break;
         }
     }
-    wp_send_json( $fTableResult );
+    wp_send_json_error();
 }
 
 function eme_ajax_archivedmailings_list() {
@@ -2149,7 +2148,6 @@ function eme_ajax_manage_archivedmailings() {
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
-    $fTableResult = [];
     if ( isset( $_POST['do_action'] ) ) {
         $do_action = eme_sanitize_request( $_POST['do_action'] );
         switch ( $do_action ) {
@@ -2164,7 +2162,7 @@ function eme_ajax_manage_archivedmailings() {
                 break;
         }
     }
-    wp_send_json( $fTableResult );
+    wp_send_json_error();
 }
 
 function eme_ajax_mails_list() {
@@ -2253,7 +2251,6 @@ function eme_ajax_manage_mails() {
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
-    $fTableResult = [];
     if ( isset( $_POST['do_action'] ) ) {
         $do_action = eme_sanitize_request( $_POST['do_action'] );
         switch ( $do_action ) {
@@ -2277,7 +2274,7 @@ function eme_ajax_manage_mails() {
                 break;
         }
     }
-    wp_send_json( $fTableResult );
+    wp_send_json_error();
 }
 
 function eme_ajax_testmail() {

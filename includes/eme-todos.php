@@ -157,12 +157,6 @@ function eme_mark_todo_sent( $todo_id ) {
 	}
 }
 
-function eme_db_delete_todo( $todo_id ) {
-	global $wpdb;
-	$table = EME_DB_PREFIX . EME_TODOS_TBNAME;
-	$wpdb->delete( $table, [ 'todo_id' => $todo_id ], ['%d'] );
-}
-
 function eme_delete_event_todos( $event_id ) {
 	global $wpdb;
 	$table = EME_DB_PREFIX . EME_TODOS_TBNAME;
@@ -179,13 +173,6 @@ function eme_delete_event_old_todos( $event_id, $ids_arr ) {
 	$placeholders = implode( ',', array_fill( 0, count( $ids_arr ), '%d' ) );
 	$prepared_sql = $wpdb->prepare( "DELETE FROM $table WHERE event_id=%d AND todo_id NOT IN ( $placeholders )", $event_id, ...$ids_arr ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is a safe variable
 	$wpdb->query( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-}
-
-function eme_get_todo( $todo_id ) {
-	global $wpdb;
-	$table = EME_DB_PREFIX . EME_TODOS_TBNAME;
-	$prepared_sql = $wpdb->prepare( "SELECT * FROM $table WHERE todo_id=%d", $todo_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is a safe variable
-	return $wpdb->get_row( $prepared_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 }
 
 function eme_get_event_todos( $event_id ) {

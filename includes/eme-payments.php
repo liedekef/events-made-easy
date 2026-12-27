@@ -4055,20 +4055,6 @@ function eme_event_has_pgs_configured( $event ) {
     return false;
 }
 
-function eme_membership_can_pay_online( $membership ) {
-    // count the payment gateways active for this event
-    if ( empty( $membership['properties']['payment_gateways'] ) || !is_array( $membership['properties']['payment_gateways'] ) )
-        return 0;
-    $pgs      = eme_get_configured_pgs();
-    $pg_count = 0;
-    foreach ( $pgs as $pg ) {
-        if ( !eme_is_offline_pg($pg) && in_array($pg, $membership['properties']['payment_gateways']) ) {
-            ++$pg_count;
-        }
-    }
-    return $pg_count;
-}
-
 function eme_membership_has_pg_configured( $membership, $gateway ) {
     if ( !eme_membership_count_pgs( $membership ) )
         return false;

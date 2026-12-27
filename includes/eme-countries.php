@@ -830,61 +830,6 @@ function eme_ajax_country_delete() {
 	wp_send_json_success( eme_message_ok_div( __( 'Country deleted!', 'events-made-easy' ) ) );
 }
 
-function eme_ajax_state_edit() {
-	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-	if ( ! current_user_can( get_option( 'eme_cap_settings' ) ) ) {
-		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
-	}
-	$fTableResult = [];
-
-	if ( isset( $_POST['id'] ) ) {
-		$state  = eme_get_state( intval( $_POST['id'] ) );
-		$update = 1;
-		if ( ! $state ) {
-			wp_send_json_error( __( 'No such state', 'events-made-easy' ) );
-		}
-	} else {
-		$state  = eme_new_state();
-		$update = 0;
-	}
-	foreach ( array_keys($state) as $key ) {
-		if ( isset( $_POST[ $key ] ) ) {
-			$state[ $key ] = eme_sanitize_request( $_POST[ $key ] );
-		}
-	}
-	if ( strlen( $state['code'] ) != 2 ) {
-		wp_send_json_error( __( 'Incorrect state code', 'events-made-easy' ) );
-	} else {
-		$state['code'] = strtoupper( $state['code'] );
-	}
-	if ( empty( $state['country_id'] ) ) {
-		wp_send_json_error( __( 'Incorrect country selection', 'events-made-easy' ) );
-	}
-
-	if ( $update ) {
-		$res = eme_db_update_state( $state['id'], $state );
-	} else {
-		$res = eme_db_insert_state( $state );
-	}
-	if ( ! $res ) {
-		if ( $update ) {
-			$message = __( 'Update failed: ', 'events-made-easy' );
-		} else {
-			$message = __( 'Insert failed: ', 'events-made-easy' );
-		}
-		wp_send_json_error( $message );
-	} else {
-		if ( ! $update ) {
-			$record = eme_get_state( $res );
-			// for the new record, we also need to provide the lang (as done in eme_get_states)
-			$record['lang']         = eme_get_state_lang( $res );
-			$fTableResult['Record'] = array_map( 'esc_html', $record );
-		}
-		wp_send_json_success( $fTableResult );
-	}
-
-}
-
 // for both logged in and not logged in users
 add_action( 'wp_ajax_eme_select_state', 'eme_select_state_ajax' );
 add_action( 'wp_ajax_nopriv_eme_select_state', 'eme_select_state_ajax' );

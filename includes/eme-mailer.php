@@ -103,10 +103,6 @@ class EMEMailBatch {
     }
 }
 
-function eme_set_wpmail_html_content_type() {
-    return 'text/html';
-}
-
 // for backwards compat, the fromname and email are after the replyto and can be empty
 /**
  * Main send mail function (backward compatible).
@@ -877,16 +873,6 @@ function eme_get_queued( $now ) {
         $prepared_sql .= " LIMIT $eme_cron_queue_count";
     }
     return $wpdb->get_results( $prepared_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-}
-
-// unused function, the REST api call currenty directly calls eme_process_queue
-function eme_rest_send_queued( WP_REST_Request $request ) {
-    $force_interval = $request['interval'];
-    //if (defined('REST_REQUEST')) {
-    //	return new WP_REST_Response( $force_interval, 200 );
-    //}
-    if (is_numeric($force_interval))
-        eme_process_queue($force_interval);
 }
 
 function eme_process_single_mail( $mail ) {

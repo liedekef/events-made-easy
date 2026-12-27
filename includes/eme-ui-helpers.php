@@ -169,27 +169,6 @@ function eme_options_toggle($title, $name, $description = '', $option_value = fa
 <?php
 }
 
-function eme_options_radio_binary( $title, $name, $description, $option_value = false ) {
-    $name = wp_strip_all_tags( $name );
-    if ( ! $option_value ) {
-        $option_value = get_option( $name );
-    }
-?>
-        <tr style='vertical-align:top' id='<?php echo esc_attr( $name ); ?>_row'>
-            <th scope="row"><?php echo wp_kses_post( $title ); ?></th>
-            <td>
-            <input id="<?php echo esc_attr( $name ); ?>_yes" name="<?php echo esc_attr( $name ); ?>" type="radio" value="1" <?php if ( $option_value ) { echo "checked='checked'";} ?> ><label for='<?php echo esc_attr( $name ); ?>_yes'><?php esc_html_e( 'Yes', 'events-made-easy' ); ?> <br>
-            <input  id="<?php echo esc_attr( $name ); ?>_no" name="<?php echo esc_attr( $name ); ?>" type="radio" value="0" <?php if ( ! $option_value ) { echo "checked='checked'";} ?> ><label for='<?php echo esc_attr( $name ); ?>_no'><?php esc_html_e( 'No', 'events-made-easy' ); ?>
-<?php
-    if ( ! empty( $description ) ) {
-        echo '<br>' . wp_kses_post( $description );
-    }
-?>
-        </td>
-        </tr>
-<?php
-}
-
 function eme_options_input_list( $title, $name, $list, $description, $option_value = false ) {
     // make sure it is an array, otherwise just go back
     if ( ! is_array( $list ) ) {
@@ -609,13 +588,6 @@ function eme_ui_checkbox_binary( $option_value, $name, $label = '', $required = 
     if ( ! empty( $label ) ) {
         $val .= "&nbsp;<label for='" . esc_attr( $name ) . "'>" . wp_kses_post($label) . '</label>';
     }
-    return $val;
-}
-
-function eme_nobreak_checkbox_binary( $option_value, $name, $label = '', $required = 0, $class = '', $extra_attributes = '' ) {
-    $val  = "<div class='eme-item'>";
-    $val .= eme_ui_checkbox_binary( $option_value, $name, $label, $required, $class, $extra_attributes);
-    $val .= "</div>";
     return $val;
 }
 

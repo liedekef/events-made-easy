@@ -1783,22 +1783,6 @@ function eme_check_location_name_address( $location ) {
     return $wpdb->get_var( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 }
 
-function eme_location_has_events( $location_id ) {
-    global $wpdb;
-    $events_table = EME_DB_PREFIX . EME_EVENTS_TBNAME;
-    if ( ! eme_is_admin_request() ) {
-        if ( is_user_logged_in() ) {
-            $condition = 'AND event_status IN (' . EME_EVENT_STATUS_PUBLIC . ',' . EME_EVENT_STATUS_PRIVATE . ')';
-        } else {
-            $condition = 'AND event_status=' . EME_EVENT_STATUS_PUBLIC;
-        }
-    }
-
-    $prepared_sql    = $wpdb->prepare( "SELECT COUNT(event_id) FROM $events_table WHERE location_id = %d $condition", $location_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-    $affected_events = $wpdb->get_results( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-    return ( $affected_events > 0 );
-}
-
 function eme_css_size_style( $width, $height ) {
     $parts = [];
     foreach ( [ 'width' => $width, 'height' => $height ] as $prop => $val ) {
@@ -3623,6 +3607,7 @@ function eme_get_location_post_answers() {
     return $answers;
 }
 
+// Backwards compatibility wrapper for eme_get_location_answers()
 function eme_get_location_cf_answers( $location_id ) {
     return eme_get_location_answers( $location_id );
 }

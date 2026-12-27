@@ -766,23 +766,6 @@ function eme_enqueue_datetimepicker() {
     }
 }
 
-// action executed after plugin update
-// currently not needed, so we disable the action hook
-function eme_update_completed( $upgrader_object, $options ) {
-    // If an update has taken place and the updated type is plugins and the plugins element exists
-    if ( $options['action'] == 'update' && $options['type'] == 'plugin' && isset( $options['plugins'] ) ) {
-        foreach( $options['plugins'] as $plugin ) {
-            // Check to ensure it's my plugin
-            if( $plugin == EME_PLUGIN_BASENAME ) {
-                $current_userid = get_current_user_id();
-                delete_user_meta( $current_userid, 'eme_donate_notice_ignore' );
-            }
-        }
-    }
-}
-//add_action( 'upgrader_process_complete', 'eme_update_completed', 10, 2 );
-
-
 add_action('wp_dashboard_setup', 'eme_custom_dashboard_widget');
 function eme_custom_dashboard_widget() {
     wp_add_dashboard_widget('eme_custom_events_widget', __('Events Made Easy','events-made-easy'), 'eme_custom_dashboard_next_events');

@@ -149,15 +149,6 @@ function eme_db_update_task( $line ) {
     }
 }
 
-function eme_db_delete_task( $task_id ) {
-    global $wpdb;
-    $table = EME_DB_PREFIX . EME_TASKS_TBNAME;
-    $wpdb->delete( $table, [ 'task_id' => $task_id ], ['%d'] );
-
-    $table = EME_DB_PREFIX . EME_ANSWERS_TBNAME;
-    $wpdb->delete( $table, [ 'related_id' => $task_id, 'type' => 'tasksignup' ], ['%d', '%s'] );
-}
-
 function eme_delete_event_tasks( $event_id ) {
     global $wpdb;
     // First get all task IDs for this event
@@ -327,20 +318,6 @@ function eme_db_insert_task_signup( $line ) {
         eme_store_tasksignup_answers($line);
         return $signup_id;
     }
-}
-
-function eme_db_update_task_signup( $line ) {
-    global $wpdb;
-    $table       = EME_DB_PREFIX . EME_TASK_SIGNUPS_TBNAME;
-    $where       = [];
-    $where['id'] = $line['id'];
-    if ( $wpdb->update( $table, $line, $where ) === false ) {
-        $res = false;
-    } else {
-        $res = true;
-        eme_store_tasksignup_answers($line);
-    }
-    return $res;
 }
 
 function eme_approve_task_signup( $signup_id ) {
@@ -831,37 +808,6 @@ function eme_meta_box_div_event_task_signup_pending_email( $event, $templates_ar
     <?php
     esc_html_e( 'Only choose a template if you want to override the default settings:', 'events-made-easy' );
     echo eme_ui_select( $event['event_properties']['cp_task_signup_pending_email_body_tpl'], 'eme_prop_cp_task_signup_pending_email_body_tpl', $templates_array ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted HTML from eme_ui_select()
-    ?>
-</div>
-    <?php
-}
-
-function eme_meta_box_div_event_task_signup_updated_email( $event, $templates_array ) {
-    ?>
-<div>
-    <b><?php esc_html_e( 'Task Signup Updated Email Subject', 'events-made-easy' ); ?></b>
-    <?php
-    eme_help(
-        'eme-help-task-mail-updated-respondent',
-        __( 'Task Signup Updated Email', 'events-made-easy' ),
-        [
-            __( 'The subject of the email that will be sent to the respondent if the task signup has been updated by an admin.', 'events-made-easy' ),
-            __( 'The body of the email that will be sent to the respondent if the task signup has been updated by an admin.', 'events-made-easy' ),
-        ]
-    );
-    ?>
-    <br>
-    <?php
-    esc_html_e( 'Only choose a template if you want to override the default settings:', 'events-made-easy' );
-    echo eme_ui_select( $event['event_properties']['task_signup_updated_email_subject_tpl'], 'eme_prop_task_signup_updated_email_subject_tpl', $templates_array ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted HTML from eme_ui_select()
-    ?>
-    <br>
-    <br>
-    <b><?php esc_html_e( 'Task Signup Updated Email Body', 'events-made-easy' ); ?></b>
-    <br>
-    <?php
-    esc_html_e( 'Only choose a template if you want to override the default settings:', 'events-made-easy' );
-    echo eme_ui_select( $event['event_properties']['task_signup_updated_email_body_tpl'], 'eme_prop_task_signup_updated_email_body_tpl', $templates_array ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted HTML from eme_ui_select()
     ?>
 </div>
     <?php

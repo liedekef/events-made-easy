@@ -818,6 +818,7 @@ function eme_update_user_phone( $user_id, $phone ) {
 }
 
 // got from https://davidwalsh.name/php-email-encode-prevent-spam
+// Backwards compatibility wrapper for eme_email_obfuscate()
 function eme_ascii_encode( $e, $target = 'html' ) {
     return eme_email_obfuscate( $e, $target );
 }
@@ -1890,58 +1891,6 @@ function eme_unique_nbr_formatted( $my_nbr ) {
     return '+++' . substr( $my_nbr, 0, 3 ) . '/' . substr( $my_nbr, 3, 4 ) . '/' . substr( $my_nbr, 7, 5 ) . '+++';
 }
 
-// returns 1 if each element of array1 is > than the correspondig element of array2
-function eme_array_gt( $array1, $array2 ) {
-    if ( count( $array1 ) != count( $array2 ) ) {
-        return false;
-    }
-    foreach ( $array1 as $key => $value ) {
-        if ( $array1[ $key ] <= $array2[ $key ] ) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-// returns 1 if each element of array1 is >= the correspondig element of array2
-function eme_array_ge( $array1, $array2 ) {
-    if ( count( $array1 ) != count( $array2 ) ) {
-        return false;
-    }
-    foreach ( $array1 as $key => $value ) {
-        if ( $array1[ $key ] < $array2[ $key ] ) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-// returns 1 if each element of array1 is < than the correspondig element of array2
-function eme_array_lt( $array1, $array2 ) {
-    if ( count( $array1 ) != count( $array2 ) ) {
-        return false;
-    }
-    foreach ( $array1 as $key => $value ) {
-        if ( $array1[ $key ] >= $array2[ $key ] ) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-// returns 1 if each elements of array1 is <= than the correspondig element of array2
-function eme_array_le( $array1, $array2 ) {
-    if ( count( $array1 ) != count( $array2 ) ) {
-        return false;
-    }
-    foreach ( $array1 as $key => $value ) {
-        if ( $array1[ $key ] > $array2[ $key ] ) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
 // returns true if the array values are all numeric
 function eme_is_numeric_array( $only_numbers ) {
     if ( ! is_array( $only_numbers ) ) {
@@ -1989,10 +1938,6 @@ function eme_br2nl( $arg ) {
 
 function eme_str_numbers_only( $arg ) {
     return preg_replace( '/[^0-9]/', '', $arg );
-}
-
-function eme_str_only( $arg ) {
-    return preg_replace( '/[^0-9a-z_\.\-]/i', '', $arg );
 }
 
 function eme_is_url( $url ) {
@@ -2975,47 +2920,6 @@ function eme_nl2br_save_html( $string ) {
     return $res;
 }
 
-function eme_wp_date_format_php_to_datepicker_js( $php_format ) {
-    return $php_format;
-    $SYMBOLS_MATCHING   = [
-        // Day
-        'd' => 'dd',
-        'D' => 'D',
-        'j' => 'd',
-        'l' => 'DD',
-        'N' => '',
-        'S' => '',
-        'w' => '',
-        'z' => 'o',
-        // Week
-        'W' => '',
-        // Month
-        'F' => 'MM',
-        'm' => 'mm',
-        'M' => 'M',
-        'n' => 'm',
-        't' => '',
-        // Year
-        'L' => '',
-        'o' => '',
-        'Y' => 'yyyy',
-        'y' => 'yy',
-    ];
-    $fdatepicker_format = '';
-    for ( $i = 0; $i < strlen( $php_format ); $i++ ) {
-        $char = $php_format[ $i ];
-        if ( $char === '\\' ) { // PHP date format escaping character
-            ++$i;
-            $fdatepicker_format .= $php_format[ $i ];
-        } elseif ( isset( $SYMBOLS_MATCHING[ $char ] ) ) {
-            $fdatepicker_format .= $SYMBOLS_MATCHING[ $char ];
-        } else {
-            $fdatepicker_format .= $char;
-        }
-    }
-    return $fdatepicker_format;
-}
-
 /*
 function eme_wp_time_format_php_to_datepicker_js( $php_format ) {
     return $php_format;
@@ -3156,13 +3060,6 @@ function eme_add_index_if_not_exists( $table_name, $columns, $index_name = '' ) 
         return true;
     }
     return false;
-}
-
-function eme_convert_charset( $table, $charset, $collate ) {
-    global $wpdb;
-    $table = EME_DB_PREFIX . $table;
-    $sql   = "ALTER TABLE $table CONVERT TO $charset $collate;";
-    $wpdb->query( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared
 }
 
 function eme_get_total( $multistring ) {
@@ -3647,11 +3544,7 @@ function eme_replacelinks( $text ) {
     return preg_replace_callback( $linksearch, 'eme_buildlink_callback', $text );
 }
 
-// the next 2 functions allow us to parse html-text and return the iframe as "[url]"
-function eme_buildiframe_callback( $matches ) {
-    $url = str_replace( ' ', '', $matches[2] );
-    return ' [' . $url . ']';
-}
+// allow us to parse html-text and return the iframe as "[url]"
 function eme_replaceiframe( $text ) {
     $linksearch = '/<iframe [^>]*src=("|\')([^"\']+)\1([^>]*)>(.*?)<\/iframe>/i';
     return preg_replace_callback( $linksearch, 'eme_buildlink_callback', $text );
@@ -3728,54 +3621,6 @@ function eme_text_split_newlines( $text ) {
     return $lines;
 }
 
-function eme_ajax_record_list( $tablename, $cap ) {
-    global $wpdb;
-    $table        = EME_DB_PREFIX . $tablename;
-    $fTableResult = [];
-    // The toolbar search input
-    $q           = eme_sanitize_request( $_REQUEST['q'] ?? [] );
-    $opt         = eme_sanitize_request( $_REQUEST['opt'] ?? [] );
-    $where       = '';
-    $where_array = [];
-    if ( ! empty( $q ) && is_array( $q ) && is_array( $opt ) ) {
-        $count_q   = count( $q );
-        $count_opt = count( $opt );
-        $allowed_columns = eme_get_table_columns( $table );
-        if ( $count_q === $count_opt ) {
-            for ( $i = 0; $i < $count_opt; $i++ ) {
-                $fld = $opt[ $i ];
-                if ( in_array( $fld, $allowed_columns, true ) ) {
-                    $where_array[] = $wpdb->prepare(
-                        "`$fld` LIKE %s",
-                        '%' . $wpdb->esc_like( $q[ $i ] ) . '%'
-                    );
-                }
-            }
-            if ( ! empty( $where_array ) ) {
-                $where = ' WHERE ' . implode( ' AND ', $where_array );
-            }
-        }
-    }
-    if ( current_user_can( get_option( $cap ) ) ) {
-        $sql         = "SELECT COUNT(*) FROM $table $where";
-        $recordCount = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared
-        $limit       = eme_get_ftable_limit();
-        $orderby     = eme_get_ftable_orderby();
-
-        $sql                    = "SELECT * FROM $table $where $orderby $limit";
-        $rows                   = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared
-        if ( isset( $_REQUEST['options_list'] ) ) {
-            $fTableResult['Options'] = $rows;
-        } else {
-            $fTableResult['Records']          = $rows;
-            $fTableResult['TotalRecordCount'] = $recordCount;
-        }
-        wp_send_json_success( $fTableResult );
-    } else {
-        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
-    }
-}
-
 function eme_ajax_record_delete( $tablename, $cap, $postvar ) {
     global $wpdb;
     $table        = EME_DB_PREFIX . $tablename;
@@ -3807,44 +3652,6 @@ function eme_ajax_record_delete( $tablename, $cap, $postvar ) {
         $message = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
         wp_send_json_error( $message );
     }
-}
-
-function eme_ajax_record_edit( $tablename, $cap, $id_column, $record, $record_function = '', $update = 0 ) {
-    global $wpdb;
-    $table        = EME_DB_PREFIX . $tablename;
-    $fTableResult = [];
-    if ( ! $record ) {
-        wp_send_json_error( __( 'No such record', 'events-made-easy' ) );
-    }
-    if ( current_user_can( get_option( $cap ) ) ) {
-        if ( $update ) {
-            $wpdb->update( $table, $record, [ $id_column => $record[ $id_column ] ] );
-        } else {
-            $wpdb->insert( $table, $record );
-        }
-        if ( $wpdb->last_error !== '' ) {
-            if ( $update ) {
-                $message = __( 'Update failed: ', 'events-made-easy' ) . $wpdb->last_error;
-            } else {
-                $message = __( 'Insert failed: ', 'events-made-easy' ) . $wpdb->last_error;
-            }
-            wp_send_json_error( $message );
-        } else {
-            if ( ! $update ) {
-                $record_id = $wpdb->insert_id;
-                if ( $record_function ) {
-                    $record = $record_function( $record_id );
-                } else {
-                    $record[ $id_column ] = $record_id;
-                }
-                $fTableResult['Record'] = array_map( 'esc_html', $record );
-            }
-            wp_send_json_success( $fTableResult );
-        }
-    } else {
-        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
-    }
-
 }
 
 function eme_str_split_unicode( $str, $l = 0 ) {
@@ -4194,6 +4001,7 @@ function eme_is_serialized( $data ) {
 }
 
 // the function is called serialize, but in fact prefers to do json_encde for security
+// Backwards compatibility wrapper for eme_json_encode_safe()
 function eme_serialize( $data ) {
     return eme_json_encode_safe( $data );
 }
@@ -4209,6 +4017,7 @@ function eme_json_encode_safe( $data ) {
     return json_encode( $data );
 }
 
+// Backwards compatibility wrapper for eme_json_decode_safe()
 function eme_unserialize( $data ) {
     return eme_json_decode_safe( $data );
 }
@@ -4922,9 +4731,6 @@ function eme_remove_attrs($attrs_to_remove, $attributes) {
     return $attributes;
 }
 
-function eme_message_div($message) {
-    return "<div>" .$message.'</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- managed generated message string
-}
 function eme_message_ok_div($message, $is_dismissible = 0) {
     $dismiss_class = $is_dismissible ? "is-dismissible inline" : "";
     return "<div class='notice notice-success $dismiss_class eme-message-admin'>" . wp_kses_post( $message ) . '</div>';

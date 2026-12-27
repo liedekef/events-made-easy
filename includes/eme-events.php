@@ -314,7 +314,7 @@ function eme_init_event_props( $props = [], $use_new_event_defaults = 0 ) {
         }
     }
 
-    $template_override = [ 'event_page_title_format_tpl', 'event_single_event_format_tpl', 'event_contactperson_email_body_tpl', 'event_registration_recorded_ok_html_tpl', 'event_respondent_email_body_tpl', 'event_registration_pending_email_body_tpl', 'event_registration_userpending_email_body_tpl', 'event_registration_updated_email_body_tpl', 'event_registration_cancelled_email_body_tpl', 'event_registration_trashed_email_body_tpl', 'event_registration_form_format_tpl', 'event_cancel_form_format_tpl', 'event_registration_paid_email_body_tpl', 'event_contactperson_email_subject_tpl', 'event_respondent_email_subject_tpl', 'event_registration_pending_email_subject_tpl', 'event_registration_userpending_email_subject_tpl', 'event_registration_updated_email_subject_tpl', 'event_registration_cancelled_email_subject_tpl', 'event_registration_trashed_email_subject_tpl', 'event_registration_paid_email_subject_tpl', 'contactperson_registration_pending_email_subject_tpl', 'contactperson_registration_pending_email_body_tpl', 'contactperson_registration_cancelled_email_subject_tpl', 'contactperson_registration_cancelled_email_body_tpl', 'contactperson_registration_ipn_email_subject_tpl', 'contactperson_registration_ipn_email_body_tpl', 'contactperson_registration_paid_email_subject_tpl', 'contactperson_registration_paid_email_body_tpl', 'attendance_unauth_scan_tpl', 'attendance_auth_scan_tpl', 'attendance_proof_tpl', 'task_signup_email_subject_tpl', 'task_signup_email_body_tpl', 'cp_task_signup_email_subject_tpl', 'cp_task_signup_email_body_tpl', 'task_signup_pending_email_subject_tpl', 'task_signup_pending_email_body_tpl', 'cp_task_signup_pending_email_subject_tpl', 'cp_task_signup_pending_email_body_tpl', 'task_signup_updated_email_subject_tpl', 'task_signup_updated_email_body_tpl', 'task_signup_cancelled_email_subject_tpl', 'task_signup_cancelled_email_body_tpl', 'cp_task_signup_cancelled_email_subject_tpl', 'cp_task_signup_cancelled_email_body_tpl', 'task_signup_trashed_email_subject_tpl', 'task_signup_trashed_email_body_tpl', 'task_signup_form_format_tpl', 'task_form_entry_format_tpl', 'task_signup_recorded_ok_html_tpl', 'task_signup_reminder_email_subject_tpl', 'task_signup_reminder_email_body_tpl', 'event_registration_reminder_email_subject_tpl', 'event_registration_reminder_email_body_tpl', 'event_registration_pending_reminder_email_subject_tpl', 'event_registration_pending_reminder_email_body_tpl' ];
+    $template_override = [ 'event_page_title_format_tpl', 'event_single_event_format_tpl', 'event_contactperson_email_body_tpl', 'event_registration_recorded_ok_html_tpl', 'event_respondent_email_body_tpl', 'event_registration_pending_email_body_tpl', 'event_registration_userpending_email_body_tpl', 'event_registration_updated_email_body_tpl', 'event_registration_cancelled_email_body_tpl', 'event_registration_trashed_email_body_tpl', 'event_registration_form_format_tpl', 'event_cancel_form_format_tpl', 'event_registration_paid_email_body_tpl', 'event_contactperson_email_subject_tpl', 'event_respondent_email_subject_tpl', 'event_registration_pending_email_subject_tpl', 'event_registration_userpending_email_subject_tpl', 'event_registration_updated_email_subject_tpl', 'event_registration_cancelled_email_subject_tpl', 'event_registration_trashed_email_subject_tpl', 'event_registration_paid_email_subject_tpl', 'contactperson_registration_pending_email_subject_tpl', 'contactperson_registration_pending_email_body_tpl', 'contactperson_registration_cancelled_email_subject_tpl', 'contactperson_registration_cancelled_email_body_tpl', 'contactperson_registration_ipn_email_subject_tpl', 'contactperson_registration_ipn_email_body_tpl', 'contactperson_registration_paid_email_subject_tpl', 'contactperson_registration_paid_email_body_tpl', 'attendance_unauth_scan_tpl', 'attendance_auth_scan_tpl', 'attendance_proof_tpl', 'task_signup_email_subject_tpl', 'task_signup_email_body_tpl', 'cp_task_signup_email_subject_tpl', 'cp_task_signup_email_body_tpl', 'task_signup_pending_email_subject_tpl', 'task_signup_pending_email_body_tpl', 'cp_task_signup_pending_email_subject_tpl', 'cp_task_signup_pending_email_body_tpl', 'task_signup_cancelled_email_subject_tpl', 'task_signup_cancelled_email_body_tpl', 'cp_task_signup_cancelled_email_subject_tpl', 'cp_task_signup_cancelled_email_body_tpl', 'task_signup_trashed_email_subject_tpl', 'task_signup_trashed_email_body_tpl', 'task_signup_form_format_tpl', 'task_form_entry_format_tpl', 'task_signup_recorded_ok_html_tpl', 'task_signup_reminder_email_subject_tpl', 'task_signup_reminder_email_body_tpl', 'event_registration_reminder_email_subject_tpl', 'event_registration_reminder_email_body_tpl', 'event_registration_pending_reminder_email_subject_tpl', 'event_registration_pending_reminder_email_body_tpl' ];
     foreach ( $template_override as $line ) {
         if ( ! isset( $props[ $line ] ) ) {
             $props[ $line ] = 0;
@@ -1449,39 +1449,6 @@ function eme_events_page_content() {
         }
         return $page_body;
     }
-}
-
-function eme_events_count_for( $date ) {
-    global $wpdb;
-    $table_name = EME_DB_PREFIX . EME_EVENTS_TBNAME;
-    $conditions = [];
-    $sql_params = [];
-
-    if ( ! eme_is_admin_request() ) {
-        if ( is_user_logged_in() ) {
-            $conditions[] = 'event_status IN (%d, %d)';
-            $sql_params[] = EME_EVENT_STATUS_PUBLIC;
-            $sql_params[] = EME_EVENT_STATUS_PRIVATE;
-        } else {
-            $conditions[] = 'event_status = %d';
-            $sql_params[] = EME_EVENT_STATUS_PUBLIC;
-        }
-    }
-
-    $conditions[] = '((DATE(event_start) = %s) OR (event_start <= %s AND event_end >= %s))';
-    $sql_params[] = $date;
-    $sql_params[] = $date . ' 00:00:00';
-    $sql_params[] = $date . ' 23:59:59';
-
-    $where = implode( ' AND ', $conditions );
-    if ( $where != '' ) {
-        $where = ' WHERE ' . $where;
-    }
-
-    $sql = "SELECT COUNT(*) FROM $table_name $where";
-    $prepared_sql = $wpdb->prepare( $sql, ...$sql_params ); // / phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-
-    return $wpdb->get_var( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 }
 
 // filter function to call the event page when appropriate
@@ -5851,23 +5818,6 @@ function eme_get_events( $limit = 0, $scope = 'future', $order = 'ASC', $offset 
     }
 }
 
-function eme_get_events_assoc( $event_ids_arr = []) {
-    global $wpdb;
-    $events_table     = EME_DB_PREFIX . EME_EVENTS_TBNAME;
-    $inflated_events = [];
-    if ( eme_is_integer_array( $event_ids_arr ) ) {
-        $event_ids_arr = array_map( 'intval', $event_ids_arr );
-        $placeholders  = implode( ',', array_fill( 0, count( $event_ids_arr ), '%d' ) );
-        $prepared_sql  = $wpdb->prepare( "SELECT * from $events_table WHERE event_id IN ( $placeholders )", ...$event_ids_arr ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        $events = $wpdb->get_results( $prepared_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-        foreach ( $events as $this_event ) {
-            $this_event = eme_get_extra_event_data( $this_event );
-            $inflated_events[$this_event['event_id']] = $this_event;
-        }
-    }
-    return $inflated_events;
-}
-
 function eme_get_eventids_by_author( $author_id, $scope, $event_id ) {
     global $wpdb;
     $events_table     = EME_DB_PREFIX . EME_EVENTS_TBNAME;
@@ -5891,22 +5841,6 @@ function eme_get_eventids_by_author( $author_id, $scope, $event_id ) {
 
     $prepared_sql = $wpdb->prepare( "SELECT event_id from $events_table WHERE event_author = %d $where", $author_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
     return $wpdb->get_col( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-}
-
-function eme_get_event_name( $event_id ) {
-    global $wpdb;
-
-    if ( ! $event_id ) {
-        return '';
-    }
-
-    $events_table = EME_DB_PREFIX . EME_EVENTS_TBNAME;
-    if ( is_numeric( $event_id ) ) {
-        $prepared_sql = $wpdb->prepare( "SELECT event_name from $events_table WHERE event_id = %d", $event_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-    } else {
-        $prepared_sql = $wpdb->prepare( "SELECT event_name from $events_table WHERE event_slug = %s LIMIT 1", $event_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-    }
-    return $wpdb->get_var( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 }
 
 function eme_get_event( $event_id ) {

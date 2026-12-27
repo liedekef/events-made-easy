@@ -3581,9 +3581,6 @@ function eme_answer2readable( $answer, $formfield, $convert_val = 1, $sep = '||'
             } else {
                 $res = eme_localized_time( $answer, EME_TIMEZONE, $formfield['field_attributes'] );
             }
-        } elseif ( $formfield['extra_charge'] && $target == 'html' ) {
-            //return eme_convert_answer_price($answer);
-            $res = $answer;
         } else {
             $res = $answer;
         }
@@ -3594,19 +3591,7 @@ function eme_answer2readable( $answer, $formfield, $convert_val = 1, $sep = '||'
     }
 }
 
-function eme_convert_answer_price( $answer ) {
-    if ( $answer['type'] == 'booking' ) { // for fields with answers that are an extra charge
-        $event = eme_get_event_by_booking_id( $answer['related_id'] );
-        return eme_localized_price( $answer, $event['currency'] );
-    } elseif ( $answer['type'] == 'member' ) { // for fields with answers that are an extra charge
-        $member     = eme_get_member( $answer['related_id'] );
-        $membership = eme_get_membership( $member['membership_id'] );
-        return eme_localized_price( $answer, $membership['properties']['currency'] );
-    } else {
-        return $answer;
-    }
-}
-
+// Backwards compatibility wrapper for eme_get_booking_answers_fieldids()
 function eme_get_answer_fieldids( $ids_arr ) {
     return eme_get_booking_answers_fieldids( $ids_arr );
 }

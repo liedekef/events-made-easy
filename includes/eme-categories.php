@@ -445,20 +445,6 @@ function eme_get_category_eventids( $category_id, $future_only = 1 ) {
 	return $event_ids;
 }
 
-function eme_get_location_categories( $location_id, $extra_conditions = '', $order_by = '' ) {
-	global $wpdb;
-	$locations_table  = EME_DB_PREFIX . EME_LOCATIONS_TBNAME;
-	$categories_table = EME_DB_PREFIX . EME_CATEGORIES_TBNAME;
-	if ( $extra_conditions != '' ) {
-		$extra_conditions = " AND ($extra_conditions)";
-	}
-	if ( $order_by != '' ) {
-		$order_by = " ORDER BY $order_by";
-	}
-	$prepared_sql = $wpdb->prepare( "SELECT $categories_table.* FROM $categories_table, $locations_table where location_id = %d AND FIND_IN_SET(category_id,location_category_ids) $extra_conditions $order_by", $location_id );
-	return $wpdb->get_results( $prepared_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-}
-
 function eme_get_location_category_names( $location_id, $extra_conditions = '', $order_by = '' ) {
 	global $wpdb;
 	$locations_table  = EME_DB_PREFIX . EME_LOCATIONS_TBNAME;

@@ -1579,13 +1579,6 @@ function eme_check_member_allowed_to_pay( $member, $membership ) {
     return '';
 }
 
-function eme_membership_exists( $id ) {
-    global $wpdb;
-    $table = EME_DB_PREFIX . EME_MEMBERSHIPS_TBNAME;
-    $prepared_sql = $wpdb->prepare( "SELECT COUNT(*) FROM $table WHERE membership_id=%d", $id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-    return $wpdb->get_var( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-}
-
 function eme_memberships_exists( $ids_arr ) {
     global $wpdb;
     $table = EME_DB_PREFIX . EME_MEMBERSHIPS_TBNAME;
@@ -4184,6 +4177,7 @@ function eme_get_member_post_answers( $member, $include_dynamicdata = 1, $origin
     return $answers;
 }
 
+// Backwards compatibility wrapper for eme_store_member_answers()
 function eme_member_answers( $member, $membership, $do_update = 1 ) {
     return eme_store_member_answers( $member, $do_update );
 }
@@ -4790,14 +4784,6 @@ function eme_member_set_status( $member_id, $status ) {
         do_action( 'eme_member_status_change_action', $member_id, $status );
     }
     return $res;
-}
-
-function eme_member_get_status( $member_id ) {
-    global $wpdb;
-    $table = EME_DB_PREFIX . EME_MEMBERS_TBNAME;
-
-    $prepared_sql = $wpdb->prepare( "SELECT status FROM $table WHERE member_id=%d", $member_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-    return $wpdb->get_var( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 }
 
 function eme_stop_member( $member_id ) {
@@ -7859,77 +7845,6 @@ function eme_membership_store_answers( $membership_id ) {
         }
     }
     wp_cache_delete( "eme_membership_cf $membership_id" );
-}
-
-function eme_get_cf_membership_ids( $val, $field_id, $is_multi = 0 ) {
-    global $wpdb;
-
-    // Sanitize input
-    $field_id = absint( $field_id );
-    $val      = eme_kses( $val );
-    $is_multi = absint( $is_multi );
-
-    // Ensure val is an array for consistent processing
-    if ( ! is_array( $val ) ) {
-        $val = [ $val ];
-    }
-
-    // Filter out empty values
-    $val = array_filter( $val, static function ( $v ) {
-        return ! empty( $v );
-    });
-
-    if ( empty( $val ) ) {
-        return [];
-    }
-
-    $table = $wpdb->prefix . 'eme_answers';
-
-    // Build the query using proper prepared statements
-    $base_query = "SELECT DISTINCT related_id FROM {$table} WHERE field_id = %d AND type = %s";
-    $query_vars = [ $field_id, 'membership' ];
-
-    // Build WHERE conditions for answer values
-    if ( $is_multi ) {
-        // For multi-value fields, use REGEXP to match values separated by pipe characters
-        $conditions   = [];
-        $regex_values = [];
-
-        foreach ( $val as $search_val ) {
-            // Sanitize each value for use in regex
-            $sanitized_val = preg_quote( $search_val, '/' );
-            // Match value at start, middle, or end of pipe-separated string
-            $regex_values[] = '(^' . $sanitized_val . '(\\||$)|\\|' . $sanitized_val . '(\\||$))';
-        }
-
-        if ( ! empty( $regex_values ) ) {
-            $regex_pattern = implode( '|', $regex_values );
-            $base_query   .= ' AND answer REGEXP %s';
-            $query_vars[]  = $regex_pattern;
-        }
-    } else {
-        // For single-value fields, use LIKE for substring matching
-        $like_conditions = [];
-        foreach ( $val as $search_val ) {
-            $like_conditions[] = $wpdb->prepare( 'answer LIKE %s', '%' . $wpdb->esc_like( $search_val ) . '%' );
-        }
-
-        if ( ! empty( $like_conditions ) ) {
-            $base_query .= ' AND (' . implode( ' OR ', $like_conditions ) . ')';
-        }
-    }
-
-    // Execute the query
-    if ( $is_multi ) {
-        // For regex patterns, we need to build the full query manually since REGEXP can't use %s placeholders
-        $prepared_sql = $wpdb->prepare( $base_query, ...$query_vars ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-    } else {
-        $prepared_sql = $base_query;
-        // Build query variables array and prepare the statement
-        $prepared_sql = $wpdb->prepare( $prepared_sql, ...$query_vars ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-    }
-
-    return $wpdb->get_col( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 }
 
 function eme_get_membership_cf_answers_groupingids( $membership_id ) {

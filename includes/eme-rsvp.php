@@ -1750,14 +1750,6 @@ function eme_get_booking( $booking_id ) {
     return $booking;
 }
 
-function eme_get_event_price( $event_id ) {
-    global $wpdb;
-    $events_table = EME_DB_PREFIX . EME_EVENTS_TBNAME;
-    $prepared_sql = $wpdb->prepare( "SELECT price FROM $events_table WHERE event_id = %d", $event_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-    $result       = $wpdb->get_var( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-    return $result;
-}
-
 function eme_get_bookings_by_wp_id( $wp_id, $scope, $rsvp_status = 0, $paid_status = 0 ) {
     global $wpdb;
     $events_table    = EME_DB_PREFIX . EME_EVENTS_TBNAME;
@@ -1859,6 +1851,7 @@ function eme_get_bookings_by_person_id( $person_id, $scope, $rsvp_status = 0, $p
     return $bookings;
 }
 
+// Backwards compatibility wrapper for eme_get_booking_ids_by_person_event_id()
 function eme_get_booking_by_person_event_id( $person_id, $event_id ) {
     return eme_get_booking_ids_by_person_event_id( $person_id, $event_id );
 }
@@ -1994,13 +1987,6 @@ function eme_get_event_by_booking_id( $booking_id ) {
         $event = eme_get_event( $event_id );
     }
     return $event;
-}
-
-function eme_get_event_ids_by_booker_id( $person_id ) {
-    global $wpdb;
-    $bookings_table = EME_DB_PREFIX . EME_BOOKINGS_TBNAME;
-    $prepared_sql   = $wpdb->prepare( "SELECT DISTINCT event_id FROM $bookings_table WHERE status IN (%d,%d,%d) AND person_id = %d", EME_RSVP_STATUS_APPROVED, EME_RSVP_STATUS_PENDING, EME_RSVP_STATUS_USERPENDING, $person_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-    return $wpdb->get_col( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 }
 
 function eme_db_insert_booking( $event, $booker, $booking ) {
@@ -2231,6 +2217,7 @@ function eme_get_booking_post_answers( $booking, $include_dynamicdata = 1 ) {
     return $answers;
 }
 
+// Backwards compatibility wrapper for eme_store_booking_answers()
 function eme_booking_answers( $booking, $do_update = 1 ) {
     return eme_store_booking_answers( $booking, $do_update );
 }
@@ -2869,10 +2856,6 @@ function eme_get_booked_multiseats( $event_id, $exclude_waiting_list = 0, $only_
         }
     }
     return $result;
-}
-
-function eme_get_booked_multiwaitinglistseats( $event_id ) {
-    return eme_get_booked_multiseats( $event_id, 0, 1 );
 }
 
 function eme_get_paid_seats( $event_id ) {
@@ -5730,13 +5713,6 @@ function eme_is_event_rsvpable() {
     return 0;
 }
 
-function eme_event_needs_approval( $event_id ) {
-    global $wpdb;
-    $events_table = EME_DB_PREFIX . EME_EVENTS_TBNAME;
-    $prepared_sql = $wpdb->prepare( "SELECT registration_requires_approval from $events_table where event_id=%d", $event_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-    return $wpdb->get_var( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-}
-
 // the next function returns the price for 1 booking, not taking into account the number of seats or anything
 function eme_get_booking_event_price( $booking ) {
     return $booking['event_price'];
@@ -5763,14 +5739,6 @@ function eme_get_total_booking_price( $booking, $ignore_extras = 0 ) {
         $price = 0;
     }
     return $price;
-}
-
-function eme_bookings_total_booking_seats( $bookings ) {
-    $seats = 0;
-    foreach ( $bookings as $booking ) {
-        $seats += $booking['booking_seats'];
-    }
-    return $seats;
 }
 
 function eme_get_seat_booking_price( $booking ) {
@@ -5831,16 +5799,6 @@ function eme_is_event_rsvp_allowed( $event ) {
     $rsvp_is_active = get_option( 'eme_rsvp_enabled' );
     if ( $rsvp_is_active && $event['event_id'] && $event['event_rsvp'] ) {
         return true;
-    } else {
-        return false;
-    }
-}
-
-// unused function ...
-function eme_is_event_multiprice( $event_id ) {
-    $event = eme_get_event( $event_id );
-    if ( ! empty( $event ) ) {
-        return eme_is_multi( $event['price'] );
     } else {
         return false;
     }

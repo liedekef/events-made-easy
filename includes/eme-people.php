@@ -3245,14 +3245,6 @@ function eme_get_person( $person_id ) {
     return $person;
 }
 
-function eme_person_get_status( $person_id ) {
-    global $wpdb;
-    $table = EME_DB_PREFIX . EME_PEOPLE_TBNAME;
-
-    $prepared_sql = $wpdb->prepare( "SELECT status FROM $table WHERE person_id=%d", $person_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-    return $wpdb->get_var( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-}
-
 function eme_trash_people( $person_ids ) {
     global $wpdb;
     $people_table = EME_DB_PREFIX . EME_PEOPLE_TBNAME;
@@ -3706,14 +3698,6 @@ function eme_update_grouppersons( $group_id, $person_ids ) {
         );
         $wpdb->query($prepared_sql); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
     }
-}
-
-function eme_delete_group( $group_id ) {
-    global $wpdb;
-    $groups_table     = EME_DB_PREFIX . EME_GROUPS_TBNAME;
-    $usergroups_table = EME_DB_PREFIX . EME_USERGROUPS_TBNAME;
-    $wpdb->delete( $groups_table, [ 'group_id' => $group_id ], ['%d'] );
-    $wpdb->delete( $usergroups_table, [ 'group_id' => $group_id ], ['%d'] );
 }
 
 function eme_delete_groups( $group_ids ) {
@@ -5178,6 +5162,7 @@ function eme_delete_person_memberships( $person_ids ) {
     }
 }
 
+// Backwards compatibility wrapper for eme_store_person_answers()
 function eme_people_answers( $person_id, $new_person = 0 ) {
     return eme_store_person_answers( $person_id, $new_person );
 }

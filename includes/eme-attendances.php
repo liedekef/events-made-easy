@@ -60,16 +60,6 @@ function eme_delete_old_attendances() {
 	$wpdb->query( $wpdb->prepare("DELETE FROM $table_name WHERE creation_date<%s", $old_date) );
 }
 
-function eme_delete_attendances( $ids ) {
-	global $wpdb;
-	$attendances_table = EME_DB_PREFIX . EME_ATTENDANCES_TBNAME;
-	if (eme_is_list_of_int( $ids ) ) {
-		$ids_arr = array_map( 'intval', explode( ',', $ids ) );
-		$placeholders = implode( ',', array_fill( 0, count( $ids_arr ), '%d' ) );
-		$wpdb->query( $wpdb->prepare( "DELETE FROM $attendances_table WHERE id IN ($placeholders)", ...$ids_arr ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-	}
-}
-
 function eme_delete_person_attendances( $ids ) {
 	global $wpdb;
 	$attendances_table = EME_DB_PREFIX . EME_ATTENDANCES_TBNAME;
@@ -288,10 +278,5 @@ function eme_ajax_manage_attendances() {
         break;
 	}
 	wp_die();
-}
-
-function eme_ajax_action_attendances_delete( $ids ) {
-	eme_delete_events( $ids );
-	wp_send_json_success( eme_message_ok_div( __( 'Events deleted', 'events-made-easy' ) ) );
 }
 ?>

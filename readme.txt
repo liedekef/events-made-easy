@@ -103,6 +103,10 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
+= 3.4.6 (2026/12/) =
+* Stricter security checks for managing bookings
+  Credit goes to Agit Dut
+
 = 3.4.5 (2026/12/28) =
 * make #_CONTACTPERSON placeholder work in gdpr mail
 * better internal security checks

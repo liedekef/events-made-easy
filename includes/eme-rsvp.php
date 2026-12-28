@@ -5935,40 +5935,21 @@ function eme_ajax_bookings_list() {
     $where     = '';
     $where_arr = [];
 
+    if ( ! in_array( $booking_status, [ 'PENDING', 'APPROVED' ], true ) ) {
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+    }
     if ( $booking_status == 'PENDING' ) {
         if ( ! ( current_user_can( get_option( 'eme_cap_approve' ) ) ||
             current_user_can( get_option( 'eme_cap_author_approve' ) ) ) ) {
             wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
         }
-        // in case the person only has author rights
-        if ( ! ( current_user_can( get_option( 'eme_cap_approve' ) ) ) ) {
-            $current_userid = get_current_user_id();
-            $event_ids_arr  = eme_get_eventids_by_author( $current_userid, $scope, $event_id );
-            if ( empty( $event_ids_arr ) ) {
-                wp_send_json_success( [ 'Records' => [], 'TotalRecordCount' => 0 ] );
-            } else {
-                $ids_arr_int = array_map('intval', $event_ids_arr);
-                $placeholders = implode(',', array_fill(0, count($ids_arr_int), '%d'));
-                $where_arr[] = $wpdb->prepare( "(bookings.event_id IN ($placeholders))", ...$ids_arr_int );
-            }
-        }
-    } elseif ( $booking_status == 'APPROVED' ) {
+        $all_cap = 'eme_cap_approve';
+    } else {
         if ( ! ( current_user_can( get_option( 'eme_cap_registrations' ) ) ||
             current_user_can( get_option( 'eme_cap_author_registrations' ) ) ) ) {
             wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
         }
-        // in case the person only has author rights
-        if ( ! ( current_user_can( get_option( 'eme_cap_registrations' ) ) ) ) {
-            $current_userid = get_current_user_id();
-            $event_ids_arr  = eme_get_eventids_by_author( $current_userid, $scope, $event_id );
-            if ( empty( $event_ids_arr ) ) {
-                wp_send_json_success( [ 'Records' => [], 'TotalRecordCount' => 0 ] );
-            } else {
-                $ids_arr_int = array_map('intval', $event_ids_arr);
-                $placeholders = implode(',', array_fill(0, count($ids_arr_int), '%d'));
-                $where_arr[] = $wpdb->prepare( "(bookings.event_id IN ($placeholders))", ...$ids_arr_int );
-            }
-        }
+        $all_cap = 'eme_cap_registrations';
     }
 
     // we need this GROUP_CONCAT so we can sort on those fields too (otherwise the columns FIELD_* don't exist in the returning sql
@@ -6114,6 +6095,18 @@ function eme_ajax_bookings_list() {
         }
     } elseif ( $category == 'none' ) {
         $where_arr[] = "events.event_category_ids = ''";
+    }
+
+    // in case the person only has author rights
+    if ( ! current_user_can( get_option( $all_cap ) ) ) {
+        $current_userid = get_current_user_id();
+        $event_ids_arr  = eme_get_eventids_by_author_or_contact( $current_userid, $scope, $event_id );
+        if ( empty( $event_ids_arr ) ) {
+            wp_send_json_success( [ 'Records' => [], 'TotalRecordCount' => 0 ] );
+        }
+        $ids_arr_int  = array_map( 'intval', $event_ids_arr );
+        $placeholders = implode( ',', array_fill( 0, count( $ids_arr_int ), '%d' ) );
+        $where_arr[]  = $wpdb->prepare( "(bookings.event_id IN ($placeholders))", ...$ids_arr_int );
     }
 
     if ( ! empty( $where_arr ) ) {
@@ -6431,7 +6424,10 @@ function eme_ajax_manage_bookings() {
     }
     eme_mark_backend_request();
 
-    $booking_ids = eme_sanitize_request( $_POST['booking_ids'] );
+    $booking_ids = eme_sanitize_request( $_POST['booking_ids'] ?? '' );
+    if ( ! is_string( $booking_ids ) ) {
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+    }
     $ids_arr     = explode( ',', $booking_ids );
     $send_mail   = intval( $_POST['send_mail'] ?? 1 );
     $refund      = intval( $_POST['refund'] ?? 0 );
@@ -6441,6 +6437,19 @@ function eme_ajax_manage_bookings() {
     }
 
     if ( eme_is_integer_array( $ids_arr ) ) {
+        $allowed_ids = [];
+        foreach ( $ids_arr as $booking_id ) {
+            $booking = eme_get_booking( $booking_id );
+            $event   = empty( $booking ) ? [] : eme_get_event( $booking['event_id'] );
+            if ( eme_user_can_manage_event_bookings( $event ) ) {
+                $allowed_ids[] = $booking_id;
+            }
+        }
+        if ( empty( $allowed_ids ) ) {
+            wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+        }
+        $ids_arr     = $allowed_ids;
+        $booking_ids = implode( ',', $ids_arr );
         switch ( $do_action ) {
         case 'markpaidandapprove':
             // shortcut button to do 2 things at once, mail will always be sent

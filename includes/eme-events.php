@@ -5818,7 +5818,7 @@ function eme_get_events( $limit = 0, $scope = 'future', $order = 'ASC', $offset 
     }
 }
 
-function eme_get_eventids_by_author( $author_id, $scope, $event_id ) {
+function eme_get_eventids_by_author_or_contact( $author_id, $scope, $event_id ) {
     global $wpdb;
     $events_table     = EME_DB_PREFIX . EME_EVENTS_TBNAME;
     $eme_date_obj_now = new emeExpressiveDate( 'now', EME_TIMEZONE );
@@ -5839,7 +5839,7 @@ function eme_get_eventids_by_author( $author_id, $scope, $event_id ) {
         $where = '';
     }
 
-    $prepared_sql = $wpdb->prepare( "SELECT event_id from $events_table WHERE event_author = %d $where", $author_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+    $prepared_sql = $wpdb->prepare( "SELECT event_id from $events_table WHERE (event_author = %d OR event_contactperson_id = %d) $where", $author_id, $author_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
     return $wpdb->get_col( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 }
 

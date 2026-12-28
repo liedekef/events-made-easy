@@ -853,6 +853,6 @@ function eme_jodit_preview_render() {
     }
 
     $rendered = '<div class="jodit__preview-box jodit-context" style="position: relative; padding: 16px; min-width: 1024px; min-height: 600px; border: 0px;">' . $rendered . '</div>';
-    wp_send_json_success(['html' => $rendered]);
+    wp_send_json_success( $rendered );
 }
 ?>

@@ -225,7 +225,7 @@ function eme_refreshBalloon() {
         .then(response => response.json())
         .then(res => {
             if (request !== eme_balloonRequest || !res || !res.success || !res.data) return;
-            const html = res.data.html || '';
+            const html = res.data || '';
             container.dataset.map_text = html;
             const marker = container._leaflet_marker;
             if (marker && typeof marker.setPopupContent === 'function' && marker.getPopup()) {

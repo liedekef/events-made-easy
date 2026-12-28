@@ -165,6 +165,10 @@ add_action( 'wp_ajax_eme_manage_attendances', 'eme_ajax_manage_attendances' );
 function eme_ajax_attendances_list() {
 	global $wpdb;
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
+	if ( ! current_user_can( get_option( 'eme_cap_list_attendances' ) ) ) {
+		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+    }
+    eme_mark_backend_request();
 	$table             = EME_DB_PREFIX . EME_ATTENDANCES_TBNAME;
 	$time_format       = 1;
 	$search_type       = eme_sanitize_request( $_POST['search_type'] ?? '' );
@@ -201,83 +205,79 @@ function eme_ajax_attendances_list() {
 		$where = 'WHERE ' . implode( ' AND ', $where_arr );
 	}
 
-	if ( current_user_can( get_option( 'eme_cap_list_attendances' ) ) ) {
-        eme_mark_backend_request();
-		if ( ! empty( $prepare_values ) ) {
-			$prepared_sql         = $wpdb->prepare( "SELECT COUNT(*) FROM $table $where", $prepare_values ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		} else {
-			$prepared_sql         = "SELECT COUNT(*) FROM $table";
-		}
-		$recordCount = $wpdb->get_var( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-        $limit       = eme_get_ftable_limit();
-		$orderby     = eme_get_ftable_orderby();
-		if ( ! empty( $prepare_values ) ) {
-			$prepared_sql     = $wpdb->prepare( "SELECT * FROM $table $where", $prepare_values ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$prepared_sql    .= " $orderby $limit";
-		} else {
-			$prepared_sql     = "SELECT * FROM $table $orderby $limit";
-		}
-		$rows        = $wpdb->get_results( $prepared_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		foreach ( $rows as $key => $row ) {
-				$rows[ $key ]['type']      = $att_types[ $row['type'] ];
-			$rows[ $key ]['creation_date'] = eme_localized_datetime( $row['creation_date'], EME_TIMEZONE, 1 );
-			$person                        = eme_get_person( $row['person_id'] );
-			if ( empty( $person ) ) {
-				$person = eme_new_person();
-			}
-			$person_info_shown = $person['lastname'];
-			if ( ! empty( $person['firstname'] ) ) {
-				$person_info_shown .= ' ' . $person['firstname'];
-			}
-			$person_info_shown           .= ' (' . $person['email'] . ')';
-			$rows[ $key ]['person']       = "<a href='" . esc_url( admin_url( 'admin.php?page=eme-people&eme_admin_action=edit_person&person_id=' . $person['person_id'] ) ) . "' title='" . esc_attr__( 'Edit person', 'events-made-easy' ) . "'>" . esc_html( $person_info_shown ) . '</a>';
-			$rows[ $key ]['related_name'] = '';
-			if ( $row['type'] == 'event' ) {
-				$event = eme_get_event( $row['related_id'] );
-				if ( ! empty( $event ) ) {
-					$localized_start_date = eme_localized_date( $event['event_start'], EME_TIMEZONE, $time_format );
-					$localized_start_time = eme_localized_time( $event['event_start'], EME_TIMEZONE, $time_format );
-					$localized_end_date   = eme_localized_date( $event['event_end'], EME_TIMEZONE, $time_format );
-					$localized_end_time   = eme_localized_time( $event['event_end'], EME_TIMEZONE, $time_format );
-					$datetime             = $localized_start_date;
-					if ( $localized_end_date != '' && $localized_end_date != $localized_start_date ) {
-						$datetime .= ' - ' . $localized_end_date;
-					}
-					$datetime .= '<br>';
-					if ( $event['event_properties']['all_day'] == 1 ) {
-						$datetime .= __( 'All day', 'events-made-easy' );
-					} else {
-						$datetime .= "$localized_start_time - $localized_end_time";
-					}
+    if ( ! empty( $prepare_values ) ) {
+        $prepared_sql         = $wpdb->prepare( "SELECT COUNT(*) FROM $table $where", $prepare_values ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+    } else {
+        $prepared_sql         = "SELECT COUNT(*) FROM $table";
+    }
+    $recordCount = $wpdb->get_var( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+    $limit       = eme_get_ftable_limit();
+    $orderby     = eme_get_ftable_orderby();
+    if ( ! empty( $prepare_values ) ) {
+        $prepared_sql     = $wpdb->prepare( "SELECT * FROM $table $where", $prepare_values ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        $prepared_sql    .= " $orderby $limit";
+    } else {
+        $prepared_sql     = "SELECT * FROM $table $orderby $limit";
+    }
+    $rows        = $wpdb->get_results( $prepared_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+    foreach ( $rows as $key => $row ) {
+        $rows[ $key ]['type']      = $att_types[ $row['type'] ];
+        $rows[ $key ]['creation_date'] = eme_localized_datetime( $row['creation_date'], EME_TIMEZONE, 1 );
+        $person                        = eme_get_person( $row['person_id'] );
+        if ( empty( $person ) ) {
+            $person = eme_new_person();
+        }
+        $person_info_shown = $person['lastname'];
+        if ( ! empty( $person['firstname'] ) ) {
+            $person_info_shown .= ' ' . $person['firstname'];
+        }
+        $person_info_shown           .= ' (' . $person['email'] . ')';
+        $rows[ $key ]['person']       = "<a href='" . esc_url( admin_url( 'admin.php?page=eme-people&eme_admin_action=edit_person&person_id=' . $person['person_id'] ) ) . "' title='" . esc_attr__( 'Edit person', 'events-made-easy' ) . "'>" . esc_html( $person_info_shown ) . '</a>';
+        $rows[ $key ]['related_name'] = '';
+        if ( $row['type'] == 'event' ) {
+            $event = eme_get_event( $row['related_id'] );
+            if ( ! empty( $event ) ) {
+                $localized_start_date = eme_localized_date( $event['event_start'], EME_TIMEZONE, $time_format );
+                $localized_start_time = eme_localized_time( $event['event_start'], EME_TIMEZONE, $time_format );
+                $localized_end_date   = eme_localized_date( $event['event_end'], EME_TIMEZONE, $time_format );
+                $localized_end_time   = eme_localized_time( $event['event_end'], EME_TIMEZONE, $time_format );
+                $datetime             = $localized_start_date;
+                if ( $localized_end_date != '' && $localized_end_date != $localized_start_date ) {
+                    $datetime .= ' - ' . $localized_end_date;
+                }
+                $datetime .= '<br>';
+                if ( $event['event_properties']['all_day'] == 1 ) {
+                    $datetime .= __( 'All day', 'events-made-easy' );
+                } else {
+                    $datetime .= "$localized_start_time - $localized_end_time";
+                }
 
-					$rows[ $key ]['related_name'] = esc_html( eme_translate( $event['event_name'] ) ) . "<br>$datetime";
-				}
-			} elseif ( $row['type'] == 'membership' ) {
-				$membership = eme_get_membership( $row['related_id'] );
-				if ( $membership ) {
-					$rows[ $key ]['related_name'] = esc_html( eme_translate( $membership['name'] ) );
-				}
-			} else {
-				$rows[ $key ]['related_name'] = __( 'Manual entry', 'events-made-easy' );
-			}
-		}
-		wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
-	} else {
-		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
-	}
+                $rows[ $key ]['related_name'] = esc_html( eme_translate( $event['event_name'] ) ) . "<br>$datetime";
+            }
+        } elseif ( $row['type'] == 'membership' ) {
+            $membership = eme_get_membership( $row['related_id'] );
+            if ( $membership ) {
+                $rows[ $key ]['related_name'] = esc_html( eme_translate( $membership['name'] ) );
+            }
+        } else {
+            $rows[ $key ]['related_name'] = __( 'Manual entry', 'events-made-easy' );
+        }
+    }
+    wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
 }
 
 function eme_ajax_manage_attendances() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 	if ( ! current_user_can( get_option( 'eme_cap_list_attendances' ) ) ) {
-		wp_die();
-	}
+		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+    }
+    eme_mark_backend_request();
     $do_action = eme_sanitize_request( $_REQUEST['do_action'] ?? '' );
     switch ( $do_action ) {
     case 'deleteAttendances':
         eme_ajax_record_delete( EME_ATTENDANCES_TBNAME, 'eme_cap_manage_attendances', 'id' );
         break;
 	}
-	wp_die();
+	wp_send_json_error();
 }
 ?>

@@ -25,17 +25,20 @@ function eme_new_state() {
 }
 
 function eme_countries_page() {
-	if ( ! current_user_can( get_option( 'eme_cap_settings' ) ) && isset( $_REQUEST['eme_admin_action'] ) ) {
-		$message = __( 'You have no right to manage countries!', 'events-made-easy' );
-		eme_countries_table( $message );
-		return;
+	if ( isset( $_REQUEST['eme_admin_action'] ) ) {
+		check_admin_referer( 'eme_admin', 'eme_admin_nonce' );
+        if ( ! current_user_can( get_option( 'eme_cap_settings' ) ) ) {
+            $message = __( 'You have no right to manage countries!', 'events-made-easy' );
+            eme_countries_table( $message );
+            return;
+        }
+        eme_mark_backend_request();
 	}
 
 	$message  = '';
 
 	// handle possible ations
 	if ( isset( $_POST['eme_admin_action'] ) ) {
-		check_admin_referer( 'eme_admin', 'eme_admin_nonce' );
 		if ( $_POST['eme_admin_action'] == 'do_editstate' ) {
 			if ( ! empty( $_POST['id'] ) ) {
 				$state_id = intval( $_POST['id'] );
@@ -783,32 +786,37 @@ function eme_ajax_states_list() {
 
     wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
 }
+
 function eme_ajax_manage_countries() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 	if ( ! current_user_can( get_option( 'eme_cap_settings' ) ) ) {
 		wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
 	}
+    eme_mark_backend_request();
     $do_action = eme_sanitize_request( $_REQUEST['do_action'] ?? '' );
     switch ( $do_action ) {
     case 'deleteCountries':
         eme_ajax_country_delete();
         break;
     }
-	wp_die();
+	wp_send_json_error();
 }
+
 function eme_ajax_manage_states() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 	if ( ! current_user_can( get_option( 'eme_cap_settings' ) ) ) {
 		wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
 	}
+    eme_mark_backend_request();
     $do_action = eme_sanitize_request( $_REQUEST['do_action'] ?? '' );
     switch ( $do_action ) {
     case 'deleteStates':
         eme_ajax_record_delete( EME_STATES_TBNAME, 'eme_cap_settings', 'id' );
         break;
     }
-	wp_die();
+	wp_send_json_error();
 }
+
 function eme_ajax_country_delete() {
 	global $wpdb;
 	$countries_table = EME_DB_PREFIX . EME_COUNTRIES_TBNAME;

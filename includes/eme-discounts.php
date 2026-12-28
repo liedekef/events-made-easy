@@ -1699,7 +1699,7 @@ function eme_ajax_dgroups_snapselect() {
 function eme_ajax_manage_discounts() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 	if (! current_user_can( get_option( 'eme_cap_discounts' ) ) ) {
-		wp_die();
+		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
 	}
     eme_mark_backend_request();
 
@@ -1758,7 +1758,7 @@ function eme_ajax_manage_discounts() {
 function eme_ajax_manage_discountgroups() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
 	if (! current_user_can( get_option( 'eme_cap_discounts' ) ) ) {
-		wp_die();
+		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
 	}
     eme_mark_backend_request();
 

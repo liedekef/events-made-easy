@@ -3356,7 +3356,7 @@ function eme_ajax_render_location_balloon() {
     }
     $location['location_properties'] = eme_init_location_props( $props );
 
-    wp_send_json_success( [ 'html' => eme_location_balloon_text( $location ) ] );
+    wp_send_json_success( eme_location_balloon_text( $location ) );
 }
 
 add_action( 'wp_ajax_eme_locations_list', 'eme_ajax_locations_list' );

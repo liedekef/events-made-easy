@@ -482,7 +482,7 @@ function eme_ajax_templates_list() {
 function eme_ajax_manage_templates() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( !current_user_can( get_option( 'eme_cap_templates' ) ) ) {
-        wp_die();
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
     eme_mark_backend_request();
 
@@ -492,7 +492,7 @@ function eme_ajax_manage_templates() {
         eme_ajax_record_delete( EME_TEMPLATES_TBNAME, 'eme_cap_templates', 'id' );
         break;
     }
-    wp_die();
+    wp_send_json_error();
 }
 
 //function eme_ajax_get_template_plain() {
@@ -515,7 +515,7 @@ function eme_ajax_get_template() {
         current_user_can( get_option( 'eme_cap_send_generic_mails' ) ) || 
         current_user_can( get_option( 'eme_cap_manage_mails' ) )
     ) ) {
-        wp_die();
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
     eme_mark_backend_request();
 

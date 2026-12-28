@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 const response = await fetch(ajaxurl, { method: 'POST', body: formData });
                 const result = await response.json();
-                const rendered = result.success ? result.data.html : `<pre>Error: ${result.data}</pre>`;
+                const rendered = result.success ? result.data : `<pre>Error: ${result.data}</pre>`;
 
                 const dialog = editor.dlg();
                 dialog.setHeader(emejodit.translate_preview);

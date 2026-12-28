@@ -5899,7 +5899,7 @@ function eme_ajax_bookings_list() {
         current_user_can( get_option( 'eme_cap_approve' ) ) ||
         current_user_can( get_option( 'eme_cap_author_approve' ) )
     ) ) {
-    wp_die();
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
     eme_mark_backend_request();
 
@@ -6413,7 +6413,7 @@ function eme_ajax_bookings_list() {
 function eme_ajax_manage_bookings() {
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if (empty( $_POST['do_action'] ) ) {
-        wp_die();
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
     $do_action   = eme_sanitize_request( $_POST['do_action'] );
     if ( ! (
@@ -6427,7 +6427,7 @@ function eme_ajax_manage_bookings() {
             ! ( current_user_can( get_option( 'eme_cap_send_mails' ) ) || current_user_can( get_option( 'eme_cap_send_other_mails' ) ))
         )
     ) {
-        wp_die();
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
     eme_mark_backend_request();
 
@@ -6531,7 +6531,7 @@ function eme_ajax_manage_bookings() {
             break;
         }
     }
-    wp_die();
+    wp_send_json_error();
 }
 
 function eme_ajax_action_rsvp_markpaidandapprove( $ids_arr ) {

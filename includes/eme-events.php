@@ -11080,7 +11080,7 @@ function eme_ajax_events_snapselect() {
     // snapselect gives us paging, but currently we ignore it here and return everything we can
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( ! current_user_can( get_option( 'eme_cap_list_events' ) ) ) {
-        wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
     $current_userid = get_current_user_id();
     $q              = strtolower( eme_sanitize_request( $_REQUEST['q'] ?? '' ) );

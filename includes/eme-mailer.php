@@ -4129,7 +4129,7 @@ function eme_unsub_send_confirmation_mail( $email ) {
         $unsub_confirm_subject = eme_translate( get_option( 'eme_unsub_confirm_subject' ) );
         $unsub_confirm_body    = eme_translate( get_option( 'eme_unsub_confirm_body' ) );
         $unsub_confirm_body    = eme_replace_people_placeholders( $unsub_confirm_body, $person );
-        $unsub_confirm_body    = str_replace( '#_CONTACTPERSON', $contact_email, $unsub_confirm_body );
+        $unsub_confirm_body    = str_replace( '#_CONTACTPERSON', "$contact_name ($contact_email)", $unsub_confirm_body );
         $full_name             = eme_format_full_name( $person['firstname'], $person['lastname'], $person['email'] );
         eme_queue_fastmail( $unsub_confirm_subject, $unsub_confirm_body, $contact_email, $contact_name, $email, $full_name, $contact_email, $contact_name );
     }

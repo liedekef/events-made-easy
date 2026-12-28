@@ -798,7 +798,7 @@ function eme_dynamic_data_json(form_id, isBooking = true) {
             .then(response => response.json())
             .then(data => {
                 form.querySelectorAll('[type="submit"]').forEach(btn => eme_toggle(btn, true));
-                dataDiv.innerHTML = data.data.html;
+                dataDiv.innerHTML = data.data ?? '';
                 eme_init_widgets(true);
                 eme_dynamic_price_json(form_id, isBooking);
             })
@@ -830,7 +830,7 @@ function eme_dynamic_familymemberdata_json(form_id) {
             .then(response => response.json())
             .then(data => {
                 form.querySelectorAll('[type="submit"]').forEach(btn => eme_toggle(btn, true));
-                dataDiv.innerHTML = data.data.html;
+                dataDiv.innerHTML = data.data ?? '';
                 eme_init_widgets(true);
             })
             .catch(() => {

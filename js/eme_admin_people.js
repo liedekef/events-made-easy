@@ -376,8 +376,8 @@ document.addEventListener('DOMContentLoaded', function () {
         formData.append('eme_admin_nonce', emeadmin.translate_adminnonce);
 
         eme_postJSON(ajaxurl, formData, (data) => {
-            if (data?.html) {
-                EME.$('#eme_dynpersondata').innerHTML = data.html;
+            if (data.data) {
+                EME.$('#eme_dynpersondata').innerHTML = data.data;
                 eme_init_widgets(true);
             } else {
                 EME.$('#eme_dynpersondata').replaceChildren();

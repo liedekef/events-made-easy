@@ -2458,7 +2458,7 @@ function eme_dyndata_people_ajax() {
             $form_html .= '</table></div>';
         }
     }
-    wp_send_json_success( [ 'html' => $form_html ] );
+    wp_send_json_success( $form_html );
 }
 
 add_action( 'wp_ajax_eme_dyndata_rsvp', 'eme_dyndata_rsvp_ajax' );
@@ -2551,7 +2551,7 @@ function eme_dyndata_rsvp_ajax() {
             }
         }
     }
-    wp_send_json_success( [ 'html' => do_shortcode( $form_html ) ] );
+    wp_send_json_success( do_shortcode( $form_html ) );
 }
 
 # next is needed so WP doesn't strip rgb()-calls in style colors

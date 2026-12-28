@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', function () {
             formData.append('template_id', select.value);
 
             eme_postJSON(ajaxurl, formData, (data) => {
-                setEditorContent(targetSelector, editorType, editorTarget, data.Message);
+                if (data.Result === 'OK') setEditorContent(targetSelector, editorType, editorTarget, data.Message);
             });
         });
     }

@@ -661,6 +661,7 @@ function eme_ajax_action_categories_list() {
     if ( !current_user_can( get_option( 'eme_cap_categories' ) )) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
+    eme_mark_backend_request();
 
     $table = EME_DB_PREFIX . EME_CATEGORIES_TBNAME;
     $limit    = eme_get_ftable_limit();
@@ -691,6 +692,7 @@ function eme_ajax_action_manage_categories() {
     if ( !current_user_can( get_option( 'eme_cap_categories' ) )) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
+    eme_mark_backend_request();
 
     $table = EME_DB_PREFIX . EME_CATEGORIES_TBNAME;
     if ( isset( $_POST['do_action'] ) ) {

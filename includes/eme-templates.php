@@ -428,6 +428,11 @@ add_action( 'wp_ajax_eme_get_template', 'eme_ajax_get_template' );
 function eme_ajax_templates_list() {
     global $wpdb;
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
+    if ( ! current_user_can( get_option( 'eme_cap_templates' ) ) ) {
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+    }
+    eme_mark_backend_request();
+
     $table          = EME_DB_PREFIX . EME_TEMPLATES_TBNAME;
     $template_types = eme_template_types();
     $search_type    = eme_sanitize_request( $_POST['search_type'] ?? '' );
@@ -449,33 +454,29 @@ function eme_ajax_templates_list() {
         $where = 'WHERE ' . implode( ' AND ', $where_arr );
     }
 
-    if ( current_user_can( get_option( 'eme_cap_templates' ) ) ) {
-        $sql         = "SELECT COUNT(*) FROM $table $where";
-        $recordCount = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name and conditions are safe variables
-        $limit       = eme_get_ftable_limit();
-        $orderby     = eme_get_ftable_orderby();
-        $sql         = "SELECT * FROM $table $where $orderby $limit";
-        $res         = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name and conditions are safe variables
-        $rows        = [];
-        foreach ( $res  as $key => $val ) {
-            if ( empty( $val['name'] ) ) {
-                $val['name'] = __( 'No name', 'events-made-easy' );
-            }
-
-            $row = [];
-            $row['id'] = $val['id'];
-            $row['description'] = $val['description'];
-            $row[ 'type'] = $template_types[ $val['type'] ];
-            $row[ 'name'] = "<a href='" . esc_url( admin_url( 'admin.php?page=eme-templates&eme_admin_action=edit_template&id=' . $val['id'] ) ) . "'>" . esc_html( $val['name'] ) . '</a>';
-            $copy_link='window.location.href="'.esc_url( admin_url( 'admin.php?page=eme-templates&eme_admin_action=copy_template&id=' . $val['id'] ) ).'";';
-            $row[ 'copy'] = "<button onclick='$copy_link' title='" . esc_attr__( 'Duplicate this template', 'events-made-easy' ) . "' class='ftable-command-button eme-copy-button'><span>copy</span></a>";
-            $rows[] = $row;
+    $sql         = "SELECT COUNT(*) FROM $table $where";
+    $recordCount = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name and conditions are safe variables
+    $limit       = eme_get_ftable_limit();
+    $orderby     = eme_get_ftable_orderby();
+    $sql         = "SELECT * FROM $table $where $orderby $limit";
+    $res         = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name and conditions are safe variables
+    $rows        = [];
+    foreach ( $res  as $key => $val ) {
+        if ( empty( $val['name'] ) ) {
+            $val['name'] = __( 'No name', 'events-made-easy' );
         }
 
-        wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
-    } else {
-        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+        $row = [];
+        $row['id'] = $val['id'];
+        $row['description'] = $val['description'];
+        $row[ 'type'] = $template_types[ $val['type'] ];
+        $row[ 'name'] = "<a href='" . esc_url( admin_url( 'admin.php?page=eme-templates&eme_admin_action=edit_template&id=' . $val['id'] ) ) . "'>" . esc_html( $val['name'] ) . '</a>';
+        $copy_link='window.location.href="'.esc_url( admin_url( 'admin.php?page=eme-templates&eme_admin_action=copy_template&id=' . $val['id'] ) ).'";';
+        $row[ 'copy'] = "<button onclick='$copy_link' title='" . esc_attr__( 'Duplicate this template', 'events-made-easy' ) . "' class='ftable-command-button eme-copy-button'><span>copy</span></a>";
+        $rows[] = $row;
     }
+
+    wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
 }
 
 function eme_ajax_manage_templates() {
@@ -483,6 +484,8 @@ function eme_ajax_manage_templates() {
     if ( !current_user_can( get_option( 'eme_cap_templates' ) ) ) {
         wp_die();
     }
+    eme_mark_backend_request();
+
     $do_action = eme_sanitize_request( $_REQUEST['do_action'] ?? '' );
     switch ( $do_action ) {
     case 'deleteTemplates':
@@ -512,8 +515,10 @@ function eme_ajax_get_template() {
         current_user_can( get_option( 'eme_cap_send_generic_mails' ) ) || 
         current_user_can( get_option( 'eme_cap_manage_mails' ) )
     ) ) {
-    wp_die();
+        wp_die();
     }
+    eme_mark_backend_request();
+
     if ( isset( $_POST['template_id'] ) && intval( $_POST['template_id'] ) > 0 ) {
         $message = eme_get_template_format( intval( $_POST['template_id'] ) );
     } else {

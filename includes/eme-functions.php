@@ -2467,15 +2467,16 @@ function eme_dyndata_rsvp_ajax() {
     // has an extra frontend nonce set (even if executed in the backend)
     check_ajax_referer( 'eme_frontend', 'eme_frontend_nonce' );
 
-
-    $backend_request = false;
     // the backend forms post an admin nonce, the frontend forms don't: without it this is a frontend
     // request, whatever the (forgeable) referer says
     if ( isset( $_POST['eme_admin_nonce'] ) ) {
         check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
         if ( current_user_can( get_option( 'eme_cap_registrations' ) ) || current_user_can( get_option( 'eme_cap_author_registrations' ) ) ) {
             eme_mark_backend_request();
-            $backend_request = true;
+        } else {
+            // admin nonce set, but not correct permissions, then we stop
+            $message = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
+            wp_send_json_error( $message, 403 );
         }
     }
 
@@ -2483,12 +2484,12 @@ function eme_dyndata_rsvp_ajax() {
     $event_ids = [];
     if ( ! empty( $_POST['eme_event_ids'] ) ) {
         $event_ids = array_map( 'intval', $_POST['eme_event_ids'] );
-    } elseif ( $backend_request && ! empty( $_POST['event_id'] ) ) {
+    } elseif ( eme_is_admin_request() && ! empty( $_POST['event_id'] ) ) {
         // the case when adding a booking in the backend
         $event_ids = [ 0 => intval( $_POST['event_id'] ) ];
     }
 
-    if ( $backend_request && ! empty( $_POST['booking_id'] ) ) {
+    if ( eme_is_admin_request() && ! empty( $_POST['booking_id'] ) ) {
         // the case when editing a booking in the backend
         $booking_id = intval( $_POST['booking_id'] );
         $booking   = eme_get_booking( $booking_id );
@@ -2508,7 +2509,7 @@ function eme_dyndata_rsvp_ajax() {
  
         // the backend cases need the right to manage the bookings of this event (checked on capabilities, not on the referer)
         $can_book_for_others = eme_user_can_book_for_others( $event );
-        if ( $backend_request && ! $can_book_for_others ) {
+        if ( eme_is_admin_request() && ! $can_book_for_others ) {
             continue;
         }
 

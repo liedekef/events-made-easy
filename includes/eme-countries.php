@@ -721,6 +721,10 @@ add_action( 'wp_ajax_eme_manage_states', 'eme_ajax_manage_states' );
 function eme_ajax_countries_list() {
 	global $wpdb;
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
+	if ( ! current_user_can( get_option( 'eme_cap_settings' ) ) ) {
+		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+    }
+    eme_mark_backend_request();
 	$table        = EME_DB_PREFIX . EME_COUNTRIES_TBNAME;
 	// The toolbar search input
 	$q           = eme_sanitize_request( $_POST['q'] ?? [] );
@@ -746,42 +750,38 @@ function eme_ajax_countries_list() {
             }
         }
 	}
-	if ( current_user_can( get_option( 'eme_cap_settings' ) ) ) {
-		$sql         = "SELECT COUNT(*) FROM $table $where";
-		$recordCount = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name is a safe variable and all is prepared above
-        $limit       = eme_get_ftable_limit();
-		$orderby     = eme_get_ftable_orderby();
-		$sql  = "SELECT * FROM $table $where $orderby $limit";
-		$rows = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name is a safe variable and all is prepared above
-		foreach ( $rows as $key => $row ) {
-			$rows[ $key ]['name'] = "<a href='" . esc_url( wp_nonce_url( admin_url( 'admin.php?page=eme-countries&eme_admin_action=edit_country&id=' . $row['id'] ), 'eme_admin', 'eme_admin_nonce' ) ) . "'>" . $row['name'] . '</a>';
-		}
-		wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
-	} else {
-		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
-	}
+    $sql         = "SELECT COUNT(*) FROM $table $where";
+    $recordCount = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name is a safe variable and all is prepared above
+    $limit       = eme_get_ftable_limit();
+    $orderby     = eme_get_ftable_orderby();
+    $sql  = "SELECT * FROM $table $where $orderby $limit";
+    $rows = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name is a safe variable and all is prepared above
+    foreach ( $rows as $key => $row ) {
+        $rows[ $key ]['name'] = "<a href='" . esc_url( wp_nonce_url( admin_url( 'admin.php?page=eme-countries&eme_admin_action=edit_country&id=' . $row['id'] ), 'eme_admin', 'eme_admin_nonce' ) ) . "'>" . $row['name'] . '</a>';
+    }
+    wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
 }
 
 function eme_ajax_states_list() {
 	global $wpdb;
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
+	if ( ! current_user_can( get_option( 'eme_cap_settings' ) ) ) {
+		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+    }
+    eme_mark_backend_request();
 	$table           = EME_DB_PREFIX . EME_STATES_TBNAME;
 	$countries_table = EME_DB_PREFIX . EME_COUNTRIES_TBNAME;
-	if ( current_user_can( get_option( 'eme_cap_settings' ) ) ) {
-		$sql         = "SELECT COUNT(*) FROM $table";
-		$recordCount = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name is a safe variable
-        $limit       = eme_get_ftable_limit();
-		$orderby     = eme_get_ftable_orderby();
-		$sql  = "SELECT state.*,country.lang,country.name AS country_name FROM $table AS state LEFT JOIN $countries_table AS country ON state.country_id=country.id $orderby $limit";
-		$rows = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name is a safe variable
-		foreach ( $rows as $key => $row ) {
-			$rows[ $key ]['name'] = "<a href='" . esc_url( wp_nonce_url( admin_url( 'admin.php?page=eme-countries&eme_admin_action=edit_state&id=' . $row['id'] ), 'eme_admin', 'eme_admin_nonce' ) ) . "'>" . $row['name'] . '</a>';
-		}
+    $sql         = "SELECT COUNT(*) FROM $table";
+    $recordCount = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name is a safe variable
+    $limit       = eme_get_ftable_limit();
+    $orderby     = eme_get_ftable_orderby();
+    $sql  = "SELECT state.*,country.lang,country.name AS country_name FROM $table AS state LEFT JOIN $countries_table AS country ON state.country_id=country.id $orderby $limit";
+    $rows = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name is a safe variable
+    foreach ( $rows as $key => $row ) {
+        $rows[ $key ]['name'] = "<a href='" . esc_url( wp_nonce_url( admin_url( 'admin.php?page=eme-countries&eme_admin_action=edit_state&id=' . $row['id'] ), 'eme_admin', 'eme_admin_nonce' ) ) . "'>" . $row['name'] . '</a>';
+    }
 
-		wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
-	} else {
-		wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
-	}
+    wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
 }
 function eme_ajax_manage_countries() {
 	check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );

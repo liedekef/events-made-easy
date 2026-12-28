@@ -2094,6 +2094,7 @@ function eme_ajax_task_signups_list() {
     if ( ! current_user_can( get_option( 'eme_cap_manage_task_signups' ) ) ) {
         wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
+    eme_mark_backend_request();
 
     $signups_table     = EME_DB_PREFIX . EME_TASK_SIGNUPS_TBNAME;
     $events_table      = EME_DB_PREFIX . EME_EVENTS_TBNAME;

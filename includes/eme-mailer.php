@@ -2062,6 +2062,7 @@ function eme_ajax_manage_mailings() {
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
+    eme_mark_backend_request();
     if ( isset( $_POST['do_action'] ) ) {
         $do_action = eme_sanitize_request( $_POST['do_action'] );
         switch ( $do_action ) {
@@ -2150,6 +2151,7 @@ function eme_ajax_manage_archivedmailings() {
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
+    eme_mark_backend_request();
     if ( isset( $_POST['do_action'] ) ) {
         $do_action = eme_sanitize_request( $_POST['do_action'] );
         switch ( $do_action ) {
@@ -2174,6 +2176,7 @@ function eme_ajax_mails_list() {
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
+    eme_mark_backend_request();
 
     $table = EME_DB_PREFIX . EME_MQUEUE_TBNAME;
     $where = '';
@@ -2285,6 +2288,7 @@ function eme_ajax_testmail() {
     if ( ! current_user_can( get_option( 'eme_cap_manage_mails' ) ) ) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
+    eme_mark_backend_request();
 
     $testmail_to = eme_sanitize_email( $_POST['testmail_to'] );
     if ( ! eme_is_email( $testmail_to ) ) {

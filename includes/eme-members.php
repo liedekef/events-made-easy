@@ -3970,7 +3970,12 @@ function eme_dyndata_member_ajax() {
         check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
         if ( current_user_can( get_option( 'eme_cap_edit_members' ) ) ) {
             eme_mark_backend_request();
+        } else {
+            // admin nonce set, but not correct permissions, then we stop
+            $message = eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) );
+            wp_send_json_error( $message, 403 );
         }
+
     }
 
     $membership_id = 0;
@@ -6817,6 +6822,7 @@ function eme_ajax_memberperson_snapselect() {
     if ( ! current_user_can( get_option( 'eme_cap_list_members' ) ) ) {
         wp_die();
     }
+    eme_mark_backend_request();
 
     $q                 = strtolower( eme_sanitize_request( $_REQUEST['q'] ?? '' ) );
     $exclude_personid  = intval( $_REQUEST['exclude_personid'] ?? 0 );
@@ -6873,6 +6879,7 @@ function eme_ajax_membermainaccount_snapselect() {
     if ( ! current_user_can( get_option( 'eme_cap_list_members' ) ) ) {
         wp_die();
     }
+    eme_mark_backend_request();
 
     $q             = strtolower( eme_sanitize_request( $_REQUEST['q'] ?? '' ) );
     $member_id     = intval( $_REQUEST['member_id'] ?? 0 );
@@ -6921,6 +6928,8 @@ function eme_ajax_memberships_list() {
     if ( ! current_user_can( get_option( 'eme_cap_list_members' ) ) ) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
+    eme_mark_backend_request();
+
     $status_active = EME_MEMBER_STATUS_ACTIVE;
     $status_grace  = EME_MEMBER_STATUS_GRACE;
     $table         = EME_DB_PREFIX . EME_MEMBERSHIPS_TBNAME;
@@ -7033,12 +7042,13 @@ function eme_ajax_memberships_list() {
 function eme_ajax_members_list( ) {
     global $wpdb;
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    $eme_member_status_array = eme_member_status_array();
-    $pgs                     = eme_payment_gateways();
-
     if ( ! current_user_can( get_option( 'eme_cap_list_members' ) ) ) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
+    eme_mark_backend_request();
+
+    $eme_member_status_array = eme_member_status_array();
+    $pgs                     = eme_payment_gateways();
 
     $search_terms = eme_json_decode_safe(eme_sanitize_request($_POST));
     $count_sql = eme_get_sql_members_searchfields( $search_terms, 1 );
@@ -7172,6 +7182,7 @@ function eme_ajax_members_snapselect() {
     if ( ! current_user_can( get_option( 'eme_cap_list_members' ) ) ) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
+    eme_mark_backend_request();
 
     $people_table      = EME_DB_PREFIX . EME_PEOPLE_TBNAME;
     $members_table     = EME_DB_PREFIX . EME_MEMBERS_TBNAME;
@@ -7211,6 +7222,8 @@ function eme_ajax_store_members_query() {
     if ( ! current_user_can( get_option( 'eme_cap_list_members' ) ) ) {
         wp_die();
     }
+    eme_mark_backend_request();
+
     if ( ! empty( $_POST['dynamicgroupname'] ) ) {
         $group         = [];
         $group['type'] = 'dynamic_members';
@@ -7314,6 +7327,8 @@ function eme_ajax_manage_memberships() {
         if ( ! $ids_ok || ! current_user_can( get_option( 'eme_cap_edit_members' ) ) ) {
             wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
         }
+        eme_mark_backend_request();
+
         switch ( $do_action ) {
         case 'showMembershipStats':
             wp_send_json_success( eme_get_membership_stats( $ids ) );

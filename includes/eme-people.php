@@ -5380,6 +5380,7 @@ function eme_ajax_people_list( ) {
     if ( ! current_user_can( get_option( 'eme_cap_list_people' ) ) ) {
         wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
     }
+    eme_mark_backend_request();
 
     $formfields = eme_get_formfields( '', 'people' );
 
@@ -5478,6 +5479,7 @@ function eme_ajax_groups_list() {
     if ( ! current_user_can( get_option( 'eme_cap_list_people' ) ) ) {
         wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
     }
+    eme_mark_backend_request();
     $sql          = "SELECT COUNT(*) FROM $table"; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
     $recordCount  = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 
@@ -5659,6 +5661,7 @@ function eme_ajax_store_people_query() {
     if ( ! current_user_can( get_option( 'eme_cap_list_people' ) ) ) {
         wp_send_json_error( esc_html__( 'Access denied!', 'events-made-easy' ) );
     }
+    eme_mark_backend_request();
     if ( ! empty( $_POST['dynamicgroupname'] ) ) {
         $group         = [];
         $group['type'] = 'dynamic_people';
@@ -5781,6 +5784,7 @@ function eme_ajax_manage_groups() {
     if ( ! eme_is_list_of_int( $ids ) || ! current_user_can( get_option( 'eme_cap_edit_people' ) ) ) {
         wp_send_json_error( eme_message_error_div(__( 'Access denied!', 'events-made-easy' )) );
     }
+    eme_mark_backend_request();
     switch ( $do_action ) {
     case 'deleteGroups':
         eme_ajax_action_delete_groups( $ids );

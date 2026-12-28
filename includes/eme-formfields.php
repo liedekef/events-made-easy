@@ -3826,9 +3826,10 @@ function eme_ajax_formfields_list() {
     global $wpdb;
 
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
-    if ( ! current_user_can( get_option( 'eme_cap_list_events' ) ) ) {
+    if ( ! current_user_can( get_option( 'eme_cap_forms' ) ) ) {
         wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
     }
+    eme_mark_backend_request();
 
     $table              = EME_DB_PREFIX . EME_FORMFIELDS_TBNAME;
     $used_formfield_ids = eme_get_used_formfield_ids();
@@ -3850,34 +3851,30 @@ function eme_ajax_formfields_list() {
         $where = 'WHERE ' . implode( ' AND ', $where_arr );
     }
 
-    if ( current_user_can( get_option( 'eme_cap_forms' ) ) ) {
-        $sql         = "SELECT COUNT(*) FROM $table $where";
-        $recordCount = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name and conditions are safe variables
-        $limit       = eme_get_ftable_limit();
-        $orderby     = eme_get_ftable_orderby();
-        $sql         = "SELECT * FROM $table $where $orderby $limit";
-        $rows        = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name and conditions are safe variables
-        $res         = [];
-        foreach ( $rows as $key => $formfield ) {
-            if ( empty( $formfield['field_name'] ) ) {
-                $rows[ $key ]['field_name'] = __( 'No name', 'events-made-easy' );
-            }
-            $rows[ $key ]['field_type']     = eme_get_fieldtype( $formfield['field_type'] );
-            $rows[ $key ]['field_required'] = ( $formfield['field_required'] == 1 ) ? __( 'Yes', 'events-made-easy' ) : __( 'No', 'events-made-easy' );
-            $rows[ $key ]['field_purpose']  = eme_get_fieldpurpose( $formfield['field_purpose'] );
-            $rows[ $key ]['extra_charge']   = ( $formfield['extra_charge'] == 1 ) ? __( 'Yes', 'events-made-easy' ) : __( 'No', 'events-made-easy' );
-            $rows[ $key ]['searchable']     = ( $formfield['searchable'] == 1 ) ? __( 'Yes', 'events-made-easy' ) : __( 'No', 'events-made-easy' );
-            $rows[ $key ]['used']           = in_array( $formfield['field_id'], $used_formfield_ids ) ? __( 'Yes', 'events-made-easy' ) : __( 'No', 'events-made-easy' );
-            $rows[ $key ]['field_name']     = "<a href='" . esc_url( admin_url( 'admin.php?page=eme-formfields&eme_admin_action=edit_formfield&field_id=' . $formfield['field_id'] ) ) . "'>" . esc_html( $formfield['field_name'] ) . '</a>';
-
-            $copy_link='window.location.href="'.esc_url( admin_url( 'admin.php?page=eme-formfields&eme_admin_action=copy_formfield&field_id=' . $formfield['field_id'] ) ).'";';
-            $rows[ $key ][ 'copy'] = "<button onclick='$copy_link' title='" . esc_attr__( 'Copy', 'events-made-easy' ) . "' class='ftable-command-button eme-copy-button'><span>copy</span></a>";
-
+    $sql         = "SELECT COUNT(*) FROM $table $where";
+    $recordCount = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name and conditions are safe variables
+    $limit       = eme_get_ftable_limit();
+    $orderby     = eme_get_ftable_orderby();
+    $sql         = "SELECT * FROM $table $where $orderby $limit";
+    $rows        = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name and conditions are safe variables
+    $res         = [];
+    foreach ( $rows as $key => $formfield ) {
+        if ( empty( $formfield['field_name'] ) ) {
+            $rows[ $key ]['field_name'] = __( 'No name', 'events-made-easy' );
         }
-        wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
-    } else {
-        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+        $rows[ $key ]['field_type']     = eme_get_fieldtype( $formfield['field_type'] );
+        $rows[ $key ]['field_required'] = ( $formfield['field_required'] == 1 ) ? __( 'Yes', 'events-made-easy' ) : __( 'No', 'events-made-easy' );
+        $rows[ $key ]['field_purpose']  = eme_get_fieldpurpose( $formfield['field_purpose'] );
+        $rows[ $key ]['extra_charge']   = ( $formfield['extra_charge'] == 1 ) ? __( 'Yes', 'events-made-easy' ) : __( 'No', 'events-made-easy' );
+        $rows[ $key ]['searchable']     = ( $formfield['searchable'] == 1 ) ? __( 'Yes', 'events-made-easy' ) : __( 'No', 'events-made-easy' );
+        $rows[ $key ]['used']           = in_array( $formfield['field_id'], $used_formfield_ids ) ? __( 'Yes', 'events-made-easy' ) : __( 'No', 'events-made-easy' );
+        $rows[ $key ]['field_name']     = "<a href='" . esc_url( admin_url( 'admin.php?page=eme-formfields&eme_admin_action=edit_formfield&field_id=' . $formfield['field_id'] ) ) . "'>" . esc_html( $formfield['field_name'] ) . '</a>';
+
+        $copy_link='window.location.href="'.esc_url( admin_url( 'admin.php?page=eme-formfields&eme_admin_action=copy_formfield&field_id=' . $formfield['field_id'] ) ).'";';
+        $rows[ $key ][ 'copy'] = "<button onclick='$copy_link' title='" . esc_attr__( 'Copy', 'events-made-easy' ) . "' class='ftable-command-button eme-copy-button'><span>copy</span></a>";
+
     }
+    wp_send_json_success( [ 'Records' => $rows, 'TotalRecordCount' => $recordCount ] );
 }
 
 function eme_ajax_manage_formfields() {
@@ -3886,6 +3883,8 @@ function eme_ajax_manage_formfields() {
     if (! current_user_can( get_option( 'eme_cap_forms' ) ) || !isset( $_REQUEST['field_id'] ) ) {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
+    eme_mark_backend_request();
+
     $do_action = eme_sanitize_request( $_REQUEST['do_action'] ?? '' );
     switch ( $do_action ) {
     case 'deleteFormfield':

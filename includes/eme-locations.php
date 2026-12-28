@@ -3521,6 +3521,7 @@ function eme_ajax_manage_locations() {
     $current_userid = get_current_user_id();
     check_ajax_referer( 'eme_admin', 'eme_admin_nonce' );
     if ( current_user_can( get_option( 'eme_cap_edit_locations' ) ) || current_user_can( get_option( 'eme_cap_author_locations' ) ) ) {
+        // the exact permissions are checked further down, this just marks it
         eme_mark_backend_request();
     }
     $message = '';

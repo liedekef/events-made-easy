@@ -1149,27 +1149,42 @@ function eme_invite_allows_booking_for( $event_id, $lastname, $firstname, $email
     return true;
 }
 
-// Capability part: may the current user make a booking for somebody else for this event?
-// These are the same rights the backend booking pages require: registrations managers, or the
-// author/contact person of the event when they have the "author" registrations right.
-// Doesn't depend on the (forgeable) referer, so use this where a decision must not be spoofable.
-function eme_user_can_book_for_others( $event ) {
-    if ( empty( $event ) || ! is_array( $event ) || ! is_user_logged_in() ) {
-        return false;
-    }
+// Capability part: may the current user make a booking for this event?
+function eme_user_can_book_for( $event ) {
     if ( current_user_can( get_option( 'eme_cap_registrations' ) ) ) {
         return true;
     }
+    if ( empty( $event ) || ! is_array( $event ) || ! is_user_logged_in() ) {
+        return false;
+    }
     $current_userid = get_current_user_id();
     return current_user_can( get_option( 'eme_cap_author_registrations' ) ) &&
-        ( (int) $event['event_author'] === $current_userid || (int) $event['event_contactperson_id'] === $current_userid );
+        ( (int) ( $event['event_author'] ?? 0 ) === $current_userid || (int) ( $event['event_contactperson_id'] ?? 0 ) === $current_userid );
+}
+
+function eme_user_can_send_mails_for( $event ) {
+    if ( current_user_can( get_option( 'eme_cap_send_other_mails' ) ) ) {
+        return true;
+    }
+    if ( empty( $event ) || ! is_array( $event ) || ! is_user_logged_in() ) {
+        return false;
+    }
+    $current_userid = get_current_user_id();
+    return current_user_can( get_option( 'eme_cap_send_mails' ) ) &&
+        ( (int) ( $event['event_author'] ?? 0 ) === $current_userid || (int) ( $event['event_contactperson_id'] ?? 0 ) === $current_userid );
 }
 
 function eme_user_can_manage_event_bookings( $event, $action = '' ) {
     if ( ! is_user_logged_in() ) {
         return false;
     }
-    $is_approve_action = in_array( $action, [ 'approveBooking', 'markpaidandapprove' ], true );
+    $is_approve_action = in_array( $action, [
+        'approveBooking',
+        'markpaidandapprove',
+        'resendPendingBooking',
+        'sendPendingBookingReminder',
+        'unsetwaitinglistBooking',
+    ], true );
     $all_cap           = $is_approve_action ? 'eme_cap_approve' : 'eme_cap_registrations';
     if ( current_user_can( get_option( $all_cap ) ) ) {
         return true;
@@ -1178,11 +1193,9 @@ function eme_user_can_manage_event_bookings( $event, $action = '' ) {
         return false;
     }
     $current_userid = get_current_user_id();
-    if ( (int) ( $event['event_author'] ?? 0 ) !== $current_userid && (int) ( $event['event_contactperson_id'] ?? 0 ) !== $current_userid ) {
-        return false;
-    }
     $author_cap = $is_approve_action ? 'eme_cap_author_approve' : 'eme_cap_author_registrations';
-    return current_user_can( get_option( $author_cap ) );
+    return current_user_can( get_option( $author_cap ) ) &&
+        ( (int) ( $event['event_author'] ?? 0 ) === $current_userid || (int) ( $event['event_contactperson_id'] ?? 0 ) === $current_userid );
 }
 
 function eme_rsvp_checkurl( $booking_id ) {
@@ -2528,7 +2541,7 @@ function eme_dyndata_rsvp_ajax() {
         }
  
         // the backend cases need the right to manage the bookings of this event (checked on capabilities, not on the referer)
-        $can_book_for_others = eme_user_can_book_for_others( $event );
+        $can_book_for_others = eme_user_can_book_for( $event );
         if ( eme_is_backend_request() && ! $can_book_for_others ) {
             continue;
         }
@@ -4911,7 +4924,7 @@ function eme_allowed_reduction_keys( $booking ) {
         join( ' ', $formats ),
         $event['event_properties']['rsvp_dyndata'] ?? [],
         $_POST['dynamic_bookings'][ $booking['event_id'] ] ?? [], // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only counted
-        fn( $condition ) => eme_dyndata_rsvp_entered( $condition, $event, $booking, eme_user_can_book_for_others( $event ) )
+        fn( $condition ) => eme_dyndata_rsvp_entered( $condition, $event, $booking, eme_user_can_book_for( $event ) )
     );
 }
 

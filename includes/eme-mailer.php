@@ -2398,6 +2398,14 @@ function eme_ajax_previeweventmail() {
     if ( ! eme_is_integer_array( $event_ids ) ) {
         wp_send_json_error( eme_message_error_div( __( 'Please select at least one event.', 'events-made-easy' ) ) );
     }
+    // preview mail only goes to the first selected event for now, so we only check that too
+    $event = eme_get_event( $event_ids[0] );
+    if ( empty( $event ) ) {
+        wp_send_json_error( eme_message_error_div( __( 'No such event', 'events-made-easy' ) ) );
+    }
+    if ( ! eme_user_can_send_mails_for( $event ) ) {
+        wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+    }
 
     $attachment_ids_arr = [];
     if ( isset( $conditions['eme_eventmail_attach_ids'] ) && ! empty( $conditions['eme_eventmail_attach_ids'] ) ) {
@@ -2411,10 +2419,6 @@ function eme_ajax_previeweventmail() {
 
     $person      = eme_get_person( $preview_mail_to );
     $person_name = eme_format_full_name( $person['firstname'], $person['lastname'], $person['email'] );
-    $event       = eme_get_event( $event_ids[0] );
-    if ( empty( $event ) ) {
-        wp_send_json_error( eme_message_error_div( __( 'No such event', 'events-made-easy' ) ) );
-    }
 
     $contact        = eme_get_event_contact( $event );
     $contact_email  = $contact->user_email;
@@ -2441,6 +2445,22 @@ function eme_ajax_eventmail() {
         wp_send_json_error( eme_message_error_div( __( 'Access denied!', 'events-made-easy' ) ) );
     }
     eme_mark_backend_request();
+
+    if (! current_user_can( get_option( 'eme_cap_send_other_mails' ) ) ) {
+        $event_ids = wp_parse_id_list( $_POST['event_ids'] ?? [] );
+        if ( ! eme_is_integer_array( $event_ids ) ) {
+            wp_send_json_error( eme_message_error_div( __( 'Please select at least one event.', 'events-made-easy' ) ) );
+        }
+        foreach ($event_ids as $event_id) {
+            $event = eme_get_event( $event_id );
+            if ( empty( $event ) ) {
+                wp_send_json_error( eme_message_error_div( __( 'No such event', 'events-made-easy' ) ) );
+            }
+            if ( ! eme_user_can_send_mails_for( $event ) ) {
+                wp_send_json_error( __( 'Access denied!', 'events-made-easy' ) );
+            }
+        }
+    }
 
     $result = eme_send_event_mail( $_POST );
     if ( $result['success'] ) {
@@ -2820,9 +2840,7 @@ function eme_send_event_mail( $post_data ) {
         }
         $loop_mailing_name = $count_event_ids > 1 ? $mailing_name . " ($event_id)" : $mailing_name;
 
-        if ( current_user_can( get_option( 'eme_cap_send_other_mails' ) ) ||
-             ( current_user_can( get_option( 'eme_cap_send_mails' ) ) &&
-               ( $event['event_author'] == $current_userid || $event['event_contactperson_id'] == $current_userid ) ) ) {
+        if ( eme_user_can_send_mails_for( $event ) ) {
             $contact       = eme_get_event_contact( $event );
             $contact_email = $contact->user_email;
             $contact_name  = $contact->display_name;

@@ -87,7 +87,7 @@ function eme_actions_early_init() {
             // this is the case for new registrations in the backend
             $event_id = intval( $_POST['event_id'] );
             $event    = eme_get_event( $event_id );
-            if ( eme_user_can_book_for_others( $event ) ) {
+            if ( eme_user_can_book_for( $event ) ) {
                 eme_ajax_people_autocomplete( $event['registration_wp_users_only'] );
             }
         } elseif ( isset( $_POST['booking_id'] ) && isset( $_POST['eme_admin_nonce'] ) ) {
@@ -95,7 +95,7 @@ function eme_actions_early_init() {
             // this is the case for updating a registration in the backend
             $booking_id = intval( $_POST['booking_id'] );
             $event      = eme_get_event_by_booking_id( $booking_id );
-            if ( eme_user_can_book_for_others( $event ) ) {
+            if ( eme_user_can_book_for( $event ) ) {
                 eme_ajax_people_autocomplete( $event['registration_wp_users_only'] );
             }
         } elseif ( isset( $_POST['membership_id'] ) && is_user_logged_in() ) {
@@ -111,7 +111,7 @@ function eme_actions_early_init() {
         } elseif ( is_user_logged_in() && isset( $_POST['eme_event_ids'] ) ) {
             check_ajax_referer( 'eme_frontend', 'eme_frontend_nonce' );
             $event          = eme_get_event( intval( $_POST['eme_event_ids'][0] ) );
-            if ( ! empty( $event ) && eme_user_can_book_for_others( $event ) ) {
+            if ( ! empty( $event ) && eme_user_can_book_for( $event ) ) {
                 eme_ajax_people_autocomplete( $event['registration_wp_users_only'] );
             }
         } else {
@@ -722,7 +722,7 @@ function eme_del_upload_ajax() {
             eme_delete_uploaded_file( $fname, $id, $type );
         } elseif ( $type === 'members' && current_user_can( get_option( 'eme_cap_edit_members' ) ) ) {
             eme_delete_uploaded_file( $fname, $id, $type );
-        } elseif ( $type === 'bookings' && eme_user_can_book_for_others( eme_get_event_by_booking_id( $id ) ) ) {
+        } elseif ( $type === 'bookings' && eme_user_can_book_for( eme_get_event_by_booking_id( $id ) ) ) {
             eme_delete_uploaded_file( $fname, $id, $type );
         }
     }

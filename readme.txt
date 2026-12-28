@@ -103,7 +103,7 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
-= 3.4.6 (2026/12/) =
+= 3.4.6 (2026/12/28) =
 * Stricter security checks for managing bookings
   Credit goes to Agit Dut
 

@@ -154,7 +154,7 @@ function eme_add_multibooking_form( $events, $template_id_header = 0, $template_
         }
     }
 
-    if ( eme_user_can_book_for_others( $event ) ) {
+    if ( eme_user_can_book_for( $event ) ) {
         $search_tables = get_option( 'eme_autocomplete_sources' );
         if ( $search_tables != 'none' ) {
             wp_enqueue_script( 'eme-autocomplete-form' );
@@ -1262,7 +1262,7 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
         $bookerFirstName = '';
         $bookerEmail     = '';
         // who is allowed to make this booking for somebody else? (backend, event editors, author/contact person)
-        $allow_book_for_others = eme_user_can_book_for_others( $event );
+        $allow_book_for_others = eme_user_can_book_for( $event );
         // just an extra safety check that a user in admin has the needed rights
         if ( $eme_is_backend_request && ! $allow_book_for_others ) {
             // same right the backend booking pages require

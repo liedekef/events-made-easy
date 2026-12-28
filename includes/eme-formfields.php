@@ -2061,7 +2061,7 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
         $current_user = wp_get_current_user();
         // those who may book for somebody else may always clear the name fields; on guest-allowed events
         // a logged-in user may clear them too (to register somebody unlinked), but not on WP-users-only events
-        if ( eme_user_can_book_for_others( $event ) || ! $registration_wp_users_only ) {
+        if ( eme_user_can_book_for( $event ) || ! $registration_wp_users_only ) {
             $allow_clear = true;
         }
     } else {
@@ -3039,7 +3039,7 @@ function eme_replace_extra_multibooking_formfields_placeholders( $form_id, $form
         $fetched      = eme_get_person_by_wp_id( $current_user->ID );
         $person       = $fetched ?: eme_fake_person_by_wp_id( $current_user->ID );
         // only people who are allowed to book for somebody else may clear the name fields
-        if ( eme_user_can_book_for_others( $event ) ) {
+        if ( eme_user_can_book_for( $event ) ) {
             $allow_clear = true;
         }
     }

@@ -6436,13 +6436,20 @@ function eme_ajax_manage_bookings() {
         $refund = 0;
     }
 
+    $is_approve_action = in_array( $do_action, [ 'approveBooking', 'markpaidandapprove' ], true );
+    $all_cap           = $is_approve_action ? 'eme_cap_approve' : 'eme_cap_registrations';
+    $can_manage_all    = current_user_can( get_option( $all_cap ) );
     if ( eme_is_integer_array( $ids_arr ) ) {
-        $allowed_ids = [];
-        foreach ( $ids_arr as $booking_id ) {
-            $booking = eme_get_booking( $booking_id );
-            $event   = empty( $booking ) ? [] : eme_get_event( $booking['event_id'] );
-            if ( eme_user_can_manage_event_bookings( $event ) ) {
-                $allowed_ids[] = $booking_id;
+        if ( $can_manage_all ) {
+            $allowed_ids = $ids_arr;
+        } else {
+            $allowed_ids = [];
+            foreach ( $ids_arr as $booking_id ) {
+                $booking = eme_get_booking( $booking_id );
+                $event   = empty( $booking ) ? [] : eme_get_event( $booking['event_id'] );
+                if ( eme_user_can_manage_event_bookings( $event, $do_action ) ) {
+                    $allowed_ids[] = $booking_id;
+                }
             }
         }
         if ( empty( $allowed_ids ) ) {

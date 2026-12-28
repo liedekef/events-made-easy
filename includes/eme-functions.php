@@ -1165,11 +1165,13 @@ function eme_user_can_book_for_others( $event ) {
         ( (int) $event['event_author'] === $current_userid || (int) $event['event_contactperson_id'] === $current_userid );
 }
 
-function eme_user_can_manage_event_bookings( $event ) {
+function eme_user_can_manage_event_bookings( $event, $action = '' ) {
     if ( ! is_user_logged_in() ) {
         return false;
     }
-    if ( current_user_can( get_option( 'eme_cap_registrations' ) ) || current_user_can( get_option( 'eme_cap_approve' ) ) ) {
+    $is_approve_action = in_array( $action, [ 'approveBooking', 'markpaidandapprove' ], true );
+    $all_cap           = $is_approve_action ? 'eme_cap_approve' : 'eme_cap_registrations';
+    if ( current_user_can( get_option( $all_cap ) ) ) {
         return true;
     }
     if ( empty( $event ) || ! is_array( $event ) ) {
@@ -1179,7 +1181,8 @@ function eme_user_can_manage_event_bookings( $event ) {
     if ( (int) ( $event['event_author'] ?? 0 ) !== $current_userid && (int) ( $event['event_contactperson_id'] ?? 0 ) !== $current_userid ) {
         return false;
     }
-    return current_user_can( get_option( 'eme_cap_author_registrations' ) ) || current_user_can( get_option( 'eme_cap_author_approve' ) );
+    $author_cap = $is_approve_action ? 'eme_cap_author_approve' : 'eme_cap_author_registrations';
+    return current_user_can( get_option( $author_cap ) );
 }
 
 function eme_rsvp_checkurl( $booking_id ) {

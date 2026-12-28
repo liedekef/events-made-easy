@@ -827,40 +827,40 @@ msgstr "Het format van de volledige naam van een persoon. Er kunnen en moeten sl
 msgid "People Settings"
 msgstr "Personeninstellingen"
 
-#: includes/eme-mailer.php:2954
+#: includes/eme-mailer.php:2972
 msgid "Stop repeating after (optional):"
 msgstr "Stoppen met herhalen na (optioneel):"
 
-#: includes/eme-mailer.php:2949
+#: includes/eme-mailer.php:2967
 msgid "In these months:"
 msgstr "In deze maanden:"
 
-#: includes/eme-mailer.php:2939
+#: includes/eme-mailer.php:2957
 msgid "on the"
 msgstr "op de"
 
-#: includes/eme-mailer.php:2929
+#: includes/eme-mailer.php:2947
 msgid "every"
 msgstr "elke"
 
-#: includes/eme-mailer.php:2928
+#: includes/eme-mailer.php:2946
 msgid "Uses every date picked in the start date field above."
 msgstr "Gebruikt elke datum die is geselecteerd in het startdatumveld hierboven."
 
-#: includes/eme-mailer.php:2924
+#: includes/eme-mailer.php:2942
 msgid "Frequency: "
 msgstr "Frequentie: "
 
-#: includes/eme-mailer.php:2921
+#: includes/eme-mailer.php:2939
 msgid "(each time it finishes sending, the next occurrence gets planned automatically)"
 msgstr "(elke keer dat het klaar is met verzenden, wordt de volgende keer automatisch gepland)"
 
-#: includes/eme-mailer.php:2919
+#: includes/eme-mailer.php:2937
 msgid "Repeat this mailing"
 msgstr "Deze mailing herhalen"
 
-#: includes/eme-mailer.php:2684
-#: includes/eme-mailer.php:2857
+#: includes/eme-mailer.php:2704
+#: includes/eme-mailer.php:2875
 msgid "The mailing has been updated."
 msgstr "De mailing is geüpdatet."
 
@@ -1145,27 +1145,27 @@ msgstr "IMAP bounce handler activeren"
 msgid "IMAP bounce handler"
 msgstr "IMAP bounce-handler"
 
-#: includes/eme-mailer.php:4276
+#: includes/eme-mailer.php:4294
 msgid "Bounced (type %s). Reason: %s"
 msgstr "Gebounced (type %s). Reden: %s"
 
-#: includes/eme-mailer.php:4234
+#: includes/eme-mailer.php:4252
 msgid "IMAP bounce handler is not fully configured."
 msgstr "IMAP bounce-handler is niet volledig geconfigureerd."
 
-#: includes/eme-mailer.php:4227
+#: includes/eme-mailer.php:4245
 msgid "Only the data master can process bounces."
 msgstr "Alleen de gegevens master kan bounces verwerken."
 
-#: includes/eme-mailer.php:4224
+#: includes/eme-mailer.php:4242
 msgid "IMAP bounce handler is not active."
 msgstr "IMAP bounce-handler is niet actief."
 
-#: includes/eme-mailer.php:3526
+#: includes/eme-mailer.php:3544
 msgid "Optional: pick any event(s) whose registrants should be skipped, independent of which event(s) this mailing is about."
 msgstr "Optioneel: kies eventuele evenement(en) waarvan deelnemers overgeslagen moeten worden, onafhankelijk van waar dit mailing over gaat."
 
-#: includes/eme-mailer.php:3521
+#: includes/eme-mailer.php:3539
 msgid "Also exclude emails of people already registered for these other event(s)"
 msgstr "Sluit ook e-mails uit van mensen die al geregistreerd zijn voor deze andere evenement(en)"
 
@@ -1338,7 +1338,7 @@ msgstr "Selecteer deze optie als u hCaptcha wilt gebruiken op de boekings-/annul
 msgid "Send emails to members upon changes being made?"
 msgstr "Stuur e-mails naar leden als er wijzigingen zijn aangebracht?"
 
-#: includes/eme-functions.php:3626
+#: includes/eme-functions.php:3659
 msgid "Invalid column name!"
 msgstr "Ongeldige kolomnaam"
 
@@ -1460,13 +1460,13 @@ msgstr "Goedkeuren van geselecteerde taakaanmeldingen"
 msgid "Send reminders for task signups"
 msgstr "Stuur herinneringen voor taakaanmeldingen"
 
-#: includes/eme-rsvp.php:6976
+#: includes/eme-rsvp.php:6992
 msgid "Attendance noted."
 msgstr "Aanwezigheid genoteerd."
 
-#: includes/eme-rsvp.php:6509
-#: includes/eme-rsvp.php:6519
-#: includes/eme-rsvp.php:6529
+#: includes/eme-rsvp.php:6525
+#: includes/eme-rsvp.php:6535
+#: includes/eme-rsvp.php:6545
 msgid "Nothing done."
 msgstr "Niets uitgevoerd."
 
@@ -2177,7 +2177,7 @@ msgid "There was a problem adding the group"
 msgstr "Er was een probleem bij het toevoegen van de groep"
 
 #: includes/eme-members.php:7170
-#: includes/eme-rsvp.php:6378
+#: includes/eme-rsvp.php:6371
 msgid "Get IBAN"
 msgstr "Verkrijg IBAN"
 
@@ -2318,52 +2318,52 @@ msgstr "Periode"
 msgid "Member deleted"
 msgstr "Lid verwijderd"
 
-#: includes/eme-mailer.php:3996
-#: includes/eme-mailer.php:4030
+#: includes/eme-mailer.php:4014
+#: includes/eme-mailer.php:4048
 msgid "Enter the search text (leave empty to show all)"
 msgstr "Voer de zoektekst in (laat leeg om alles te tonen)"
 
-#: includes/eme-mailer.php:3950
+#: includes/eme-mailer.php:3968
 msgid "Resend selected emails"
 msgstr "Geselecteerde e-mails opnieuw verzenden"
 
-#: includes/eme-mailer.php:3942
+#: includes/eme-mailer.php:3960
 msgid "Filter emails"
 msgstr "Filter e-mails"
 
-#: includes/eme-mailer.php:3939
+#: includes/eme-mailer.php:3957
 msgid "Enter an optional search text"
 msgstr "Voer een optionele zoektekst in"
 
 #. translators: %d is the number of days between automatic archiving
-#: includes/eme-mailer.php:3934
-#: includes/eme-mailer.php:3983
+#: includes/eme-mailer.php:3952
+#: includes/eme-mailer.php:4001
 msgid "Every %d days, old mailings will be archived and old emails will be cleaned up (see the option \"Automatically archive old mailings and remove old emails\" in the GDPR Settings of EME)"
 msgstr "Elke %d dagen worden oude mailings gearchiveerd en worden oude emails opgeschoond (zie de optie \"Oude mailings automatisch archiveren en oude emails verwijderen\" in de AVG-instellingen van EME)"
 
-#: includes/eme-mailer.php:3911
+#: includes/eme-mailer.php:3929
 msgid "Enter any valid mail address"
 msgstr "Voer een geldig e-mailadres in"
 
-#: includes/eme-mailer.php:3850
+#: includes/eme-mailer.php:3868
 msgid "Small remark: the preview mail will not replace booking or attendee related placeholders."
 msgstr "Kleine opmerking: de voorbeeldmail zal boekings- of deelnemergerelateerde placeholders niet vervangen."
 
 #. translators: %s is the URL to the Email settings page
-#: includes/eme-mailer.php:3684
-#: includes/eme-mailer.php:3868
+#: includes/eme-mailer.php:3702
+#: includes/eme-mailer.php:3886
 msgid "Email queueing has been activated but not scheduled. Go in the <a href=\"%s\">Email settings</a> and select a schedule or make sure to run the registered REST API call from system cron with the appropriate options to process the queue."
 msgstr "E-mailwachtrij is geactiveerd maar niet gepland. Ga naar de <a href=\"%s\">E-mailinstellingen</a> en selecteer een schema of zorg ervoor dat u de geregistreerde REST API-aanroep uitvoert vanaf de systeemcron met de juiste opties om de wachtrij te verwerken."
 
-#: includes/eme-mailer.php:3531
+#: includes/eme-mailer.php:3549
 msgid "Only take unpaid bookings into account"
 msgstr "Houd alleen rekening met onbetaalde boekingen"
 
-#: includes/eme-mailer.php:3447
+#: includes/eme-mailer.php:3465
 msgid "All emails"
 msgstr "Alle e-mails"
 
-#: includes/eme-mailer.php:2649
+#: includes/eme-mailer.php:2669
 msgid "Please select at least one recipient."
 msgstr "Selecteer ten minste één ontvanger."
 
@@ -2477,35 +2477,35 @@ msgstr "Lijst met vakanties beheren"
 msgid "Add a new list of holidays"
 msgstr "Voeg een nieuwe lijst met vakanties toe"
 
-#: includes/eme-functions.php:4592
+#: includes/eme-functions.php:4625
 msgid "All selected columns are used for sorting"
 msgstr "Alle geselecteerde kolommen worden gebruikt voor sorteren"
 
-#: includes/eme-functions.php:4590
+#: includes/eme-functions.php:4623
 msgid "Use Ctrl-click to sort on multiple columns"
 msgstr "Gebruik Ctrl-klik om op meerdere kolommen te sorteren"
 
-#: includes/eme-functions.php:4531
+#: includes/eme-functions.php:4564
 msgid "Basic EME Captcha"
 msgstr "Basis EME-captcha"
 
-#: includes/eme-functions.php:4529
+#: includes/eme-functions.php:4562
 msgid "Friendly Captcha"
 msgstr "Friendly Captcha"
 
-#: includes/eme-functions.php:4527
+#: includes/eme-functions.php:4560
 msgid "Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile"
 
-#: includes/eme-functions.php:1490
+#: includes/eme-functions.php:1523
 msgid "Trashed"
 msgstr "Verwijderd"
 
-#: includes/eme-functions.php:1489
+#: includes/eme-functions.php:1522
 msgid "Frontend Draft (unpaid)"
 msgstr "Frontend Draft (onbetaald)"
 
-#: includes/eme-functions.php:1487
+#: includes/eme-functions.php:1520
 msgid "Unlisted (hidden)"
 msgstr "Verborgen"
 
@@ -2646,7 +2646,7 @@ msgid "Events moved to the trash bin"
 msgstr "Evenementen naar de prullenbak verplaatst"
 
 #: includes/eme-events.php:10204
-#: includes/eme-mailer.php:4024
+#: includes/eme-mailer.php:4042
 msgid "Archived mailings"
 msgstr "Gearchiveerde mailings"
 
@@ -2820,7 +2820,7 @@ msgid "Recurrence start date"
 msgstr "Begindatum van de herhaling"
 
 #: includes/eme-events.php:7342
-#: includes/eme-mailer.php:2887
+#: includes/eme-mailer.php:2905
 msgid "Specific months"
 msgstr "Specifieke maanden"
 
@@ -2835,13 +2835,13 @@ msgstr "Je evenement lijkt maar één prijs te hebben, dus je kunt #_SEATS{xx} n
 #. translators: %d is the number of tasks
 #: includes/eme-events.php:6947
 #: includes/eme-events.php:10559
-#: includes/eme-rsvp.php:6308
+#: includes/eme-rsvp.php:6301
 msgid "Task Info: %d tasks"
 msgstr "Taak Info: %d taken"
 
 #: includes/eme-events.php:6912
 #: includes/eme-events.php:10527
-#: includes/eme-rsvp.php:6259
+#: includes/eme-rsvp.php:6252
 msgid "Max (from location):"
 msgstr "Max (van locatie):"
 
@@ -2851,8 +2851,8 @@ msgstr "Max (van locatie):"
 #: includes/eme-events.php:10529
 #: includes/eme-members.php:7139
 #: includes/eme-recurrence.php:769
-#: includes/eme-rsvp.php:6258
-#: includes/eme-rsvp.php:6261
+#: includes/eme-rsvp.php:6251
+#: includes/eme-rsvp.php:6254
 msgid "Max:"
 msgstr "Max:"
 
@@ -3081,8 +3081,8 @@ msgstr "Handmatige invoer"
 
 #: includes/eme-attendances.php:117
 #: includes/eme-events.php:9988
-#: includes/eme-mailer.php:3667
-#: includes/eme-mailer.php:3848
+#: includes/eme-mailer.php:3685
+#: includes/eme-mailer.php:3866
 #: includes/eme-members.php:1781
 #: includes/eme-members.php:1806
 #: includes/eme-people.php:2038
@@ -3194,35 +3194,35 @@ msgstr "Hier kan je extra html footer definiëren, placeholders kunnen niet word
 msgid "Here you can define extra html headers, no placeholders can be used."
 msgstr "Hier kan je extra html headers definiëren, placeholders kunnen niet worden gebruikt."
 
-#: includes/eme-functions.php:3252
+#: includes/eme-functions.php:3285
 msgid "Unknown upload error"
 msgstr "Onbekende upload fout"
 
-#: includes/eme-functions.php:3251
+#: includes/eme-functions.php:3284
 msgid "File upload stopped by extension"
 msgstr "Uploaden van bestanden geweigerd door extensie"
 
-#: includes/eme-functions.php:3250
+#: includes/eme-functions.php:3283
 msgid "Failed to write file to disk"
 msgstr "Kan bestand niet naar schijf schrijven"
 
-#: includes/eme-functions.php:3249
+#: includes/eme-functions.php:3282
 msgid "Missing a temporary folder"
 msgstr "Tijdelijke folder ontbreekt"
 
-#: includes/eme-functions.php:3248
+#: includes/eme-functions.php:3281
 msgid "No file was uploaded"
 msgstr "Er is geen file ge-uploaded"
 
-#: includes/eme-functions.php:3247
+#: includes/eme-functions.php:3280
 msgid "The uploaded file was only partially uploaded"
 msgstr "Het geüploade bestand is slechts gedeeltelijk geüpload"
 
-#: includes/eme-functions.php:3246
+#: includes/eme-functions.php:3279
 msgid "The uploaded file exceeds the MAX_FILE_SIZE directive that was specified in the HTML form"
 msgstr "Het geüploade bestand overschrijdt de MAX_FILE_SIZE-richtlijn die is opgegeven in het HTML-formulier"
 
-#: includes/eme-functions.php:3245
+#: includes/eme-functions.php:3278
 msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini"
 msgstr "Het geüploade bestand overschrijdt de richtlijn upload_max_filesize in php.ini"
 
@@ -3285,12 +3285,12 @@ msgid "Mail format settings"
 msgstr "E-mail format instellingen"
 
 #: includes/eme-events.php:10192
-#: includes/eme-mailer.php:3766
+#: includes/eme-mailer.php:3784
 msgid "Sender email"
 msgstr "Afzender e-mail"
 
 #: includes/eme-events.php:10191
-#: includes/eme-mailer.php:3762
+#: includes/eme-mailer.php:3780
 msgid "Sender name"
 msgstr "Afzender naam"
 
@@ -3384,7 +3384,7 @@ msgstr "Meerdere bestanden uploaden"
 msgid "File upload"
 msgstr "Bestand uploaden"
 
-#: includes/eme-rsvp.php:6170
+#: includes/eme-rsvp.php:6163
 msgid "Anonymous"
 msgstr "Anoniem"
 
@@ -3407,11 +3407,11 @@ msgstr "Geef aan hoeveel tijd (in microseconden, waarbij één microseconde een 
 msgid "Pause between emails"
 msgstr "Pauze tussen e-mails"
 
-#: includes/eme-mailer.php:3627
+#: includes/eme-mailer.php:3645
 msgid "if you selected members, memberships or member groups"
 msgstr "als je leden, lidmaatschappen of leden groepen geselecteerd hebt"
 
-#: includes/eme-mailer.php:3514
+#: includes/eme-mailer.php:3532
 msgid "Exclude people already registered for the selected event(s)"
 msgstr "Mensen uitsluiten die al zijn geregistreerd voor de geselecteerde evenement(en)"
 
@@ -3439,8 +3439,8 @@ msgstr "Elke minuut (EME schema)"
 msgid "Duplicate this template"
 msgstr "Dupliceer deze template"
 
-#: includes/eme-mailer.php:3650
-#: includes/eme-mailer.php:3831
+#: includes/eme-mailer.php:3668
+#: includes/eme-mailer.php:3849
 msgid "Leave empty to send the mail immediately"
 msgstr "Laat leeg om de mail onmiddellijk te versturen"
 
@@ -3711,8 +3711,8 @@ msgstr "Gefeliciteerd met je verjaardag #_PERSONFIRSTNAME"
 msgid "%1$d head of the family accounts + %2$d family members"
 msgstr "%1$d gezinshoofd accounts + %2$d familieleden"
 
-#: includes/eme-mailer.php:3931
-#: includes/eme-mailer.php:3980
+#: includes/eme-mailer.php:3949
+#: includes/eme-mailer.php:3998
 msgid "If you want to archive old mailings and clean up old emails automatically, check the option \"Automatically archive old mailings and remove old emails\" in the GDPR Settings of EME"
 msgstr "Als je oude mailings wilt archiveren en automatisch oude emails wilt opschonen, vink dan de optie \"Automatisch oude mailings archiveren en oude emails verwijderen\" aan in de AVG Instellingen van EME"
 
@@ -3720,29 +3720,29 @@ msgstr "Als je oude mailings wilt archiveren en automatisch oude emails wilt ops
 msgid "Select new start date"
 msgstr "Selecteer een nieuwe startdatum"
 
-#: includes/eme-mailer.php:3990
+#: includes/eme-mailer.php:4008
 msgid "Email queueing is not activated, so sent emails will only be visible in the \"Sent emails\" tab"
 msgstr "Mail queueing is niet geactiveerd, dus verzonden emails zullen alleen zichtbaar zijn in de \"Verzonden emails\" tab"
 
-#: includes/eme-mailer.php:3973
+#: includes/eme-mailer.php:3991
 msgid "Here you can find an overview of all planned, ongoing or completed mailings. For an overview of all emails, check the \"Sent emails\" tab."
 msgstr "Hier vindt je een overzicht van alle geplande, lopende of voltooide mailings. Voor een overzicht van alle e-mails, kijk op de tab \"Verzonden e-mails\"."
 
 #. translators: %s is the default capability name
-#: includes/eme-mailer.php:3696
+#: includes/eme-mailer.php:3714
 #: includes/eme-options.php:1807
 msgid "Send generic emails"
 msgstr "Verzend generieke e-mails"
 
-#: includes/eme-mailer.php:3460
+#: includes/eme-mailer.php:3478
 msgid "Send event related emails"
 msgstr "Verzend evenement gerelateerde e-mails"
 
-#: includes/eme-mailer.php:3926
+#: includes/eme-mailer.php:3944
 msgid "Sent emails"
 msgstr "Verzonden e-mails"
 
-#: includes/eme-mailer.php:3446
+#: includes/eme-mailer.php:3464
 msgid "Mailings archive"
 msgstr "Mailing archief"
 
@@ -3770,7 +3770,7 @@ msgstr "Wijzigingsdatum GDPR"
 msgid "Restore booking and mark pending and awaiting user confirmation"
 msgstr "Boeking herstellen en markeren als in behandeling en in afwachting van gebruikersbevestiging"
 
-#: includes/eme-rsvp.php:6350
+#: includes/eme-rsvp.php:6343
 msgid "(Awaiting user confirmation)"
 msgstr "(Wachtend op bevestiging gebruiker)"
 
@@ -3805,7 +3805,7 @@ msgstr "Beste #_PERSONFULLNAME,<br><br>Je verzoek om #_RESPSEATS-stoel(en) te re
 msgid "Booking for '#_EVENTNAME' requires your confirmation"
 msgstr "Boeking voor '#_EVENTNAME' vereist uw bevestiging"
 
-#: includes/eme-mailer.php:3506
+#: includes/eme-mailer.php:3524
 msgid "Only approved bookings"
 msgstr "Alleen goedgekeurde boekingen"
 
@@ -3881,7 +3881,7 @@ msgstr "niet gelijk aan"
 #: includes/eme-events.php:6906
 #: includes/eme-events.php:10519
 #: includes/eme-events.php:10521
-#: includes/eme-rsvp.php:6254
+#: includes/eme-rsvp.php:6247
 msgid "Absent:"
 msgstr "Afwezig:"
 
@@ -3891,8 +3891,8 @@ msgstr "Afwezig:"
 #: includes/eme-events.php:10512
 #: includes/eme-events.php:10562
 #: includes/eme-events.php:10564
-#: includes/eme-rsvp.php:6249
-#: includes/eme-rsvp.php:6310
+#: includes/eme-rsvp.php:6242
+#: includes/eme-rsvp.php:6303
 msgid "Pending:"
 msgstr "Goed te keuren:"
 
@@ -3957,7 +3957,8 @@ msgid "No payment methods configured yet. Go in the EME payment settings and con
 msgstr "Er zijn nog geen betaalmethoden geconfigureerd. Ga naar de EME-betalingsinstellingen en configureer er een paar."
 
 #: includes/eme-mailer.php:2399
-#: includes/eme-mailer.php:2728
+#: includes/eme-mailer.php:2452
+#: includes/eme-mailer.php:2748
 #: includes/eme-rsvp.php:876
 #: includes/eme-rsvp.php:885
 msgid "Please select at least one event."
@@ -4421,8 +4422,8 @@ msgstr "Inschrijven mislukt."
 #: includes/eme-events.php:8662
 #: includes/eme-locations.php:743
 #: includes/eme-locations.php:857
-#: includes/eme-mailer.php:3612
-#: includes/eme-mailer.php:3796
+#: includes/eme-mailer.php:3630
+#: includes/eme-mailer.php:3814
 #: includes/eme-members.php:3275
 #: includes/eme-templates.php:256
 msgid "Your account has the ability to post unrestricted HTML content here, except javascript."
@@ -4520,7 +4521,8 @@ msgstr "Geen dergelijke locatie"
 #: includes/eme-events.php:1096
 #: includes/eme-events.php:1344
 #: includes/eme-events.php:4862
-#: includes/eme-mailer.php:2416
+#: includes/eme-mailer.php:2404
+#: includes/eme-mailer.php:2457
 #: includes/eme-payments.php:167
 #: includes/eme-rsvp.php:5467
 msgid "No such event"
@@ -4569,7 +4571,7 @@ msgstr "Schakel deze optie in als je Friendly Captcha wilt gebruiken op de boeki
 msgid "Use hCaptcha for forms?"
 msgstr "Gebruik hCaptcha voor formulieren?"
 
-#: includes/eme-functions.php:4525
+#: includes/eme-functions.php:4558
 msgid "hCaptcha"
 msgstr "hCaptcha"
 
@@ -4645,63 +4647,63 @@ msgstr "Als je e-mail naar deze groep wilt kunnen sturen via je mailclient (en n
 msgid "Group email"
 msgstr "Groep e-mail"
 
-#: includes/eme-functions.php:1753
+#: includes/eme-functions.php:1786
 msgid "CFP Franc (Franc Pacifique)"
 msgstr "CFP Frank (Franc Pacifique)"
 
-#: includes/eme-functions.php:1752
+#: includes/eme-functions.php:1785
 msgid "CFA Franc BCEAO"
 msgstr "CFA Franc BCEAO"
 
-#: includes/eme-functions.php:1751
+#: includes/eme-functions.php:1784
 msgid "CFA Franc BEAC"
 msgstr "CFA Franc BEAC"
 
-#: includes/eme-functions.php:1750
+#: includes/eme-functions.php:1783
 msgid "Vanuatu vatu"
 msgstr "Vanuatuaanse vatu"
 
-#: includes/eme-functions.php:1749
+#: includes/eme-functions.php:1782
 msgid "Vietnamese dong"
 msgstr "Vietnamese dong"
 
-#: includes/eme-functions.php:1743
+#: includes/eme-functions.php:1776
 msgid "Rwandan Franc"
 msgstr "Rwandese Frank"
 
-#: includes/eme-functions.php:1742
+#: includes/eme-functions.php:1775
 msgid "Russian Ruble"
 msgstr "Russische Roebel"
 
-#: includes/eme-functions.php:1741
+#: includes/eme-functions.php:1774
 msgid "Paraguayan Guarani"
 msgstr "Paraguayaanse Guarani"
 
-#: includes/eme-functions.php:1735
+#: includes/eme-functions.php:1768
 msgid "Malagasy Ariary"
 msgstr "Malagasi Ariary"
 
-#: includes/eme-functions.php:1734
+#: includes/eme-functions.php:1767
 msgid "South Korean Won"
 msgstr "Zuid-Koreaanse Won"
 
-#: includes/eme-functions.php:1733
+#: includes/eme-functions.php:1766
 msgid "Comoro Franc"
 msgstr "Comoro Frank"
 
-#: includes/eme-functions.php:1727
+#: includes/eme-functions.php:1760
 msgid "Guinean Franc"
 msgstr "Guinese Frank"
 
-#: includes/eme-functions.php:1724
+#: includes/eme-functions.php:1757
 msgid "Djiboutian Franc"
 msgstr "Djiboutiaanse Frank"
 
-#: includes/eme-functions.php:1720
+#: includes/eme-functions.php:1753
 msgid "Chilean Peso"
 msgstr "Chileense Peso"
 
-#: includes/eme-functions.php:1717
+#: includes/eme-functions.php:1750
 msgid "Burundian Franc"
 msgstr "Burundese Frank"
 
@@ -4790,7 +4792,7 @@ msgstr "Voer een geldig e-mailadres in"
 msgid "If you want, select a different membership to transfer this member to: "
 msgstr "Selecteer desgewenst een ander lidmaatschap om dit lid naartoe te verplaatsen: "
 
-#: includes/eme-functions.php:1718
+#: includes/eme-functions.php:1751
 msgid "Brazilian Real"
 msgstr "Braziliaanse Real"
 
@@ -5548,7 +5550,7 @@ msgstr "Selecteer een onderwerptemplate"
 msgid "Send membership related email to selected members"
 msgstr "Verstuur lidmaatschap-gerelateerde e-mail naar geselecteerde leden"
 
-#: includes/eme-mailer.php:3949
+#: includes/eme-mailer.php:3967
 #: includes/eme-members.php:3372
 #: includes/eme-people.php:2012
 #: includes/eme-rsvp.php:5573
@@ -5611,7 +5613,7 @@ msgstr "Google reCAPTCHA site sleutel"
 msgid "Use Google reCAPTCHA for forms?"
 msgstr "Google reCAPTCHA voor formulieren gebruiken?"
 
-#: includes/eme-functions.php:4523
+#: includes/eme-functions.php:4556
 msgid "Google reCAPTCHA"
 msgstr "Google reCAPTCHA"
 
@@ -5837,7 +5839,7 @@ msgstr "Verzoek wijzigen persoonlijke gegevens"
 msgid "Email management"
 msgstr "E-mail beheer"
 
-#: includes/eme-mailer.php:3941
+#: includes/eme-mailer.php:3959
 msgid "Only show failed emails"
 msgstr "Toon alleen mislukte e-mails"
 
@@ -5970,7 +5972,7 @@ msgstr "De opmaak van de tekst die wordt weergegeven wanneer de QR-code van een 
 msgid "no end date"
 msgstr "geen einddatum"
 
-#: includes/eme-mailer.php:3474
+#: includes/eme-mailer.php:3492
 #: includes/eme-rsvp.php:5054
 msgid "Check this box to search through all events and not just future ones."
 msgstr "Vink dit vakje aan om alle evenementen te doorzoeken en niet alleen toekomstige."
@@ -6041,8 +6043,8 @@ msgstr "Optionele aanwezigheid datum en -tijd: "
 msgid "WARNING: This might throw of the limit parameter for the eme_events shortcode if that parameter is used: in case the option to hide RSVP ended events is selected, the number of events shown might be less than indicated with the limit option."
 msgstr "WAARSCHUWING: dit zou de limit parameter voor de eme_events shortcode kunnen genereren als die parameter wordt gebruikt: in het geval dat de optie om rsvp beëindigde evenementen te verbergen is geselecteerd, kan het aantal getoonde events minder zijn dan aangegeven met de limit optie."
 
-#: includes/eme-functions.php:3335
-#: includes/eme-functions.php:3397
+#: includes/eme-functions.php:3368
+#: includes/eme-functions.php:3430
 msgid "Illegal filename."
 msgstr "Ongeldige filenaam."
 
@@ -6274,7 +6276,7 @@ msgstr "CSV lijst bevat niet"
 #. translators: %d is the number of waiting list seats
 #: includes/eme-events.php:6919
 #: includes/eme-events.php:10534
-#: includes/eme-rsvp.php:6267
+#: includes/eme-rsvp.php:6260
 msgid "(%d waiting list seats included)"
 msgstr "(%d plaatsen op de wachtlijst inbegrepen)"
 
@@ -6330,7 +6332,7 @@ msgstr "Mercado Pago live of test"
 msgid "Mercado Pago"
 msgstr "Mercado Pago"
 
-#: includes/eme-functions.php:1715
+#: includes/eme-functions.php:1748
 msgid "Argentine Peso"
 msgstr "Argentijnse Peso"
 
@@ -6352,19 +6354,19 @@ msgstr "Resterend"
 msgid "Online only"
 msgstr "Alleen online"
 
-#: includes/eme-rsvp.php:6905
+#: includes/eme-rsvp.php:6921
 msgid "There was a problem refunding the payment, please check your logs."
 msgstr "Er is een probleem opgetreden bij het terugbetalen van de betaling. Controleer je logbestanden."
 
-#: includes/eme-rsvp.php:6674
-#: includes/eme-rsvp.php:6775
-#: includes/eme-rsvp.php:7021
+#: includes/eme-rsvp.php:6690
+#: includes/eme-rsvp.php:6791
+#: includes/eme-rsvp.php:7037
 msgid "The action has been executed successfully but there were some problems sending mail and refunding the payment."
 msgstr "De actie is met succes uitgevoerd, maar er waren enkele problemen bij het verzenden van e-mail en het terugbetalen van de betaling."
 
-#: includes/eme-rsvp.php:6669
-#: includes/eme-rsvp.php:6770
-#: includes/eme-rsvp.php:7016
+#: includes/eme-rsvp.php:6685
+#: includes/eme-rsvp.php:6786
+#: includes/eme-rsvp.php:7032
 msgid "The action has been executed successfully but there were some problems refunding the payment."
 msgstr "De actie is met succes uitgevoerd, maar er waren enkele problemen met het terugbetalen van de betaling."
 
@@ -6572,12 +6574,12 @@ msgstr "Lid van"
 msgid "This person is already a member, but has not paid yet. Please click <a href=\"%s\">here</a> to complete the payment process."
 msgstr "Deze persoon is al lid, maar heeft nog niet betaald. Klik <a href=\"%s\">hier</a> om het betalingsproces te voltooien."
 
-#: includes/eme-mailer.php:4005
+#: includes/eme-mailer.php:4023
 msgid "Archive selected mailings"
 msgstr "Archiveer geselecteerde mailings"
 
-#: includes/eme-mailer.php:4006
-#: includes/eme-mailer.php:4038
+#: includes/eme-mailer.php:4024
+#: includes/eme-mailer.php:4056
 msgid "Delete selected mailings"
 msgstr "Verwijder geselecteerde mailings"
 
@@ -6621,8 +6623,8 @@ msgstr "Zoek op betalings-ID"
 msgid "Recipient name"
 msgstr "Naam ontvanger"
 
-#: includes/eme-mailer.php:3652
-#: includes/eme-mailer.php:3833
+#: includes/eme-mailer.php:3670
+#: includes/eme-mailer.php:3851
 msgid "(multiple dates can be selected, in which case the mailing will be planned on each selected date and time)"
 msgstr "(meerdere datums kunnen worden geselecteerd, in welk geval de mailing op elke geselecteerde datum en tijd wordt gepland)"
 
@@ -7253,11 +7255,11 @@ msgstr "Deze link is niet (of niet langer) geldig."
 msgid "When choosing 'custom' as PDF size, please specify width and height."
 msgstr "Wanneer je 'aangepast' als PDF-grootte kiest, geef dan breedte en hoogte op."
 
-#: includes/eme-mailer.php:2499
+#: includes/eme-mailer.php:2519
 msgid "No default sender defined and no event contact email found, bailing out"
 msgstr "Geen standaard afzender gedefinieerd en geen evenement contact e-mail gevonden"
 
-#: includes/eme-functions.php:1730
+#: includes/eme-functions.php:1763
 msgid "Indian Rupee"
 msgstr "Indian Rupee"
 
@@ -7436,8 +7438,8 @@ msgstr "Deze optie definieert de opmaak van de boodschap die getoond wordt als e
 msgid "Cancelled payment format"
 msgstr "Betaling geannuleerd opmaak"
 
-#: includes/eme-mailer.php:3634
-#: includes/eme-mailer.php:3815
+#: includes/eme-mailer.php:3652
+#: includes/eme-mailer.php:3833
 msgid "Optionally add attachments to your mailing"
 msgstr "Voeg optioneel bijlagen toe aan de mailing"
 
@@ -7490,8 +7492,8 @@ msgstr "Voeg optioneel bijlagen toe aan de e-mail wanneer een nieuwe boeking gem
 #: includes/eme-events.php:7783
 #: includes/eme-events.php:7972
 #: includes/eme-events.php:8336
-#: includes/eme-mailer.php:3638
-#: includes/eme-mailer.php:3819
+#: includes/eme-mailer.php:3656
+#: includes/eme-mailer.php:3837
 #: includes/eme-members.php:2737
 #: includes/eme-members.php:2897
 #: includes/eme-members.php:2984
@@ -7507,8 +7509,8 @@ msgstr "Verwijder bijlagen"
 #: includes/eme-events.php:7971
 #: includes/eme-events.php:8335
 #: includes/eme-events.php:9991
-#: includes/eme-mailer.php:3637
-#: includes/eme-mailer.php:3818
+#: includes/eme-mailer.php:3655
+#: includes/eme-mailer.php:3836
 #: includes/eme-members.php:2736
 #: includes/eme-members.php:2896
 #: includes/eme-members.php:2983
@@ -7569,7 +7571,7 @@ msgstr "RSVP annulatie afsluiting vooraleer evenement begint"
 msgid "You can pay via %s. If you wish to do so, click the button below."
 msgstr "Je kan betalen via %s. Als je dit wenst te doen, klik dan op onderstaande knop."
 
-#: includes/eme-functions.php:3292
+#: includes/eme-functions.php:3325
 msgid "Failure creating upload dir, please check your permissions."
 msgstr "Probleem bij het aanmaken van de upload folder, kijk de folder rechten na."
 
@@ -7941,22 +7943,22 @@ msgstr "Verstuur e-mails voor nieuwe boeking?"
 msgid "Add booking"
 msgstr "Voeg boeking toe"
 
-#: includes/eme-mailer.php:3662
-#: includes/eme-mailer.php:3843
+#: includes/eme-mailer.php:3680
+#: includes/eme-mailer.php:3861
 msgid "When sending a mail to all EME people or certain groups, it is by default only sent to the people who have indicated they want to receive mass mailings. If you need to send the mail to all the persons regardless their massmail setting, check this option."
 msgstr "Als je een een e-mail stuurt naar alle EME personen of bepaalde groepen, dan wordt deze standaard enkel verstuurd naar personen die hebben aangeduid massmailings te willen ontvangen. Als je een mail moet sturen naar alle personen in EME of in de groep ongeacht deze instelling, vink dan deze optie aan."
 
-#: includes/eme-mailer.php:3660
-#: includes/eme-mailer.php:3841
+#: includes/eme-mailer.php:3678
+#: includes/eme-mailer.php:3859
 msgid "Ignore massmail setting:"
 msgstr "Negeer massmail instelling:"
 
-#: includes/eme-mailer.php:3507
+#: includes/eme-mailer.php:3525
 msgid "Only pending bookings"
 msgstr "Enkel goed te keuren boekingen"
 
 #: includes/eme-events.php:10629
-#: includes/eme-rsvp.php:6284
+#: includes/eme-rsvp.php:6277
 msgid "Add booking for this event"
 msgstr "Voeg boeking toe voor dit evenement"
 
@@ -8885,7 +8887,7 @@ msgid "The following bookings have been cancelled:"
 msgstr "De volgende registraties zijn geannuleerd:"
 
 #: includes/eme-events.php:10631
-#: includes/eme-rsvp.php:6286
+#: includes/eme-rsvp.php:6279
 msgid "Password protected"
 msgstr "Beschermd met wachtwoord"
 
@@ -8894,8 +8896,8 @@ msgstr "Beschermd met wachtwoord"
 msgid "Filter on member status"
 msgstr "Filter op leden status"
 
-#: includes/eme-rsvp.php:6595
-#: includes/eme-rsvp.php:6712
+#: includes/eme-rsvp.php:6611
+#: includes/eme-rsvp.php:6728
 msgid "Hint: for a booking on the waiting list, the only allowed action is to move it off the waiting list."
 msgstr "Hint: voor een boeking op de wachtlijst, de enige toegelaten actie om terug van de wachtlijst af te halen."
 
@@ -8945,7 +8947,7 @@ msgstr "Als dit op automatisch staat en het lidmaatschap is betaald, zal de stat
 msgid "Warning: membership is not paid for, so automatic status calculation will not happen!"
 msgstr "Waarschuwing: lidmaatschap is niet betaald, dus automatische berekening van de status zal niet gebeuren!"
 
-#: includes/eme-functions.php:1498
+#: includes/eme-functions.php:1531
 #: includes/eme-members.php:2206
 #: includes/eme-members.php:2211
 msgid "Grace period"
@@ -9005,32 +9007,32 @@ msgstr "Lid toegevoegd, maar er waren problemen bij het uploaden van bestanden"
 msgid "The location details have changed. Please verify the coordinates and press Save when done"
 msgstr "De locatiegegevens zijn veranderd. Verifieer de coordinaten en sla de wijzigingen op"
 
-#: includes/eme-functions.php:3438
+#: includes/eme-functions.php:3471
 msgid "Errors encountered while uploading files"
 msgstr "Er waren problemen bij het uploaden van bestanden"
 
-#: includes/eme-functions.php:3369
-#: includes/eme-functions.php:3431
+#: includes/eme-functions.php:3402
+#: includes/eme-functions.php:3464
 msgid "Upload failed."
 msgstr "Uploaden gefaald."
 
-#: includes/eme-functions.php:3363
-#: includes/eme-functions.php:3425
+#: includes/eme-functions.php:3396
+#: includes/eme-functions.php:3458
 msgid "Incorrect file type."
 msgstr "Foutief bestandstype."
 
-#: includes/eme-functions.php:3347
-#: includes/eme-functions.php:3409
+#: includes/eme-functions.php:3380
+#: includes/eme-functions.php:3442
 msgid "File too large."
 msgstr "Bestand te groot."
 
-#: includes/eme-functions.php:3341
-#: includes/eme-functions.php:3403
+#: includes/eme-functions.php:3374
+#: includes/eme-functions.php:3436
 msgid "File already exists."
 msgstr "Bestand bestaat reeds."
 
-#: includes/eme-functions.php:3327
-#: includes/eme-functions.php:3389
+#: includes/eme-functions.php:3360
+#: includes/eme-functions.php:3422
 msgid "File upload is required."
 msgstr "Bestand uploaden is vereist."
 
@@ -9137,7 +9139,7 @@ msgstr "Toon inhoud prullenbak"
 msgid "Show regular content"
 msgstr "Toon de gewone inhoud"
 
-#: includes/eme-mailer.php:4026
+#: includes/eme-mailer.php:4044
 msgid "Here you can find an overview of all archived mailings"
 msgstr "Hier kan je een overzicht vinden van alle gearchiveerde mailings"
 
@@ -9390,15 +9392,15 @@ msgstr "PHP datum/tijd functies hebben geen optie om minuten zonder \"eerste\" n
 msgid "Stay on edit page after save?"
 msgstr "Blijf in de edit-pagina na opslaan wijzigingen?"
 
-#: includes/eme-mailer.php:3479
+#: includes/eme-mailer.php:3497
 msgid "Remark: if you select multiple events, a mailing will be created for each selected event"
 msgstr "Opmerking: als je meerdere evenementen selecteert, zal een mailing aangemaakt worden per event"
 
-#: includes/eme-mailer.php:3896
+#: includes/eme-mailer.php:3914
 msgid "Remark: the list of recipients below is just an indication based on the moment the mailing was created. Just before the mailing will actually start, this list will be refreshed based on the conditions the mailing was created with."
 msgstr "Opmerking: de lijst van ontvangers hieronder is enkel een indicatie gebaseerd op het moment dat de mailing aangemaakt werd. Juist vooraleer de mailing effectief begint zal deze lijst ge-updated worden gebaseerd op de voorwaarden waarmee de mailing aangemaakt was."
 
-#: includes/eme-mailer.php:2769
+#: includes/eme-mailer.php:2789
 msgid "Please select the type of mail to be sent."
 msgstr "Selecteer het type e-email dat je wil zenden."
 
@@ -9700,38 +9702,38 @@ msgstr "Gearchiveerd"
 msgid "Archive"
 msgstr "Archiveer"
 
-#: includes/eme-mailer.php:3808
+#: includes/eme-mailer.php:3826
 msgid "members"
 msgstr "leden"
 
-#: includes/eme-mailer.php:3627
-#: includes/eme-mailer.php:3808
+#: includes/eme-mailer.php:3645
+#: includes/eme-mailer.php:3826
 msgid "Member placeholders"
 msgstr "Leden-placeholders"
 
-#: includes/eme-mailer.php:3807
+#: includes/eme-mailer.php:3825
 msgid "People or groups"
 msgstr "Personen of groepen"
 
-#: includes/eme-mailer.php:3570
-#: includes/eme-mailer.php:3738
+#: includes/eme-mailer.php:3588
+#: includes/eme-mailer.php:3756
 msgid "Send to a number of member groups"
 msgstr "Verzenden naar een aantal ledengroepen"
 
-#: includes/eme-mailer.php:3628
-#: includes/eme-mailer.php:3809
+#: includes/eme-mailer.php:3646
+#: includes/eme-mailer.php:3827
 msgid "You can also use any shortcode you want."
 msgstr "Je kan ook elke shortcode gebruiken die je wil."
 
-#: includes/eme-mailer.php:3493
+#: includes/eme-mailer.php:3511
 msgid "Email to people and/or groups registered in EME"
 msgstr "E-mail personen en/of groepen geregistreerd in EME"
 
-#: includes/eme-mailer.php:2696
+#: includes/eme-mailer.php:2716
 msgid "The following persons will not receive the mail:"
 msgstr "De volgende personen zullen de e-mail niet ontvangen:"
 
-#: includes/eme-mailer.php:2694
+#: includes/eme-mailer.php:2714
 msgid "The mailing has been put on the queue, but not all persons will receive it."
 msgstr "De mailing is in de queue gezet, maar niet iedereen zal deze ontvangen."
 
@@ -9911,8 +9913,8 @@ msgstr "Tekst"
 msgid "Resend the mail for pending members"
 msgstr "Stuur nogmaals de e-mail voor nog goed te keuren leden"
 
-#: includes/eme-mailer.php:2701
-#: includes/eme-mailer.php:2871
+#: includes/eme-mailer.php:2721
+#: includes/eme-mailer.php:2889
 msgid "Email to the following persons has not been sent:"
 msgstr "De mail is niet verstuurd naar de volgende personen:"
 
@@ -10053,19 +10055,19 @@ msgstr "Aantal actieve leden"
 msgid "Reuse"
 msgstr "Herbruik"
 
-#: includes/eme-mailer.php:3561
-#: includes/eme-mailer.php:3730
+#: includes/eme-mailer.php:3579
+#: includes/eme-mailer.php:3748
 msgid "Send to a number of members"
 msgstr "Verzenden naar een aantal leden"
 
-#: includes/eme-mailer.php:3541
-#: includes/eme-mailer.php:3713
+#: includes/eme-mailer.php:3559
+#: includes/eme-mailer.php:3731
 msgid "Send to a number of people"
 msgstr "Verzenden naar een aantal personen"
 
 #: includes/eme-events.php:10181
-#: includes/eme-mailer.php:3671
-#: includes/eme-mailer.php:3853
+#: includes/eme-mailer.php:3689
+#: includes/eme-mailer.php:3871
 msgid "Send email"
 msgstr "Verstuur e-mail"
 
@@ -10187,7 +10189,7 @@ msgid "Report"
 msgstr "Rapport"
 
 #: includes/eme-events.php:10198
-#: includes/eme-functions.php:2409
+#: includes/eme-functions.php:2442
 msgid "Extra info"
 msgstr "Extra info"
 
@@ -10195,89 +10197,89 @@ msgstr "Extra info"
 msgid "Planned execution time"
 msgstr "Geplande uitvoeringstijd"
 
-#: includes/eme-mailer.php:3970
+#: includes/eme-mailer.php:3988
 msgid "Mailings overview"
 msgstr "Overzicht mailings"
 
-#: includes/eme-mailer.php:3649
-#: includes/eme-mailer.php:3830
+#: includes/eme-mailer.php:3667
+#: includes/eme-mailer.php:3848
 msgid "Start date and time: "
 msgstr "Start datum en tijd: "
 
-#: includes/eme-mailer.php:3648
-#: includes/eme-mailer.php:3829
+#: includes/eme-mailer.php:3666
+#: includes/eme-mailer.php:3847
 msgid "Mailing name: "
 msgstr "Mailing naam: "
 
-#: includes/eme-mailer.php:3647
-#: includes/eme-mailer.php:3828
+#: includes/eme-mailer.php:3665
+#: includes/eme-mailer.php:3846
 msgid "Set mailing name and start date and time"
 msgstr "Mailingnaam en startdatum en starttijd"
 
-#: includes/eme-mailer.php:3579
-#: includes/eme-mailer.php:3747
+#: includes/eme-mailer.php:3597
+#: includes/eme-mailer.php:3765
 msgid "Send to active members belonging to"
 msgstr "Verzenden naar actieve leden die behoren tot"
 
-#: includes/eme-mailer.php:3551
-#: includes/eme-mailer.php:3721
+#: includes/eme-mailer.php:3569
+#: includes/eme-mailer.php:3739
 msgid "Send to a number of groups"
 msgstr "Verzenden naar een aantal groepen"
 
-#: includes/eme-mailer.php:3706
+#: includes/eme-mailer.php:3724
 msgid "Deselect this to select specific groups and/or memberships for your mailing"
 msgstr "Vink deze optie af om specifieke groepen en/of leden te selecteren voor je mailing"
 
-#: includes/eme-mailer.php:3702
+#: includes/eme-mailer.php:3720
 msgid "Send to all EME people"
 msgstr "Verzend naar alle mensen in EME"
 
-#: includes/eme-mailer.php:3701
+#: includes/eme-mailer.php:3719
 msgid "Target audience:"
 msgstr "Doelpubliek:"
 
-#: includes/eme-mailer.php:3697
+#: includes/eme-mailer.php:3715
 msgid "Use the below form to send a generic mail. Don't forget to use the #_UNSUB_URL for unsubscribe possibility."
 msgstr "Gebruik het formulier hieronder om een algemene e-mail te versturen. Vergeet niet om #_UNSUB_URL te gebruiken zodat mensen kunnen uitschrijven."
 
-#: includes/eme-mailer.php:3912
+#: includes/eme-mailer.php:3930
 msgid "Send Email"
 msgstr "Stuur een e-mail"
 
-#: includes/eme-mailer.php:3594
-#: includes/eme-mailer.php:3604
-#: includes/eme-mailer.php:3787
+#: includes/eme-mailer.php:3612
+#: includes/eme-mailer.php:3622
+#: includes/eme-mailer.php:3805
 msgid "Or enter your own: "
 msgstr "Of vul je eigen in: "
 
-#: includes/eme-mailer.php:3448
+#: includes/eme-mailer.php:3466
 msgid "Test email"
 msgstr "Test e-mail"
 
 #: includes/eme-events.php:10203
-#: includes/eme-mailer.php:3445
+#: includes/eme-mailer.php:3463
 msgid "Mailings"
 msgstr "Mailings"
 
-#: includes/eme-mailer.php:3444
+#: includes/eme-mailer.php:3462
 msgid "Generic email"
 msgstr "Generieke e-mail"
 
-#: includes/eme-mailer.php:3443
+#: includes/eme-mailer.php:3461
 msgid "Event related email"
 msgstr "Evenement gerelateerde e-mail"
 
-#: includes/eme-mailer.php:2867
+#: includes/eme-mailer.php:2885
 msgid "Only emails for events you have the right to send emails for have been sent."
 msgstr "Er zijn enkel e-mails verzonden voor de evenementen waarvoor je het recht hebt om e-mails te verzenden."
 
-#: includes/eme-mailer.php:2687
-#: includes/eme-mailer.php:2860
+#: includes/eme-mailer.php:2707
+#: includes/eme-mailer.php:2878
 msgid "The mailing has been planned."
 msgstr "De mailing is ingepland."
 
 #: includes/eme-mailer.php:2346
-#: includes/eme-mailer.php:2409
+#: includes/eme-mailer.php:2417
 msgid "Please select a person to send the preview mail to."
 msgstr "Selecteer een persoon om de preview e-mail naar toe te sturen."
 
@@ -10358,7 +10360,7 @@ msgstr "Telefoonnummer"
 msgid "Any group"
 msgstr "Elke groep"
 
-#: includes/eme-mailer.php:3892
+#: includes/eme-mailer.php:3910
 #: includes/eme-tasks.php:623
 msgid "Person name"
 msgstr "Persoonsnaam"
@@ -10428,16 +10430,16 @@ msgstr "Gebruik EME captcha voor formulieren?"
 
 #: includes/eme-members.php:7450
 #: includes/eme-members.php:7603
-#: includes/eme-rsvp.php:6595
-#: includes/eme-rsvp.php:6627
-#: includes/eme-rsvp.php:6659
-#: includes/eme-rsvp.php:6712
-#: includes/eme-rsvp.php:6727
-#: includes/eme-rsvp.php:6760
-#: includes/eme-rsvp.php:6834
-#: includes/eme-rsvp.php:6874
-#: includes/eme-rsvp.php:6907
-#: includes/eme-rsvp.php:7006
+#: includes/eme-rsvp.php:6611
+#: includes/eme-rsvp.php:6643
+#: includes/eme-rsvp.php:6675
+#: includes/eme-rsvp.php:6728
+#: includes/eme-rsvp.php:6743
+#: includes/eme-rsvp.php:6776
+#: includes/eme-rsvp.php:6850
+#: includes/eme-rsvp.php:6890
+#: includes/eme-rsvp.php:6923
+#: includes/eme-rsvp.php:7022
 #: includes/eme-tasks.php:2284
 #: includes/eme-tasks.php:2306
 #: includes/eme-tasks.php:2326
@@ -10446,15 +10448,15 @@ msgstr "Er was een probleem met het uitvoeren van de actie, consulteer uw logs."
 
 #: includes/eme-members.php:7446
 #: includes/eme-members.php:7599
-#: includes/eme-rsvp.php:6591
-#: includes/eme-rsvp.php:6623
-#: includes/eme-rsvp.php:6664
-#: includes/eme-rsvp.php:6708
-#: includes/eme-rsvp.php:6765
-#: includes/eme-rsvp.php:6830
-#: includes/eme-rsvp.php:6870
-#: includes/eme-rsvp.php:6911
-#: includes/eme-rsvp.php:7011
+#: includes/eme-rsvp.php:6607
+#: includes/eme-rsvp.php:6639
+#: includes/eme-rsvp.php:6680
+#: includes/eme-rsvp.php:6724
+#: includes/eme-rsvp.php:6781
+#: includes/eme-rsvp.php:6846
+#: includes/eme-rsvp.php:6886
+#: includes/eme-rsvp.php:6927
+#: includes/eme-rsvp.php:7027
 msgid "The action has been executed successfully but there were some problems while sending mail."
 msgstr "De actie is uitgevoerd maar er waren problemen bij het versturen van de e-mail."
 
@@ -10464,17 +10466,17 @@ msgstr "De actie is uitgevoerd maar er waren problemen bij het versturen van de 
 #: includes/eme-members.php:7596
 #: includes/eme-members.php:7619
 #: includes/eme-members.php:7632
-#: includes/eme-rsvp.php:6588
-#: includes/eme-rsvp.php:6620
-#: includes/eme-rsvp.php:6661
-#: includes/eme-rsvp.php:6705
-#: includes/eme-rsvp.php:6725
-#: includes/eme-rsvp.php:6762
-#: includes/eme-rsvp.php:6827
-#: includes/eme-rsvp.php:6867
-#: includes/eme-rsvp.php:6913
-#: includes/eme-rsvp.php:6964
-#: includes/eme-rsvp.php:7008
+#: includes/eme-rsvp.php:6604
+#: includes/eme-rsvp.php:6636
+#: includes/eme-rsvp.php:6677
+#: includes/eme-rsvp.php:6721
+#: includes/eme-rsvp.php:6741
+#: includes/eme-rsvp.php:6778
+#: includes/eme-rsvp.php:6843
+#: includes/eme-rsvp.php:6883
+#: includes/eme-rsvp.php:6929
+#: includes/eme-rsvp.php:6980
+#: includes/eme-rsvp.php:7024
 #: includes/eme-tasks.php:2282
 #: includes/eme-tasks.php:2304
 #: includes/eme-tasks.php:2324
@@ -10889,16 +10891,16 @@ msgstr "Ingepland"
 msgid "Create holidays list"
 msgstr "Maak lijst van vakantiedagen aan"
 
-#: includes/eme-functions.php:2411
+#: includes/eme-functions.php:2444
 msgid "Group"
 msgstr "Groep"
 
-#: includes/eme-functions.php:1499
+#: includes/eme-functions.php:1532
 #: includes/eme-members.php:738
 msgid "Expired"
 msgstr "Vervallen"
 
-#: includes/eme-functions.php:1497
+#: includes/eme-functions.php:1530
 #: includes/eme-members.php:757
 msgid "Active"
 msgstr "Actief"
@@ -11040,24 +11042,24 @@ msgstr "Elke"
 
 #: includes/eme-discounts.php:710
 #: includes/eme-events.php:9069
-#: includes/eme-mailer.php:3581
-#: includes/eme-mailer.php:3749
+#: includes/eme-mailer.php:3599
+#: includes/eme-mailer.php:3767
 msgid "Select one or more memberships"
 msgstr "Selecteer één of meerdere lidmaatschappen"
 
 #: includes/eme-events.php:9064
 #: includes/eme-events.php:9074
-#: includes/eme-mailer.php:3552
-#: includes/eme-mailer.php:3572
-#: includes/eme-mailer.php:3723
-#: includes/eme-mailer.php:3740
+#: includes/eme-mailer.php:3570
+#: includes/eme-mailer.php:3590
+#: includes/eme-mailer.php:3741
+#: includes/eme-mailer.php:3758
 #: includes/eme-people.php:2669
 #: includes/eme-tasks.php:1080
 msgid "Select one or more groups"
 msgstr "Selecteer één of meerdere groepen"
 
 #: includes/eme-events.php:10201
-#: includes/eme-mailer.php:3890
+#: includes/eme-mailer.php:3908
 msgid "Mailing report"
 msgstr "Mailing rapport"
 
@@ -11146,7 +11148,7 @@ msgstr "Voeg een nieuw evenement toe"
 
 #: includes/eme-formfields.php:3893
 #: includes/eme-formfields.php:3900
-#: includes/eme-functions.php:3643
+#: includes/eme-functions.php:3676
 msgid "Records deleted!"
 msgstr "Records verwijderd!"
 
@@ -11212,7 +11214,7 @@ msgstr "Alle"
 msgid "Import finished: %1$d inserts, %2$d errors"
 msgstr "Import gedaan: %1$d toevoegingen, %2$d fouten"
 
-#: includes/eme-mailer.php:3906
+#: includes/eme-mailer.php:3924
 msgid "Test mail settings"
 msgstr "Test e-mail instellingen"
 
@@ -11244,7 +11246,7 @@ msgstr "Betaalde RSVP e-mails inschakelen?"
 msgid "Dear #_PERSONFULLNAME,<br><br>Your request to book #_RESPSEATS seat(s) for #_EVENTNAME has been paid for.<br><br>Yours faithfully,<br>#_CONTACTPERSON"
 msgstr "Beste #_PERSONFULLNAME,<br><br>je verzoek tot het boeken van #_RESPSEATS plaats/plaatsen voor #_EVENTNAME is betaald.<br><br>Met vriendelijke groeten,<br>#_CONTACTPERSON"
 
-#: includes/eme-functions.php:1754
+#: includes/eme-functions.php:1787
 msgid "South African Rand"
 msgstr "South African Rand"
 
@@ -11273,13 +11275,13 @@ msgstr "Voeg nieuwe voorwaarde toe"
 msgid "Template"
 msgstr "Template"
 
-#: includes/eme-mailer.php:3668
-#: includes/eme-mailer.php:3849
+#: includes/eme-mailer.php:3686
+#: includes/eme-mailer.php:3867
 msgid "Send Preview Email"
 msgstr "Verstuur een preview e-mail"
 
-#: includes/eme-mailer.php:3666
-#: includes/eme-mailer.php:3847
+#: includes/eme-mailer.php:3684
+#: includes/eme-mailer.php:3865
 msgid "Enter a test recipient"
 msgstr "Vul een test ontvanger in"
 
@@ -11303,21 +11305,21 @@ msgstr "Omdat mail-queueing niet is geactiveerd, is de nieuwsbrief-functionalite
 
 #: includes/eme-members.php:5686
 #: includes/eme-people.php:463
-#: includes/eme-rsvp.php:6355
+#: includes/eme-rsvp.php:6348
 msgid "Never"
 msgstr "Nooit"
 
-#: includes/eme-mailer.php:3624
-#: includes/eme-mailer.php:3807
+#: includes/eme-mailer.php:3642
+#: includes/eme-mailer.php:3825
 msgid "People placeholders"
 msgstr "Personen placeholders"
 
-#: includes/eme-mailer.php:3492
+#: includes/eme-mailer.php:3510
 msgid "Email to all people registered in EME"
 msgstr "E-mail naar alle personen geregistreerd in EME"
 
-#: includes/eme-mailer.php:3675
-#: includes/eme-mailer.php:3859
+#: includes/eme-mailer.php:3693
+#: includes/eme-mailer.php:3877
 msgid "Warning: using this functionality to send emails to attendees can result in a php timeout, so not everybody will receive the mail then. This depends on the number of attendees, the load on the server, ... . If this happens, activate and configure mail queueing."
 msgstr "Waarschuwing: gebruik van deze functionaliteit om emails te versturen naar deelnemers kan resulteren in een php-timeout, waardoor niet iedereen de mail ontvangt. Dit hangt af van het aantal deelnemers, de belasting van de server.... Overkomt je dit, activeer en configureer dan de mail queueing."
 
@@ -11517,7 +11519,7 @@ msgstr "Evenement tijd"
 msgid "Verify SMTP certificates?"
 msgstr "Controleer SMTP-certificaten?"
 
-#: includes/eme-rsvp.php:6347
+#: includes/eme-rsvp.php:6340
 msgid "(On waitinglist)"
 msgstr "(Op wachtlijst)"
 
@@ -11684,11 +11686,11 @@ msgstr "Vast per plaats"
 msgid "No action defined!"
 msgstr "Geen actie gedefineerd!"
 
-#: includes/eme-mailer.php:3910
+#: includes/eme-mailer.php:3928
 msgid "Enter the recipient"
 msgstr "Vul de ontvanger in"
 
-#: includes/eme-mailer.php:3908
+#: includes/eme-mailer.php:3926
 msgid "Use the below form to send a test mail"
 msgstr "Gebruik het formulier hieronder om een testmail te versturen"
 
@@ -11731,7 +11733,7 @@ msgstr "Print"
 msgid "CSV"
 msgstr "CSV"
 
-#: includes/eme-functions.php:4586
+#: includes/eme-functions.php:4619
 msgid "Hint: right-click on the column headers to show/hide columns"
 msgstr "Hint: klik rechts op de kolom hoofdings om kolommen te tonen/verbergen"
 
@@ -11754,16 +11756,16 @@ msgstr "Alle opgeslagen EME-data verwijderen bij upgraden of uitschakelen?"
 #: includes/eme-mailer.php:303
 #: includes/eme-mailer.php:2316
 #: includes/eme-mailer.php:2361
-#: includes/eme-mailer.php:2433
-#: includes/eme-mailer.php:2699
-#: includes/eme-mailer.php:2869
+#: includes/eme-mailer.php:2437
+#: includes/eme-mailer.php:2719
+#: includes/eme-mailer.php:2887
 #: includes/eme-members.php:7401
 #: includes/eme-members.php:7469
 #: includes/eme-members.php:7621
 #: includes/eme-rsvp.php:1147
 #: includes/eme-rsvp.php:5282
-#: includes/eme-rsvp.php:6942
 #: includes/eme-rsvp.php:6958
+#: includes/eme-rsvp.php:6974
 msgid "There were some problems while sending mail."
 msgstr "Er waren problemen tijdens het versturen van de e-mail."
 
@@ -12143,8 +12145,8 @@ msgstr "Boekingen gevonden voor dit evenement, dus niet om te zetten naar een te
 #: includes/eme-formfields.php:3830
 #: includes/eme-formfields.php:3884
 #: includes/eme-formfields.php:3903
-#: includes/eme-functions.php:2478
-#: includes/eme-functions.php:3645
+#: includes/eme-functions.php:2511
+#: includes/eme-functions.php:3678
 #: includes/eme-holidays.php:405
 #: includes/eme-holidays.php:436
 #: includes/eme-locations.php:3370
@@ -12159,19 +12161,21 @@ msgstr "Boekingen gevonden voor dit evenement, dus niet om te zetten naar een te
 #: includes/eme-mailer.php:2323
 #: includes/eme-mailer.php:2368
 #: includes/eme-mailer.php:2383
-#: includes/eme-mailer.php:2441
-#: includes/eme-mailer.php:3052
-#: includes/eme-mailer.php:3097
-#: includes/eme-mailer.php:3110
-#: includes/eme-mailer.php:3241
-#: includes/eme-mailer.php:3386
-#: includes/eme-mailer.php:3395
+#: includes/eme-mailer.php:2407
+#: includes/eme-mailer.php:2445
+#: includes/eme-mailer.php:2460
+#: includes/eme-mailer.php:3070
+#: includes/eme-mailer.php:3115
+#: includes/eme-mailer.php:3128
+#: includes/eme-mailer.php:3259
 #: includes/eme-mailer.php:3404
 #: includes/eme-mailer.php:3413
 #: includes/eme-mailer.php:3422
-#: includes/eme-mailer.php:3920
-#: includes/eme-mailer.php:3964
-#: includes/eme-mailer.php:4019
+#: includes/eme-mailer.php:3431
+#: includes/eme-mailer.php:3440
+#: includes/eme-mailer.php:3938
+#: includes/eme-mailer.php:3982
+#: includes/eme-mailer.php:4037
 #: includes/eme-members.php:3999
 #: includes/eme-members.php:4015
 #: includes/eme-members.php:6954
@@ -12200,10 +12204,13 @@ msgstr "Boekingen gevonden voor dit evenement, dus niet om te zetten naar een te
 #: includes/eme-rsvp.php:5033
 #: includes/eme-rsvp.php:5087
 #: includes/eme-rsvp.php:5902
-#: includes/eme-rsvp.php:5941
-#: includes/eme-rsvp.php:5958
-#: includes/eme-rsvp.php:6416
-#: includes/eme-rsvp.php:6430
+#: includes/eme-rsvp.php:5939
+#: includes/eme-rsvp.php:5944
+#: includes/eme-rsvp.php:5950
+#: includes/eme-rsvp.php:6409
+#: includes/eme-rsvp.php:6423
+#: includes/eme-rsvp.php:6429
+#: includes/eme-rsvp.php:6456
 #: includes/eme-tasks.php:2095
 #: includes/eme-tasks.php:2243
 #: includes/eme-tasks.php:2250
@@ -12545,99 +12552,99 @@ msgstr "Template is aangepast."
 msgid "You have no right to update templates!"
 msgstr "Je hebt geen rechten om templates bij te werken!"
 
-#: includes/eme-mailer.php:3626
+#: includes/eme-mailer.php:3644
 msgid "Booking placeholders"
 msgstr "Boeking placeholders"
 
-#: includes/eme-mailer.php:3625
-#: includes/eme-mailer.php:3626
-#: includes/eme-mailer.php:3807
-#: includes/eme-mailer.php:3808
+#: includes/eme-mailer.php:3643
+#: includes/eme-mailer.php:3644
+#: includes/eme-mailer.php:3825
+#: includes/eme-mailer.php:3826
 msgid "for "
 msgstr "voor "
 
-#: includes/eme-mailer.php:3625
+#: includes/eme-mailer.php:3643
 msgid "Attendees placeholders"
 msgstr "Aanwezigen-placeholders"
 
-#: includes/eme-mailer.php:3623
+#: includes/eme-mailer.php:3641
 msgid "Event placeholders"
 msgstr "Evenement-placeholders"
 
-#: includes/eme-mailer.php:3622
-#: includes/eme-mailer.php:3806
+#: includes/eme-mailer.php:3640
+#: includes/eme-mailer.php:3824
 msgid "You can use any placeholders mentioned here:"
 msgstr "Je kunt alle hier genoemde placeholders gebruiken:"
 
-#: includes/eme-mailer.php:3598
-#: includes/eme-mailer.php:3779
+#: includes/eme-mailer.php:3616
+#: includes/eme-mailer.php:3797
 msgid "Message"
 msgstr "Bericht"
 
 #: includes/eme-events.php:10196
-#: includes/eme-mailer.php:3588
-#: includes/eme-mailer.php:3773
+#: includes/eme-mailer.php:3606
+#: includes/eme-mailer.php:3791
 msgid "Subject"
 msgstr "Onderwerp"
 
-#: includes/eme-mailer.php:3530
+#: includes/eme-mailer.php:3548
 msgid "Only send emails to attendees who did not pay yet"
 msgstr "Stuur alleen emails naar deelnemers die nog niet betaald hebben"
 
-#: includes/eme-mailer.php:3505
+#: includes/eme-mailer.php:3523
 msgid "All registered persons"
 msgstr "Alle geregistreerde personen"
 
-#: includes/eme-mailer.php:3501
+#: includes/eme-mailer.php:3519
 msgid "Select your target audience"
 msgstr "Selecteer je doelgroep"
 
-#: includes/eme-mailer.php:3494
+#: includes/eme-mailer.php:3512
 msgid "Email to all WP users"
 msgstr "Stuur een e-mail naar alle WP-gebruikers"
 
-#: includes/eme-mailer.php:3491
-#: includes/eme-mailer.php:3626
+#: includes/eme-mailer.php:3509
+#: includes/eme-mailer.php:3644
 msgid "Booking emails"
 msgstr "Boeking emails"
 
-#: includes/eme-mailer.php:3490
-#: includes/eme-mailer.php:3625
+#: includes/eme-mailer.php:3508
+#: includes/eme-mailer.php:3643
 msgid "Attendee emails"
 msgstr "Deelnemer emails"
 
-#: includes/eme-mailer.php:3486
+#: includes/eme-mailer.php:3504
 msgid "Select the type of mail"
 msgstr "Selecteer type mail"
 
-#: includes/eme-mailer.php:3467
-#: includes/eme-mailer.php:3470
-#: includes/eme-mailer.php:3478
+#: includes/eme-mailer.php:3485
+#: includes/eme-mailer.php:3488
+#: includes/eme-mailer.php:3496
 msgid "Select the event(s)"
 msgstr "Selecteer evenement(en)"
 
 #: includes/eme-mailer.php:2314
 #: includes/eme-mailer.php:2359
-#: includes/eme-mailer.php:2431
-#: includes/eme-mailer.php:2688
-#: includes/eme-mailer.php:2861
+#: includes/eme-mailer.php:2435
+#: includes/eme-mailer.php:2708
+#: includes/eme-mailer.php:2879
 #: includes/eme-members.php:7399
-#: includes/eme-rsvp.php:6940
 #: includes/eme-rsvp.php:6956
+#: includes/eme-rsvp.php:6972
 msgid "The mail has been sent."
 msgstr "De mail is verstuurd."
 
-#: includes/eme-mailer.php:2488
-#: includes/eme-mailer.php:2547
+#: includes/eme-mailer.php:2508
+#: includes/eme-mailer.php:2567
 msgid "Please enter both subject and message for the mail to be sent."
 msgstr "Voer zowel onderwerp als bericht in voor de te verzenden e-mail."
 
 #. translators: %d is the payment ID of the booking
-#: includes/eme-rsvp.php:6363
+#: includes/eme-rsvp.php:6356
 msgid "This is based on the payment ID of the booking: %d"
 msgstr "Dit is gebaseerd op het betalings-ID van de boeking: %d"
 
-#: includes/eme-rsvp.php:6167
+#: includes/eme-rsvp.php:6160
 msgid "Click the name of the booker in order to see and/or edit the details of the booker."
 msgstr "Klik op de naam van de reserveerder om de details te zien en/of te wijzigen."
 
@@ -12650,8 +12657,8 @@ msgstr "Klik op de naam van de reserveerder om de details te zien en/of te wijzi
 #: includes/eme-events.php:10504
 #: includes/eme-events.php:10568
 #: includes/eme-events.php:10570
-#: includes/eme-rsvp.php:6222
-#: includes/eme-rsvp.php:6312
+#: includes/eme-rsvp.php:6215
+#: includes/eme-rsvp.php:6305
 msgid "Approved:"
 msgstr "Goedgekeurd:"
 
@@ -12694,7 +12701,7 @@ msgstr "Geen boekingen gevonden."
 msgid "No responses yet!"
 msgstr "Nog geen reacties!"
 
-#: includes/eme-functions.php:1496
+#: includes/eme-functions.php:1529
 #: includes/eme-people.php:1086
 #: includes/eme-people.php:1286
 #: includes/eme-people.php:1637
@@ -14332,7 +14339,7 @@ msgstr "Via Mollie kan je betalen op één van de volgende manieren:"
 #: includes/eme-attendances.php:98
 #: includes/eme-events.php:6256
 #: includes/eme-events.php:10005
-#: includes/eme-functions.php:2093
+#: includes/eme-functions.php:2126
 #: includes/eme-import.php:94
 #: includes/eme-install.php:2011
 #: includes/eme-options.php:130
@@ -14444,7 +14451,7 @@ msgstr "Je adres (straat)"
 #: includes/eme-events.php:10056
 #: includes/eme-locations.php:2659
 #: includes/eme-mailer.php:2022
-#: includes/eme-rsvp.php:6209
+#: includes/eme-rsvp.php:6202
 msgid "Edit"
 msgstr "Bewerken"
 
@@ -14462,7 +14469,7 @@ msgstr "Dupliceer deze locatie"
 
 #: events-manager.php:363
 #: includes/eme-events.php:10094
-#: includes/eme-functions.php:2096
+#: includes/eme-functions.php:2129
 #: includes/eme-import.php:99
 #: includes/eme-options.php:1428
 #: includes/eme-options.php:1678
@@ -14562,99 +14569,99 @@ msgstr "Je hebt geen rechten om deze locatie te kopiëren!"
 msgid "You have no right to edit this location!"
 msgstr "Je hebt geen rechten om deze locatie te wijzigen!"
 
-#: includes/eme-functions.php:1721
+#: includes/eme-functions.php:1754
 msgid "Chinese Yuan Renminbi"
 msgstr "Chinese Yuan Renminbi"
 
-#: includes/eme-functions.php:1748
+#: includes/eme-functions.php:1781
 msgid "U.S. Dollar"
 msgstr "V.S. Dollar"
 
-#: includes/eme-functions.php:1747
+#: includes/eme-functions.php:1780
 msgid "Thai Baht"
 msgstr "Thaise Baht"
 
-#: includes/eme-functions.php:1746
+#: includes/eme-functions.php:1779
 msgid "Swiss Franc"
 msgstr "Zwitserse Franc"
 
-#: includes/eme-functions.php:1745
+#: includes/eme-functions.php:1778
 msgid "Swedish Krona"
 msgstr "Zweedse Krona"
 
-#: includes/eme-functions.php:1744
+#: includes/eme-functions.php:1777
 msgid "Singapore Dollar"
 msgstr "Singapore Dollar"
 
-#: includes/eme-functions.php:1726
+#: includes/eme-functions.php:1759
 msgid "Pound Sterling"
 msgstr "Pond Sterling"
 
-#: includes/eme-functions.php:1740
+#: includes/eme-functions.php:1773
 msgid "Polish Zloty"
 msgstr "Poolse Zloty"
 
-#: includes/eme-functions.php:1739
+#: includes/eme-functions.php:1772
 msgid "Philippine Peso"
 msgstr "Filippijnse Peso"
 
-#: includes/eme-functions.php:1738
+#: includes/eme-functions.php:1771
 msgid "New Zealand Dollar"
 msgstr "Niew Zeelandse Dollar"
 
-#: includes/eme-functions.php:1737
+#: includes/eme-functions.php:1770
 msgid "Norwegian Krone"
 msgstr "Noorse Krone"
 
-#: includes/eme-functions.php:1736
+#: includes/eme-functions.php:1769
 msgid "Mexican Peso"
 msgstr "Mexicaanse Peso"
 
-#: includes/eme-functions.php:1732
+#: includes/eme-functions.php:1765
 msgid "Japanese Yen"
 msgstr "Japanse Yen"
 
-#: includes/eme-functions.php:1731
+#: includes/eme-functions.php:1764
 msgid "Israeli New Sheqel"
 msgstr "Israelische New Sheqel"
 
-#: includes/eme-functions.php:1729
+#: includes/eme-functions.php:1762
 msgid "Hungarian Forint"
 msgstr "Hungaarse Forint"
 
-#: includes/eme-functions.php:1728
+#: includes/eme-functions.php:1761
 msgid "Hong Kong Dollar"
 msgstr "Hong Kong Dollar"
 
-#: includes/eme-functions.php:1725
+#: includes/eme-functions.php:1758
 msgid "Euro"
 msgstr "Euro"
 
-#: includes/eme-functions.php:1723
+#: includes/eme-functions.php:1756
 msgid "Danish Krone"
 msgstr "Deense Krone"
 
-#: includes/eme-functions.php:1722
+#: includes/eme-functions.php:1755
 msgid "Czech Koruna"
 msgstr "Tsjechische Koruna"
 
-#: includes/eme-functions.php:1719
+#: includes/eme-functions.php:1752
 msgid "Canadian Dollar"
 msgstr "Canadese Dollar"
 
-#: includes/eme-functions.php:1716
+#: includes/eme-functions.php:1749
 msgid "Australian Dollar"
 msgstr "Australische Dollar"
 
-#: includes/eme-functions.php:1488
+#: includes/eme-functions.php:1521
 msgid "Draft"
 msgstr "Concept"
 
-#: includes/eme-functions.php:1486
+#: includes/eme-functions.php:1519
 msgid "Private"
 msgstr "Privé"
 
-#: includes/eme-functions.php:1485
+#: includes/eme-functions.php:1518
 msgid "Public"
 msgstr "Publiek"
 
@@ -15051,9 +15058,9 @@ msgstr "Of voer zelf een in (als hier iets wordt ingevoerd, gaat dat voor het ge
 #: includes/eme-events.php:8452
 #: includes/eme-events.php:8845
 #: includes/eme-events.php:8871
-#: includes/eme-mailer.php:3590
-#: includes/eme-mailer.php:3600
-#: includes/eme-mailer.php:3782
+#: includes/eme-mailer.php:3608
+#: includes/eme-mailer.php:3618
+#: includes/eme-mailer.php:3800
 #: includes/eme-widgets.php:220
 msgid "Either choose from a template: "
 msgstr "Ofwel kies uit een template: "
@@ -15270,7 +15277,7 @@ msgstr "Beschouw boekingen die in de wacht staan als beschikbare plaatsen voor n
 #: includes/eme-events.php:10007
 #: includes/eme-events.php:10629
 #: includes/eme-options.php:1433
-#: includes/eme-rsvp.php:6284
+#: includes/eme-rsvp.php:6277
 msgid "RSVP"
 msgstr "RSVP"
 
@@ -15368,65 +15375,65 @@ msgid "WARNING: This is a recurrence."
 msgstr "LET OP: dit is een terugkeer patroon."
 
 #: includes/eme-events.php:7374
-#: includes/eme-mailer.php:2904
+#: includes/eme-mailer.php:2922
 msgid "Start day"
 msgstr "Start dag"
 
 #: includes/eme-events.php:7373
-#: includes/eme-mailer.php:2903
+#: includes/eme-mailer.php:2921
 msgid "last"
 msgstr "laatste"
 
 #: includes/eme-events.php:7372
-#: includes/eme-mailer.php:2902
+#: includes/eme-mailer.php:2920
 msgid "fifth"
 msgstr "vijfde"
 
 #: includes/eme-events.php:7371
-#: includes/eme-mailer.php:2901
+#: includes/eme-mailer.php:2919
 msgid "fourth"
 msgstr "vierde"
 
 #: includes/eme-events.php:7370
-#: includes/eme-mailer.php:2900
+#: includes/eme-mailer.php:2918
 msgid "third"
 msgstr "derde"
 
 #: includes/eme-events.php:7369
-#: includes/eme-mailer.php:2899
+#: includes/eme-mailer.php:2917
 msgid "second"
 msgstr "tweede"
 
 #: includes/eme-events.php:7368
-#: includes/eme-mailer.php:2898
+#: includes/eme-mailer.php:2916
 msgid "first"
 msgstr "eerste"
 
 #: includes/eme-events.php:7341
-#: includes/eme-mailer.php:2886
+#: includes/eme-mailer.php:2904
 msgid "Specific days"
 msgstr "Specifieke dagen"
 
 #: includes/eme-events.php:7340
-#: includes/eme-mailer.php:2885
+#: includes/eme-mailer.php:2903
 #: includes/eme-widgets.php:159
 msgid "Monthly"
 msgstr "Maandelijks"
 
 #: includes/eme-events.php:7339
-#: includes/eme-mailer.php:2884
+#: includes/eme-mailer.php:2902
 msgid "Weekly"
 msgstr "Wekelijks"
 
 #: includes/eme-events.php:7338
-#: includes/eme-mailer.php:2883
+#: includes/eme-mailer.php:2901
 #: includes/eme-widgets.php:158
 msgid "Daily"
 msgstr "Dagelijks"
 
 #: includes/eme-attendances.php:250
 #: includes/eme-events.php:10659
-#: includes/eme-rsvp.php:6326
+#: includes/eme-rsvp.php:6319
 msgid "All day"
 msgstr "Hele dag"
 
@@ -15444,14 +15451,14 @@ msgstr "Evenement bekijken"
 
 #: includes/eme-events.php:6925
 #: includes/eme-events.php:10540
-#: includes/eme-rsvp.php:6274
+#: includes/eme-rsvp.php:6267
 #: includes/eme-tasks.php:2211
 msgid "CSV export"
 msgstr "CSV export"
 
 #: includes/eme-events.php:6924
 #: includes/eme-events.php:10539
-#: includes/eme-rsvp.php:6273
+#: includes/eme-rsvp.php:6266
 msgid "Printable view"
 msgstr "Afdrukvoorbeeld"
 
@@ -15461,7 +15468,7 @@ msgstr "Vrij:"
 
 #: includes/eme-events.php:6865
 #: includes/eme-events.php:10471
-#: includes/eme-rsvp.php:6219
+#: includes/eme-rsvp.php:6212
 msgid "RSVP Info: "
 msgstr "RSVP info: "
 
@@ -15479,7 +15486,7 @@ msgid "Category"
 msgstr "Categorie"
 
 #: includes/eme-events.php:10455
-#: includes/eme-rsvp.php:6212
+#: includes/eme-rsvp.php:6205
 #: includes/eme-tasks.php:2209
 msgid "Edit event"
 msgstr "Wijzig activiteit"
@@ -15530,7 +15537,7 @@ msgstr "Maak geselecteerde evenementen privé"
 msgid "Publish selected events"
 msgstr "Publiceer geselecteerde evenementen"
 
-#: includes/eme-mailer.php:3951
+#: includes/eme-mailer.php:3969
 msgid "Delete selected emails"
 msgstr "Verwijder geselecteerde e-mails"
 
@@ -15545,9 +15552,9 @@ msgstr "Verwijder geselecteerde e-mails"
 #: includes/eme-formfields.php:245
 #: includes/eme-holidays.php:108
 #: includes/eme-locations.php:961
-#: includes/eme-mailer.php:3948
-#: includes/eme-mailer.php:4004
-#: includes/eme-mailer.php:4037
+#: includes/eme-mailer.php:3966
+#: includes/eme-mailer.php:4022
+#: includes/eme-mailer.php:4055
 #: includes/eme-members.php:3363
 #: includes/eme-members.php:3756
 #: includes/eme-people.php:2011
@@ -15559,9 +15566,9 @@ msgstr "Verwijder geselecteerde e-mails"
 msgid "Bulk Actions"
 msgstr "Bulk Acties"
 
-#: includes/eme-mailer.php:3893
-#: includes/eme-mailer.php:3998
-#: includes/eme-mailer.php:4032
+#: includes/eme-mailer.php:3911
+#: includes/eme-mailer.php:4016
+#: includes/eme-mailer.php:4050
 msgid "Filter"
 msgstr "Filter"
 
@@ -15768,9 +15775,9 @@ msgstr "Maak een nieuw evenement aan"
 #: includes/eme-formfields.php:248
 #: includes/eme-holidays.php:111
 #: includes/eme-locations.php:972
-#: includes/eme-mailer.php:3953
-#: includes/eme-mailer.php:4008
-#: includes/eme-mailer.php:4040
+#: includes/eme-mailer.php:3971
+#: includes/eme-mailer.php:4026
+#: includes/eme-mailer.php:4058
 #: includes/eme-members.php:3404
 #: includes/eme-members.php:3761
 #: includes/eme-people.php:2058
@@ -15958,7 +15965,7 @@ msgstr "Voeg hier attributen toe"
 #: includes/eme-people.php:5441
 #: includes/eme-people.php:5504
 #: includes/eme-rsvp.php:3982
-#: includes/eme-rsvp.php:6364
+#: includes/eme-rsvp.php:6357
 #: includes/eme-ui-helpers.php:152
 #: includes/eme-ui-helpers.php:269
 msgid "No"
@@ -15998,7 +16005,7 @@ msgstr "Nee"
 #: includes/eme-people.php:5441
 #: includes/eme-people.php:5504
 #: includes/eme-rsvp.php:3982
-#: includes/eme-rsvp.php:6364
+#: includes/eme-rsvp.php:6357
 #: includes/eme-ui-helpers.php:151
 #: includes/eme-ui-helpers.php:270
 msgid "Yes"

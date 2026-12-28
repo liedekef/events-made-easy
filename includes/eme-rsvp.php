@@ -107,7 +107,7 @@ function eme_add_multibooking_form( $events, $template_id_header = 0, $template_
         return $form_html;
     }
 
-    if ( ! eme_is_admin_request() ) {
+    if ( ! eme_is_backend_request() ) {
         if ( $event['event_status'] == EME_EVENT_STATUS_FS_DRAFT) {
             return '';
         }
@@ -1166,10 +1166,10 @@ function eme_multiseats_violate( $counts, $limits, $below = false ) {
 }
 
 function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1, $simple = 0 ) {
-    $eme_is_admin_request = eme_is_admin_request();
+    $eme_is_backend_request = eme_is_backend_request();
     $booking_ids          = [];
     $form_html            = '';
-    if ( $eme_is_admin_request && get_option( 'eme_rsvp_admin_allow_overbooking' ) ) {
+    if ( $eme_is_backend_request && get_option( 'eme_rsvp_admin_allow_overbooking' ) ) {
         $allow_overbooking = 1;
     } else {
         $allow_overbooking = 0;
@@ -1187,7 +1187,7 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
 
     $event = $events[0];
     $stored_password = $event['event_properties']['rsvp_password'];
-    if ( ! eme_is_empty_string( $stored_password) && ! $eme_is_admin_request ) {
+    if ( ! eme_is_empty_string( $stored_password) && ! $eme_is_backend_request ) {
         $submitted_password = isset( $_POST['rsvp_password'] ) && is_string( $_POST['rsvp_password'] ) ? eme_sanitize_request( $_POST['rsvp_password'] ) : '';
         // Check if password is empty or if passwords don't match
         if ( empty( $submitted_password ) || ! hash_equals( $stored_password, $submitted_password ) ) {
@@ -1264,7 +1264,7 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
         // who is allowed to make this booking for somebody else? (backend, event editors, author/contact person)
         $allow_book_for_others = eme_user_can_book_for_others( $event );
         // just an extra safety check that a user in admin has the needed rights
-        if ( $eme_is_admin_request && ! $allow_book_for_others ) {
+        if ( $eme_is_backend_request && ! $allow_book_for_others ) {
             // same right the backend booking pages require
             $form_html .= __( 'Access denied!', 'events-made-easy' );
             continue;
@@ -1300,7 +1300,7 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
         }
 
         // things we check in the frontend only
-        if ( ! $eme_is_admin_request ) {
+        if ( ! $eme_is_backend_request ) {
             if ( ! eme_event_status_bookable_in_frontend( $event ) ) {
                 $form_html .= __( 'Not allowed', 'events-made-easy' );
                 continue;
@@ -1553,7 +1553,7 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
                     'bookerFirstName' => $bookerFirstName,
                     'bookerEmail' => $bookerEmail,
                     // a wp id for a new person can only come from the backend (the selected wp user)
-                    'link_wp_id' => $eme_is_admin_request ? eme_get_wpid_by_post() : 0,
+                    'link_wp_id' => $eme_is_backend_request ? eme_get_wpid_by_post() : 0,
                     'allow_book_for_others' => $allow_book_for_others,
                     'event' => $event,
                     'tmp_booking' => $tmp_booking
@@ -1629,7 +1629,7 @@ function eme_multibook_seats( $events, $send_mail, $format, $is_multibooking = 1
                 } else {
                     $booking_ids[] = $booking_id;
                     // make sure to update the discount count and any other discount actions if applied
-                    if ( ! $eme_is_admin_request && ! empty( $booking['discountids'] ) ) {
+                    if ( ! $eme_is_backend_request && ! empty( $booking['discountids'] ) ) {
                         eme_update_booking_discounts( $booking );
                     }
 
@@ -1989,7 +1989,7 @@ function eme_get_event_by_booking_id( $booking_id ) {
 
 function eme_db_insert_booking( $event, $booker, $booking ) {
     global $wpdb, $plugin_page;
-    $eme_is_admin_request = eme_is_admin_request();
+    $eme_is_backend_request = eme_is_backend_request();
     $bookings_table       = EME_DB_PREFIX . EME_BOOKINGS_TBNAME;
     $booking['person_id'] = intval( $booker['person_id'] );
     // the seats of a seatmap booking are stored in their own table
@@ -1999,12 +1999,12 @@ function eme_db_insert_booking( $event, $booker, $booking ) {
         unset( $booking['seat_ids'] );
     }
 
-    if ( ! $eme_is_admin_request && $booking['waitinglist'] ) {
+    if ( ! $eme_is_backend_request && $booking['waitinglist'] ) {
         // if we're adding a booking via the frontend and the waitinglist is on, approval needed
         $booking['status'] = EME_RSVP_STATUS_PENDING;
-    } elseif ( ! $eme_is_admin_request && $event['event_properties']['require_user_confirmation'] ) {
+    } elseif ( ! $eme_is_backend_request && $event['event_properties']['require_user_confirmation'] ) {
         $booking['status'] = EME_RSVP_STATUS_USERPENDING;
-    } elseif ( ! $eme_is_admin_request && $event['registration_requires_approval'] ) {
+    } elseif ( ! $eme_is_backend_request && $event['registration_requires_approval'] ) {
         // if we're adding a booking via the frontend, check for approval needed
         $price = eme_get_total_booking_price( $booking );
         if ( $price == 0 && $event['event_properties']['auto_approve'] ) {
@@ -2013,7 +2013,7 @@ function eme_db_insert_booking( $event, $booker, $booking ) {
         } else {
             $booking['status'] = EME_RSVP_STATUS_PENDING;
         }
-    } elseif ( $eme_is_admin_request && $event['registration_requires_approval'] && $plugin_page == 'eme-registration-approval' ) {
+    } elseif ( $eme_is_backend_request && $event['registration_requires_approval'] && $plugin_page == 'eme-registration-approval' ) {
         // if we're adding a booking via the backend, check the page we came from to check for approval too
         $booking['status'] = EME_RSVP_STATUS_PENDING;
     } else {
@@ -2250,7 +2250,7 @@ function eme_store_booking_answers( $booking, $do_update = 1 ) {
         if ( $answer['extra_charge'] ) {
             $amount = eme_extra_charge_amount( $answer['answer'] );
             // a reduction only counts once, and only for a field the visitor was really shown
-            if ( $amount < 0 && ! eme_is_admin_request() ) {
+            if ( $amount < 0 && ! eme_is_backend_request() ) {
                 $allowed = $allowed ?? eme_allowed_reduction_keys( $booking );
                 if ( ! eme_use_reduction( $answer, $allowed, $seen ) ) {
                     $amount = 0;

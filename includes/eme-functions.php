@@ -441,7 +441,7 @@ function eme_check_captcha( $properties = [], $remove_captcha_if_ok = 0 ) {
 }
 
 function eme_generate_captchas_html($selected_captcha = '', $eme_captcha_only_logged_out = null) {
-    if ( eme_is_admin_request() ) {
+    if ( eme_is_backend_request() ) {
         return '';
     }
     if ( $eme_captcha_only_logged_out === null ) {
@@ -2484,12 +2484,12 @@ function eme_dyndata_rsvp_ajax() {
     $event_ids = [];
     if ( ! empty( $_POST['eme_event_ids'] ) ) {
         $event_ids = array_map( 'intval', $_POST['eme_event_ids'] );
-    } elseif ( eme_is_admin_request() && ! empty( $_POST['event_id'] ) ) {
+    } elseif ( eme_is_backend_request() && ! empty( $_POST['event_id'] ) ) {
         // the case when adding a booking in the backend
         $event_ids = [ 0 => intval( $_POST['event_id'] ) ];
     }
 
-    if ( eme_is_admin_request() && ! empty( $_POST['booking_id'] ) ) {
+    if ( eme_is_backend_request() && ! empty( $_POST['booking_id'] ) ) {
         // the case when editing a booking in the backend
         $booking_id = intval( $_POST['booking_id'] );
         $booking   = eme_get_booking( $booking_id );
@@ -2509,7 +2509,7 @@ function eme_dyndata_rsvp_ajax() {
  
         // the backend cases need the right to manage the bookings of this event (checked on capabilities, not on the referer)
         $can_book_for_others = eme_user_can_book_for_others( $event );
-        if ( eme_is_admin_request() && ! $can_book_for_others ) {
+        if ( eme_is_backend_request() && ! $can_book_for_others ) {
             continue;
         }
 
@@ -3258,7 +3258,7 @@ function eme_upload_files( $id, $type = 'bookings' ) {
     //$supported_mime_types = wp_get_mime_types();
     $errors               = [];
     $max_upload_wp        = wp_max_upload_size();
-    $eme_is_admin_request = eme_is_admin_request();
+    $eme_is_backend_request = eme_is_backend_request();
     foreach ( $_FILES as $key => $value ) {
         if ( preg_match( '/^FIELD(\d+)_(.*)/', $key, $matches ) ) {
             $field_id = intval( $matches[1] );
@@ -3292,7 +3292,7 @@ function eme_upload_files( $id, $type = 'bookings' ) {
             $errors[] = __( 'Failure creating upload dir, please check your permissions.', 'events-made-easy' );
             continue;
         }
-        if ( $eme_is_admin_request && isset( $_REQUEST['eme_admin_action'] ) ) {
+        if ( $eme_is_backend_request && isset( $_REQUEST['eme_admin_action'] ) ) {
             if ( ! empty( $formfield['admin_values'] ) ) {
                 $field_values = $formfield['admin_values'];
             } else {
@@ -3323,7 +3323,7 @@ function eme_upload_files( $id, $type = 'bookings' ) {
             // first check if upload is required but nothing uploaded
             if ( $fileError == UPLOAD_ERR_NO_FILE || empty( $fileName ) || empty( $fileNameChanged ) || $file_size == 0 ) {
                 // nothing uploaded, so check if we wanted something
-                if ( $formfield['field_required'] && ! $eme_is_admin_request ) {
+                if ( $formfield['field_required'] && ! $eme_is_backend_request ) {
                     $errors[] = __( 'File upload is required.', 'events-made-easy' );
                 } else {
                     continue;
@@ -3385,7 +3385,7 @@ function eme_upload_files( $id, $type = 'bookings' ) {
                 // first check if upload is required but nothing uploaded
                 if ( $fileError == UPLOAD_ERR_NO_FILE || empty( $fileName ) || empty( $fileNameChanged ) || $file_size == 0 ) {
                     // nothing uploaded, so check if we wanted something
-                    if ( $formfield['field_required'] && ! $eme_is_admin_request ) {
+                    if ( $formfield['field_required'] && ! $eme_is_backend_request ) {
                         $errors[] = __( 'File upload is required.', 'events-made-easy' );
                     } else {
                         continue;
@@ -3557,7 +3557,11 @@ function eme_replaceiframe( $text ) {
     return preg_replace_callback( $linksearch, 'eme_buildlink_callback', $text );
 }
 
+// for backwards compat
 function eme_is_admin_request() {
+    return eme_is_backend_request();
+}
+function eme_is_backend_request() {
     // An AJAX request can't prove which page sent it, so it counts as a frontend request unless the
     // handler declared it a backend request, after checking the nonce and the capability
     if ( wp_doing_ajax() ) {
@@ -4823,7 +4827,7 @@ function eme_dyndata_occurrences( $condition, $entered_val ) {
 }
 
 function eme_check_extra_charge_value( $formfield, $value ) {
-    if ( ! $formfield['extra_charge'] || eme_is_admin_request() ) {
+    if ( ! $formfield['extra_charge'] || eme_is_backend_request() ) {
         return $value;
     }
     if ( eme_is_multifield( $formfield['field_type'] ) ) {

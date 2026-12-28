@@ -1134,8 +1134,8 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
         ];
         return $res;
     }
-    $eme_is_admin_request = eme_is_admin_request();
-    if ( $eme_is_admin_request) {
+    $eme_is_backend_request = eme_is_backend_request();
+    if ( $eme_is_backend_request) {
         check_admin_referer( 'eme_admin', 'eme_admin_nonce' );
 
         if ( ! empty( $_POST['transferto_membershipid'] ) ) {
@@ -1317,7 +1317,7 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
         $person_id = 0;
         // who is allowed to register somebody else as a member (author members may only manage their
         // own member info, that's covered by the ownership check on the submitted person id below)
-        $allow_book_for_others = $eme_is_admin_request || current_user_can( get_option( 'eme_cap_edit_members' ) );
+        $allow_book_for_others = $eme_is_backend_request || current_user_can( get_option( 'eme_cap_edit_members' ) );
         $submitted_person      = false;
         if ( ! empty( $_POST['person_id'] ) ) {
             $submitted_person = eme_get_person( intval( $_POST['person_id'] ) );
@@ -1336,7 +1336,7 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
                 // we need at least lastname
                 $err = __( 'Please enter at least the last name for a new member', 'events-made-easy' );
             }
-        } elseif ( ! isset( $_POST['email'] ) || ( ! $eme_is_admin_request && ! eme_is_email_frontend( eme_sanitize_email( $_POST['email'] ) ) ) ) {
+        } elseif ( ! isset( $_POST['email'] ) || ( ! $eme_is_backend_request && ! eme_is_email_frontend( eme_sanitize_email( $_POST['email'] ) ) ) ) {
             // we need an email
             $err = __( 'Please enter a valid email address', 'events-made-easy' );
         } elseif ( $membership['properties']['create_wp_user'] && ! eme_is_email( eme_sanitize_email( $_POST['email'] ) ) ) {
@@ -1345,7 +1345,7 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
         } else {
             // only the backend can pass a wp id (to link a NEW person to the selected wp user): for the frontend
             // eme_add_update_person_from_form decides (our own wp id for a new person, never for an existing one)
-            $wp_id = $eme_is_admin_request ? eme_get_wpid_by_post() : 0;
+            $wp_id = $eme_is_backend_request ? eme_get_wpid_by_post() : 0;
             $bookerLastName = eme_sanitize_request( $_POST['lastname'] );
             if ( isset( $_POST['firstname'] ) ) {
                 $bookerFirstName = eme_sanitize_request( $_POST['firstname'] );
@@ -1354,7 +1354,7 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
             }
             $bookerEmail = eme_sanitize_email( $_POST['email'] );
 
-            if ( ! $eme_is_admin_request && ! $allow_book_for_others && $membership['properties']['registration_wp_users_only'] &&
+            if ( ! $eme_is_backend_request && ! $allow_book_for_others && $membership['properties']['registration_wp_users_only'] &&
                 ! eme_person_is_own_or_new_for_user( $bookerLastName, $bookerFirstName, $bookerEmail ) ) {
                 // for wp users only memberships, those who may not register somebody else can only use their own person
                 $err = __( 'The name and email address you entered do not match your account.', 'events-made-easy' );
@@ -1413,7 +1413,7 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
                     $upload_failures = eme_upload_files( $member_id, 'members' );
                     // upload failures: in the backend, just show them, in the frontend: only show them and delete the member again
                     if ( ! empty( $upload_failures ) ) {
-                        if ( $eme_is_admin_request ) {
+                        if ( $eme_is_backend_request ) {
                             $result  = __( 'Member added, but there were some problems uploading files', 'events-made-easy' );
                             $result .= $upload_failures;
                         } else {
@@ -1423,7 +1423,7 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
                         }
                     } else {
                         // make sure to update the discount count and any other discount info if applied
-                        if ( ! $eme_is_admin_request && ! empty( $member['discountids'] ) ) {
+                        if ( ! $eme_is_backend_request && ! empty( $member['discountids'] ) ) {
                             eme_update_member_discounts( $member );
                         }
 
@@ -1441,7 +1441,7 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
                                 $familymember_id = eme_is_member( $familymember_person_id, $membership_id );
                                 // only the backend may move an existing membership into a family: the frontend
                                 // caller only knows a name and email, that does not prove he may change it
-                                if ( $familymember_id && ! $eme_is_admin_request ) {
+                                if ( $familymember_id && ! $eme_is_backend_request ) {
                                     continue;
                                 }
                                 // never take member columns from the submitted data, only the custom field answers
@@ -1466,7 +1466,7 @@ function eme_add_update_member( $member_id = 0, $send_mail = 1 ) {
                         $payment_id = eme_create_member_payment( $member_id );
                         $member     = eme_get_member( $member_id );
                         // send mail if either from the frontend or from backend if send_mail=1, but not if the member is a familymember
-                        if ( ( ! $eme_is_admin_request || $send_mail == 1 ) && ! $member['related_member_id'] ) {
+                        if ( ( ! $eme_is_backend_request || $send_mail == 1 ) && ! $member['related_member_id'] ) {
                             $res2 = eme_email_member_action( $member, 'newMember' );
                             if ( $member['paid'] ) {
                                 $res2 = eme_email_member_action( $member, 'markPaid' );
@@ -4221,7 +4221,7 @@ function eme_store_member_answers( $member, $do_update = 1, $original_post_membe
         if ( $answer['extra_charge'] ) {
             $amount = eme_extra_charge_amount( $answer['answer'] );
             // a reduction only counts once, and only for a field the visitor was really shown
-            if ( $amount < 0 && ! eme_is_admin_request() ) {
+            if ( $amount < 0 && ! eme_is_backend_request() ) {
                 $allowed = $allowed ?? eme_allowed_member_reduction_keys( $member );
                 if ( ! eme_use_reduction( $answer, $allowed, $seen ) ) {
                     $amount = 0;

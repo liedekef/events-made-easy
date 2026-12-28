@@ -800,9 +800,9 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
     }
 
     $field_name = wp_strip_all_tags( $field_name );
-    if ( eme_is_admin_request() && has_filter( 'eme_admin_field_value_filter' ) ) {
+    if ( eme_is_backend_request() && has_filter( 'eme_admin_field_value_filter' ) ) {
         $entered_val = apply_filters( 'eme_admin_field_value_filter', $formfield, $field_name, $entered_val );
-    } elseif ( ! eme_is_admin_request() && has_filter( 'eme_field_value_filter' ) ) {
+    } elseif ( ! eme_is_backend_request() && has_filter( 'eme_field_value_filter' ) ) {
         $entered_val = apply_filters( 'eme_field_value_filter', $formfield, $field_name, $entered_val );
     }
 
@@ -840,7 +840,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
 
     $field_values = '';
     $field_tags = '';
-    if ( (eme_is_admin_request() && isset( $_REQUEST['eme_admin_action'] )) || $force_edit ) {
+    if ( (eme_is_backend_request() && isset( $_REQUEST['eme_admin_action'] )) || $force_edit ) {
         // remove some attributes for backend edit (like checked)
         $field_attributes = eme_remove_attrs('checked', $admin_attributes);
 
@@ -895,7 +895,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
                 $value = $field_values;
             }
             $value = esc_html( $value );
-            if ( eme_is_admin_request() ) {
+            if ( eme_is_backend_request() ) {
                     $html  = "<input $readonly $required_att type='text' name='$field_name' id='$field_name' value='$value' $field_attributes><br>";
                     $html .= __( 'This is a hidden field, but in the backend it is shown as text so an admin can see its value and optionally change it', 'events-made-easy' );
             } else {
@@ -1068,7 +1068,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
         case 'file':
             // file upload
             // in the admin interface, no upload is required (otherwise edit will never work as well ...)
-            if ( eme_is_admin_request() || $force_edit ) {
+            if ( eme_is_backend_request() || $force_edit ) {
                 $required     = 0;
                 $required_att = '';
             }
@@ -1100,7 +1100,7 @@ function eme_get_formfield_html( $formfield, $field_name, $entered_val, $require
         case 'multifile':
             // file upload
             // in the admin interface, no upload is required (otherwise edit will never work as well ...)
-            if ( eme_is_admin_request() || $force_edit ) {
+            if ( eme_is_backend_request() || $force_edit ) {
                     $required     = 0;
                     $required_att = '';
             }
@@ -1310,8 +1310,8 @@ function eme_replace_eventtaskformfields_placeholders( $format, $task, $event ) 
 }
 
 function eme_replace_cancelformfields_placeholders( $event ) {
-    $eme_is_admin_request = eme_is_admin_request();
-    if ( $eme_is_admin_request ) {
+    $eme_is_backend_request = eme_is_backend_request();
+    if ( $eme_is_backend_request ) {
         return '';
     }
 
@@ -1331,7 +1331,7 @@ function eme_replace_cancelformfields_placeholders( $event ) {
     $selected_captcha = '';
     $add_captcha = !(is_user_logged_in() && $event['event_properties']['captcha_only_logged_out'] );
     $format = eme_add_missing_placeholders( $format, $add_captcha );
-    if ($add_captcha && ! $eme_is_admin_request ) {
+    if ($add_captcha && ! $eme_is_backend_request ) {
         $selected_captcha = $event['event_properties']['selected_captcha'];
     }
 
@@ -1386,13 +1386,13 @@ function eme_replace_cancelformfields_placeholders( $event ) {
 }
 
 function eme_replace_cancel_payment_placeholders( $format, $person, $booking_ids ) {
-    $eme_is_admin_request = eme_is_admin_request();
+    $eme_is_backend_request = eme_is_backend_request();
 
     $selected_captcha = '';
     $add_captcha = !(is_user_logged_in() && get_option( 'eme_captcha_only_logged_out' ));
     $format = eme_add_missing_placeholders( $format, $add_captcha );
     $configured_captchas = eme_get_configured_captchas();
-    if ($add_captcha && ! empty( $configured_captchas ) && ! $eme_is_admin_request ) {
+    if ($add_captcha && ! empty( $configured_captchas ) && ! $eme_is_backend_request ) {
         $selected_captcha = array_key_first( $configured_captchas );
     }
 
@@ -1879,13 +1879,13 @@ function eme_run_formfield_dispatch( $format, $handlers, $ctx ) {
 }
 
 function eme_replace_dynamic_rsvp_formfields_placeholders( $event, $booking, $format, $grouping, $i = 0 ) {
-    $eme_is_admin_request = eme_is_admin_request();
+    $eme_is_backend_request = eme_is_backend_request();
     $event_id             = $event['event_id'];
     $dynamic_price_class  = 'dynamicprice';
     // dynamic_field_class: dynamically added field, no extra ajax actions except price
     $dynamic_field_class = 'nodynamicupdates dynamicfield';
 
-    if ( $eme_is_admin_request && ! empty( $booking['booking_id'] ) ) {
+    if ( $eme_is_backend_request && ! empty( $booking['booking_id'] ) ) {
         $editing_booking_from_backend = true;
         $dyn_answers                  = eme_get_dyndata_booking_answer( $booking['booking_id'], $grouping, $i );
         $files1                       = eme_get_uploaded_files( $booking['person_id'], 'people' );
@@ -2038,7 +2038,7 @@ function eme_replace_dynamic_membership_formfields_placeholders( $membership, $m
 }
 
 function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $format = '', $is_multibooking = 0 ) {
-    $eme_is_admin_request = eme_is_admin_request();
+    $eme_is_backend_request = eme_is_backend_request();
 
     if ( isset( $event['event_id'] ) ) {
         $event_id = $event['event_id'];
@@ -2068,13 +2068,13 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
         $current_user = 0;
     }
 
-    $new_booking_in_frontend      = ! $eme_is_admin_request && empty( $booking['booking_id'] );
-    $editing_booking_from_backend = $eme_is_admin_request && ! empty( $booking['booking_id'] );
-    $allow_overbooking            = $eme_is_admin_request && get_option( 'eme_rsvp_admin_allow_overbooking' );
+    $new_booking_in_frontend      = ! $eme_is_backend_request && empty( $booking['booking_id'] );
+    $editing_booking_from_backend = $eme_is_backend_request && ! empty( $booking['booking_id'] );
+    $allow_overbooking            = $eme_is_backend_request && get_option( 'eme_rsvp_admin_allow_overbooking' );
 
     // Build person data
     $person = eme_new_person();
-    if ( is_user_logged_in() && ! $eme_is_admin_request ) {
+    if ( is_user_logged_in() && ! $eme_is_backend_request ) {
         $fetched = eme_get_person_by_wp_id( $current_user->ID );
         $person  = $fetched ?: eme_fake_person_by_wp_id( $current_user->ID );
     }
@@ -2091,7 +2091,7 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
 
     // invite URL overrides
     $invite_readonly = '';
-    if ( eme_check_invite_url( $event_id ) && ! $eme_is_admin_request ) {
+    if ( eme_check_invite_url( $event_id ) && ! $eme_is_backend_request ) {
         if ( ! empty( $_GET['eme_email'] ) ) {
             $person['email'] = eme_sanitize_email( $_GET['eme_email'] );
         }
@@ -2138,7 +2138,7 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
     if ( ! $is_multibooking ) {
         $add_captcha = !( is_user_logged_in() && $event['event_properties']['captcha_only_logged_out'] );
         $format = eme_add_missing_placeholders( $format, $add_captcha, $add_dyndata );
-        if ($add_captcha && ! $eme_is_admin_request ) {
+        if ($add_captcha && ! $eme_is_backend_request ) {
             $selected_captcha = $event['event_properties']['selected_captcha'];
         }
     }
@@ -2306,7 +2306,7 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
         'person'          => $person,
         'fn_prefix'       => '',
         'form_id'         => $form_id,
-        'eme_is_admin'    => $eme_is_admin_request,
+        'eme_is_admin'    => $eme_is_backend_request,
         'readonly'        => $readonly,
         'disabled'        => $disabled,
         'dfc_basic'       => 'nodynamicupdates', // updated per-iteration below via closure
@@ -2424,8 +2424,8 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
         return [ 'html' => $replacement ];
     };
 
-    $handlers['/#_PASSWORD(\{.+?\})?$/'] = function( $result, $matches, $ctx ) use ( $event, $eme_is_admin_request, $is_multibooking ) {
-        if ( ! empty( $event['event_properties']['rsvp_password'] ) && ! $eme_is_admin_request && ! $is_multibooking ) {
+    $handlers['/#_PASSWORD(\{.+?\})?$/'] = function( $result, $matches, $ctx ) use ( $event, $eme_is_backend_request, $is_multibooking ) {
+        if ( ! empty( $event['event_properties']['rsvp_password'] ) && ! $eme_is_backend_request && ! $is_multibooking ) {
             $placeholder_text = esc_html__( 'Password', 'events-made-easy' );
             $dfc = "class='{$ctx['dfc_basic']}'";
             $replacement = "<input required='required' type='text' class='eme_passwordfield' autocomplete='off' name='rsvp_password' value='' $dfc placeholder='$placeholder_text'>";
@@ -2450,12 +2450,12 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
         return '';
     };
 
-    $handlers['/#_DISCOUNT(\{.+?\})?$/'] = function( $result, $matches, $ctx ) use ( $event, $event_id, $is_multibooking, $eme_is_admin_request, $booking, $dynamic_price_class_basic, &$discount_fields_count ) {
+    $handlers['/#_DISCOUNT(\{.+?\})?$/'] = function( $result, $matches, $ctx ) use ( $event, $event_id, $is_multibooking, $eme_is_backend_request, $booking, $dynamic_price_class_basic, &$discount_fields_count ) {
         if ( ! $event['event_properties']['rsvp_discount'] && ! $event['event_properties']['rsvp_discountgroup'] ) {
             return [ 'html' => '', 'not_found' => true ];
         }
         ++$discount_fields_count;
-        if ( ! $eme_is_admin_request ) {
+        if ( ! $eme_is_backend_request ) {
             $var_prefix     = "bookings[$event_id][";
             $postfield_name = "{$var_prefix}DISCOUNT{$discount_fields_count}]";
             $placeholder_text = isset( $matches[1] )
@@ -2572,7 +2572,7 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
     // pre-validate required placeholders
     $has_lastname = $is_multibooking || preg_match( '/#(REQ|ESC)?_(LASTNAME|NAME)/', $format );
     $has_email    = $is_multibooking || preg_match( '/#(REQ|ESC)?_(EMAIL|HTML5_EMAIL)/', $format );
-    $has_password = $eme_is_admin_request || $is_multibooking || empty( $event['event_properties']['rsvp_password'] ) || preg_match( '/#(REQ|ESC)?_PASSWORD/', $format );
+    $has_password = $eme_is_backend_request || $is_multibooking || empty( $event['event_properties']['rsvp_password'] ) || preg_match( '/#(REQ|ESC)?_PASSWORD/', $format );
 
     if ( eme_is_multi( $event['price'] ) ) {
         $has_seats = preg_match( '/#(REQ|ESC)?_(SEATS|SPACES)\{(\d+)\}|#(REQ|ESC)?_SEATMAP/', $format );
@@ -2588,7 +2588,7 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
         if ( eme_is_multi( $event['price'] ) ) {
             $res .= __( "Since this is a multiprice event, make sure you changed the setting 'Booking Form' for the event to include #_SEATS{xx} placeholders for each price.", 'events-made-easy' ) . '<br>';
         }
-        if ( ! $has_password && ! empty( $event['event_properties']['rsvp_password'] ) && ! $eme_is_admin_request ) {
+        if ( ! $has_password && ! empty( $event['event_properties']['rsvp_password'] ) && ! $eme_is_backend_request ) {
             $res .= __( 'Check that the placeholder #_PASSWORD is present in the form.', 'events-made-easy' ) . '<br>';
         }
         return "<div id='message' class='eme-message-error eme-rsvp-message-error'>$res</div>";
@@ -2665,11 +2665,11 @@ function eme_replace_rsvp_formfields_placeholders( $form_id, $event, $booking, $
 }
 
 function eme_replace_membership_formfields_placeholders( $form_id, $membership, $member, $format ) {
-    $eme_is_admin_request = eme_is_admin_request();
+    $eme_is_backend_request = eme_is_backend_request();
     $membership_id        = $membership['membership_id'];
 
     $registration_wp_users_only = $membership['properties']['registration_wp_users_only'];
-    if ( ! $eme_is_admin_request && $registration_wp_users_only && ! is_user_logged_in() ) {
+    if ( ! $eme_is_backend_request && $registration_wp_users_only && ! is_user_logged_in() ) {
         return '';
     }
     if ( eme_is_empty_string( $format ) ) {
@@ -2704,7 +2704,7 @@ function eme_replace_membership_formfields_placeholders( $form_id, $membership, 
     $person = eme_new_person();
     if ( $editing_member ) {
         $person = eme_get_person( $member['person_id'] );
-    } elseif ( ! empty( $current_userid ) && ! $eme_is_admin_request ) {
+    } elseif ( ! empty( $current_userid ) && ! $eme_is_backend_request ) {
         $fetched = eme_get_person_by_wp_id( $current_userid );
         $person  = $fetched ?: eme_fake_person_by_wp_id( $current_userid );
     }
@@ -2741,7 +2741,7 @@ function eme_replace_membership_formfields_placeholders( $form_id, $membership, 
     $selected_captcha = '';
     $add_captcha = !(is_user_logged_in() && $membership['properties']['captcha_only_logged_out'] ) ;
     $format = eme_add_missing_placeholders( $format, $add_captcha, $add_dyndata );
-    if ($add_captcha && ! $eme_is_admin_request ) {
+    if ($add_captcha && ! $eme_is_backend_request ) {
         $selected_captcha = $membership['properties']['selected_captcha'];
     }
 
@@ -2755,7 +2755,7 @@ function eme_replace_membership_formfields_placeholders( $form_id, $membership, 
         'person'           => $person,
         'fn_prefix'        => '',
         'form_id'          => $form_id,
-        'eme_is_admin'     => $eme_is_admin_request,
+        'eme_is_admin'     => $eme_is_backend_request,
         'readonly'         => $readonly,
         'disabled'         => $disabled,
         'dfc_basic'        => 'nodynamicupdates',
@@ -2785,8 +2785,8 @@ function eme_replace_membership_formfields_placeholders( $form_id, $membership, 
         }
         return '';
     };
-    $handlers['/#_FAMILYCOUNT/'] = function( $result, $matches, $ctx ) use ( $membership, $eme_is_admin_request, &$familycount_found ) {
-        if ( ! $eme_is_admin_request ) {
+    $handlers['/#_FAMILYCOUNT/'] = function( $result, $matches, $ctx ) use ( $membership, $eme_is_backend_request, &$familycount_found ) {
+        if ( ! $eme_is_backend_request ) {
             if ( empty( $familycount_found ) ) {
                 $familycount_found = true;
                 $range_arr = [];
@@ -2799,19 +2799,19 @@ function eme_replace_membership_formfields_placeholders( $form_id, $membership, 
         }
         return __( "In the backend you can't add or edit family member info, use the frontend form for that.", 'events-made-easy' );
     };
-    $handlers['/#_FAMILYMEMBERS/'] = function( $result, $matches, $ctx ) use ( $eme_is_admin_request, &$familymembers_found ) {
-        if ( ! $eme_is_admin_request && empty( $familymembers_found ) ) {
+    $handlers['/#_FAMILYMEMBERS/'] = function( $result, $matches, $ctx ) use ( $eme_is_backend_request, &$familymembers_found ) {
+        if ( ! $eme_is_backend_request && empty( $familymembers_found ) ) {
             $familymembers_found = true;
             return "<div id='eme_dyndata_family'></div>";
         }
         return '';
     };
-    $handlers['/#_DISCOUNT(\{.+?\})?$/'] = function( $result, $matches, $ctx ) use ( $membership, $membership_id, $member, $eme_is_admin_request, $dynamic_price_class_basic, &$discount_fields_count ) {
+    $handlers['/#_DISCOUNT(\{.+?\})?$/'] = function( $result, $matches, $ctx ) use ( $membership, $membership_id, $member, $eme_is_backend_request, $dynamic_price_class_basic, &$discount_fields_count ) {
         if ( ! $membership['properties']['discount'] && ! $membership['properties']['discountgroup'] ) {
             return [ 'html' => '', 'not_found' => true ];
         }
         ++$discount_fields_count;
-        if ( ! $eme_is_admin_request ) {
+        if ( ! $eme_is_backend_request ) {
             $postfield_name   = "members[$membership_id][DISCOUNT{$discount_fields_count}]";
             $placeholder_text = isset( $matches[1] )
                 ? esc_attr( eme_translate( substr( $matches[1], 1, -1 ) ) )
@@ -2851,7 +2851,7 @@ function eme_replace_membership_formfields_placeholders( $form_id, $membership, 
         }
         return '';
     };
-    $handlers['/#_FIELD\{(.+)\}/'] = function( $result, $matches, $ctx ) use ( $member, $person, $editing_member, $eme_is_admin_request, $dynamic_price_class_basic, $personal_info_class ) {
+    $handlers['/#_FIELD\{(.+)\}/'] = function( $result, $matches, $ctx ) use ( $member, $person, $editing_member, $eme_is_backend_request, $dynamic_price_class_basic, $personal_info_class ) {
         $dfc_basic = $ctx['dfc_basic'];
         $formfield = eme_get_formfield( $matches[1] );
         if ( ! empty( $formfield ) && in_array( $formfield['field_purpose'], [ 'generic', 'members', 'people' ] ) ) {
@@ -2875,7 +2875,7 @@ function eme_replace_membership_formfields_placeholders( $form_id, $membership, 
                     if ( $answer['field_id'] == $field_id ) { $entered_val = $answer['answer']; break; }
                 }
             }
-            $required = ($formfield['field_required'] || $ctx['required']) && ( ! $eme_is_admin_request || $formfield['field_purpose'] != 'people' );
+            $required = ($formfield['field_required'] || $ctx['required']) && ( ! $eme_is_backend_request || $formfield['field_purpose'] != 'people' );
             $class    = $dfc_basic;
             if ( $formfield['field_purpose'] == 'people' ) { $class .= " $personal_info_class"; }
             if ( $formfield['extra_charge'] )               { $class .= " $dynamic_price_class_basic"; }
@@ -2911,7 +2911,7 @@ function eme_replace_membership_formfields_placeholders( $form_id, $membership, 
 
         if ( strstr( $result, '#REQ' ) ) {
             $result = str_replace( '#REQ', '#', $result );
-            if ( ! $eme_is_admin_request ) {
+            if ( ! $eme_is_backend_request ) {
                 $required     = true;
                 $required_att = "required='required'";
             }
@@ -2957,14 +2957,14 @@ function eme_replace_membership_formfields_placeholders( $form_id, $membership, 
 }
 
 function eme_replace_task_signupformfields_placeholders( $form_id, $format ) {
-    $eme_is_admin_request = eme_is_admin_request();
+    $eme_is_backend_request = eme_is_backend_request();
     $readonly             = is_user_logged_in() ? "readonly='readonly'" : '';
 
     $selected_captcha = '';
     $add_captcha = !(is_user_logged_in() && get_option( 'eme_captcha_only_logged_out' ));
     $format = eme_add_missing_placeholders( $format, $add_captcha );
     $configured_captchas = eme_get_configured_captchas();
-    if ($add_captcha && ! empty( $configured_captchas ) && ! $eme_is_admin_request ) {
+    if ($add_captcha && ! empty( $configured_captchas ) && ! $eme_is_backend_request ) {
         $selected_captcha = array_key_first( $configured_captchas );
     }
 
@@ -2988,7 +2988,7 @@ function eme_replace_task_signupformfields_placeholders( $form_id, $format ) {
         'person'           => $person,
         'fn_prefix'        => 'task_',
         'form_id'          => $form_id,
-        'eme_is_admin'     => $eme_is_admin_request,
+        'eme_is_admin'     => $eme_is_backend_request,
         'readonly'         => $readonly,
         'disabled'         => '',
         'dfc_basic'        => '',
@@ -3029,7 +3029,7 @@ function eme_replace_task_signupformfields_placeholders( $form_id, $format ) {
 }
 
 function eme_replace_extra_multibooking_formfields_placeholders( $form_id, $format, $event ) {
-    $eme_is_admin_request      = eme_is_admin_request();
+    $eme_is_backend_request      = eme_is_backend_request();
     $dynamic_price_class_basic = 'dynamicprice';
 
     $allow_clear = false;
@@ -3048,7 +3048,7 @@ function eme_replace_extra_multibooking_formfields_placeholders( $form_id, $form
     $selected_captcha = '';
     if ( ! ( is_user_logged_in() && get_option( 'eme_captcha_only_logged_out' ) ) ) {
         $configured_captchas = eme_get_configured_captchas();
-        if ( ! empty( $configured_captchas ) && ! $eme_is_admin_request ) {
+        if ( ! empty( $configured_captchas ) && ! $eme_is_backend_request ) {
             $selected_captcha = array_key_first( $configured_captchas );
         }
     }
@@ -3063,7 +3063,7 @@ function eme_replace_extra_multibooking_formfields_placeholders( $form_id, $form
         'person'           => $person,
         'fn_prefix'        => '',
         'form_id'          => $form_id,
-        'eme_is_admin'     => $eme_is_admin_request,
+        'eme_is_admin'     => $eme_is_backend_request,
         'readonly'         => '',
         'disabled'         => '',
         'dfc_basic'        => '',
@@ -3083,8 +3083,8 @@ function eme_replace_extra_multibooking_formfields_placeholders( $form_id, $form
             : esc_html__( 'Comment', 'events-made-easy' );
         return "<textarea {$ctx['required_att']} name='eme_rsvpcomment' placeholder='$placeholder_text' ></textarea>";
     };
-    $handlers['/#_PASSWORD(\{.+?\})?$/'] = function( $result, $matches, $ctx ) use ( $event, $eme_is_admin_request ) {
-        if ( ! empty( $event['event_properties']['rsvp_password'] ) && ! $eme_is_admin_request ) {
+    $handlers['/#_PASSWORD(\{.+?\})?$/'] = function( $result, $matches, $ctx ) use ( $event, $eme_is_backend_request ) {
+        if ( ! empty( $event['event_properties']['rsvp_password'] ) && ! $eme_is_backend_request ) {
             $placeholder_text = isset( $matches[1] )
                 ? esc_attr( eme_translate( substr( $matches[1], 1, -1 ) ) )
                 : esc_html__( 'Password', 'events-made-easy' );
@@ -3121,13 +3121,13 @@ function eme_replace_extra_multibooking_formfields_placeholders( $form_id, $form
 }
 
 function eme_replace_subscribeform_placeholders( $format, $unsubscribe = 0 ) {
-    $eme_is_admin_request = eme_is_admin_request();
+    $eme_is_backend_request = eme_is_backend_request();
 
     $selected_captcha = '';
     $add_captcha = !(is_user_logged_in() && get_option( 'eme_captcha_only_logged_out' ));
     $format = eme_add_missing_placeholders( $format, $add_captcha );
     $configured_captchas = eme_get_configured_captchas();
-    if ($add_captcha && ! empty( $configured_captchas ) && ! $eme_is_admin_request ) {
+    if ($add_captcha && ! empty( $configured_captchas ) && ! $eme_is_backend_request ) {
         $selected_captcha = array_key_first( $configured_captchas );
     }
 
@@ -3159,7 +3159,7 @@ function eme_replace_subscribeform_placeholders( $format, $unsubscribe = 0 ) {
         'person'           => $person,
         'fn_prefix'        => '',
         'form_id'          => '',
-        'eme_is_admin'     => $eme_is_admin_request,
+        'eme_is_admin'     => $eme_is_backend_request,
         'readonly'         => $readonly,
         'disabled'         => '',
         'dfc_basic'        => '',
@@ -3277,13 +3277,13 @@ function eme_replace_subscribeform_placeholders( $format, $unsubscribe = 0 ) {
 }
 
 function eme_replace_cpiform_placeholders( $format, $person ) {
-    $eme_is_admin_request = eme_is_admin_request();
+    $eme_is_backend_request = eme_is_backend_request();
 
     $selected_captcha = '';
     $add_captcha = !(is_user_logged_in() && get_option( 'eme_captcha_only_logged_out' ));
     $format = eme_add_missing_placeholders( $format, $add_captcha );
     $configured_captchas = eme_get_configured_captchas();
-    if ($add_captcha && ! empty( $configured_captchas ) && ! $eme_is_admin_request ) {
+    if ($add_captcha && ! empty( $configured_captchas ) && ! $eme_is_backend_request ) {
         $selected_captcha = array_key_first( $configured_captchas );
     }
 
@@ -3309,7 +3309,7 @@ function eme_replace_cpiform_placeholders( $format, $person ) {
         'person'           => $person,
         'fn_prefix'        => '',
         'form_id'          => '',
-        'eme_is_admin'     => $eme_is_admin_request,
+        'eme_is_admin'     => $eme_is_backend_request,
         'readonly'         => $readonly,
         'disabled'         => '',
         'dfc_basic'        => '',

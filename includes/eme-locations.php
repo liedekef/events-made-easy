@@ -1248,7 +1248,7 @@ function eme_get_locations( $eventful = false, $scope = 'all', $category = '', $
         }
         // extra conditions for authors: if we're in the admin itf, return only the locations for which you have the right to change anything
         $current_userid = get_current_user_id();
-        if ( eme_is_admin_request() && ! current_user_can( get_option( 'eme_cap_edit_locations' ) ) && current_user_can( get_option( 'eme_cap_author_locations' ) ) ) {
+        if ( eme_is_backend_request() && ! current_user_can( get_option( 'eme_cap_edit_locations' ) ) && current_user_can( get_option( 'eme_cap_author_locations' ) ) ) {
             $conditions [] = "(location_author = $current_userid)";
         }
 

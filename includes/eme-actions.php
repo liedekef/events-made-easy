@@ -125,7 +125,7 @@ function eme_actions_init() {
     // first the no cache headers
     //eme_nocache_headers();
 
-    $eme_is_admin_request = eme_is_admin_request();
+    $eme_is_backend_request = eme_is_backend_request();
 
     // now, first update if needed
     $db_version = intval( get_option( 'eme_version' ) );
@@ -151,7 +151,7 @@ function eme_actions_init() {
         exit;
     }
 
-    if ( isset( $_GET['eme_admin_action'] ) && $eme_is_admin_request ) {
+    if ( isset( $_GET['eme_admin_action'] ) && $eme_is_backend_request ) {
         switch ( $_GET['eme_admin_action'] ) {
             case 'booking_printable':
                 // accessible from backend and frontend, so we hash_equals wp_verify_nonce

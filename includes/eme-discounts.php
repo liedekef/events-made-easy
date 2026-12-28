@@ -326,7 +326,7 @@ function eme_booking_discount( $event, $booking ) {
         }
 	}
 
-	if ( eme_is_admin_request() ) {
+	if ( eme_is_backend_request() ) {
 		if ( isset( $_POST['DISCOUNT'] ) ) {
 			$total_discount = sprintf( '%01.2f', floatval( $_POST['DISCOUNT'] ) );
 			$booking_discount = sprintf( '%01.2f', $booking['discount'] );
@@ -425,7 +425,7 @@ function eme_member_discount( $membership, $member ) {
         }
     }
 
-	if ( eme_is_admin_request() ) {
+	if ( eme_is_backend_request() ) {
 		if ( isset( $_POST['DISCOUNT'] ) ) {
 			$total_discount = sprintf( '%01.2f', floatval( $_POST['DISCOUNT'] ) );
 			$member_discount = sprintf( '%01.2f', $member['discount'] );

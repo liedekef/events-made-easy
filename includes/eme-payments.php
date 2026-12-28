@@ -4736,7 +4736,7 @@ function eme_refund_booking( $booking ) {
 
 function eme_cancel_payment_form( $payment_randomid ) {
     // not used from the admin backend, but we check to be sure
-    if ( eme_is_admin_request() ) {
+    if ( eme_is_backend_request() ) {
         return;
     }
 

@@ -46,7 +46,6 @@ function eme_rpi_ajax() {
 			$form_html = __( "Form tampering detected. If you believe you've received this message in error please contact the site owner.", 'events-made-easy' );
 			wp_send_json_error( $form_html );
 	}
-
 	eme_check_captcha( remove_captcha_if_ok: 1 );
 
 	$mail_text_html = get_option( 'eme_mail_send_html' ) ? 'htmlmail' : 'text';
@@ -59,6 +58,7 @@ function eme_rpi_ajax() {
 		$gdpr_subject = eme_translate( get_option( 'eme_gdpr_subject' ) );
 		$gdpr_body    = eme_translate( get_option( 'eme_gdpr_body' ) );
 		$gdpr_body    = str_replace( '#_GDPR_URL', $gdpr_link, $gdpr_body );
+        $gdpr_body    = str_replace( '#_CONTACTPERSON', eme_sanitize_placeholder_output( $contact_name, $mail_text_html, true ), $gdpr_body );
 		$gdpr_body    = eme_replace_generic_placeholders( $gdpr_body, $mail_text_html );
 		eme_queue_fastmail( $gdpr_subject, $gdpr_body, $contact_email, $contact_name, $email, '', $contact_email, $contact_name );
 	}

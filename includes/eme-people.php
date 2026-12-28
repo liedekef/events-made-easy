@@ -4471,7 +4471,7 @@ function eme_add_familymember_from_frontend( $main_person_id, $familymember ) {
         $person_id    = $t_person['person_id'];
         $found_wp_id  = intval( $t_person['wp_id'] );
         $caller_wp_id = is_user_logged_in() ? get_current_user_id() : 0;
-        $may_update   = eme_is_admin_request() || $found_wp_id === 0 || $found_wp_id === $caller_wp_id;
+        $may_update   = eme_is_backend_request() || $found_wp_id === 0 || $found_wp_id === $caller_wp_id;
         // a person that belongs to another wp user is used for the family membership as-is,
         // their record is not ours to overwrite
         if ( $may_update ) {
@@ -4514,7 +4514,7 @@ function eme_add_update_person_from_form( $person_id, $lastname = '', $firstname
             ];
         }
         // when a booking is done via the admin backend, take the existing language for that person
-        if ( ! empty( $person_being_updated['lang'] ) && eme_is_admin_request() ) {
+        if ( ! empty( $person_being_updated['lang'] ) && eme_is_backend_request() ) {
             $lang = $person_being_updated['lang'];
         } else {
             $lang = eme_detect_lang();
@@ -4523,7 +4523,7 @@ function eme_add_update_person_from_form( $person_id, $lastname = '', $firstname
         $lang = eme_detect_lang();
     }
 
-    if ( $create_wp_user > 0 && ! eme_is_admin_request() && ! is_user_logged_in() && email_exists( $email ) ) {
+    if ( $create_wp_user > 0 && ! eme_is_backend_request() && ! is_user_logged_in() && email_exists( $email ) ) {
         return [
             0 => 0,
             1 => esc_html__( 'The email address belongs to an existing user. Please log in first before continuing to register with this email address.', 'events-made-easy' ),

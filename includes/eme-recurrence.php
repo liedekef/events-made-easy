@@ -641,7 +641,7 @@ function eme_get_recurrence_desc_from_array( $recurrence ) {
                 $natural_days[] = eme_localized_date( $day, EME_TIMEZONE );
             }
         }
-        if ( eme_is_admin_request() ) {
+        if ( eme_is_backend_request() ) {
             //return __("Specific days",'events-made-easy');
             return implode( '<br>', $natural_days );
         } else {

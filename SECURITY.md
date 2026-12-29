@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Only the latest version of server-status is being supported. Older versions won't recieve security updates.
+Only the latest version of Events Made Easy is being supported. Older versions won't recieve security updates.
 
 ## Reporting a Vulnerability
 

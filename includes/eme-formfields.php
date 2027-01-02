@@ -1781,7 +1781,8 @@ function eme_get_person_formfield_handler_definitions() {
             $group_id = $group['group_id'];
             $label = isset( $matches[2] ) ? substr( $matches[2], 1, -1 ) : $group['name'];
             $class = trim( "nodynamicupdates {$ctx['extra_css']}" );
-            $replacement = "<input id='subscribe_groups_$group_id' name='subscribe_groups[]' value='$group_id' type='checkbox' class='$class'>";
+            $sig = eme_subscribe_group_sig( $group_id );
+            $replacement = "<input id='subscribe_groups_$group_id' name='subscribe_groups[]' value='$group_id' type='checkbox' class='$class'><input type='hidden' name='subscribe_groups_sig[$group_id]' value='" . esc_attr( $sig ) . "'>";
             if ( ! empty( $label ) ) {
                 $replacement .= "<label for='subscribe_groups_$group_id'>" . esc_html( $label ) . '</label>';
             }

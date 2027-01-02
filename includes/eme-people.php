@@ -3496,6 +3496,42 @@ function eme_get_subscribable_groupids() {
     return $wpdb->get_col( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 }
 
+function eme_filter_subscribable_groupids( $group_ids ) {
+    if ( ! is_array( $group_ids ) ) {
+        $group_ids = [ $group_ids ];
+    }
+    if ( ! eme_is_integer_array( $group_ids ) ) {
+        return [];
+    }
+    $subscribable_groupids = eme_get_subscribable_groupids();
+    if ( wp_next_scheduled( 'eme_cron_send_new_events' ) ) {
+        $subscribable_groupids[] = -1;
+    }
+    return array_intersect( array_map( 'intval', $group_ids ), $subscribable_groupids );
+}
+
+function eme_subscribe_group_sig( $group_id ) {
+    return wp_hash( "eme_subscribe_group $group_id" );
+}
+
+function eme_filter_posted_subscribe_groups() {
+    if ( empty( $_POST['subscribe_groups'] ) || empty( $_POST['subscribe_groups_sig'] ) || ! is_array( $_POST['subscribe_groups_sig'] ) ) {
+        return [];
+    }
+    $posted_groups = eme_sanitize_request( $_POST['subscribe_groups'] );
+    if ( ! eme_is_integer_array( $posted_groups ) ) {
+        return [];
+    }
+    $valid_groups = [];
+    foreach ( array_map( 'intval', $posted_groups ) as $group_id ) {
+        $sig = $_POST['subscribe_groups_sig'][ $group_id ] ?? '';
+        if ( is_string( $sig ) && hash_equals( eme_subscribe_group_sig( $group_id ), eme_sanitize_request( $sig ) ) ) {
+            $valid_groups[] = $group_id;
+        }
+    }
+    return eme_filter_subscribable_groupids( $valid_groups );
+}
+
 function eme_get_membergroups() {
     global $wpdb;
     $table = EME_DB_PREFIX . EME_GROUPS_TBNAME;
@@ -4674,7 +4710,10 @@ function eme_add_update_person_from_form( $person_id, $lastname = '', $firstname
             if ( $updated_personid ) {
                 eme_store_person_answers( $updated_personid );
                 if ( ! empty( $_POST['subscribe_groups'] ) ) {
-                    eme_add_persongroups( $updated_personid, eme_sanitize_request( $_POST['subscribe_groups'] ) );
+                    $subscribe_groups = eme_filter_posted_subscribe_groups();
+                    if ( ! empty( $subscribe_groups ) ) {
+                        eme_add_persongroups( $updated_personid, $subscribe_groups );
+                    }
                 }
                 return [
                     0 => $person_id,
@@ -4695,7 +4734,10 @@ function eme_add_update_person_from_form( $person_id, $lastname = '', $firstname
             if ( $person_id ) {
                 eme_store_person_answers( $person_id );
                 if ( ! empty( $_POST['subscribe_groups'] ) ) {
-                    eme_add_persongroups( $person_id, eme_sanitize_request( $_POST['subscribe_groups'] ) );
+                    $subscribe_groups = eme_filter_posted_subscribe_groups();
+                    if ( ! empty( $subscribe_groups ) ) {
+                        eme_add_persongroups( $person_id, $subscribe_groups );
+                    }
                 }
                 return [
                     0 => $person_id,
@@ -4744,7 +4786,10 @@ function eme_add_update_person_from_form( $person_id, $lastname = '', $firstname
         if ( $updated_personid ) {
             eme_store_person_answers( $updated_personid );
             if ( ! empty( $_POST['subscribe_groups'] ) ) {
-                eme_add_persongroups( $updated_personid, eme_sanitize_request( $_POST['subscribe_groups'] ) );
+                $subscribe_groups = eme_filter_posted_subscribe_groups();
+                if ( ! empty( $subscribe_groups ) ) {
+                    eme_add_persongroups( $updated_personid, $subscribe_groups );
+                }
             }
             return [
                 0 => $person_id,
@@ -4994,9 +5039,9 @@ function eme_subscribe_ajax() {
     if ( eme_is_email_frontend( $eme_email ) ) {
         eme_captcha_remove ( $captcha_res );
         if ( isset( $_POST['email_groups'] ) && eme_is_integer_array( $_POST['email_groups'] ) ) {
-            $eme_email_groups = join( ',', array_map( 'intval', $_POST['email_groups'] ) );
+            $eme_email_groups = join( ',', eme_filter_subscribable_groupids( $_POST['email_groups'] ) );
         } elseif ( isset( $_POST['email_group'] ) && is_numeric( $_POST['email_group'] ) ) {
-            $eme_email_groups = eme_sanitize_request( $_POST['email_group'] );
+            $eme_email_groups = join( ',', eme_filter_subscribable_groupids( intval( $_POST['email_group'] ) ) );
         } else {
             $eme_email_groups = '';
         }
@@ -5057,9 +5102,9 @@ function eme_unsubscribe_ajax() {
     if ( eme_is_email_frontend( $eme_email ) ) {
         eme_captcha_remove ( $captcha_res );
         if ( isset( $_POST['email_groups'] ) && eme_is_integer_array( $_POST['email_groups'] ) ) {
-            $eme_email_groups = join( ',', array_map( 'intval', $_POST['email_groups'] ) );
+            $eme_email_groups = join( ',', eme_filter_subscribable_groupids( $_POST['email_groups'] ) );
         } elseif ( isset( $_POST['email_group'] ) && is_numeric( $_POST['email_group'] ) ) {
-            $eme_email_groups = eme_sanitize_request( $_POST['email_group'] );
+            $eme_email_groups = join( ',', eme_filter_subscribable_groupids( intval( $_POST['email_group'] ) ) );
         } else {
             $eme_email_groups = '';
         }
@@ -5083,7 +5128,7 @@ function eme_unsubform_shortcode( $atts = [] ) {
         $format = eme_get_template_format( intval($atts['template_id']) );
     } else {
         $format     = '<p>' . esc_html__( 'If you want to unsubscribe from future mailings, please do so by entering your email here.', 'events-made-easy' ) . '<p>#_EMAIL';
-        $tmp_groups = eme_get_subscribable_groups();
+        $tmp_groups = eme_get_subscribable_groupids();
         if ( ! empty( $tmp_groups ) || wp_next_scheduled( 'eme_cron_send_new_events' ) ) {
             $format .= '<p>' . esc_html__( 'Please select the groups you wish to unsubscribe from.', 'events-made-easy' ) . '</p> #_MAILGROUPS';
         }

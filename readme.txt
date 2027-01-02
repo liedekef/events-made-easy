@@ -103,6 +103,10 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
+= 3.4.7 (2027/01/02) =
+* Fix for GHSA-rm5m-2vqq-x84h
+  Credit goes to MExoLOW4ik
+
 = 3.4.6 (2026/12/28) =
 * Stricter security checks for managing bookings
   Credit goes to Agit Dut

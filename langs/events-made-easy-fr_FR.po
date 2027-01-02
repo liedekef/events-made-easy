@@ -7,15 +7,15 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T18:55:21+00:00\n"
-"PO-Revision-Date: 2026-12-28 11:30:31+0000\n"
+"POT-Creation-Date: 2027-01-02T09:26:47+00:00\n"
+"PO-Revision-Date: 2026-12-29 10:34:02+0000\n"
 "Language: fr\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: GlotPress/4.1.0\n"
 
 #: includes/eme-tasks.php:1947
 msgid "Signup is not possible for this event"
-msgstr ""
+msgstr "Il n’est pas possible de s’inscrire à cet évènement"
 
 #: includes/eme-members.php:1238
 msgid "No such member"
@@ -415,7 +415,7 @@ msgstr "Une réservation avec des places sélectionnées ne peut pas être trans
 msgid "Seat selection is not available when booking multiple events at once."
 msgstr "Le choix des places n’est pas disponible lorsque vous réservez plusieurs évènements à la fois."
 
-#: includes/eme-formfields.php:2342
+#: includes/eme-formfields.php:2343
 msgid "The seat layout for this event has not been defined."
 msgstr "La disposition des places pour cet évènement n’a pas encore été définie."
 
@@ -593,11 +593,11 @@ msgstr "%d évènement(s) supprimé(s) des récurrences"
 msgid "An invitation is required to use the discount you entered"
 msgstr "Une invitation est nécessaire pour bénéficier de la remise que vous avez saisie"
 
-#: includes/eme-people.php:4668
+#: includes/eme-people.php:4704
 msgid "These details belong to a registered user. Please log in first."
 msgstr "Ces informations concernent un utilisateur inscrit. Veuillez d'abord vous connecter."
 
-#: includes/eme-people.php:4667
+#: includes/eme-people.php:4703
 msgid "These details belong to another registered user."
 msgstr "Ces informations concernent un autre utilisateur inscrit."
 
@@ -1359,8 +1359,8 @@ msgstr "Rendez-vous sur https://console.cloud.google.com/security/recaptcha pour
 msgid "The conflicting page can be edited <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>."
 msgstr "La page en conflit peut être modifiée <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">ici</a>."
 
-#: includes/eme-formfields.php:2375
-#: includes/eme-formfields.php:2419
+#: includes/eme-formfields.php:2376
+#: includes/eme-formfields.php:2420
 msgid "Select"
 msgstr "Sélectionner"
 
@@ -1381,8 +1381,8 @@ msgstr "Paramètres invalides"
 msgid "No permission"
 msgstr "Aucun droit"
 
-#: includes/eme-formfields.php:2023
 #: includes/eme-formfields.php:2024
+#: includes/eme-formfields.php:2025
 msgid "Delete this group"
 msgstr "Supprimer ce groupe"
 
@@ -1607,7 +1607,7 @@ msgstr "Non autorisé"
 msgid "From %s onwards (automatically extended)"
 msgstr "À partir de %s (extension automatique)"
 
-#: includes/eme-people.php:4255
+#: includes/eme-people.php:4291
 msgid "A person with this name and email already exists"
 msgstr "Une personne portant ce nom et cet e-mail existe déjà"
 
@@ -2252,7 +2252,7 @@ msgid "Unsubscription confirmation"
 msgstr "Confirmation de désinscription"
 
 #: includes/eme-members.php:7270
-#: includes/eme-people.php:5682
+#: includes/eme-people.php:5727
 msgid "There was a problem adding the group"
 msgstr "Il y a eu un problème pour ajouter le groupe"
 
@@ -2620,7 +2620,7 @@ msgid "Sorry, but you're not allowed to submit new events."
 msgstr "Désolé, mais n’êtes pas autorisé à soumettre de nouveaux évènements."
 
 #: includes/eme-formfields.php:1768
-#: includes/eme-formfields.php:3251
+#: includes/eme-formfields.php:3252
 msgid "Remember me?"
 msgstr "Souviens-toi de moi ?"
 
@@ -3614,8 +3614,8 @@ msgstr "Ligne adresse 2"
 msgid "Address line 1"
 msgstr "Ligne adresse 1"
 
-#: includes/eme-formfields.php:2463
-#: includes/eme-formfields.php:2818
+#: includes/eme-formfields.php:2464
+#: includes/eme-formfields.php:2819
 msgid "Discount code"
 msgstr "Code de remise"
 
@@ -3690,8 +3690,8 @@ msgstr "Le préfixe du permalien utilisé pour le calendrier. S’il est vide, l
 msgid "Calendar permalink prefix"
 msgstr "Préfixe du permalien du calendrier"
 
-#: includes/eme-formfields.php:3221
-#: includes/eme-formfields.php:3234
+#: includes/eme-formfields.php:3222
+#: includes/eme-formfields.php:3235
 msgid "Newsletter concerning new events"
 msgstr "Lettre d’information sur les évènements à venir"
 
@@ -3715,11 +3715,11 @@ msgstr "Planifier le nettoyage des réservations non confirmées datant de plus 
 msgid "Scheduled the cleanup of unpaid pending bookings older than %d minutes"
 msgstr "Planifier le nettoyage des réservations en attente non payées datant de plus de %d minutes"
 
-#: includes/eme-people.php:5842
+#: includes/eme-people.php:5887
 msgid "Birthday email set to \"No\"."
 msgstr "L’e-mail d’anniversaire est défini sur « Non »."
 
-#: includes/eme-people.php:5837
+#: includes/eme-people.php:5882
 msgid "Birthday email set to \"Yes\"."
 msgstr "L’e-mail d’anniversaire est défini sur « Oui »."
 
@@ -3826,11 +3826,11 @@ msgstr "E-mails envoyés"
 msgid "Mailings archive"
 msgstr "Archive des mailings"
 
-#: includes/eme-people.php:5832
+#: includes/eme-people.php:5877
 msgid "Massmail set to \"No\" (make sure the selected persons are aware of this)."
 msgstr "Massmail défini sur « Non » (assurez-vous que les personnes sélectionnées en sont conscientes)."
 
-#: includes/eme-people.php:5822
+#: includes/eme-people.php:5867
 msgid "GDPR approval set to \"No\" (make sure the selected persons are aware of this)."
 msgstr "RGPD défini sur « Non » (assurez-vous que les personnes sélectionnées en sont conscientes)."
 
@@ -3988,7 +3988,7 @@ msgstr "Public ?"
 msgid "Group is not public"
 msgstr "Le groupe n’est pas public"
 
-#: includes/eme-people.php:5872
+#: includes/eme-people.php:5917
 msgid "People removed from group."
 msgstr "Personnes retirées du groupe."
 
@@ -4217,7 +4217,7 @@ msgid "If your event uses a discount of type code and you want the dynamic price
 msgstr "Si votre évènement utilise une remise de type code et que vous souhaitez que le prix dynamique (en utilisant #_DYNAMICPRICE) soit mis à jour en tenant compte de cette remise également, cochez aussi cette option."
 
 #: includes/eme-events.php:6600
-#: includes/eme-formfields.php:3749
+#: includes/eme-formfields.php:3750
 msgid "Dynamic data"
 msgstr "Données dynamiques"
 
@@ -4618,8 +4618,8 @@ msgstr "Temps (Javascript)"
 #: includes/eme-gdpr.php:252
 #: includes/eme-gdpr.php:331
 #: includes/eme-members.php:2008
-#: includes/eme-people.php:5031
-#: includes/eme-people.php:5094
+#: includes/eme-people.php:5076
+#: includes/eme-people.php:5139
 #: includes/eme-rsvp.php:166
 #: includes/eme-rsvp.php:834
 #: includes/eme-tasks.php:1601
@@ -4690,7 +4690,7 @@ msgstr "Transférer automatiquement une réservation de la liste d’attente lor
 msgid "Check waitinglist when seats become available"
 msgstr "Contrôler la liste d’attente lorsque des places se libèrent"
 
-#: includes/eme-people.php:5848
+#: includes/eme-people.php:5893
 msgid "Language updated."
 msgstr "Langue mise à jour."
 
@@ -4795,19 +4795,19 @@ msgstr "Codes de remise utilisés"
 msgid "Has the booking been paid?"
 msgstr "La réservation a-t-elle été payée ?"
 
-#: includes/eme-people.php:5827
+#: includes/eme-people.php:5872
 msgid "Massmail set to \"Yes\" (make sure the selected persons are aware of this)."
 msgstr "Massmail réglé sur « Oui » (assurez-vous que les personnes sélectionnées en sont conscientes)."
 
 #. translators: %d is the number of members in the group
-#: includes/eme-people.php:5530
+#: includes/eme-people.php:5575
 msgid "(%d member)"
 msgid_plural "(%d members)"
 msgstr[0] "(1 membre)"
 msgstr[1] "(%d membres)"
 
 #. translators: %d is the number of persons in the group
-#: includes/eme-people.php:5519
+#: includes/eme-people.php:5564
 msgid "(%d person)"
 msgid_plural "(%d persons)"
 msgstr[0] "(1 personne)"
@@ -4858,12 +4858,12 @@ msgstr "Si vous le souhaitez, sélectionnez une personne existante à laquelle t
 #: includes/eme-mailer.php:2295
 #: includes/eme-members.php:1350
 #: includes/eme-members.php:1353
-#: includes/eme-people.php:4242
-#: includes/eme-people.php:4390
-#: includes/eme-people.php:4503
-#: includes/eme-people.php:4730
-#: includes/eme-people.php:5007
-#: includes/eme-people.php:5070
+#: includes/eme-people.php:4278
+#: includes/eme-people.php:4426
+#: includes/eme-people.php:4539
+#: includes/eme-people.php:4772
+#: includes/eme-people.php:5052
+#: includes/eme-people.php:5115
 #: includes/eme-rsvp.php:1351
 msgid "Please enter a valid email address"
 msgstr "Veuillez saisir une adresse e-mail valide"
@@ -4987,15 +4987,15 @@ msgstr "Ne choisissez un modèle que si vous souhaitez remplacer les paramètres
 msgid "Main family account for"
 msgstr "Compte principal de la famille pour"
 
-#: includes/eme-formfields.php:3358
+#: includes/eme-formfields.php:3359
 msgid "Save personal info"
 msgstr "Enregistrer les informations personnelles"
 
-#: includes/eme-formfields.php:2800
+#: includes/eme-formfields.php:2801
 msgid "In the backend you can't add or edit family member info, use the frontend form for that."
 msgstr "Dans l’interface d’administration, vous ne pouvez pas ajouter ou modifier les informations relatives aux membres de la famille, utilisez le formulaire du site public pour cela."
 
-#: includes/eme-formfields.php:3373
+#: includes/eme-formfields.php:3374
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME and #_FIRSTNAME placeholders."
 msgstr "Tous les champs obligatoires ne sont pas présents dans le formulaire. Nous avons besoin d’au moins les espaces réservés #_LASTNAME et #_FIRSTNAME."
 
@@ -5373,12 +5373,12 @@ msgstr "Vous avez bien annulé votre inscription à cette tâche"
 msgid "You have successfully signed up for this task"
 msgstr "Vous vous êtes bien inscrit à cette tâche"
 
-#: includes/eme-people.php:4738
+#: includes/eme-people.php:4780
 msgid "Conflict with info from other person, please use another lastname, firstname or email"
 msgstr "En cas de conflit avec les informations d’une autre personne, veuillez utiliser un autre nom, prénom ou e-mail"
 
 #: includes/eme-formfields.php:1619
-#: includes/eme-formfields.php:3440
+#: includes/eme-formfields.php:3441
 #: includes/eme-people.php:1049
 #: includes/eme-people.php:1224
 #: includes/eme-people.php:2647
@@ -5387,7 +5387,7 @@ msgid "Place of birth"
 msgstr "Lieu de naissance"
 
 #: includes/eme-formfields.php:1610
-#: includes/eme-formfields.php:3450
+#: includes/eme-formfields.php:3451
 #: includes/eme-people.php:1048
 #: includes/eme-people.php:1223
 #: includes/eme-people.php:2633
@@ -5401,7 +5401,7 @@ msgid "Content of subject or body was empty, no mail has been sent."
 msgstr "Le contenu du sujet ou du corps était vide, aucun courrier n’a été envoyé."
 
 #: includes/eme-members.php:7100
-#: includes/eme-people.php:5405
+#: includes/eme-people.php:5450
 msgid "(family member)"
 msgstr "(membre de la famille)"
 
@@ -5491,17 +5491,17 @@ msgstr "Description de l’évènement"
 msgid "This defines the layout of your event (where the event description goes, the RSVP form, the map, ...)."
 msgstr "Ceci définit la mise en page de votre évènement (la description de l’évènement, du formulaire de confirmation de présence, de la carte, etc.)."
 
-#: includes/eme-formfields.php:3672
+#: includes/eme-formfields.php:3673
 msgid "Warning: there are already answers entered based on this condition, changing or removing this condition might lead to unwanted side effects."
 msgstr "Avertissement : des réponses ont déjà été saisies sur la base de cette condition, modifier ou supprimer cette condition peut entraîner des effets secondaires indésirables."
 
-#: includes/eme-formfields.php:3640
+#: includes/eme-formfields.php:3641
 #: includes/eme-tasks.php:973
 #: includes/eme-todos.php:189
 msgid "Reorder"
 msgstr "Réorganiser"
 
-#: includes/eme-formfields.php:3689
+#: includes/eme-formfields.php:3690
 msgid "Index"
 msgstr "Index"
 
@@ -5601,17 +5601,17 @@ msgstr "Modifier l’emplacement '%s'."
 msgid "Insert New Location"
 msgstr "Insérer un nouvel emplacement"
 
-#: includes/eme-people.php:5399
+#: includes/eme-people.php:5444
 msgid "No surname"
 msgstr "Aucun nom de famille"
 
 #: includes/eme-categories.php:679
 #: includes/eme-events.php:10448
-#: includes/eme-formfields.php:3863
+#: includes/eme-formfields.php:3864
 #: includes/eme-holidays.php:422
 #: includes/eme-locations.php:3453
 #: includes/eme-members.php:6999
-#: includes/eme-people.php:5501
+#: includes/eme-people.php:5546
 #: includes/eme-templates.php:466
 msgid "No name"
 msgstr "Aucun nom"
@@ -5645,7 +5645,7 @@ msgstr "Envoyer un e-mail générique aux personnes sélectionnées"
 msgid "There's only one country defined, but the language of the country is not empty and doesn't match the WordPress detected language (%s), meaning it won't show up when editing people. Either add extra countries or correct the language of this country."
 msgstr "Il n’y a qu’un seul pays défini, mais la langue du pays n’est pas vide et ne correspond pas à la langue détectée par WordPress (%s), ce qui signifie qu’elle ne s’affichera pas lors de la modification des personnes. Il faut soit ajouter des pays supplémentaires, soit corriger la langue de ce pays."
 
-#: includes/eme-formfields.php:2983
+#: includes/eme-formfields.php:2984
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME and #_EMAIL placeholders."
 msgstr "Tous les champs obligatoires ne sont pas présents dans le formulaire. Il faut au minimum les espaces réservés #_LASTNAME et #_EMAIL."
 
@@ -5857,17 +5857,17 @@ msgid "Change personal info"
 msgstr "Modifier les informations personnelles"
 
 #: includes/eme-formfields.php:1710
-#: includes/eme-formfields.php:3210
+#: includes/eme-formfields.php:3211
 msgid "You can change your email in your WP profile."
 msgstr "Vous pouvez modifier votre e-mail dans votre profil WP."
 
 #: includes/eme-formfields.php:1601
-#: includes/eme-formfields.php:3200
+#: includes/eme-formfields.php:3201
 msgid "You can change your first name in your WP profile."
 msgstr "Vous pouvez modifier votre prénom dans votre profil WP."
 
 #: includes/eme-formfields.php:1580
-#: includes/eme-formfields.php:3187
+#: includes/eme-formfields.php:3188
 msgid "You can change your last name in your WP profile."
 msgstr "Vous pouvez modifier votre nom de famille dans votre profil WP."
 
@@ -5970,7 +5970,7 @@ msgstr "Le membre a été mis à jour, mais il y a eu quelques problèmes pour t
 msgid "Permalink prefix: "
 msgstr "Préfixe du permalien : "
 
-#: includes/eme-people.php:4529
+#: includes/eme-people.php:4565
 msgid "The email address belongs to an existing user. Please log in first before continuing to register with this email address."
 msgstr "L’e-mail appartient à un utilisateur/utilisatrice existant. Veuillez d’abord vous connecter avant de continuer à vous inscrire avec cet e-mail."
 
@@ -6530,7 +6530,7 @@ msgstr "Ignorer les réservations en attente dans la liste des réservations"
 msgid "Event fully booked text"
 msgstr "Texte pour un évènement complet"
 
-#: includes/eme-people.php:4776
+#: includes/eme-people.php:4821
 msgid "Bookings made for future events"
 msgstr "Réservations faites pour des évènements futurs"
 
@@ -6572,7 +6572,7 @@ msgstr "Limiter l’accès aux membres EME de"
 #: includes/eme-people.php:1902
 #: includes/eme-people.php:1945
 #: includes/eme-people.php:2684
-#: includes/eme-people.php:4780
+#: includes/eme-people.php:4825
 msgid "Active memberships"
 msgstr "Adhésions actives"
 
@@ -8335,8 +8335,8 @@ msgstr "Aucun problème trouvé"
 #: includes/eme-formfields.php:773
 #: includes/eme-formfields.php:1360
 #: includes/eme-formfields.php:1705
-#: includes/eme-formfields.php:3207
-#: includes/eme-formfields.php:3413
+#: includes/eme-formfields.php:3208
+#: includes/eme-formfields.php:3414
 #: includes/eme-gdpr.php:100
 #: includes/eme-gdpr.php:157
 #: includes/eme-gdpr.php:256
@@ -8363,8 +8363,8 @@ msgstr "E-mail"
 #: includes/eme-events.php:10115
 #: includes/eme-formfields.php:1348
 #: includes/eme-formfields.php:1573
-#: includes/eme-formfields.php:3184
-#: includes/eme-formfields.php:3384
+#: includes/eme-formfields.php:3185
+#: includes/eme-formfields.php:3385
 #: includes/eme-gdpr.php:190
 #: includes/eme-gdpr.php:363
 #: includes/eme-gdpr.php:489
@@ -8444,7 +8444,7 @@ msgstr "Définissez le nombre de jours après lesquels les membres expirés sont
 msgid "Automatically remove expired members"
 msgstr "Retirer automatiquement les membres expirés"
 
-#: includes/eme-people.php:5817
+#: includes/eme-people.php:5862
 msgid "GDPR approval set to \"Yes\" (make sure the selected persons are aware of this)."
 msgstr "Approbation RGPD définie sur «  Oui » (assurez-vous que les personnes sélectionnées en ont connaissance)."
 
@@ -8808,24 +8808,24 @@ msgstr "Si en cliquant sur enregistrer ou mettre à jour il ne semble pas y avoi
 msgid "Hint: when searching for custom field values, you can optionally limit which custom fields you want to search in the \"Custom fields to filter on\" select-box shown."
 msgstr "Astuce : lors de la recherche de valeurs de champs personnalisés, vous pouvez éventuellement limiter les champs personnalisés dans lesquels vous souhaitez rechercher dans la zone de sélection « Champs personnalisés à filtrer » affichée."
 
-#: includes/eme-formfields.php:3154
+#: includes/eme-formfields.php:3155
 msgid "Not all required fields are present in the form. We need at least #_EMAIL and #_SUBMIT (or similar) placeholders."
 msgstr "Tous les champs obligatoires ne sont pas présents dans le formulaire. Il faut au moins les champs #_EMAIL et #_SUBMIT (ou similaires)."
 
-#: includes/eme-formfields.php:2684
-#: includes/eme-formfields.php:3304
+#: includes/eme-formfields.php:2685
+#: includes/eme-formfields.php:3305
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME, #_FIRSTNAME, #_EMAIL and #_SUBMIT (or similar) placeholders."
 msgstr "Tous les champs obligatoires ne sont pas présents dans le formulaire. Il faut au moins les champs #_LASTNAME, #_FIRSTNAME, #_EMAIL et #_SUBMIT (ou similaire)."
 
-#: includes/eme-formfields.php:2592
+#: includes/eme-formfields.php:2593
 msgid "Check that the placeholder #_PASSWORD is present in the form."
 msgstr "Vérifiez que l’espace réservé #_PASSWORD est présent dans le formulaire."
 
-#: includes/eme-formfields.php:2586
+#: includes/eme-formfields.php:2587
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME, #_EMAIL, #_SEATS and #_SUBMIT (or similar) placeholders."
 msgstr "Tous les champs obligatoires ne sont pas présents dans le formulaire. Il est nécessaire d’avoir au moins #_LASTNAME, #_EMAIL, #_SEATS et #_SUBMIT (ou similaires)."
 
-#: includes/eme-formfields.php:2397
+#: includes/eme-formfields.php:2398
 msgid "By using #_SEATS{xx}, you are using multiple seat categories in your RSVP template, but you have not defined a price for each category in your event RSVP settings. Please correct the event RSVP settings."
 msgstr "En utilisant #_SEATS {xx}, vous utilisez plusieurs catégories de places dans votre modèle de réservation, mais vous n’avez pas défini de prix pour chaque catégorie dans les paramètres de réservation de votre évènement. Veuillez corriger les paramètres de ‘réservation de lévènement."
 
@@ -8874,7 +8874,7 @@ msgid "View"
 msgstr "Vue"
 
 #: includes/eme-options.php:51
-#: includes/eme-people.php:4764
+#: includes/eme-people.php:4809
 msgid "seats"
 msgstr "places"
 
@@ -8940,23 +8940,23 @@ msgstr "Champ évènements"
 msgid "Custom fields"
 msgstr "Champs personnalisés"
 
-#: includes/eme-people.php:4707
+#: includes/eme-people.php:4749
 msgid "Error encountered while adding person"
 msgstr "Erreur rencontrée lors de l’ajout d’une personne"
 
-#: includes/eme-people.php:4513
-#: includes/eme-people.php:4686
-#: includes/eme-people.php:4756
+#: includes/eme-people.php:4549
+#: includes/eme-people.php:4725
+#: includes/eme-people.php:4801
 msgid "Error encountered while updating person"
 msgstr "Erreur rencontrée lors de la mise à jour d’une personne"
 
-#: includes/eme-people.php:4413
-#: includes/eme-people.php:4567
+#: includes/eme-people.php:4449
+#: includes/eme-people.php:4603
 msgid "Invalid state code"
 msgstr "Code d’état non valide"
 
-#: includes/eme-people.php:4401
-#: includes/eme-people.php:4555
+#: includes/eme-people.php:4437
+#: includes/eme-people.php:4591
 msgid "Invalid country code"
 msgstr "Code de pays non valide"
 
@@ -9049,7 +9049,7 @@ msgstr "Période de grâce"
 msgid "Problem while generating the captcha, please check with the site administrator"
 msgstr "Problème lors de la génération du CAPTCHA, veuillez contacter l’administrateur du site"
 
-#: includes/eme-people.php:5798
+#: includes/eme-people.php:5843
 msgid "People recovered from trash bin."
 msgstr "Personnes récupérées de la corbeille."
 
@@ -9207,11 +9207,11 @@ msgstr "Si vous sélectionnez le champ « Personnes » et que vous utilisez ce
 msgid "Problem accessing the uploaded the file, maybe some security issue?"
 msgstr "Problème d’accès au fichier téléversé, peut-être un problème de sécurité ?"
 
-#: includes/eme-people.php:5812
+#: includes/eme-people.php:5857
 msgid "Personal data removed and moved to trash bin."
 msgstr "Les données personnelles ont été supprimées et déplacées dans la corbeille."
 
-#: includes/eme-people.php:5807
+#: includes/eme-people.php:5852
 msgid "People moved to trash bin."
 msgstr "Les personnes ont été déplacées à la corbeille."
 
@@ -9292,20 +9292,20 @@ msgstr "Membre du(des) groupe(s)"
 msgid "Incorrect password given"
 msgstr "Mot de passe incorrect"
 
-#: includes/eme-people.php:5088
+#: includes/eme-people.php:5133
 msgid "Please select the groups you wish to unsubscribe from."
 msgstr "Veuillez sélectionner les groupes dont vous souhaitez vous désabonner."
 
-#: includes/eme-formfields.php:3021
-#: includes/eme-formfields.php:3269
+#: includes/eme-formfields.php:3022
+#: includes/eme-formfields.php:3270
 msgid "Subscribe"
 msgstr "Souscrire"
 
-#: includes/eme-people.php:5025
+#: includes/eme-people.php:5070
 msgid "Please select the groups you wish to subscribe to."
 msgstr "Veuillez sélectionner les groupes auxquels vous souhaitez vous abonner."
 
-#: includes/eme-people.php:5022
+#: includes/eme-people.php:5067
 msgid "If you want to subscribe to future mailings, please do so by entering your email here."
 msgstr "Si vous souhaitez vous abonner aux futurs envois, veuillez le faire en saisissant votre e-mail ici."
 
@@ -9357,8 +9357,8 @@ msgstr "Vous avez été abonné."
 #: includes/eme-gdpr.php:269
 #: includes/eme-members.php:5509
 #: includes/eme-payments.php:4781
-#: includes/eme-people.php:4980
-#: includes/eme-people.php:5044
+#: includes/eme-people.php:5025
+#: includes/eme-people.php:5089
 #: includes/eme-rsvp.php:867
 #: includes/eme-rsvp.php:1077
 #: includes/eme-tasks.php:1890
@@ -9572,15 +9572,15 @@ msgstr "Modèle de sortie HTML"
 msgid "PDF output template"
 msgstr "Modèle de sortie PDF"
 
-#: includes/eme-people.php:5877
+#: includes/eme-people.php:5922
 msgid "Groups deleted."
 msgstr "Groupes supprimés."
 
-#: includes/eme-people.php:5865
+#: includes/eme-people.php:5910
 msgid "People added to group."
 msgstr "Personnes ajoutées au groupe."
 
-#: includes/eme-people.php:5858
+#: includes/eme-people.php:5903
 msgid "People deleted."
 msgstr "Personnes supprimées."
 
@@ -9606,28 +9606,28 @@ msgid "HTML output"
 msgstr "Sortie HTML"
 
 #. translators: %d is the discount group ID
-#: includes/eme-formfields.php:2478
-#: includes/eme-formfields.php:2833
+#: includes/eme-formfields.php:2479
+#: includes/eme-formfields.php:2834
 #: includes/eme-people.php:1364
 #: includes/eme-people.php:1684
 msgid "Applied discount group %d no longer exists"
 msgstr "Groupe de remise appliqué %d n’existe plus"
 
 #. translators: %s is the discount group name
-#: includes/eme-formfields.php:2477
-#: includes/eme-formfields.php:2832
+#: includes/eme-formfields.php:2478
+#: includes/eme-formfields.php:2833
 #: includes/eme-people.php:1361
 #: includes/eme-people.php:1681
 msgid "Discountgroup %s"
 msgstr "Groupe de remises %s"
 
-#: includes/eme-formfields.php:2472
-#: includes/eme-formfields.php:2827
+#: includes/eme-formfields.php:2473
+#: includes/eme-formfields.php:2828
 msgid "Enter a fixed discount value if wanted"
 msgstr "Entrez une valeur de remise fixe si vous le souhaitez"
 
-#: includes/eme-formfields.php:2468
-#: includes/eme-formfields.php:2823
+#: includes/eme-formfields.php:2469
+#: includes/eme-formfields.php:2824
 msgid "Enter a new fixed discount value if wanted, or leave as is to keep the calculated value %s based on the following applied discounts:"
 msgstr "Saisissez une nouvelle valeur de remise fixe si vous le souhaitez ou laissez comme telle pour conserver la valeur calculée %s selon les remises appliquées suivantes :"
 
@@ -9747,26 +9747,26 @@ msgstr "Pour les informations personnelles (personnes, membres, réservations d�
 msgid "Manage countries and states"
 msgstr "Gérer les pays et les états"
 
-#: includes/eme-people.php:5523
+#: includes/eme-people.php:5568
 msgid "Dynamic group of members"
 msgstr "Groupe dynamique de membres"
 
-#: includes/eme-people.php:5512
+#: includes/eme-people.php:5557
 msgid "Dynamic group of people"
 msgstr "Groupe dynamique de personnes"
 
 #: includes/eme-members.php:7273
-#: includes/eme-people.php:5685
+#: includes/eme-people.php:5730
 msgid "Please enter a name for the group"
 msgstr "Veuillez saisir un nom pour le groupe"
 
 #: includes/eme-members.php:7268
-#: includes/eme-people.php:5680
+#: includes/eme-people.php:5725
 msgid "Dynamic group added"
 msgstr "Groupe dynamique ajouté"
 
 #: includes/eme-members.php:7255
-#: includes/eme-people.php:5668
+#: includes/eme-people.php:5713
 msgid "(Dynamic)"
 msgstr "(Dynamique)"
 
@@ -9940,8 +9940,8 @@ msgid "If left empty, a default message will be shown."
 msgstr "Si laissé vide, un message par défaut sera affiché."
 
 #: includes/eme-formfields.php:759
-#: includes/eme-formfields.php:2429
-#: includes/eme-formfields.php:3090
+#: includes/eme-formfields.php:2430
+#: includes/eme-formfields.php:3091
 msgid "Password"
 msgstr "Mot de passe"
 
@@ -10430,7 +10430,7 @@ msgid "Update group"
 msgstr "Groupe mis à jour"
 
 #: includes/eme-people.php:2793
-#: includes/eme-people.php:5506
+#: includes/eme-people.php:5551
 msgid "Edit group"
 msgstr "Modifier le groupe"
 
@@ -10997,51 +10997,51 @@ msgstr "Expiré"
 msgid "Active"
 msgstr "Actif"
 
-#: includes/eme-formfields.php:3753
+#: includes/eme-formfields.php:3754
 msgid "The selected template will be shown several times if the repeat option is used (based on the number of times the field is different from the condition value. This is not used for the 'equal to' condition selector."
 msgstr "Le modèle sélectionné sera affiché plusieurs fois si l’option de répétition est utilisée (en fonction du nombre de fois où le champ est différent de la valeur de la condition. Ceci n’est pas utilisé pour le sélecteur de condition « égal à »)."
 
-#: includes/eme-formfields.php:3752
+#: includes/eme-formfields.php:3753
 msgid "The 'Field' parameter is to be filled out with any valid placeholder allowed in the form."
 msgstr "Le paramètre « Champ » doit être rempli avec tous les espaces réservés valides autorisés dans le formulaire."
 
-#: includes/eme-formfields.php:3751
+#: includes/eme-formfields.php:3752
 msgid "This will additionally show the selected template in the form if the condition is met."
 msgstr "Cela affichera en outre le modèle sélectionné dans le formulaire si la condition est remplie."
 
-#: includes/eme-formfields.php:3692
+#: includes/eme-formfields.php:3693
 msgid "Repeat"
 msgstr "Répéter"
 
-#: includes/eme-formfields.php:3662
+#: includes/eme-formfields.php:3663
 msgid "Footer template"
 msgstr "Modèle de pied de page"
 
-#: includes/eme-formfields.php:3660
+#: includes/eme-formfields.php:3661
 msgid "Header template"
 msgstr "Modèle d’en-tête"
 
-#: includes/eme-formfields.php:3656
+#: includes/eme-formfields.php:3657
 msgid "Condition value"
 msgstr "Valeur de la condition"
 
-#: includes/eme-formfields.php:3655
+#: includes/eme-formfields.php:3656
 msgid "Condition"
 msgstr "Condition"
 
-#: includes/eme-formfields.php:3654
+#: includes/eme-formfields.php:3655
 msgid "Field"
 msgstr "Champ"
 
-#: includes/eme-formfields.php:3684
+#: includes/eme-formfields.php:3685
 msgid "Dynamically show fields based on a number of conditions"
 msgstr "Afficher dynamiquement les champs en fonction d’un certain nombre de conditions"
 
-#: includes/eme-formfields.php:2892
+#: includes/eme-formfields.php:2893
 msgid "Become member"
 msgstr "Devenir membre"
 
-#: includes/eme-formfields.php:2888
+#: includes/eme-formfields.php:2889
 msgid "Update member"
 msgstr "Mise à jour du membre"
 
@@ -11098,7 +11098,7 @@ msgid "Only show this field if the person is member of the selected group. Leave
 msgstr "N’affichez ce champ que si la personne est membre du groupe sélectionné. Laissez vide pour ajouter ce champ à toutes les personnes."
 
 #: includes/eme-formfields.php:401
-#: includes/eme-formfields.php:3690
+#: includes/eme-formfields.php:3691
 msgid "Field condition"
 msgstr "Condition du champ"
 
@@ -11238,8 +11238,8 @@ msgstr "Objectif"
 msgid "Add a new event"
 msgstr "Ajouter un nouvel évènement"
 
-#: includes/eme-formfields.php:3893
-#: includes/eme-formfields.php:3900
+#: includes/eme-formfields.php:3894
+#: includes/eme-formfields.php:3901
 #: includes/eme-functions.php:3676
 msgid "Records deleted!"
 msgstr "Enregistrements supprimés !"
@@ -11290,7 +11290,7 @@ msgstr "E-mails en lien avec la réservation"
 msgid "RSVP form"
 msgstr "Formulaire réservation"
 
-#: includes/eme-formfields.php:3232
+#: includes/eme-formfields.php:3233
 #: includes/eme-tasks.php:638
 #: includes/eme-templates.php:43
 msgid "All"
@@ -11351,19 +11351,19 @@ msgstr "Veuillez patienter"
 msgid "This booking is on a waitinglist, payment is not possible."
 msgstr "Cette réservation est sur une liste d’attente, le paiement n’est pas possible."
 
-#: includes/eme-formfields.php:3755
+#: includes/eme-formfields.php:3756
 msgid "Use the placeholder #_DYNAMICDATA to show the dynamic forms in your form."
 msgstr "Utilisez l’espace réservé #_DYNAMICDATA pour afficher un formulaire dynamique dans le formulaire de réservation."
 
-#: includes/eme-formfields.php:3754
+#: includes/eme-formfields.php:3755
 msgid "The selected template can contain html and also have placeholders for custom form fields (no other placeholders allowed)."
 msgstr "Le modèle sélectionné peut contenir du HTML et des espaces réservés pour les champs de formulaire personnalisés (aucun autre espace réservé n’est autorisé)."
 
-#: includes/eme-formfields.php:3669
+#: includes/eme-formfields.php:3670
 msgid "Add new condition"
 msgstr "Ajouter une nouvelle condition"
 
-#: includes/eme-formfields.php:3661
+#: includes/eme-formfields.php:3662
 msgid "Template"
 msgstr "Modèle"
 
@@ -11415,11 +11415,11 @@ msgstr "E-mail à toutes les personnes inscrites dans EME"
 msgid "Warning: using this functionality to send emails to attendees can result in a php timeout, so not everybody will receive the mail then. This depends on the number of attendees, the load on the server, ... . If this happens, activate and configure mail queueing."
 msgstr "Avertissement : l’utilisation de cette fonctionnalité pour envoyer des e-mails aux participants peut entraîner un dépassement de délai php, donc tout le monde ne recevra pas le courrier. Cela dépend du nombre de participants, de la charge sur le serveur, … Si cela se produit, activez et configurez la mise en file d’attente des messages."
 
-#: includes/eme-formfields.php:3267
+#: includes/eme-formfields.php:3268
 msgid "Unsubscribe"
 msgstr "Se désabonner"
 
-#: includes/eme-people.php:5085
+#: includes/eme-people.php:5130
 msgid "If you want to unsubscribe from future mailings, please do so by entering your email here."
 msgstr "Si vous souhaitez vous désabonner des futurs envois, veuillez le faire en saisissant votre adresse e-mail ici."
 
@@ -11500,8 +11500,8 @@ msgstr "Dernier rappel"
 msgid "You have been unsubscribed."
 msgstr "Vous avez été désinscrit."
 
-#: includes/eme-people.php:5004
-#: includes/eme-people.php:5067
+#: includes/eme-people.php:5049
+#: includes/eme-people.php:5112
 msgid "A request for confirmation has been sent to the given email address."
 msgstr "Une demande de confirmation a été envoyée à l’adresse de messagerie indiquée."
 
@@ -11865,8 +11865,8 @@ msgstr "Il y a eu des problèmes lors de l’envoi du courrier."
 #: includes/eme-events.php:10116
 #: includes/eme-formfields.php:1354
 #: includes/eme-formfields.php:1597
-#: includes/eme-formfields.php:3197
-#: includes/eme-formfields.php:3394
+#: includes/eme-formfields.php:3198
+#: includes/eme-formfields.php:3395
 #: includes/eme-gdpr.php:190
 #: includes/eme-gdpr.php:364
 #: includes/eme-gdpr.php:493
@@ -11901,8 +11901,8 @@ msgid "Bookings for"
 msgstr "Réservations pour"
 
 #. translators: %d is the discount ID
-#: includes/eme-formfields.php:2488
-#: includes/eme-formfields.php:2843
+#: includes/eme-formfields.php:2489
+#: includes/eme-formfields.php:2844
 #: includes/eme-members.php:5637
 #: includes/eme-people.php:1380
 #: includes/eme-people.php:1700
@@ -12117,8 +12117,8 @@ msgstr "La liste des vacances a bien été modifiée"
 msgid "You have no right to update holidays!"
 msgstr "Vous n’avez pas le droit de mettre à jour les vacances !"
 
-#: includes/eme-formfields.php:2494
-#: includes/eme-formfields.php:2849
+#: includes/eme-formfields.php:2495
+#: includes/eme-formfields.php:2850
 msgid "Only one discount field can be used in the admin backend, the others are not rendered"
 msgstr "Un seul des champs de réduction peut être utilisé dans l’interface d’administration, les autres ne le seront pas"
 
@@ -12234,9 +12234,9 @@ msgstr "Des réservations existent pour cet évènement, il ne peut donc pas êt
 #: includes/eme-events.php:10736
 #: includes/eme-events.php:10741
 #: includes/eme-events.php:11083
-#: includes/eme-formfields.php:3830
-#: includes/eme-formfields.php:3884
-#: includes/eme-formfields.php:3903
+#: includes/eme-formfields.php:3831
+#: includes/eme-formfields.php:3885
+#: includes/eme-formfields.php:3904
 #: includes/eme-functions.php:2511
 #: includes/eme-functions.php:3678
 #: includes/eme-holidays.php:405
@@ -12278,14 +12278,14 @@ msgstr "Des réservations existent pour cet évènement, il ne peut donc pas êt
 #: includes/eme-members.php:7353
 #: includes/eme-options.php:148
 #: includes/eme-payments.php:4866
-#: includes/eme-people.php:4371
-#: includes/eme-people.php:5381
-#: includes/eme-people.php:5480
-#: includes/eme-people.php:5662
-#: includes/eme-people.php:5696
-#: includes/eme-people.php:5702
+#: includes/eme-people.php:4407
+#: includes/eme-people.php:5426
+#: includes/eme-people.php:5525
 #: includes/eme-people.php:5707
-#: includes/eme-people.php:5785
+#: includes/eme-people.php:5741
+#: includes/eme-people.php:5747
+#: includes/eme-people.php:5752
+#: includes/eme-people.php:5830
 #: includes/eme-recurrence.php:673
 #: includes/eme-recurrence.php:835
 #: includes/eme-rsvp.php:1181
@@ -12619,7 +12619,7 @@ msgstr "Confirmez-vous vouloir supprimer ce fichier ?"
 
 #: events-manager.php:369
 #: includes/eme-events.php:10054
-#: includes/eme-formfields.php:3691
+#: includes/eme-formfields.php:3692
 #: includes/eme-options.php:1717
 msgid "Templates"
 msgstr "Modèles"
@@ -12853,8 +12853,8 @@ msgstr "Réservation supprimée"
 #: includes/eme-members.php:5103
 #: includes/eme-members.php:5515
 #: includes/eme-payments.php:4785
-#: includes/eme-people.php:4984
-#: includes/eme-people.php:5049
+#: includes/eme-people.php:5029
+#: includes/eme-people.php:5094
 #: includes/eme-rsvp.php:872
 #: includes/eme-rsvp.php:1082
 #: includes/eme-tasks.php:1895
@@ -12952,11 +12952,11 @@ msgstr "le premier %s du mois"
 msgid "Future bookings made?"
 msgstr "Réservations futures effectuées ?"
 
-#: includes/eme-people.php:4773
+#: includes/eme-people.php:4818
 msgid "The phone number used by Events Made Easy when the user is indicated as the contact person for an event."
 msgstr "Le numéro de téléphone utilisé par Events Made Easy lorsque l’utilisateur/utilisatrice est indiqué comme contact pour un évènement."
 
-#: includes/eme-people.php:4768
+#: includes/eme-people.php:4813
 msgid "Events Made Easy settings"
 msgstr "Réglages d&rsquo;Events Made Easy"
 
@@ -13057,10 +13057,10 @@ msgstr "Ville"
 #: includes/eme-people.php:2499
 #: includes/eme-people.php:2574
 #: includes/eme-people.php:2589
-#: includes/eme-people.php:5404
-#: includes/eme-people.php:5418
-#: includes/eme-people.php:5419
-#: includes/eme-people.php:5420
+#: includes/eme-people.php:5449
+#: includes/eme-people.php:5463
+#: includes/eme-people.php:5464
+#: includes/eme-people.php:5465
 #: includes/eme-tasks.php:2222
 msgid "Edit person"
 msgstr "Editer une personne"
@@ -14448,9 +14448,9 @@ msgid "Pay via %s"
 msgstr "Payer via %s"
 
 #: includes/eme-events.php:10045
-#: includes/eme-formfields.php:2332
-#: includes/eme-formfields.php:3008
-#: includes/eme-formfields.php:3083
+#: includes/eme-formfields.php:2333
+#: includes/eme-formfields.php:3009
+#: includes/eme-formfields.php:3084
 #: includes/eme-options.php:39
 #: includes/eme-people.php:1060
 #: includes/eme-people.php:1260
@@ -14471,14 +14471,14 @@ msgstr "Places"
 
 #: includes/eme-events.php:10118
 #: includes/eme-formfields.php:1719
-#: includes/eme-formfields.php:3404
+#: includes/eme-formfields.php:3405
 #: includes/eme-gdpr.php:372
 #: includes/eme-gdpr.php:525
 #: includes/eme-options.php:37
 #: includes/eme-people.php:1047
 #: includes/eme-people.php:1222
 #: includes/eme-people.php:1557
-#: includes/eme-people.php:4771
+#: includes/eme-people.php:4816
 #: includes/eme-rsvp.php:1402
 msgid "Phone number"
 msgstr "Téléphone"
@@ -14757,11 +14757,11 @@ msgstr "Privé"
 msgid "Public"
 msgstr "Public"
 
-#: includes/eme-formfields.php:2589
+#: includes/eme-formfields.php:2590
 msgid "Since this is a multiprice event, make sure you changed the setting 'Booking Form' for the event to include #_SEATS{xx} placeholders for each price."
 msgstr "Comme c'est un évènement multiprix, assurez-vous que vous avez modifié le paramètre « formulaire de réservation » pour l’évènement afin d’inclure l’espace réservé #_SEATS{xx} pour chaque prix."
 
-#: includes/eme-formfields.php:2559
+#: includes/eme-formfields.php:2560
 msgid "Update booking"
 msgstr "Mise à jour de la réservation"
 
@@ -15602,7 +15602,7 @@ msgid "Location"
 msgstr "Emplacement"
 
 #: includes/eme-events.php:10016
-#: includes/eme-formfields.php:3874
+#: includes/eme-formfields.php:3875
 msgid "Copy"
 msgstr "Copier"
 
@@ -15995,7 +15995,7 @@ msgstr "Aucun attribut défini. Si vous souhaitez des attributs, vous devez au p
 
 #: includes/eme-attributes.php:119
 #: includes/eme-attributes.php:139
-#: includes/eme-formfields.php:3669
+#: includes/eme-formfields.php:3670
 #: includes/eme-seatlayouts.php:523
 #: includes/eme-tasks.php:1008
 #: includes/eme-todos.php:207
@@ -16027,10 +16027,10 @@ msgstr "Ajouter des attributs ici"
 #: includes/eme-discounts.php:1574
 #: includes/eme-formfields.php:1734
 #: includes/eme-formfields.php:1748
-#: includes/eme-formfields.php:3866
-#: includes/eme-formfields.php:3868
+#: includes/eme-formfields.php:3867
 #: includes/eme-formfields.php:3869
 #: includes/eme-formfields.php:3870
+#: includes/eme-formfields.php:3871
 #: includes/eme-fs.php:654
 #: includes/eme-gdpr.php:359
 #: includes/eme-gdpr.php:360
@@ -16052,10 +16052,10 @@ msgstr "Ajouter des attributs ici"
 #: includes/eme-people.php:1876
 #: includes/eme-people.php:1919
 #: includes/eme-people.php:1962
-#: includes/eme-people.php:5423
-#: includes/eme-people.php:5440
-#: includes/eme-people.php:5441
-#: includes/eme-people.php:5504
+#: includes/eme-people.php:5468
+#: includes/eme-people.php:5485
+#: includes/eme-people.php:5486
+#: includes/eme-people.php:5549
 #: includes/eme-rsvp.php:3982
 #: includes/eme-rsvp.php:6357
 #: includes/eme-ui-helpers.php:152
@@ -16067,10 +16067,10 @@ msgstr "Non"
 #: includes/eme-discounts.php:1574
 #: includes/eme-formfields.php:1733
 #: includes/eme-formfields.php:1747
-#: includes/eme-formfields.php:3866
-#: includes/eme-formfields.php:3868
+#: includes/eme-formfields.php:3867
 #: includes/eme-formfields.php:3869
 #: includes/eme-formfields.php:3870
+#: includes/eme-formfields.php:3871
 #: includes/eme-fs.php:655
 #: includes/eme-gdpr.php:359
 #: includes/eme-gdpr.php:360
@@ -16092,10 +16092,10 @@ msgstr "Non"
 #: includes/eme-people.php:1874
 #: includes/eme-people.php:1917
 #: includes/eme-people.php:1960
-#: includes/eme-people.php:5423
-#: includes/eme-people.php:5440
-#: includes/eme-people.php:5441
-#: includes/eme-people.php:5504
+#: includes/eme-people.php:5468
+#: includes/eme-people.php:5485
+#: includes/eme-people.php:5486
+#: includes/eme-people.php:5549
 #: includes/eme-rsvp.php:3982
 #: includes/eme-rsvp.php:6357
 #: includes/eme-ui-helpers.php:151

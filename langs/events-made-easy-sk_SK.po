@@ -737,8 +737,8 @@ msgstr "Prejdite na https://console.cloud.google.com/security/recaptcha a získa
 msgid "The conflicting page can be edited <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>."
 msgstr "Konfliktnú stránku možno upraviť <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">tu</a>."
 
-#: includes/eme-formfields.php:2375
-#: includes/eme-formfields.php:2419
+#: includes/eme-formfields.php:2376
+#: includes/eme-formfields.php:2420
 msgid "Select"
 msgstr "Vybrať"
 
@@ -759,8 +759,8 @@ msgstr "Neplatné parametre"
 msgid "No permission"
 msgstr "Žiadne oprávnenie"
 
-#: includes/eme-formfields.php:2023
 #: includes/eme-formfields.php:2024
+#: includes/eme-formfields.php:2025
 msgid "Delete this group"
 msgstr "Vymazať túto skupinu"
 
@@ -986,7 +986,7 @@ msgstr "Nepovolené"
 msgid "From %s onwards (automatically extended)"
 msgstr "Od %s ďalej (automaticky predĺžené)"
 
-#: includes/eme-people.php:4255
+#: includes/eme-people.php:4291
 msgid "A person with this name and email already exists"
 msgstr "Osoba s týmto menom a e-mailom už existuje"
 
@@ -1631,7 +1631,7 @@ msgid "Unsubscription confirmation"
 msgstr "Potvrdenie odhlásenia"
 
 #: includes/eme-members.php:7270
-#: includes/eme-people.php:5682
+#: includes/eme-people.php:5727
 msgid "There was a problem adding the group"
 msgstr "Nastal problém s pridaním skupiny"
 
@@ -1999,7 +1999,7 @@ msgid "Sorry, but you're not allowed to submit new events."
 msgstr "Je nám ľúto, ale nie je povolené pridávať nové podujatia."
 
 #: includes/eme-formfields.php:1768
-#: includes/eme-formfields.php:3251
+#: includes/eme-formfields.php:3252
 msgid "Remember me?"
 msgstr "Zapamätať si ma?"
 
@@ -2994,8 +2994,8 @@ msgstr "Riadok adresy 2"
 msgid "Address line 1"
 msgstr "Riadok adresy 1"
 
-#: includes/eme-formfields.php:2463
-#: includes/eme-formfields.php:2818
+#: includes/eme-formfields.php:2464
+#: includes/eme-formfields.php:2819
 msgid "Discount code"
 msgstr "Zľavový kód"
 
@@ -3070,8 +3070,8 @@ msgstr "Predpona trvalého odkazu použitá pre kalendár. Ak je prázdna, použ
 msgid "Calendar permalink prefix"
 msgstr "Predpona trvalého odkazu kalendára"
 
-#: includes/eme-formfields.php:3221
-#: includes/eme-formfields.php:3234
+#: includes/eme-formfields.php:3222
+#: includes/eme-formfields.php:3235
 msgid "Newsletter concerning new events"
 msgstr "Informačné novinky o nových podujatiach"
 
@@ -3095,11 +3095,11 @@ msgstr "Plánované prečistenie nepotvrdených rezervácií starších ako %d m
 msgid "Scheduled the cleanup of unpaid pending bookings older than %d minutes"
 msgstr "Plánované prečistenie nezaplatených čakajúcich rezervácií starších ako %d minút"
 
-#: includes/eme-people.php:5842
+#: includes/eme-people.php:5887
 msgid "Birthday email set to \"No\"."
 msgstr "Narodeninový e-mail nastavený na \"Nie\"."
 
-#: includes/eme-people.php:5837
+#: includes/eme-people.php:5882
 msgid "Birthday email set to \"Yes\"."
 msgstr "Narodeninový e-mail nastavený na \"Áno\"."
 
@@ -3206,11 +3206,11 @@ msgstr "Odoslané emaily"
 msgid "Mailings archive"
 msgstr "Archív mailingov"
 
-#: includes/eme-people.php:5832
+#: includes/eme-people.php:5877
 msgid "Massmail set to \"No\" (make sure the selected persons are aware of this)."
 msgstr "Hromadná pošta nastavená na \"Nie\" (uistite sa, že vybrané osoby sú o tom informované)."
 
-#: includes/eme-people.php:5822
+#: includes/eme-people.php:5867
 msgid "GDPR approval set to \"No\" (make sure the selected persons are aware of this)."
 msgstr "Súhlas s GDPR nastavený na \"Nie\" (uistite sa, že vybrané osoby sú o tom informované)."
 
@@ -3368,7 +3368,7 @@ msgstr "Verejná?"
 msgid "Group is not public"
 msgstr "Skupina nie je verejná"
 
-#: includes/eme-people.php:5872
+#: includes/eme-people.php:5917
 msgid "People removed from group."
 msgstr "Ľudia odstránení zo skupiny."
 
@@ -3597,7 +3597,7 @@ msgid "If your event uses a discount of type code and you want the dynamic price
 msgstr "Ak vaše podujatie využíva zľavu typu kód a chcete, aby sa dynamická cena (pomocou #_DYNAMICPRICE) aktualizovala aj so zohľadnením tejto zľavy, tak označte aj túto možnosť."
 
 #: includes/eme-events.php:6600
-#: includes/eme-formfields.php:3749
+#: includes/eme-formfields.php:3750
 msgid "Dynamic data"
 msgstr "Dynamické dáta"
 
@@ -3998,8 +3998,8 @@ msgstr "Dátum (Javascript)"
 #: includes/eme-gdpr.php:252
 #: includes/eme-gdpr.php:331
 #: includes/eme-members.php:2008
-#: includes/eme-people.php:5031
-#: includes/eme-people.php:5094
+#: includes/eme-people.php:5076
+#: includes/eme-people.php:5139
 #: includes/eme-rsvp.php:166
 #: includes/eme-rsvp.php:834
 #: includes/eme-tasks.php:1601
@@ -4070,7 +4070,7 @@ msgstr "Automatické prevzatie rezervácie z čakacieho zoznamu, keď sa opäť 
 msgid "Check waitinglist when seats become available"
 msgstr "Skontrolovať čakaciu listinu, keď sa uvoľnia miesta"
 
-#: includes/eme-people.php:5848
+#: includes/eme-people.php:5893
 msgid "Language updated."
 msgstr "Jazyk bol aktualizovaný."
 
@@ -4175,12 +4175,12 @@ msgstr "Použité zľavové kódy"
 msgid "Has the booking been paid?"
 msgstr "Bola už rezervácia zaplatená?"
 
-#: includes/eme-people.php:5827
+#: includes/eme-people.php:5872
 msgid "Massmail set to \"Yes\" (make sure the selected persons are aware of this)."
 msgstr "Hromadná pošta je nastavená na \"Áno\" (uistite sa, že vybrané osoby o tom vedia)."
 
 #. translators: %d is the number of members in the group
-#: includes/eme-people.php:5530
+#: includes/eme-people.php:5575
 msgid "(%d member)"
 msgid_plural "(%d members)"
 msgstr[0] "(%d člen)"
@@ -4188,7 +4188,7 @@ msgstr[1] "(%d členovia)"
 msgstr[2] "(%d členov)"
 
 #. translators: %d is the number of persons in the group
-#: includes/eme-people.php:5519
+#: includes/eme-people.php:5564
 msgid "(%d person)"
 msgid_plural "(%d persons)"
 msgstr[0] "(%d osoba)"
@@ -4240,12 +4240,12 @@ msgstr "Ak chcete, vyberte existujúcu osobu, na ktorú chcete tohto člena pren
 #: includes/eme-mailer.php:2295
 #: includes/eme-members.php:1350
 #: includes/eme-members.php:1353
-#: includes/eme-people.php:4242
-#: includes/eme-people.php:4390
-#: includes/eme-people.php:4503
-#: includes/eme-people.php:4730
-#: includes/eme-people.php:5007
-#: includes/eme-people.php:5070
+#: includes/eme-people.php:4278
+#: includes/eme-people.php:4426
+#: includes/eme-people.php:4539
+#: includes/eme-people.php:4772
+#: includes/eme-people.php:5052
+#: includes/eme-people.php:5115
 #: includes/eme-rsvp.php:1351
 msgid "Please enter a valid email address"
 msgstr "Vložte prosím platnú e-mailovú adresu"
@@ -4369,15 +4369,15 @@ msgstr "Šablónu vyberte len vtedy, ak chcete prepísať predvolené nastavenia
 msgid "Main family account for"
 msgstr "Hlavný rodinný účet pre"
 
-#: includes/eme-formfields.php:3358
+#: includes/eme-formfields.php:3359
 msgid "Save personal info"
 msgstr "Uložiť osobné údaje"
 
-#: includes/eme-formfields.php:2800
+#: includes/eme-formfields.php:2801
 msgid "In the backend you can't add or edit family member info, use the frontend form for that."
 msgstr "V administrátorskej časti nemôžete pridávať ani upravovať informácie o členoch rodiny, na to použite formulár vo frontende."
 
-#: includes/eme-formfields.php:3373
+#: includes/eme-formfields.php:3374
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME and #_FIRSTNAME placeholders."
 msgstr "Vo formulári sa nenachádzajú všetky povinné polia. Potrebujeme aspoň #_LASTNAME a #_FIRSTNAME zástupné výrazy."
 
@@ -4755,12 +4755,12 @@ msgstr "Úspešne ste zrušili svoje prihlásenie pre túto úlohu"
 msgid "You have successfully signed up for this task"
 msgstr "Úspešne ste sa prihlásili na túto úlohu"
 
-#: includes/eme-people.php:4738
+#: includes/eme-people.php:4780
 msgid "Conflict with info from other person, please use another lastname, firstname or email"
 msgstr "Konflikt s informáciami od inej osoby, použite iné priezvisko, meno alebo e-mail"
 
 #: includes/eme-formfields.php:1619
-#: includes/eme-formfields.php:3440
+#: includes/eme-formfields.php:3441
 #: includes/eme-people.php:1049
 #: includes/eme-people.php:1224
 #: includes/eme-people.php:2647
@@ -4769,7 +4769,7 @@ msgid "Place of birth"
 msgstr "Miesto narodenia"
 
 #: includes/eme-formfields.php:1610
-#: includes/eme-formfields.php:3450
+#: includes/eme-formfields.php:3451
 #: includes/eme-people.php:1048
 #: includes/eme-people.php:1223
 #: includes/eme-people.php:2633
@@ -4783,7 +4783,7 @@ msgid "Content of subject or body was empty, no mail has been sent."
 msgstr "Obsah predmetu alebo tela emailu bol prázdny, nebol odoslaný žiadny mail."
 
 #: includes/eme-members.php:7100
-#: includes/eme-people.php:5405
+#: includes/eme-people.php:5450
 msgid "(family member)"
 msgstr "(člen rodiny)"
 
@@ -4869,17 +4869,17 @@ msgstr "Popis podujatia. Používa sa aj v html meta značkách a značkách Goo
 msgid "Event description"
 msgstr "Popis podujatia"
 
-#: includes/eme-formfields.php:3672
+#: includes/eme-formfields.php:3673
 msgid "Warning: there are already answers entered based on this condition, changing or removing this condition might lead to unwanted side effects."
 msgstr "Varovanie: Na základe tejto podmienky sú už zadané odpovede, zmena alebo odstránenie tejto podmienky by mohli viesť k nežiaducim vedľajším účinkom."
 
-#: includes/eme-formfields.php:3640
+#: includes/eme-formfields.php:3641
 #: includes/eme-tasks.php:973
 #: includes/eme-todos.php:189
 msgid "Reorder"
 msgstr "Zmeniť poradie"
 
-#: includes/eme-formfields.php:3689
+#: includes/eme-formfields.php:3690
 msgid "Index"
 msgstr "Index"
 
@@ -4985,17 +4985,17 @@ msgstr "Upraviť miesto '%s'"
 msgid "Insert New Location"
 msgstr "Vložiť nové miesto"
 
-#: includes/eme-people.php:5399
+#: includes/eme-people.php:5444
 msgid "No surname"
 msgstr "Žiadne priezvisko"
 
 #: includes/eme-categories.php:679
 #: includes/eme-events.php:10448
-#: includes/eme-formfields.php:3863
+#: includes/eme-formfields.php:3864
 #: includes/eme-holidays.php:422
 #: includes/eme-locations.php:3453
 #: includes/eme-members.php:6999
-#: includes/eme-people.php:5501
+#: includes/eme-people.php:5546
 #: includes/eme-templates.php:466
 msgid "No name"
 msgstr "Žiadne meno"
@@ -5029,7 +5029,7 @@ msgstr "Poslať vybraným členom všeobecný email"
 msgid "There's only one country defined, but the language of the country is not empty and doesn't match the WordPress detected language (%s), meaning it won't show up when editing people. Either add extra countries or correct the language of this country."
 msgstr "Iba jedna krajina je definovaná, ale jazyk krajiny nie je prázdny a nezhoduje sa s jazykom (%s) rozpoznaným vo WordPress, čo znamená, že sa nezobrazí pri úpravách ľudí. Buď pridajte ďalšie krajiny alebo opravte jazyk tejto krajiny."
 
-#: includes/eme-formfields.php:2983
+#: includes/eme-formfields.php:2984
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME and #_EMAIL placeholders."
 msgstr "Vo formulári nie sú uvedené všetky povinné polia. Potrebujeme minimálne zástupné výrazy #_LASTNAME a #_EMAIL."
 
@@ -5239,17 +5239,17 @@ msgid "Change personal info"
 msgstr "Zmena osobných informácií"
 
 #: includes/eme-formfields.php:1710
-#: includes/eme-formfields.php:3210
+#: includes/eme-formfields.php:3211
 msgid "You can change your email in your WP profile."
 msgstr "Svoj e-mail môžete zmeniť vo svojom WP profile."
 
 #: includes/eme-formfields.php:1601
-#: includes/eme-formfields.php:3200
+#: includes/eme-formfields.php:3201
 msgid "You can change your first name in your WP profile."
 msgstr "Svoje meno si môžete zmeniť vo svojom WP profile."
 
 #: includes/eme-formfields.php:1580
-#: includes/eme-formfields.php:3187
+#: includes/eme-formfields.php:3188
 msgid "You can change your last name in your WP profile."
 msgstr "Svoje priezvisko si môžete zmeniť vo svojom WP profile."
 
@@ -5352,7 +5352,7 @@ msgstr "Člen bol aktualizovaný, ale vyskytli sa problémy pri nahrávaní súb
 msgid "Permalink prefix: "
 msgstr "Predpona trvalého odkazu: "
 
-#: includes/eme-people.php:4529
+#: includes/eme-people.php:4565
 msgid "The email address belongs to an existing user. Please log in first before continuing to register with this email address."
 msgstr "E-mailová adresa patrí existujúcemu používateľovi. Najskôr sa prosím prihláste, pred pokračovaním v registrácii pomocou tejto e-mailovej adresy."
 
@@ -5910,7 +5910,7 @@ msgstr "Ignorovať čakajúce rezervácie v zozname rezervácií"
 msgid "Event fully booked text"
 msgstr "Text kompletne rezervovaného podujatia"
 
-#: includes/eme-people.php:4776
+#: includes/eme-people.php:4821
 msgid "Bookings made for future events"
 msgstr "Rezervácie na budúce podujatia"
 
@@ -5952,7 +5952,7 @@ msgstr "Obmedziť prístup k EME členom skupiny"
 #: includes/eme-people.php:1902
 #: includes/eme-people.php:1945
 #: includes/eme-people.php:2684
-#: includes/eme-people.php:4780
+#: includes/eme-people.php:4825
 msgid "Active memberships"
 msgstr "Aktívne členstvá"
 
@@ -7713,8 +7713,8 @@ msgstr "Nenašli sa žiadne problémy"
 #: includes/eme-formfields.php:773
 #: includes/eme-formfields.php:1360
 #: includes/eme-formfields.php:1705
-#: includes/eme-formfields.php:3207
-#: includes/eme-formfields.php:3413
+#: includes/eme-formfields.php:3208
+#: includes/eme-formfields.php:3414
 #: includes/eme-gdpr.php:100
 #: includes/eme-gdpr.php:157
 #: includes/eme-gdpr.php:256
@@ -7741,8 +7741,8 @@ msgstr "Email"
 #: includes/eme-events.php:10115
 #: includes/eme-formfields.php:1348
 #: includes/eme-formfields.php:1573
-#: includes/eme-formfields.php:3184
-#: includes/eme-formfields.php:3384
+#: includes/eme-formfields.php:3185
+#: includes/eme-formfields.php:3385
 #: includes/eme-gdpr.php:190
 #: includes/eme-gdpr.php:363
 #: includes/eme-gdpr.php:489
@@ -7822,7 +7822,7 @@ msgstr "Nastavte počet dní, po uplynutí ktorých sa automaticky odstránia č
 msgid "Automatically remove expired members"
 msgstr "Automatické odstránenie členov, ktorých platnosť vypršala"
 
-#: includes/eme-people.php:5817
+#: includes/eme-people.php:5862
 msgid "GDPR approval set to \"Yes\" (make sure the selected persons are aware of this)."
 msgstr "Schválenie GDPR nastavené na „Áno“ (uistite sa, že vybrané osoby sú si toho vedomé)."
 
@@ -8182,24 +8182,24 @@ msgstr "Ak stlačenie Aktualizovať nevyzerá, že by niečo robilo, skontrolujt
 msgid "Hint: when searching for custom field values, you can optionally limit which custom fields you want to search in the \"Custom fields to filter on\" select-box shown."
 msgstr "Pomôcka: Pri vyhľadávaní hodnôt vlastných polí môžete v zobrazenom výberovom poli Vlastné polia voliteľne obmedziť, v ktorých vlastných poliach chcete vyhľadávať."
 
-#: includes/eme-formfields.php:3154
+#: includes/eme-formfields.php:3155
 msgid "Not all required fields are present in the form. We need at least #_EMAIL and #_SUBMIT (or similar) placeholders."
 msgstr "Vo formulári nie sú uvedené všetky povinné polia. Potrebujeme aspoň #_EMAIL a #_SUBMIT (alebo podobné) zástupné výrazy."
 
-#: includes/eme-formfields.php:2684
-#: includes/eme-formfields.php:3304
+#: includes/eme-formfields.php:2685
+#: includes/eme-formfields.php:3305
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME, #_FIRSTNAME, #_EMAIL and #_SUBMIT (or similar) placeholders."
 msgstr "Vo formulári nie sú uvedené všetky povinné polia. Potrebujeme aspoň #_LASTNAME, #_FIRSTNAME, #_EMAIL a #_SUBMIT (alebo podobné) zástupné výrazy."
 
-#: includes/eme-formfields.php:2592
+#: includes/eme-formfields.php:2593
 msgid "Check that the placeholder #_PASSWORD is present in the form."
 msgstr "Skontrolujte, či je vo formulári prítomný zástupný výraz #_PASSWORD."
 
-#: includes/eme-formfields.php:2586
+#: includes/eme-formfields.php:2587
 msgid "Not all required fields are present in the form. We need at least #_LASTNAME, #_EMAIL, #_SEATS and #_SUBMIT (or similar) placeholders."
 msgstr "Vo formulári nie sú uvedené všetky povinné polia. Potrebujeme aspoň #_LASTNAME, #_EMAIL, #_SEATS a #_SUBMIT (alebo podobné) zástupné výrazy."
 
-#: includes/eme-formfields.php:2397
+#: includes/eme-formfields.php:2398
 msgid "By using #_SEATS{xx}, you are using multiple seat categories in your RSVP template, but you have not defined a price for each category in your event RSVP settings. Please correct the event RSVP settings."
 msgstr "Použitím #_SEATS{xx} používate vo svojej rezervačnej šablóne viacero kategórií miest, ale nastaveniach rezervácie podujatia ste nedefinovali cenu pre každú kategóriu. Prosím opravte nastavenia rezervácie podujatia."
 
@@ -8248,7 +8248,7 @@ msgid "View"
 msgstr "Zobraziť"
 
 #: includes/eme-options.php:51
-#: includes/eme-people.php:4764
+#: includes/eme-people.php:4809
 msgid "seats"
 msgstr "miest"
 
@@ -8314,23 +8314,23 @@ msgstr "Pole podujatí"
 msgid "Custom fields"
 msgstr "Vlastné polia"
 
-#: includes/eme-people.php:4707
+#: includes/eme-people.php:4749
 msgid "Error encountered while adding person"
 msgstr "Pri pridávaní osoby sa vyskytol problém"
 
-#: includes/eme-people.php:4513
-#: includes/eme-people.php:4686
-#: includes/eme-people.php:4756
+#: includes/eme-people.php:4549
+#: includes/eme-people.php:4725
+#: includes/eme-people.php:4801
 msgid "Error encountered while updating person"
 msgstr "Pri aktualizovaní osoby sa vyskytol problém"
 
-#: includes/eme-people.php:4413
-#: includes/eme-people.php:4567
+#: includes/eme-people.php:4449
+#: includes/eme-people.php:4603
 msgid "Invalid state code"
 msgstr "Neplatný kód štátu"
 
-#: includes/eme-people.php:4401
-#: includes/eme-people.php:4555
+#: includes/eme-people.php:4437
+#: includes/eme-people.php:4591
 msgid "Invalid country code"
 msgstr "Neplatný kód krajiny"
 
@@ -8423,7 +8423,7 @@ msgstr "Doba odkladu"
 msgid "Problem while generating the captcha, please check with the site administrator"
 msgstr "Pri generovaní captcha sa vyskytol problém. Obráťte sa prosím na správcu webu"
 
-#: includes/eme-people.php:5798
+#: includes/eme-people.php:5843
 msgid "People recovered from trash bin."
 msgstr "Ľudia obnovení z koša."
 
@@ -8581,11 +8581,11 @@ msgstr "Ak vyberiete možnosť „Pole ľudia“ a použijete toto pole v rezerv
 msgid "Problem accessing the uploaded the file, maybe some security issue?"
 msgstr "Problém s prístupom k nahranému súboru, možno nejaký problém so zabezpečením?"
 
-#: includes/eme-people.php:5812
+#: includes/eme-people.php:5857
 msgid "Personal data removed and moved to trash bin."
 msgstr "Osobné údaje boli odstránené a presunuté do koša."
 
-#: includes/eme-people.php:5807
+#: includes/eme-people.php:5852
 msgid "People moved to trash bin."
 msgstr "Ľudia presunutý do koša."
 
@@ -8666,20 +8666,20 @@ msgstr "Člen skupiny (skupín)"
 msgid "Incorrect password given"
 msgstr "Zadané nesprávne heslo"
 
-#: includes/eme-people.php:5088
+#: includes/eme-people.php:5133
 msgid "Please select the groups you wish to unsubscribe from."
 msgstr "Prosím vyberte skupiny, z ktorých sa chcete odhlásiť z odberu."
 
-#: includes/eme-formfields.php:3021
-#: includes/eme-formfields.php:3269
+#: includes/eme-formfields.php:3022
+#: includes/eme-formfields.php:3270
 msgid "Subscribe"
 msgstr "Prihlásenie"
 
-#: includes/eme-people.php:5025
+#: includes/eme-people.php:5070
 msgid "Please select the groups you wish to subscribe to."
 msgstr "Vyberte skupiny, ku ktorým sa chcete prihlásiť na odber."
 
-#: includes/eme-people.php:5022
+#: includes/eme-people.php:5067
 msgid "If you want to subscribe to future mailings, please do so by entering your email here."
 msgstr "Ak sa chcete prihlásiť na odber budúcich emailov, urobte to tak, že sem zadáte svoj email."
 
@@ -8731,8 +8731,8 @@ msgstr "Boli ste prihlásený."
 #: includes/eme-gdpr.php:269
 #: includes/eme-members.php:5509
 #: includes/eme-payments.php:4781
-#: includes/eme-people.php:4980
-#: includes/eme-people.php:5044
+#: includes/eme-people.php:5025
+#: includes/eme-people.php:5089
 #: includes/eme-rsvp.php:867
 #: includes/eme-rsvp.php:1077
 #: includes/eme-tasks.php:1890
@@ -8946,15 +8946,15 @@ msgstr "Šablóna výstupu HTML"
 msgid "PDF output template"
 msgstr "Šablóna výstupu PDF"
 
-#: includes/eme-people.php:5877
+#: includes/eme-people.php:5922
 msgid "Groups deleted."
 msgstr "Skupiny vymazané."
 
-#: includes/eme-people.php:5865
+#: includes/eme-people.php:5910
 msgid "People added to group."
 msgstr "Ľudia pridaný do skupiny."
 
-#: includes/eme-people.php:5858
+#: includes/eme-people.php:5903
 msgid "People deleted."
 msgstr "Ľudia vymazaní."
 
@@ -8980,28 +8980,28 @@ msgid "HTML output"
 msgstr "HTML výstup"
 
 #. translators: %d is the discount group ID
-#: includes/eme-formfields.php:2478
-#: includes/eme-formfields.php:2833
+#: includes/eme-formfields.php:2479
+#: includes/eme-formfields.php:2834
 #: includes/eme-people.php:1364
 #: includes/eme-people.php:1684
 msgid "Applied discount group %d no longer exists"
 msgstr "Použitá skupina zliav %d už neexistuje"
 
 #. translators: %s is the discount group name
-#: includes/eme-formfields.php:2477
-#: includes/eme-formfields.php:2832
+#: includes/eme-formfields.php:2478
+#: includes/eme-formfields.php:2833
 #: includes/eme-people.php:1361
 #: includes/eme-people.php:1681
 msgid "Discountgroup %s"
 msgstr "Skupina zľavy %s"
 
-#: includes/eme-formfields.php:2472
-#: includes/eme-formfields.php:2827
+#: includes/eme-formfields.php:2473
+#: includes/eme-formfields.php:2828
 msgid "Enter a fixed discount value if wanted"
 msgstr "Ak chcete, zadajte pevnú hodnotu zľavy"
 
-#: includes/eme-formfields.php:2468
-#: includes/eme-formfields.php:2823
+#: includes/eme-formfields.php:2469
+#: includes/eme-formfields.php:2824
 msgid "Enter a new fixed discount value if wanted, or leave as is to keep the calculated value %s based on the following applied discounts:"
 msgstr "Ak chcete, zadajte novú pevnú hodnotu zľavy alebo ponechajte vypočítanú hodnotu %s na základe nasledujúcich uplatnených zliav:"
 
@@ -9121,26 +9121,26 @@ msgstr "Pre osobné informácie (ľudia, členovia, rezervácie podujatí) vám 
 msgid "Manage countries and states"
 msgstr "Spravovať krajiny a štáty"
 
-#: includes/eme-people.php:5523
+#: includes/eme-people.php:5568
 msgid "Dynamic group of members"
 msgstr "Dynamická skupina členov"
 
-#: includes/eme-people.php:5512
+#: includes/eme-people.php:5557
 msgid "Dynamic group of people"
 msgstr "Dynamická skupina ľudí"
 
 #: includes/eme-members.php:7273
-#: includes/eme-people.php:5685
+#: includes/eme-people.php:5730
 msgid "Please enter a name for the group"
 msgstr "Prosím, vložte meno pre skupinu"
 
 #: includes/eme-members.php:7268
-#: includes/eme-people.php:5680
+#: includes/eme-people.php:5725
 msgid "Dynamic group added"
 msgstr "Dynamická skupina pridaná"
 
 #: includes/eme-members.php:7255
-#: includes/eme-people.php:5668
+#: includes/eme-people.php:5713
 msgid "(Dynamic)"
 msgstr "(Dynamické)"
 
@@ -9314,8 +9314,8 @@ msgid "If left empty, a default message will be shown."
 msgstr "Ak je prázdne, zobrazí sa predvolená správa."
 
 #: includes/eme-formfields.php:759
-#: includes/eme-formfields.php:2429
-#: includes/eme-formfields.php:3090
+#: includes/eme-formfields.php:2430
+#: includes/eme-formfields.php:3091
 msgid "Password"
 msgstr "Heslo"
 
@@ -9804,7 +9804,7 @@ msgid "Update group"
 msgstr "Aktualizovať skupinu"
 
 #: includes/eme-people.php:2793
-#: includes/eme-people.php:5506
+#: includes/eme-people.php:5551
 msgid "Edit group"
 msgstr "Upraviť skupinu"
 
@@ -10363,51 +10363,51 @@ msgstr "Vypršané"
 msgid "Active"
 msgstr "Aktívne"
 
-#: includes/eme-formfields.php:3753
+#: includes/eme-formfields.php:3754
 msgid "The selected template will be shown several times if the repeat option is used (based on the number of times the field is different from the condition value. This is not used for the 'equal to' condition selector."
 msgstr "Vybraná šablóna sa zobrazí niekoľkokrát, ak sa použije možnosť opakovania (na základe toho, koľkokrát sa pole líši od hodnoty podmienky. Toto sa nepoužije pri výbere podmienky „rovnaké ako“)."
 
-#: includes/eme-formfields.php:3752
+#: includes/eme-formfields.php:3753
 msgid "The 'Field' parameter is to be filled out with any valid placeholder allowed in the form."
 msgstr "Parameter „Pole“ sa vyplní akýmkoľvek platným zástupným výrazom povoleným vo formulári."
 
-#: includes/eme-formfields.php:3751
+#: includes/eme-formfields.php:3752
 msgid "This will additionally show the selected template in the form if the condition is met."
 msgstr "Ak je splnená podmienka, vo formulári sa navyše zobrazí vybratá šablóna."
 
-#: includes/eme-formfields.php:3692
+#: includes/eme-formfields.php:3693
 msgid "Repeat"
 msgstr "Opakovať"
 
-#: includes/eme-formfields.php:3662
+#: includes/eme-formfields.php:3663
 msgid "Footer template"
 msgstr "Šablóna pätičky"
 
-#: includes/eme-formfields.php:3660
+#: includes/eme-formfields.php:3661
 msgid "Header template"
 msgstr "Šablóna hlavičky"
 
-#: includes/eme-formfields.php:3656
+#: includes/eme-formfields.php:3657
 msgid "Condition value"
 msgstr "Hodnota podmienky"
 
-#: includes/eme-formfields.php:3655
+#: includes/eme-formfields.php:3656
 msgid "Condition"
 msgstr "Podmienka"
 
-#: includes/eme-formfields.php:3654
+#: includes/eme-formfields.php:3655
 msgid "Field"
 msgstr "Pole"
 
-#: includes/eme-formfields.php:3684
+#: includes/eme-formfields.php:3685
 msgid "Dynamically show fields based on a number of conditions"
 msgstr "Dynamicky zobrazovať polia na základe viacerých podmienok"
 
-#: includes/eme-formfields.php:2892
+#: includes/eme-formfields.php:2893
 msgid "Become member"
 msgstr "Stať sa členom"
 
-#: includes/eme-formfields.php:2888
+#: includes/eme-formfields.php:2889
 msgid "Update member"
 msgstr "Aktualizovať člena"
 
@@ -10464,7 +10464,7 @@ msgid "Only show this field if the person is member of the selected group. Leave
 msgstr "Toto pole zobrazte, iba ak je osoba členom vybranej skupiny. Ak chcete toto pole pridať všetkým ľuďom, nechajte ho prázdne."
 
 #: includes/eme-formfields.php:401
-#: includes/eme-formfields.php:3690
+#: includes/eme-formfields.php:3691
 msgid "Field condition"
 msgstr "Podmienka poľa"
 
@@ -10604,8 +10604,8 @@ msgstr "Účel"
 msgid "Add a new event"
 msgstr "Pridať nové podujatie"
 
-#: includes/eme-formfields.php:3893
-#: includes/eme-formfields.php:3900
+#: includes/eme-formfields.php:3894
+#: includes/eme-formfields.php:3901
 #: includes/eme-functions.php:3676
 msgid "Records deleted!"
 msgstr "Záznamy vymazané!"
@@ -10656,7 +10656,7 @@ msgstr "Email súvisiaci s rezerváciou"
 msgid "RSVP form"
 msgstr "Rezervačný formulár"
 
-#: includes/eme-formfields.php:3232
+#: includes/eme-formfields.php:3233
 #: includes/eme-tasks.php:638
 #: includes/eme-templates.php:43
 msgid "All"
@@ -10717,19 +10717,19 @@ msgstr "Prosím čakajte"
 msgid "This booking is on a waitinglist, payment is not possible."
 msgstr "Táto rezervácia je na čakacej listine, platba nie je možná."
 
-#: includes/eme-formfields.php:3755
+#: includes/eme-formfields.php:3756
 msgid "Use the placeholder #_DYNAMICDATA to show the dynamic forms in your form."
 msgstr "Použite zástupný výraz #_DYNAMICDATA na zobrazenie dynamických formulárov vo vašom formulári."
 
-#: includes/eme-formfields.php:3754
+#: includes/eme-formfields.php:3755
 msgid "The selected template can contain html and also have placeholders for custom form fields (no other placeholders allowed)."
 msgstr "Vybraná šablóna môže obsahovať html a tiež mať zástupné výrazy pre vlastné polia formulárov (nie sú povolené žiadne iné zástupné výrazy)."
 
-#: includes/eme-formfields.php:3669
+#: includes/eme-formfields.php:3670
 msgid "Add new condition"
 msgstr "Pridať novú podmienku"
 
-#: includes/eme-formfields.php:3661
+#: includes/eme-formfields.php:3662
 msgid "Template"
 msgstr "Šablóna"
 
@@ -10781,11 +10781,11 @@ msgstr "Email všetkým ľudom registrovaných v EME"
 msgid "Warning: using this functionality to send emails to attendees can result in a php timeout, so not everybody will receive the mail then. This depends on the number of attendees, the load on the server, ... . If this happens, activate and configure mail queueing."
 msgstr "Upozornenie: Použitie tejto funkcie na odosielanie e-mailov účastníkom môže mať za následok vypršanie časového limitu php, takže nie každý potom dostane e-mail. Závisí to od počtu účastníkov, zaťaženia servera,... . Ak k tomu dôjde, aktivujte a nakonfigurujte poradovník pošty."
 
-#: includes/eme-formfields.php:3267
+#: includes/eme-formfields.php:3268
 msgid "Unsubscribe"
 msgstr "Odhlásenie"
 
-#: includes/eme-people.php:5085
+#: includes/eme-people.php:5130
 msgid "If you want to unsubscribe from future mailings, please do so by entering your email here."
 msgstr "Ak sa chcete odhlásiť z odberu budúcich emailov, prosím spravte tak zadaním svojho emailu sem."
 
@@ -10866,8 +10866,8 @@ msgstr "Posledná pripomienka"
 msgid "You have been unsubscribed."
 msgstr "Boli ste odhlásený."
 
-#: includes/eme-people.php:5004
-#: includes/eme-people.php:5067
+#: includes/eme-people.php:5049
+#: includes/eme-people.php:5112
 msgid "A request for confirmation has been sent to the given email address."
 msgstr "Na uvedenú e-mailovú adresu bola odoslaná žiadosť o potvrdenie."
 
@@ -11231,8 +11231,8 @@ msgstr "Pri odosielaní pošty sa vyskytli problémy."
 #: includes/eme-events.php:10116
 #: includes/eme-formfields.php:1354
 #: includes/eme-formfields.php:1597
-#: includes/eme-formfields.php:3197
-#: includes/eme-formfields.php:3394
+#: includes/eme-formfields.php:3198
+#: includes/eme-formfields.php:3395
 #: includes/eme-gdpr.php:190
 #: includes/eme-gdpr.php:364
 #: includes/eme-gdpr.php:493
@@ -11267,8 +11267,8 @@ msgid "Bookings for"
 msgstr "Rezervácie na"
 
 #. translators: %d is the discount ID
-#: includes/eme-formfields.php:2488
-#: includes/eme-formfields.php:2843
+#: includes/eme-formfields.php:2489
+#: includes/eme-formfields.php:2844
 #: includes/eme-members.php:5637
 #: includes/eme-people.php:1380
 #: includes/eme-people.php:1700
@@ -11483,8 +11483,8 @@ msgstr "Zoznam sviatkov bol úspešne upravený"
 msgid "You have no right to update holidays!"
 msgstr "Nemáte oprávnenie aktualizovať sviatky!"
 
-#: includes/eme-formfields.php:2494
-#: includes/eme-formfields.php:2849
+#: includes/eme-formfields.php:2495
+#: includes/eme-formfields.php:2850
 msgid "Only one discount field can be used in the admin backend, the others are not rendered"
 msgstr "V backende administrátora je možné použiť iba jedno pole zľavy, ostatné nie sú zobrazené"
 
@@ -11600,9 +11600,9 @@ msgstr "Boli nájdené rezervácie pre toto podujatie, takže nie je možné zme
 #: includes/eme-events.php:10736
 #: includes/eme-events.php:10741
 #: includes/eme-events.php:11083
-#: includes/eme-formfields.php:3830
-#: includes/eme-formfields.php:3884
-#: includes/eme-formfields.php:3903
+#: includes/eme-formfields.php:3831
+#: includes/eme-formfields.php:3885
+#: includes/eme-formfields.php:3904
 #: includes/eme-functions.php:2511
 #: includes/eme-functions.php:3678
 #: includes/eme-holidays.php:405
@@ -11644,14 +11644,14 @@ msgstr "Boli nájdené rezervácie pre toto podujatie, takže nie je možné zme
 #: includes/eme-members.php:7353
 #: includes/eme-options.php:148
 #: includes/eme-payments.php:4866
-#: includes/eme-people.php:4371
-#: includes/eme-people.php:5381
-#: includes/eme-people.php:5480
-#: includes/eme-people.php:5662
-#: includes/eme-people.php:5696
-#: includes/eme-people.php:5702
+#: includes/eme-people.php:4407
+#: includes/eme-people.php:5426
+#: includes/eme-people.php:5525
 #: includes/eme-people.php:5707
-#: includes/eme-people.php:5785
+#: includes/eme-people.php:5741
+#: includes/eme-people.php:5747
+#: includes/eme-people.php:5752
+#: includes/eme-people.php:5830
 #: includes/eme-recurrence.php:673
 #: includes/eme-recurrence.php:835
 #: includes/eme-rsvp.php:1181
@@ -11985,7 +11985,7 @@ msgstr "Určite chcete tento súbor odstrániť?"
 
 #: events-manager.php:369
 #: includes/eme-events.php:10054
-#: includes/eme-formfields.php:3691
+#: includes/eme-formfields.php:3692
 #: includes/eme-options.php:1717
 msgid "Templates"
 msgstr "Šablóny"
@@ -12219,8 +12219,8 @@ msgstr "Rezervácia vymazaná"
 #: includes/eme-members.php:5103
 #: includes/eme-members.php:5515
 #: includes/eme-payments.php:4785
-#: includes/eme-people.php:4984
-#: includes/eme-people.php:5049
+#: includes/eme-people.php:5029
+#: includes/eme-people.php:5094
 #: includes/eme-rsvp.php:872
 #: includes/eme-rsvp.php:1082
 #: includes/eme-tasks.php:1895
@@ -12318,11 +12318,11 @@ msgstr "prvý %s mesiaca"
 msgid "Future bookings made?"
 msgstr "Budúce rezervácie?"
 
-#: includes/eme-people.php:4773
+#: includes/eme-people.php:4818
 msgid "The phone number used by Events Made Easy when the user is indicated as the contact person for an event."
 msgstr "Telefónne číslo, ktoré sa používa v Events Made Easy, ak je používateľ označený ako kontaktná osoba pre podujatie."
 
-#: includes/eme-people.php:4768
+#: includes/eme-people.php:4813
 msgid "Events Made Easy settings"
 msgstr "Nastavenia Events Made Easy"
 
@@ -12423,10 +12423,10 @@ msgstr "Mesto"
 #: includes/eme-people.php:2499
 #: includes/eme-people.php:2574
 #: includes/eme-people.php:2589
-#: includes/eme-people.php:5404
-#: includes/eme-people.php:5418
-#: includes/eme-people.php:5419
-#: includes/eme-people.php:5420
+#: includes/eme-people.php:5449
+#: includes/eme-people.php:5463
+#: includes/eme-people.php:5464
+#: includes/eme-people.php:5465
 #: includes/eme-tasks.php:2222
 msgid "Edit person"
 msgstr "Upraviť osobu"
@@ -13806,9 +13806,9 @@ msgid "Pay via %s"
 msgstr "Zaplatiť cez %s"
 
 #: includes/eme-events.php:10045
-#: includes/eme-formfields.php:2332
-#: includes/eme-formfields.php:3008
-#: includes/eme-formfields.php:3083
+#: includes/eme-formfields.php:2333
+#: includes/eme-formfields.php:3009
+#: includes/eme-formfields.php:3084
 #: includes/eme-options.php:39
 #: includes/eme-people.php:1060
 #: includes/eme-people.php:1260
@@ -13829,14 +13829,14 @@ msgstr "Miesta"
 
 #: includes/eme-events.php:10118
 #: includes/eme-formfields.php:1719
-#: includes/eme-formfields.php:3404
+#: includes/eme-formfields.php:3405
 #: includes/eme-gdpr.php:372
 #: includes/eme-gdpr.php:525
 #: includes/eme-options.php:37
 #: includes/eme-people.php:1047
 #: includes/eme-people.php:1222
 #: includes/eme-people.php:1557
-#: includes/eme-people.php:4771
+#: includes/eme-people.php:4816
 #: includes/eme-rsvp.php:1402
 msgid "Phone number"
 msgstr "Telefón"
@@ -14115,11 +14115,11 @@ msgstr "Súkromné"
 msgid "Public"
 msgstr "Verejné"
 
-#: includes/eme-formfields.php:2589
+#: includes/eme-formfields.php:2590
 msgid "Since this is a multiprice event, make sure you changed the setting 'Booking Form' for the event to include #_SEATS{xx} placeholders for each price."
 msgstr "Keďže ide o podujatie s rôznymi cenami, nezabudnite zmeniť nastavenie „Rezervačný formulár“ pre podujatie tak, aby zahŕňalo zástupné výrazy #_SEATS{xx} pre každú cenu."
 
-#: includes/eme-formfields.php:2559
+#: includes/eme-formfields.php:2560
 msgid "Update booking"
 msgstr "Aktualizovať rezerváciu"
 
@@ -14961,7 +14961,7 @@ msgid "Location"
 msgstr "Miesto"
 
 #: includes/eme-events.php:10016
-#: includes/eme-formfields.php:3874
+#: includes/eme-formfields.php:3875
 msgid "Copy"
 msgstr "Kopírovať"
 
@@ -15354,7 +15354,7 @@ msgstr "Zatiaľ nie sú definované žiadne atribúty. Ak chcete atribúty, mus�
 
 #: includes/eme-attributes.php:119
 #: includes/eme-attributes.php:139
-#: includes/eme-formfields.php:3669
+#: includes/eme-formfields.php:3670
 #: includes/eme-seatlayouts.php:523
 #: includes/eme-tasks.php:1008
 #: includes/eme-todos.php:207
@@ -15386,10 +15386,10 @@ msgstr "Atribúty pridať sem"
 #: includes/eme-discounts.php:1574
 #: includes/eme-formfields.php:1734
 #: includes/eme-formfields.php:1748
-#: includes/eme-formfields.php:3866
-#: includes/eme-formfields.php:3868
+#: includes/eme-formfields.php:3867
 #: includes/eme-formfields.php:3869
 #: includes/eme-formfields.php:3870
+#: includes/eme-formfields.php:3871
 #: includes/eme-fs.php:654
 #: includes/eme-gdpr.php:359
 #: includes/eme-gdpr.php:360
@@ -15411,10 +15411,10 @@ msgstr "Atribúty pridať sem"
 #: includes/eme-people.php:1876
 #: includes/eme-people.php:1919
 #: includes/eme-people.php:1962
-#: includes/eme-people.php:5423
-#: includes/eme-people.php:5440
-#: includes/eme-people.php:5441
-#: includes/eme-people.php:5504
+#: includes/eme-people.php:5468
+#: includes/eme-people.php:5485
+#: includes/eme-people.php:5486
+#: includes/eme-people.php:5549
 #: includes/eme-rsvp.php:3982
 #: includes/eme-rsvp.php:6357
 #: includes/eme-ui-helpers.php:152
@@ -15426,10 +15426,10 @@ msgstr "Nie"
 #: includes/eme-discounts.php:1574
 #: includes/eme-formfields.php:1733
 #: includes/eme-formfields.php:1747
-#: includes/eme-formfields.php:3866
-#: includes/eme-formfields.php:3868
+#: includes/eme-formfields.php:3867
 #: includes/eme-formfields.php:3869
 #: includes/eme-formfields.php:3870
+#: includes/eme-formfields.php:3871
 #: includes/eme-fs.php:655
 #: includes/eme-gdpr.php:359
 #: includes/eme-gdpr.php:360
@@ -15451,10 +15451,10 @@ msgstr "Nie"
 #: includes/eme-people.php:1874
 #: includes/eme-people.php:1917
 #: includes/eme-people.php:1960
-#: includes/eme-people.php:5423
-#: includes/eme-people.php:5440
-#: includes/eme-people.php:5441
-#: includes/eme-people.php:5504
+#: includes/eme-people.php:5468
+#: includes/eme-people.php:5485
+#: includes/eme-people.php:5486
+#: includes/eme-people.php:5549
 #: includes/eme-rsvp.php:3982
 #: includes/eme-rsvp.php:6357
 #: includes/eme-ui-helpers.php:151
@@ -15516,11 +15516,11 @@ msgstr ""
 msgid "The shortcode parameters are not correct."
 msgstr ""
 
-#: includes/eme-people.php:4667
+#: includes/eme-people.php:4703
 msgid "These details belong to another registered user."
 msgstr ""
 
-#: includes/eme-people.php:4668
+#: includes/eme-people.php:4704
 msgid "These details belong to a registered user. Please log in first."
 msgstr ""
 
@@ -15694,7 +15694,7 @@ msgstr ""
 msgid "Seat layout"
 msgstr ""
 
-#: includes/eme-formfields.php:2342
+#: includes/eme-formfields.php:2343
 msgid "The seat layout for this event has not been defined."
 msgstr ""
 

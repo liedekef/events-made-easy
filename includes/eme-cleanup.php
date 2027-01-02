@@ -189,7 +189,7 @@ function eme_cleanup_unpaid( $eme_number ) {
     }
     $old_date = $eme_date_obj->minusMinutes( $eme_number )->getDateTime();
 
-    $prepared_sql = $wpdb->prepare( "SELECT bookings.booking_id FROM $bookings_table AS bookings LEFT JOIN $events_table AS events ON bookings.event_id=events.event_id WHERE bookings.status = %d AND bookings.booking_paid = 0 AND waitinglist = 0 AND events.event_start > %s AND bookings.creation_date < %s", EME_RSVP_STATUS_PENDING, $today, $old_date );
+    $prepared_sql = $wpdb->prepare( "SELECT bookings.booking_id FROM $bookings_table AS bookings LEFT JOIN $events_table AS events ON bookings.event_id=events.event_id WHERE bookings.status = %d AND bookings.booking_paid = 0 AND waitinglist = 0 AND events.event_start > %s AND COALESCE(bookings.pending_date, bookings.creation_date) < %s", EME_RSVP_STATUS_PENDING, $today, $old_date );
     $booking_ids  = $wpdb->get_col( $prepared_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
     foreach ( $booking_ids as $booking_id ) {
         $booking = eme_get_booking( $booking_id );

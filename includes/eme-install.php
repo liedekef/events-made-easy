@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // we define all db-constants here, this also means the uninstall can include this file and use it
 // and doesn't need to include the main file
-define( 'EME_DB_VERSION', 452 ); // increase this if the db schema changes or the options change
+define( 'EME_DB_VERSION', 453 ); // increase this if the db schema changes or the options change
 define( 'EME_EVENTS_TBNAME', 'eme_events' );
 define( 'EME_RECURRENCE_TBNAME', 'eme_recurrence' );
 define( 'EME_LOCATIONS_TBNAME', 'eme_locations' );
@@ -751,6 +751,7 @@ function eme_create_bookings_table( $charset, $collate, $db_version, $db_prefix 
          booking_seats mediumint(9) NOT NULL,
          booking_seats_mp varchar(250),
          waitinglist bool DEFAULT 0,
+         pending_date datetime DEFAULT NULL,
          booking_comment text,
          event_price text,
          extra_charge tinytext,
@@ -884,6 +885,9 @@ function eme_create_bookings_table( $charset, $collate, $db_version, $db_prefix 
 		}
 		if ( $db_version < 439 ) {
 			$wpdb->query( "ALTER TABLE $table_name MODIFY booking_id int unsigned NOT NULL AUTO_INCREMENT, MODIFY event_id int unsigned NOT NULL, MODIFY person_id int unsigned NOT NULL, MODIFY payment_id int unsigned DEFAULT NULL, MODIFY dgroupid int unsigned DEFAULT 0;" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is a safe variable
+		}
+		if ( $db_version < 453 ) {
+			maybe_add_column( $table_name, 'pending_date', "ALTER TABLE $table_name ADD pending_date datetime DEFAULT NULL;" );
 		}
 	}
 }

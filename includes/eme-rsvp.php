@@ -2555,6 +2555,8 @@ function eme_mark_booking_pending( $booking_id ) {
     $where['booking_id']   = $booking_id;
     $fields['status']      = EME_RSVP_STATUS_PENDING;
     $fields['waitinglist'] = 0;
+    // the cleanup of unpaid bookings counts from this date
+    $fields['pending_date'] = current_time( 'mysql', false );
     $res                   = $wpdb->update( $bookings_table, $fields, $where );
     if ( $res === false ) {
         return false;
@@ -2586,7 +2588,9 @@ function eme_remove_from_waitinglist( $booking_id ) {
     $fields                = [];
     $where['booking_id']   = $booking_id;
     $fields['waitinglist'] = 0;
-    $res                   = $wpdb->update( $bookings_table, $fields, $where );
+    // the booking is now payable, the cleanup of unpaid bookings counts from this date
+    $fields['pending_date'] = current_time( 'mysql', false );
+    $res                    = $wpdb->update( $bookings_table, $fields, $where );
     if ( $res === false ) {
         return false;
     } else {
@@ -6997,6 +7001,11 @@ function eme_ajax_action_mark_pending( $ids_arr, $action, $send_mail, $refund ) 
     $mail_ok   = 1;
     $refund_ok = 1;
     foreach ( $ids_arr as $booking_id ) {
+        $booking = eme_get_booking( $booking_id );
+        // already pending (this includes bookings on the waiting list): nothing to do
+        if ( $booking && $booking['status'] == EME_RSVP_STATUS_PENDING ) {
+            continue;
+        }
         $res = eme_mark_booking_pending( $booking_id );
         if ( $res ) {
             if ( $refund ) {
@@ -7352,23 +7361,22 @@ function eme_manage_waitinglist( $event, $send_mail = 1 ) {
             if ( $seats_available ) {
                 // booking remaining price 0? then move this of the waiting list and if autoapprove is on (or no pending is configured), approve and send mail
                 if ( ! $event['registration_requires_approval'] || ( $event['event_properties']['auto_approve'] && $basic_booking['remaining'] == 0 ) ) {
-                    $res = eme_approve_booking( $basic_booking['booking_id'] );
-                    if ( $res && $send_mail ) {
-                        // get the booking for the mail
-                        $booking = eme_get_booking( $basic_booking['booking_id'] );
-                        eme_email_booking_action( $booking, 'approveBooking' );
-                    }
+                    $res         = eme_approve_booking( $basic_booking['booking_id'] );
+                    $mail_action = 'approveBooking';
                 } else {
-                    $res = eme_mark_booking_pending( $basic_booking['booking_id'] );
-                    if ( $res && $send_mail ) {
-                        // get the booking for the mail
-                        $booking = eme_get_booking( $basic_booking['booking_id'] );
-                        eme_email_booking_action( $booking, 'pendingBooking' );
-                    }
+                    $res         = eme_remove_from_waitinglist( $basic_booking['booking_id'] );
+                    $mail_action = 'pendingBooking';
                 }
-                // execute action after the booking is removed from the waitinglist
-                if ( has_action( 'eme_move_from_waitinglist_rsvp_action' ) ) {
-                    do_action( 'eme_move_from_waitinglist_rsvp_action', $booking );
+                if ( $res ) {
+                    // get the booking for the mail and the action
+                    $booking = eme_get_booking( $basic_booking['booking_id'] );
+                    if ( $send_mail ) {
+                        eme_email_booking_action( $booking, $mail_action );
+                    }
+                    // execute action after the booking is removed from the waitinglist
+                    if ( has_action( 'eme_move_from_waitinglist_rsvp_action' ) ) {
+                        do_action( 'eme_move_from_waitinglist_rsvp_action', $booking );
+                    }
                 }
             }
         }

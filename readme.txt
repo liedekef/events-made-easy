@@ -103,8 +103,9 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
-= 3.4.7 (2027/01/02) =
+= 3.4.8 (2027/01/) =
 * Security: neutralize user-controlled placeholder output to prevent shortcode injection from booking, member and task data, and from event/location/category/membership names. Security issue reported by bali0531, via Patchstack
+* Unpaid cleanup action could trash bookings that just left the waiting list
 
 = 3.4.7 (2027/01/02) =
 * Fix for GHSA-rm5m-2vqq-x84h

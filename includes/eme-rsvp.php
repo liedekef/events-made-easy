@@ -2939,7 +2939,8 @@ function eme_get_pending_seats( $event_id, $old_date = '', $exclude_booking_id =
     if ( empty( $old_date ) ) {
         $younger_than = '';
     } else {
-        $younger_than = "AND creation_date > '$old_date'";
+        // the COALESCE takes into account bookings just moved from waiting list to pending too
+        $younger_than = "AND COALESCE(pending_date, creation_date) > '$old_date'";
     }
     if ( empty( $exclude_booking_id ) ) {
         $exclude_booking = '';
@@ -2974,7 +2975,8 @@ function eme_get_pending_multiseats( $event_id, $old_date = '', $exclude_booking
     if ( empty( $old_date ) ) {
         $younger_than = '';
     } else {
-        $younger_than = "AND creation_date > '$old_date'";
+        // the COALESCE takes into account bookings just moved from waiting list to pending too
+        $younger_than = "AND COALESCE(pending_date, creation_date) > '$old_date'";
     }
     if ( empty( $exclude_booking_id ) ) {
         $exclude_booking = '';

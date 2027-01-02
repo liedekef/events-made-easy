@@ -104,6 +104,9 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 
 == Changelog ==
 = 3.4.7 (2027/01/02) =
+* Security: neutralize user-controlled placeholder output to prevent shortcode injection from booking, member and task data, and from event/location/category/membership names. Security issue reported by bali0531, via Patchstack
+
+= 3.4.7 (2027/01/02) =
 * Fix for GHSA-rm5m-2vqq-x84h
   Credit goes to MExoLOW4ik
 

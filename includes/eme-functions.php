@@ -3130,6 +3130,14 @@ function eme_sanitize_request( $value ) {
     }
 }
 
+function eme_strip_language_tags( $value ) {
+    if ( ! is_string( $value ) || $value === '' ) {
+        return $value;
+    }
+    $lang_regex = apply_filters( 'eme_language_regex', EME_LANGUAGE_REGEX );
+    return preg_replace( '/\[:' . $lang_regex . '\]|\[:\]|\{:' . $lang_regex . '\}|\{:\}/i', '', $value );
+}
+
 function eme_sanitize_person_name( $value ) {
     if ( is_array( $value ) ) {
         return array_map( 'eme_sanitize_person_name', $value );
@@ -3137,7 +3145,8 @@ function eme_sanitize_person_name( $value ) {
     if ( ! is_string( $value ) ) {
         return $value;
     }
-    return eme_neutralize_template_syntax( eme_sanitize_request( $value ), 'text' );
+    $value = eme_strip_language_tags( eme_sanitize_request( $value ) );
+    return eme_neutralize_template_syntax( $value, 'text' );
 }
 
 function eme_sanitize_email( $email ) {
@@ -4784,12 +4793,11 @@ function eme_neutralize_template_syntax( $value, $target = 'html' ) {
     }
     if ( $target == 'html' || $target == 'htmlmail' || $target == 'rss' ) {
         $value = str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], $value );
-        $value = preg_replace( '/#(?=(?:_|@|ESC|URL))/', '&#35;', $value );
+        $value = preg_replace( '/#(?=(?:_|@|ESC|URL|[\[{]:))/', '&#35;', $value );
     } else {
-        $value = preg_replace( '/\[(?=[A-Za-z0-9_\/-])/', '[ ', $value );
-        $value = preg_replace( '/(?<=[A-Za-z0-9_\/-])\]/', ' ]', $value );
-        // match a '#' only when followed by _, @, ESC or URL (i.e. the start of a placeholder); the lookahead leaves those characters untouched
-        $value = preg_replace( '/#(?=(?:_|@|ESC|URL))/', '# ', $value );
+        $value = preg_replace( '/\[(?! )/', '[ ', $value );
+        $value = preg_replace( '/(?<! )\]/', ' ]', $value );
+        $value = preg_replace( '/#(?=(?:_|@|ESC|URL|[\[{]:))/', '# ', $value );
     }
     return $value;
 }

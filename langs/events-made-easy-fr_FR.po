@@ -403,11 +403,11 @@ msgstr "Standard"
 msgid "Price %s"
 msgstr "Prix %s"
 
-#: includes/eme-rsvp.php:5254
+#: includes/eme-rsvp.php:5258
 msgid "The seats could not be updated, please try again."
 msgstr "Les places n’ont pas pu être mises à jour. Veuillez réessayer."
 
-#: includes/eme-rsvp.php:5106
+#: includes/eme-rsvp.php:5110
 msgid "A booking with selected seats cannot be transferred to another event."
 msgstr "Une réservation avec des places sélectionnées ne peut pas être transférée vers un autre évènement."
 
@@ -790,19 +790,19 @@ msgstr "Sélectionnez un ou plusieurs états"
 msgid "Select state"
 msgstr "Sélectionnez un état"
 
-#: includes/eme-rsvp.php:5059
+#: includes/eme-rsvp.php:5063
 msgid "Transfer this booking to this person"
 msgstr "Transférer cette réservation à cette personne"
 
-#: includes/eme-rsvp.php:5057
+#: includes/eme-rsvp.php:5061
 msgid "Transfer booking to person"
 msgstr "Transférer la réservation à une personne"
 
-#: includes/eme-rsvp.php:5055
+#: includes/eme-rsvp.php:5059
 msgid "Transfer this booking to this event"
 msgstr "Transférer cette réservation vers cet évènement"
 
-#: includes/eme-rsvp.php:5050
+#: includes/eme-rsvp.php:5054
 msgid "Transfer booking to event"
 msgstr "Transférer une réservation vers un évènement"
 
@@ -1099,7 +1099,7 @@ msgid "Filter trash"
 msgstr "Filtrer la corbeille"
 
 #: includes/eme-events.php:6295
-#: includes/eme-rsvp.php:5542
+#: includes/eme-rsvp.php:5546
 msgid "Extra filters"
 msgstr "Filtres supplémentaires"
 
@@ -1117,7 +1117,7 @@ msgstr "Corbeille"
 #: includes/eme-members.php:6448
 #: includes/eme-members.php:6671
 #: includes/eme-people.php:834
-#: includes/eme-rsvp.php:5303
+#: includes/eme-rsvp.php:5307
 msgid "Invalid file type. Please upload a CSV file."
 msgstr "Type de fichier non valide. Veuillez téléverser un fichier CSV."
 
@@ -1390,7 +1390,7 @@ msgstr "Supprimer ce groupe"
 msgid "Are you sure you want to delete this group? This cannot be undone."
 msgstr "Confirmez-vous vouloir supprimer ce groupe ? Cette action ne peut pas être annulée."
 
-#: includes/eme-rsvp.php:5670
+#: includes/eme-rsvp.php:5674
 msgid "RSVP and generic fields"
 msgstr "Champs « réservation » et champs génériques"
 
@@ -1418,7 +1418,7 @@ msgstr "Cochez cette option si vous souhaitez utiliser hCaptcha sur les formulai
 msgid "Send emails to members upon changes being made?"
 msgstr "Envoyer des e-mails aux membres lors de modifications ?"
 
-#: includes/eme-functions.php:3659
+#: includes/eme-functions.php:3668
 msgid "Invalid column name!"
 msgstr "Nom de colonne invalide !"
 
@@ -1540,49 +1540,49 @@ msgstr "Approuver les inscriptions aux tâches sélectionnées"
 msgid "Send reminders for task signups"
 msgstr "Envoyer des rappels pour les inscriptions aux tâches"
 
-#: includes/eme-rsvp.php:6992
+#: includes/eme-rsvp.php:6996
 msgid "Attendance noted."
 msgstr "Présence constatée."
 
-#: includes/eme-rsvp.php:6525
-#: includes/eme-rsvp.php:6535
-#: includes/eme-rsvp.php:6545
+#: includes/eme-rsvp.php:6529
+#: includes/eme-rsvp.php:6539
+#: includes/eme-rsvp.php:6549
 msgid "Nothing done."
 msgstr "Rien n’a été fait."
 
 #: includes/eme-events.php:6230
-#: includes/eme-rsvp.php:5683
+#: includes/eme-rsvp.php:5687
 msgid "Event fields"
 msgstr "Champs d’Informations sur l’évènement"
 
-#: includes/eme-rsvp.php:5614
+#: includes/eme-rsvp.php:5618
 msgid "Send emails to contact person too?"
 msgstr "Envoyer les e-mails à la personne de contact aussi ?"
 
-#: includes/eme-rsvp.php:5602
+#: includes/eme-rsvp.php:5606
 msgid "Mark person as present (attendance record)"
 msgstr "Marquer la personne comme présente (fiche de présence)"
 
-#: includes/eme-rsvp.php:5597
+#: includes/eme-rsvp.php:5601
 msgid "Send the configured reminder mail for approved bookings"
 msgstr "Envoyer le courriel de rappel configuré pour les réservations approuvées"
 
-#: includes/eme-rsvp.php:5589
-#: includes/eme-rsvp.php:5607
+#: includes/eme-rsvp.php:5593
+#: includes/eme-rsvp.php:5611
 msgid "Remove selected persons from group"
 msgstr "Retirer les personnes sélectionnées du groupe"
 
-#: includes/eme-rsvp.php:5588
-#: includes/eme-rsvp.php:5606
+#: includes/eme-rsvp.php:5592
+#: includes/eme-rsvp.php:5610
 msgid "Add selected persons to group"
 msgstr "Ajouter les personnes sélectionnées au groupe"
 
-#: includes/eme-rsvp.php:5579
+#: includes/eme-rsvp.php:5583
 msgid "Send the configured reminder mail for pending bookings"
 msgstr "Envoyer le courriel de rappel configuré pour les réservations en attente"
 
 #: includes/eme-events.php:10205
-#: includes/eme-rsvp.php:5053
+#: includes/eme-rsvp.php:5057
 msgid "Select an event"
 msgstr "Sélectionner un évènement"
 
@@ -2257,7 +2257,7 @@ msgid "There was a problem adding the group"
 msgstr "Il y a eu un problème pour ajouter le groupe"
 
 #: includes/eme-members.php:7170
-#: includes/eme-rsvp.php:6371
+#: includes/eme-rsvp.php:6375
 msgid "Get IBAN"
 msgstr "Obtenir l’IBAN"
 
@@ -2557,23 +2557,23 @@ msgstr "Gérer la liste des jours fériés"
 msgid "Add a new list of holidays"
 msgstr "Ajouter une nouvelle liste de vacances"
 
-#: includes/eme-functions.php:4625
+#: includes/eme-functions.php:4634
 msgid "All selected columns are used for sorting"
 msgstr "Toutes les colonnes sélectionnées sont utilisées pour le tri"
 
-#: includes/eme-functions.php:4623
+#: includes/eme-functions.php:4632
 msgid "Use Ctrl-click to sort on multiple columns"
 msgstr "Utilisez Ctrl-clic pour trier sur plusieurs colonnes"
 
-#: includes/eme-functions.php:4564
+#: includes/eme-functions.php:4573
 msgid "Basic EME Captcha"
 msgstr "Captcha de base de l’EME"
 
-#: includes/eme-functions.php:4562
+#: includes/eme-functions.php:4571
 msgid "Friendly Captcha"
 msgstr "Captcha convivial"
 
-#: includes/eme-functions.php:4560
+#: includes/eme-functions.php:4569
 msgid "Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile"
 
@@ -2915,13 +2915,13 @@ msgstr "Votre évènement semble n’avoir qu’un seul prix, vous ne pouvez don
 #. translators: %d is the number of tasks
 #: includes/eme-events.php:6947
 #: includes/eme-events.php:10559
-#: includes/eme-rsvp.php:6301
+#: includes/eme-rsvp.php:6305
 msgid "Task Info: %d tasks"
 msgstr "Info sur les tâches : %d tâches"
 
 #: includes/eme-events.php:6912
 #: includes/eme-events.php:10527
-#: includes/eme-rsvp.php:6252
+#: includes/eme-rsvp.php:6256
 msgid "Max (from location):"
 msgstr "Max (de l’emplacement) :"
 
@@ -2931,8 +2931,8 @@ msgstr "Max (de l’emplacement) :"
 #: includes/eme-events.php:10529
 #: includes/eme-members.php:7139
 #: includes/eme-recurrence.php:769
-#: includes/eme-rsvp.php:6251
-#: includes/eme-rsvp.php:6254
+#: includes/eme-rsvp.php:6255
+#: includes/eme-rsvp.php:6258
 msgid "Max:"
 msgstr "Max :"
 
@@ -3167,7 +3167,7 @@ msgstr "Entrée manuelle"
 #: includes/eme-members.php:1806
 #: includes/eme-people.php:2038
 #: includes/eme-people.php:2567
-#: includes/eme-rsvp.php:5058
+#: includes/eme-rsvp.php:5062
 msgid "Select a person"
 msgstr "Sélectionner une personne"
 
@@ -3274,35 +3274,35 @@ msgstr "Ici, vous pouvez définir un pied de page HTML supplémentaire, aucun es
 msgid "Here you can define extra html headers, no placeholders can be used."
 msgstr "Vous pouvez définir ici des en-têtes HTML supplémentaires, aucun espace réservé ne peut être utilisé."
 
-#: includes/eme-functions.php:3285
+#: includes/eme-functions.php:3294
 msgid "Unknown upload error"
 msgstr "Erreur de téléversement inconnue"
 
-#: includes/eme-functions.php:3284
+#: includes/eme-functions.php:3293
 msgid "File upload stopped by extension"
 msgstr "Téléversement de fichier arrêté par l’extension"
 
-#: includes/eme-functions.php:3283
+#: includes/eme-functions.php:3292
 msgid "Failed to write file to disk"
 msgstr "Échec de l’écriture du fichier sur le disque"
 
-#: includes/eme-functions.php:3282
+#: includes/eme-functions.php:3291
 msgid "Missing a temporary folder"
 msgstr "Il manque un dossier temporaire"
 
-#: includes/eme-functions.php:3281
+#: includes/eme-functions.php:3290
 msgid "No file was uploaded"
 msgstr "Aucun fichier n’a été téléversé"
 
-#: includes/eme-functions.php:3280
+#: includes/eme-functions.php:3289
 msgid "The uploaded file was only partially uploaded"
 msgstr "Le fichier téléversé n’a été que partiellement téléversé"
 
-#: includes/eme-functions.php:3279
+#: includes/eme-functions.php:3288
 msgid "The uploaded file exceeds the MAX_FILE_SIZE directive that was specified in the HTML form"
 msgstr "Le fichier téléversé dépasse la valeur MAX_FILE_SIZE spécifiée dans le formulaire HTML"
 
-#: includes/eme-functions.php:3278
+#: includes/eme-functions.php:3287
 msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini"
 msgstr "Le fichier téléversé dépasse la limite upload_max_filesize du php.ini"
 
@@ -3383,37 +3383,37 @@ msgstr "Le nombre minimal de sièges à réserver ne doit pas être supérieur a
 msgid "on behalf of %s"
 msgstr "au nom de %s"
 
-#: includes/eme-rsvp.php:5424
+#: includes/eme-rsvp.php:5428
 msgid "Erronous entries"
 msgstr "Entrées erronées"
 
-#: includes/eme-rsvp.php:5421
+#: includes/eme-rsvp.php:5425
 msgid "Ignored entries"
 msgstr "Entrées ignorées"
 
 #. translators: %1$d is the number of entries marked as paid, %2$d is the number ignored, %3$d is the number of errors
-#: includes/eme-rsvp.php:5419
+#: includes/eme-rsvp.php:5423
 msgid "Import finished: %1$d entries marked as paid, %2$d ignored, %3$d errors"
 msgstr "Importation terminée : %1$d entrées marquées comme payées, %2$d ignorées, %3$d erreurs"
 
 #. translators: %1$s is the amount paid, %2$s is the expected amount, %3$s is the CSV row data
-#: includes/eme-rsvp.php:5414
+#: includes/eme-rsvp.php:5418
 msgid "Amount paid (%1$s) is not equal to the expected amount (%2$s): %3$s"
 msgstr "Le montant payé (%1$s) n’est pas égal au montant attendu (%2$s) : %3$s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-rsvp.php:5407
+#: includes/eme-rsvp.php:5411
 msgid "Already paid in full: %s"
 msgstr "Déjà payé en totalité : %s"
 
 #. translators: %1$s is the field name, %2$s is the CSV row data
-#: includes/eme-rsvp.php:5397
 #: includes/eme-rsvp.php:5401
+#: includes/eme-rsvp.php:5405
 msgid "Field %1$s not valid: %2$s"
 msgstr "Le champ %1$s non valide : %2$s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-rsvp.php:5393
+#: includes/eme-rsvp.php:5397
 msgid "No linked payment found: %s"
 msgstr "Aucun paiement lié n’a été trouvé : %s"
 
@@ -3438,7 +3438,7 @@ msgstr "Modifier"
 msgid "Change the date of the listed tasks by this many days"
 msgstr "Modifiez la date des tâches énumérées de ce nombre de jours"
 
-#: includes/eme-rsvp.php:5483
+#: includes/eme-rsvp.php:5487
 msgid "Manage trashed bookings"
 msgstr "Gérer les réservations mises à la corbeille"
 
@@ -3464,7 +3464,7 @@ msgstr "Téléversement de fichiers multiples"
 msgid "File upload"
 msgstr "Téléversement de fichiers"
 
-#: includes/eme-rsvp.php:6163
+#: includes/eme-rsvp.php:6167
 msgid "Anonymous"
 msgstr "Anonyme"
 
@@ -3846,11 +3846,11 @@ msgstr "Définir l’approbation du RGPD sur non"
 msgid "GDPR modification date"
 msgstr "Date de modification de RGPD"
 
-#: includes/eme-rsvp.php:5570
+#: includes/eme-rsvp.php:5574
 msgid "Restore booking and mark pending and awaiting user confirmation"
 msgstr "Restaurer la réservation et la marquer comme étant en attente de confirmation par l’utilisateur/utilisatrice"
 
-#: includes/eme-rsvp.php:6343
+#: includes/eme-rsvp.php:6347
 msgid "(Awaiting user confirmation)"
 msgstr "(En attente de la confirmation de l’utilisateur/utilisatrice)"
 
@@ -3961,7 +3961,7 @@ msgstr "non égal à"
 #: includes/eme-events.php:6906
 #: includes/eme-events.php:10519
 #: includes/eme-events.php:10521
-#: includes/eme-rsvp.php:6247
+#: includes/eme-rsvp.php:6251
 msgid "Absent:"
 msgstr "Absent :"
 
@@ -3971,8 +3971,8 @@ msgstr "Absent :"
 #: includes/eme-events.php:10512
 #: includes/eme-events.php:10562
 #: includes/eme-events.php:10564
-#: includes/eme-rsvp.php:6242
-#: includes/eme-rsvp.php:6303
+#: includes/eme-rsvp.php:6246
+#: includes/eme-rsvp.php:6307
 msgid "Pending:"
 msgstr "En attente :"
 
@@ -4604,7 +4604,7 @@ msgstr "Aucun emplacement de ce type"
 #: includes/eme-mailer.php:2404
 #: includes/eme-mailer.php:2457
 #: includes/eme-payments.php:167
-#: includes/eme-rsvp.php:5467
+#: includes/eme-rsvp.php:5471
 msgid "No such event"
 msgstr "Aucun évènement de ce type"
 
@@ -4651,7 +4651,7 @@ msgstr "Cochez cette option si vous souhaitez utiliser le hCaptcha sur les formu
 msgid "Use hCaptcha for forms?"
 msgstr "Utiliser hCaptcha pour les formulaires ?"
 
-#: includes/eme-functions.php:4558
+#: includes/eme-functions.php:4567
 msgid "hCaptcha"
 msgstr "hCaptcha"
 
@@ -4791,7 +4791,7 @@ msgstr "Franc burundais"
 msgid "Used discount codes"
 msgstr "Codes de remise utilisés"
 
-#: includes/eme-rsvp.php:5061
+#: includes/eme-rsvp.php:5065
 msgid "Has the booking been paid?"
 msgstr "La réservation a-t-elle été payée ?"
 
@@ -5585,8 +5585,8 @@ msgstr "Les personnes EME"
 msgid "If the min and max number of seats to book are identical, then the field to choose the number of seats to book will be hidden."
 msgstr "Si le nombre minimal et maximal de sièges à réserver est identique, le champ permettant de choisir le nombre de sièges à réserver sera masqué."
 
-#: includes/eme-rsvp.php:5587
-#: includes/eme-rsvp.php:5605
+#: includes/eme-rsvp.php:5591
+#: includes/eme-rsvp.php:5609
 msgid "Send booking related email to selected bookings"
 msgstr "Envoyer un e-mail relatif à la (aux) réservation(s) sélectionnée(s)"
 
@@ -5617,12 +5617,12 @@ msgid "No name"
 msgstr "Aucun nom"
 
 #: includes/eme-members.php:3392
-#: includes/eme-rsvp.php:5641
+#: includes/eme-rsvp.php:5645
 msgid "Please select a body template"
 msgstr "Veuillez sélectionner un modèle de corps"
 
 #: includes/eme-members.php:3391
-#: includes/eme-rsvp.php:5640
+#: includes/eme-rsvp.php:5644
 msgid "Select a subject template"
 msgstr "Sélectionnez un modèle d’objet"
 
@@ -5633,9 +5633,9 @@ msgstr "Envoyez des e-mails relatifs à l’adhésion à des membres sélectionn
 #: includes/eme-mailer.php:3967
 #: includes/eme-members.php:3372
 #: includes/eme-people.php:2012
-#: includes/eme-rsvp.php:5573
-#: includes/eme-rsvp.php:5586
-#: includes/eme-rsvp.php:5604
+#: includes/eme-rsvp.php:5577
+#: includes/eme-rsvp.php:5590
+#: includes/eme-rsvp.php:5608
 #: includes/eme-tasks.php:665
 msgid "Send generic email to selected persons"
 msgstr "Envoyer un e-mail générique aux personnes sélectionnées"
@@ -5697,7 +5697,7 @@ msgstr "Clé du site Google reCAPTCHA"
 msgid "Use Google reCAPTCHA for forms?"
 msgstr "Utiliser Google reCAPTCHA pour les formulaires ?"
 
-#: includes/eme-functions.php:4556
+#: includes/eme-functions.php:4565
 msgid "Google reCAPTCHA"
 msgstr "Google reCAPTCHA"
 
@@ -6057,7 +6057,7 @@ msgid "no end date"
 msgstr "aucune date de fin"
 
 #: includes/eme-mailer.php:3492
-#: includes/eme-rsvp.php:5054
+#: includes/eme-rsvp.php:5058
 msgid "Check this box to search through all events and not just future ones."
 msgstr "Cochez cette case pour rechercher tous les évènements et pas seulement ceux à venir."
 
@@ -6127,8 +6127,8 @@ msgstr "Date et heure de présence facultatives : "
 msgid "WARNING: This might throw of the limit parameter for the eme_events shortcode if that parameter is used: in case the option to hide RSVP ended events is selected, the number of events shown might be less than indicated with the limit option."
 msgstr "AVERTISSEMENT : le paramètre limite du code court eme_events peut être désactivé si ce paramètre est utilisé : si l’option de masquage des évènements dont la réservation est terminée est sélectionnée, le nombre d’évènements affichés peut être inférieur à celui indiqué par l’option limite."
 
-#: includes/eme-functions.php:3368
-#: includes/eme-functions.php:3430
+#: includes/eme-functions.php:3377
+#: includes/eme-functions.php:3439
 msgid "Illegal filename."
 msgstr "Nom de fichier illégal."
 
@@ -6362,7 +6362,7 @@ msgstr "La liste CSV ne contient pas"
 #. translators: %d is the number of waiting list seats
 #: includes/eme-events.php:6919
 #: includes/eme-events.php:10534
-#: includes/eme-rsvp.php:6260
+#: includes/eme-rsvp.php:6264
 msgid "(%d waiting list seats included)"
 msgstr "(%d sièges sur liste d’attente inclus)"
 
@@ -6440,33 +6440,33 @@ msgstr "Restant"
 msgid "Online only"
 msgstr "En ligne uniquement"
 
-#: includes/eme-rsvp.php:6921
+#: includes/eme-rsvp.php:6925
 msgid "There was a problem refunding the payment, please check your logs."
 msgstr "Un problème est survenu lors du remboursement du paiement. Veuillez vérifier vos journaux."
 
-#: includes/eme-rsvp.php:6690
-#: includes/eme-rsvp.php:6791
-#: includes/eme-rsvp.php:7037
+#: includes/eme-rsvp.php:6694
+#: includes/eme-rsvp.php:6795
+#: includes/eme-rsvp.php:7046
 msgid "The action has been executed successfully but there were some problems sending mail and refunding the payment."
 msgstr "L’action a bien été exécutée, mais il y a eu des problèmes d’envoi de courrier et de remboursement du paiement."
 
-#: includes/eme-rsvp.php:6685
-#: includes/eme-rsvp.php:6786
-#: includes/eme-rsvp.php:7032
+#: includes/eme-rsvp.php:6689
+#: includes/eme-rsvp.php:6790
+#: includes/eme-rsvp.php:7041
 msgid "The action has been executed successfully but there were some problems refunding the payment."
 msgstr "L’action a bien été exécutée, mais il y a eu des problèmes de remboursement du paiement."
 
-#: includes/eme-rsvp.php:5634
-#: includes/eme-rsvp.php:5635
+#: includes/eme-rsvp.php:5638
+#: includes/eme-rsvp.php:5639
 msgid "Partial payment amount"
 msgstr "Montant du paiement partiel"
 
-#: includes/eme-rsvp.php:5627
+#: includes/eme-rsvp.php:5631
 msgid "Refund if possible?"
 msgstr "Remboursement si possible ?"
 
-#: includes/eme-rsvp.php:5583
-#: includes/eme-rsvp.php:5601
+#: includes/eme-rsvp.php:5587
+#: includes/eme-rsvp.php:5605
 msgid "Partial payment"
 msgstr "Paiement partiel"
 
@@ -6597,8 +6597,8 @@ msgstr "Le nombre maximum de places disponibles pour cet évènement. Saisissez 
 #: includes/eme-members.php:3402
 #: includes/eme-people.php:2051
 #: includes/eme-people.php:2056
-#: includes/eme-rsvp.php:5646
-#: includes/eme-rsvp.php:5651
+#: includes/eme-rsvp.php:5650
+#: includes/eme-rsvp.php:5655
 msgid "Select an optional footer template"
 msgstr "Sélectionnez un modèle de pied de page facultatif"
 
@@ -6606,8 +6606,8 @@ msgstr "Sélectionnez un modèle de pied de page facultatif"
 #: includes/eme-members.php:3400
 #: includes/eme-people.php:2049
 #: includes/eme-people.php:2054
-#: includes/eme-rsvp.php:5644
-#: includes/eme-rsvp.php:5649
+#: includes/eme-rsvp.php:5648
+#: includes/eme-rsvp.php:5653
 msgid "Select an optional header template"
 msgstr "Sélectionnez un modèle d’en-tête facultatif"
 
@@ -6696,12 +6696,12 @@ msgid "Payment failed for your booking for #_EVENTNAME, please try again."
 msgstr "Le paiement a échoué pour votre réservation #_EVENTNAME, veuillez réessayer."
 
 #: includes/eme-members.php:3500
-#: includes/eme-rsvp.php:5553
+#: includes/eme-rsvp.php:5557
 msgid "Filter on payment GW id"
 msgstr "Filtre sur l’id de paiement GW"
 
 #: includes/eme-members.php:3499
-#: includes/eme-rsvp.php:5552
+#: includes/eme-rsvp.php:5556
 msgid "Filter on payment id"
 msgstr "Filtre sur l’id de paiement"
 
@@ -7068,21 +7068,21 @@ msgstr "Vous n’avez pas le droit de gérer les groupes !"
 msgid "You have no right to update this person!"
 msgstr "Vous n’avez pas le droit de mettre à jour cette personne !"
 
-#: includes/eme-rsvp.php:5487
+#: includes/eme-rsvp.php:5491
 msgid "Manage approved bookings"
 msgstr "Gérer les réservations approuvées"
 
-#: includes/eme-rsvp.php:5485
+#: includes/eme-rsvp.php:5489
 msgid "Manage pending bookings"
 msgstr "Gérer les réservations en attente"
 
 #. translators: %s is the event name
-#: includes/eme-rsvp.php:5476
+#: includes/eme-rsvp.php:5480
 msgid "Manage approved bookings for %s"
 msgstr "Gérer les réservations approuvées pour %s"
 
 #. translators: %s is the event name
-#: includes/eme-rsvp.php:5473
+#: includes/eme-rsvp.php:5477
 msgid "Manage pending bookings for %s"
 msgstr "Gérer les réservations en attente pour %s"
 
@@ -7217,8 +7217,8 @@ msgstr "E-mail de réservation en attente"
 msgid "Booking Made or Approved Email"
 msgstr "E-mail de réservation effectué ou approuvé"
 
-#: includes/eme-rsvp.php:5576
-#: includes/eme-rsvp.php:5594
+#: includes/eme-rsvp.php:5580
+#: includes/eme-rsvp.php:5598
 msgid "Delete booking (move to trash)"
 msgstr "Supprimer la réservation (déplacer à la corbeille)"
 
@@ -7659,7 +7659,7 @@ msgstr "Limite d’annulation avant le début de l’évènement"
 msgid "You can pay via %s. If you wish to do so, click the button below."
 msgstr "Vous pouvez payer par %s. Si vous le souhaitez, cliquez sur le bouton ci-dessous."
 
-#: includes/eme-functions.php:3325
+#: includes/eme-functions.php:3334
 msgid "Failure creating upload dir, please check your permissions."
 msgstr "Échec de la création du répertoire de téléversement, veuillez vérifiez vos droits."
 
@@ -7966,44 +7966,44 @@ msgstr "Ce modèle facultatif  permet d’envoyer une pièce jointe au format PD
 msgid "Membership card PDF template"
 msgstr "Modèle  PDF de  carte de membre"
 
-#: includes/eme-rsvp.php:5596
+#: includes/eme-rsvp.php:5600
 msgid "Resend the mail for approved bookings"
 msgstr "Renvoyer le courrier pour la réservation approuvée"
 
-#: includes/eme-rsvp.php:5593
+#: includes/eme-rsvp.php:5597
 msgid "Make booking pending"
 msgstr "Placer la réservation en attente"
 
-#: includes/eme-rsvp.php:5585
-#: includes/eme-rsvp.php:5603
+#: includes/eme-rsvp.php:5589
+#: includes/eme-rsvp.php:5607
 msgid "Put booking on the waitinglist"
 msgstr "Mettre la réservation en liste d’attente"
 
-#: includes/eme-rsvp.php:5584
+#: includes/eme-rsvp.php:5588
 msgid "Move booking off the waitinglist"
 msgstr "Retirer la réservation de la liste d’attente"
 
-#: includes/eme-rsvp.php:5578
+#: includes/eme-rsvp.php:5582
 msgid "Resend the mail for pending bookings"
 msgstr "Renvoyer le courrier pour réservation en attente"
 
-#: includes/eme-rsvp.php:5575
+#: includes/eme-rsvp.php:5579
 msgid "Approve booking"
 msgstr "Approuver la réservation"
 
-#: includes/eme-rsvp.php:5572
+#: includes/eme-rsvp.php:5576
 msgid "Restore booking and mark approved"
 msgstr "Restaurer la réservation et marquer approuvé"
 
-#: includes/eme-rsvp.php:5571
+#: includes/eme-rsvp.php:5575
 msgid "Restore booking and mark pending"
 msgstr "Restaurer la réservation et marquer en attente"
 
-#: includes/eme-rsvp.php:5569
+#: includes/eme-rsvp.php:5573
 msgid "Permanently delete booking"
 msgstr "Supprimer définitivement la réservation"
 
-#: includes/eme-rsvp.php:5561
+#: includes/eme-rsvp.php:5565
 msgid "Filter bookings"
 msgstr "Filtrer les réservations"
 
@@ -8011,23 +8011,23 @@ msgstr "Filtrer les réservations"
 msgid "Pending Bookings"
 msgstr "Réservations en attente"
 
-#: includes/eme-rsvp.php:5064
+#: includes/eme-rsvp.php:5068
 msgid "Warning: the event related to this booking has been removed, editing is no longer allowed!"
 msgstr "Attention : l’évènement lié à cette réservation a été supprimé, la modification n’est plus permise !"
 
-#: includes/eme-rsvp.php:5049
+#: includes/eme-rsvp.php:5053
 msgid "Send emails for changed booking?"
 msgstr "Envoyer des e-mails pour une réservation modifiée ?"
 
-#: includes/eme-rsvp.php:5040
+#: includes/eme-rsvp.php:5044
 msgid "Edit booking"
 msgstr "Modifier la réservation"
 
-#: includes/eme-rsvp.php:5007
+#: includes/eme-rsvp.php:5011
 msgid "Send emails for new booking?"
 msgstr "Envoyer des e-mails pour une nouvelle réservation ?"
 
-#: includes/eme-rsvp.php:5001
+#: includes/eme-rsvp.php:5005
 msgid "Add booking"
 msgstr "Ajouter une réservation"
 
@@ -8046,7 +8046,7 @@ msgid "Only pending bookings"
 msgstr "Seulement les  réservations en attente"
 
 #: includes/eme-events.php:10629
-#: includes/eme-rsvp.php:6277
+#: includes/eme-rsvp.php:6281
 msgid "Add booking for this event"
 msgstr "Ajouter une réservation pour cet évènement"
 
@@ -8979,7 +8979,7 @@ msgid "The following bookings have been cancelled:"
 msgstr "Les réservations suivantes ont été annulées :"
 
 #: includes/eme-events.php:10631
-#: includes/eme-rsvp.php:6279
+#: includes/eme-rsvp.php:6283
 msgid "Password protected"
 msgstr "Mot de passe protégé"
 
@@ -8988,8 +8988,8 @@ msgstr "Mot de passe protégé"
 msgid "Filter on member status"
 msgstr "Filtrer sur le statut du membre"
 
-#: includes/eme-rsvp.php:6611
-#: includes/eme-rsvp.php:6728
+#: includes/eme-rsvp.php:6615
+#: includes/eme-rsvp.php:6732
 msgid "Hint: for a booking on the waiting list, the only allowed action is to move it off the waiting list."
 msgstr "Astuce : pour une réservation sur liste d’attente, la seule action autorisée est de la retirer de la liste d’attente."
 
@@ -9075,7 +9075,7 @@ msgstr "Message d’erreur"
 msgid "Empty email"
 msgstr "E-mail vide"
 
-#: includes/eme-rsvp.php:5066
+#: includes/eme-rsvp.php:5070
 msgid "Warning: the price of the event has changed compared to this booking, the new price will be taken into account for changes!"
 msgstr "Avertissement : le prix de l’évènement a changé par rapport à cette réservation, le nouveau prix sera pris en compte pour les modifications !"
 
@@ -9099,32 +9099,32 @@ msgstr "Le membre a été ajouté, mais il y a eu des problèmes de téléversem
 msgid "The location details have changed. Please verify the coordinates and press Save when done"
 msgstr "Les détails de l’emplacement ont changé. Veuillez vérifier les coordonnées et appuyez sur Enregistrer lorsque vous avez terminé"
 
-#: includes/eme-functions.php:3471
+#: includes/eme-functions.php:3480
 msgid "Errors encountered while uploading files"
 msgstr "Erreurs rencontrées lors du téléversement des fichiers"
 
-#: includes/eme-functions.php:3402
-#: includes/eme-functions.php:3464
+#: includes/eme-functions.php:3411
+#: includes/eme-functions.php:3473
 msgid "Upload failed."
 msgstr "Le téléversement a échoué."
 
-#: includes/eme-functions.php:3396
-#: includes/eme-functions.php:3458
+#: includes/eme-functions.php:3405
+#: includes/eme-functions.php:3467
 msgid "Incorrect file type."
 msgstr "Type de fichier incorrect."
 
-#: includes/eme-functions.php:3380
-#: includes/eme-functions.php:3442
+#: includes/eme-functions.php:3389
+#: includes/eme-functions.php:3451
 msgid "File too large."
 msgstr "Fichier trop grand."
 
-#: includes/eme-functions.php:3374
-#: includes/eme-functions.php:3436
+#: includes/eme-functions.php:3383
+#: includes/eme-functions.php:3445
 msgid "File already exists."
 msgstr "Le fichier existe déjà."
 
-#: includes/eme-functions.php:3360
-#: includes/eme-functions.php:3422
+#: includes/eme-functions.php:3369
+#: includes/eme-functions.php:3431
 msgid "File upload is required."
 msgstr "Le téléversement de fichier est nécessaire."
 
@@ -9203,7 +9203,7 @@ msgstr "Si vous sélectionnez le champ « Personnes » et que vous utilisez ce
 #: includes/eme-members.php:6460
 #: includes/eme-members.php:6682
 #: includes/eme-people.php:847
-#: includes/eme-rsvp.php:5316
+#: includes/eme-rsvp.php:5320
 msgid "Problem accessing the uploaded the file, maybe some security issue?"
 msgstr "Problème d’accès au fichier téléversé, peut-être un problème de sécurité ?"
 
@@ -9223,11 +9223,11 @@ msgstr "Retirer les données personnelles (et les mettre à la corbeille)"
 msgid "Restore selected persons"
 msgstr "Récupération des personnes sélectionnées"
 
-#: includes/eme-rsvp.php:5501
+#: includes/eme-rsvp.php:5505
 msgid "Show trash content"
 msgstr "Afficher le contenu de la corbeille"
 
-#: includes/eme-rsvp.php:5499
+#: includes/eme-rsvp.php:5503
 msgid "Show regular content"
 msgstr "Afficher le contenu normal"
 
@@ -9267,7 +9267,7 @@ msgstr "Vous avez choisi de ne pas recevoir les prochains messages. Etes-vous s�
 #: includes/eme-events.php:6294
 #: includes/eme-events.php:6370
 #: includes/eme-events.php:6407
-#: includes/eme-rsvp.php:5538
+#: includes/eme-rsvp.php:5542
 #: includes/eme-tasks.php:649
 msgid "Filter on end date"
 msgstr "Filtrer sur la date de fin"
@@ -9588,8 +9588,8 @@ msgstr "Personnes supprimées."
 #: includes/eme-discounts.php:266
 #: includes/eme-people.php:2043
 #: includes/eme-people.php:2046
-#: includes/eme-rsvp.php:5654
-#: includes/eme-rsvp.php:5657
+#: includes/eme-rsvp.php:5658
+#: includes/eme-rsvp.php:5661
 msgid "Select a group"
 msgstr "Sélectionnez un groupe"
 
@@ -9600,8 +9600,8 @@ msgstr "Ajouter au groupe"
 
 #: includes/eme-members.php:3376
 #: includes/eme-people.php:2029
-#: includes/eme-rsvp.php:5591
-#: includes/eme-rsvp.php:5609
+#: includes/eme-rsvp.php:5595
+#: includes/eme-rsvp.php:5613
 msgid "HTML output"
 msgstr "Sortie HTML"
 
@@ -9679,7 +9679,7 @@ msgid "Add selected events to category"
 msgstr "Ajouter les évènements sélectionnés à la catégorie"
 
 #: includes/eme-events.php:6285
-#: includes/eme-rsvp.php:5529
+#: includes/eme-rsvp.php:5533
 msgid "Events without category"
 msgstr "Évènements sans catégorie"
 
@@ -10379,7 +10379,7 @@ msgstr "Veuillez sélectionner une personne à qui envoyer l‘e-mail de prévis
 msgid "Please enter a name for the event"
 msgstr "Veuillez saisir un nom pour l’évènement"
 
-#: includes/eme-rsvp.php:5286
+#: includes/eme-rsvp.php:5290
 msgid "During the time of your change, some free seats were taken leaving not enough free seats available anymore"
 msgstr "Pendant le temps de votre changement, des places gratuites ont été prises, ne laissant plus assez de places libres disponibles"
 
@@ -10522,16 +10522,16 @@ msgstr "Utiliser EME captcha pour les formulaires ?"
 
 #: includes/eme-members.php:7450
 #: includes/eme-members.php:7603
-#: includes/eme-rsvp.php:6611
-#: includes/eme-rsvp.php:6643
-#: includes/eme-rsvp.php:6675
-#: includes/eme-rsvp.php:6728
-#: includes/eme-rsvp.php:6743
-#: includes/eme-rsvp.php:6776
-#: includes/eme-rsvp.php:6850
-#: includes/eme-rsvp.php:6890
-#: includes/eme-rsvp.php:6923
-#: includes/eme-rsvp.php:7022
+#: includes/eme-rsvp.php:6615
+#: includes/eme-rsvp.php:6647
+#: includes/eme-rsvp.php:6679
+#: includes/eme-rsvp.php:6732
+#: includes/eme-rsvp.php:6747
+#: includes/eme-rsvp.php:6780
+#: includes/eme-rsvp.php:6854
+#: includes/eme-rsvp.php:6894
+#: includes/eme-rsvp.php:6927
+#: includes/eme-rsvp.php:7031
 #: includes/eme-tasks.php:2284
 #: includes/eme-tasks.php:2306
 #: includes/eme-tasks.php:2326
@@ -10540,15 +10540,15 @@ msgstr "Un problème est survenu lors de l’exécution de l’action souhaitée
 
 #: includes/eme-members.php:7446
 #: includes/eme-members.php:7599
-#: includes/eme-rsvp.php:6607
-#: includes/eme-rsvp.php:6639
-#: includes/eme-rsvp.php:6680
-#: includes/eme-rsvp.php:6724
-#: includes/eme-rsvp.php:6781
-#: includes/eme-rsvp.php:6846
-#: includes/eme-rsvp.php:6886
-#: includes/eme-rsvp.php:6927
-#: includes/eme-rsvp.php:7027
+#: includes/eme-rsvp.php:6611
+#: includes/eme-rsvp.php:6643
+#: includes/eme-rsvp.php:6684
+#: includes/eme-rsvp.php:6728
+#: includes/eme-rsvp.php:6785
+#: includes/eme-rsvp.php:6850
+#: includes/eme-rsvp.php:6890
+#: includes/eme-rsvp.php:6931
+#: includes/eme-rsvp.php:7036
 msgid "The action has been executed successfully but there were some problems while sending mail."
 msgstr "L’action a bien été exécutée, mais des problèmes sont survenus lors de l’envoi du courrier."
 
@@ -10558,17 +10558,17 @@ msgstr "L’action a bien été exécutée, mais des problèmes sont survenus lo
 #: includes/eme-members.php:7596
 #: includes/eme-members.php:7619
 #: includes/eme-members.php:7632
-#: includes/eme-rsvp.php:6604
-#: includes/eme-rsvp.php:6636
-#: includes/eme-rsvp.php:6677
-#: includes/eme-rsvp.php:6721
-#: includes/eme-rsvp.php:6741
-#: includes/eme-rsvp.php:6778
-#: includes/eme-rsvp.php:6843
-#: includes/eme-rsvp.php:6883
-#: includes/eme-rsvp.php:6929
-#: includes/eme-rsvp.php:6980
-#: includes/eme-rsvp.php:7024
+#: includes/eme-rsvp.php:6608
+#: includes/eme-rsvp.php:6640
+#: includes/eme-rsvp.php:6681
+#: includes/eme-rsvp.php:6725
+#: includes/eme-rsvp.php:6745
+#: includes/eme-rsvp.php:6782
+#: includes/eme-rsvp.php:6847
+#: includes/eme-rsvp.php:6887
+#: includes/eme-rsvp.php:6933
+#: includes/eme-rsvp.php:6984
+#: includes/eme-rsvp.php:7033
 #: includes/eme-tasks.php:2282
 #: includes/eme-tasks.php:2304
 #: includes/eme-tasks.php:2324
@@ -10605,8 +10605,8 @@ msgstr "Envoyer des e-mails aux membres lors de modifications ?"
 
 #: includes/eme-members.php:3375
 #: includes/eme-people.php:2028
-#: includes/eme-rsvp.php:5590
-#: includes/eme-rsvp.php:5608
+#: includes/eme-rsvp.php:5594
+#: includes/eme-rsvp.php:5612
 msgid "PDF output"
 msgstr "Sortie PDF"
 
@@ -10738,8 +10738,8 @@ msgstr "Le format du texte affiché après que quelqu’un se soit abonné. Si l
 #: includes/eme-members.php:3401
 #: includes/eme-people.php:2050
 #: includes/eme-people.php:2055
-#: includes/eme-rsvp.php:5645
-#: includes/eme-rsvp.php:5650
+#: includes/eme-rsvp.php:5649
+#: includes/eme-rsvp.php:5654
 msgid "Please select a template"
 msgstr "Veuillez sélectionner un modèle"
 
@@ -10815,7 +10815,7 @@ msgid "If you want, select an existing person to become a member"
 msgstr "Si vous le souhaitez, sélectionnez une personne existante pour devenir membre"
 
 #: includes/eme-members.php:1743
-#: includes/eme-rsvp.php:5041
+#: includes/eme-rsvp.php:5045
 msgid "Click on this link to edit the corresponding person info"
 msgstr "Cliquez sur ce lien pour modifier les informations personnelles correspondantes"
 
@@ -11240,7 +11240,7 @@ msgstr "Ajouter un nouvel évènement"
 
 #: includes/eme-formfields.php:3894
 #: includes/eme-formfields.php:3901
-#: includes/eme-functions.php:3676
+#: includes/eme-functions.php:3685
 msgid "Records deleted!"
 msgstr "Enregistrements supprimés !"
 
@@ -11266,7 +11266,7 @@ msgstr "Créer une catégorie"
 msgid "Clear"
 msgstr "Vider"
 
-#: includes/eme-rsvp.php:5003
+#: includes/eme-rsvp.php:5007
 msgid "Be aware: the overbooking option is set."
 msgstr "Attention : l’option de surréservation est définie."
 
@@ -11310,14 +11310,14 @@ msgstr "Importation terminée : %1$d ajoutés, %2$d erreurs"
 msgid "Test mail settings"
 msgstr "Test des paramètres de messagerie"
 
-#: includes/eme-rsvp.php:5582
-#: includes/eme-rsvp.php:5600
+#: includes/eme-rsvp.php:5586
+#: includes/eme-rsvp.php:5604
 msgid "Mark unpaid"
 msgstr "Marquer comme non payé"
 
 #: includes/eme-events.php:10173
-#: includes/eme-rsvp.php:5581
-#: includes/eme-rsvp.php:5599
+#: includes/eme-rsvp.php:5585
+#: includes/eme-rsvp.php:5603
 msgid "Mark paid"
 msgstr "Marquer comme payé"
 
@@ -11397,7 +11397,7 @@ msgstr "La mise en file d’attente des messages n’étant pas activée, la fon
 
 #: includes/eme-members.php:5686
 #: includes/eme-people.php:463
-#: includes/eme-rsvp.php:6348
+#: includes/eme-rsvp.php:6352
 msgid "Never"
 msgstr "Jamais"
 
@@ -11443,7 +11443,7 @@ msgstr "Importer"
 #: includes/eme-members.php:6451
 #: includes/eme-members.php:6674
 #: includes/eme-people.php:837
-#: includes/eme-rsvp.php:5306
+#: includes/eme-rsvp.php:5310
 msgid "Problem detected while uploading the file"
 msgstr "Problème détecté lors du téléversement du fichier"
 
@@ -11611,7 +11611,7 @@ msgstr "Heure de l’évènement"
 msgid "Verify SMTP certificates?"
 msgstr "Vérifier les certificats SMTP ?"
 
-#: includes/eme-rsvp.php:6340
+#: includes/eme-rsvp.php:6344
 msgid "(On waitinglist)"
 msgstr "(Sur liste d’attente)"
 
@@ -11681,7 +11681,7 @@ msgstr "Nouvel évènement récurrent inséré contenant des évènements %d"
 #: includes/eme-events.php:6293
 #: includes/eme-events.php:6369
 #: includes/eme-events.php:6406
-#: includes/eme-rsvp.php:5537
+#: includes/eme-rsvp.php:5541
 #: includes/eme-tasks.php:648
 msgid "Filter on start date"
 msgstr "Filtrer sur la date de début"
@@ -11790,7 +11790,7 @@ msgstr "Utilisez le formulaire ci-dessous pour envoyer un mail de test"
 msgid "Mark paid and approve"
 msgstr "Marque de paiement et d’approbation"
 
-#: includes/eme-rsvp.php:5551
+#: includes/eme-rsvp.php:5555
 msgid "Filter on unique nbr"
 msgstr "Filtrer sur nombre unique"
 
@@ -11799,7 +11799,7 @@ msgstr "Filtrer sur nombre unique"
 #: includes/eme-people.php:2105
 #: includes/eme-people.php:2112
 #: includes/eme-people.php:2370
-#: includes/eme-rsvp.php:5540
+#: includes/eme-rsvp.php:5544
 msgid "Filter on person"
 msgstr "Filtrer sur personne"
 
@@ -11825,7 +11825,7 @@ msgstr "Imprimer"
 msgid "CSV"
 msgstr "CSV"
 
-#: includes/eme-functions.php:4619
+#: includes/eme-functions.php:4628
 msgid "Hint: right-click on the column headers to show/hide columns"
 msgstr "Astuce : cliquez avec le bouton droit sur les en-têtes de colonne pour afficher/masquer les colonnes"
 
@@ -11855,9 +11855,9 @@ msgstr "Supprimer toutes les données EME stockées lors de la mise à niveau ou
 #: includes/eme-members.php:7469
 #: includes/eme-members.php:7621
 #: includes/eme-rsvp.php:1147
-#: includes/eme-rsvp.php:5282
-#: includes/eme-rsvp.php:6958
-#: includes/eme-rsvp.php:6974
+#: includes/eme-rsvp.php:5286
+#: includes/eme-rsvp.php:6962
+#: includes/eme-rsvp.php:6978
 msgid "There were some problems while sending mail."
 msgstr "Il y a eu des problèmes lors de l’envoi du courrier."
 
@@ -11906,7 +11906,7 @@ msgstr "Réservations pour"
 #: includes/eme-members.php:5637
 #: includes/eme-people.php:1380
 #: includes/eme-people.php:1700
-#: includes/eme-rsvp.php:3674
+#: includes/eme-rsvp.php:3678
 msgid "Applied discount %d no longer exists"
 msgstr "Remise appliquée %d n’existe plus"
 
@@ -12238,7 +12238,7 @@ msgstr "Des réservations existent pour cet évènement, il ne peut donc pas êt
 #: includes/eme-formfields.php:3885
 #: includes/eme-formfields.php:3904
 #: includes/eme-functions.php:2511
-#: includes/eme-functions.php:3678
+#: includes/eme-functions.php:3687
 #: includes/eme-holidays.php:405
 #: includes/eme-holidays.php:436
 #: includes/eme-locations.php:3370
@@ -12290,19 +12290,19 @@ msgstr "Des réservations existent pour cet évènement, il ne peut donc pas êt
 #: includes/eme-recurrence.php:835
 #: includes/eme-rsvp.php:1181
 #: includes/eme-rsvp.php:1269
-#: includes/eme-rsvp.php:4988
-#: includes/eme-rsvp.php:4995
-#: includes/eme-rsvp.php:5026
-#: includes/eme-rsvp.php:5033
-#: includes/eme-rsvp.php:5087
-#: includes/eme-rsvp.php:5902
-#: includes/eme-rsvp.php:5939
-#: includes/eme-rsvp.php:5944
-#: includes/eme-rsvp.php:5950
-#: includes/eme-rsvp.php:6409
-#: includes/eme-rsvp.php:6423
-#: includes/eme-rsvp.php:6429
-#: includes/eme-rsvp.php:6456
+#: includes/eme-rsvp.php:4992
+#: includes/eme-rsvp.php:4999
+#: includes/eme-rsvp.php:5030
+#: includes/eme-rsvp.php:5037
+#: includes/eme-rsvp.php:5091
+#: includes/eme-rsvp.php:5906
+#: includes/eme-rsvp.php:5943
+#: includes/eme-rsvp.php:5948
+#: includes/eme-rsvp.php:5954
+#: includes/eme-rsvp.php:6413
+#: includes/eme-rsvp.php:6427
+#: includes/eme-rsvp.php:6433
+#: includes/eme-rsvp.php:6460
 #: includes/eme-tasks.php:2095
 #: includes/eme-tasks.php:2243
 #: includes/eme-tasks.php:2250
@@ -12357,7 +12357,7 @@ msgstr "Remises"
 #: includes/eme-members.php:6489
 #: includes/eme-members.php:6711
 #: includes/eme-people.php:877
-#: includes/eme-rsvp.php:5346
+#: includes/eme-rsvp.php:5350
 msgid "Not all required fields present."
 msgstr "Tous les champs obligatoires ne sont pas présents."
 
@@ -12497,7 +12497,7 @@ msgstr "Réglages Event Made Easy"
 msgid "People"
 msgstr "Personnes"
 
-#: includes/eme-install.php:2012
+#: includes/eme-install.php:2016
 msgid "This page is used by Events Made Easy. Don't change it, don't use it in your menu's, don't delete it. Just make sure the EME setting called 'Events page' points to this page. EME uses this page to render any and all events, locations, bookings, maps, ... anything. If you do want to delete this page, create a new one EME can use and update the EME setting 'Events page' accordingly."
 msgstr "Cette page est utilisée par Events Made Easy. Ne la modifiez pas, ne l’utilisez pas dans vos menus, ne la supprimez pas. Assurez-vous simplement que le paramètre EME appelé « Events  page » pointe vers cette page. EME utilise cette page pour afficher tous les évènements, emplacements, réservations, cartes, etc. Si vous souhaitez supprimer cette page, créez-en une nouvelle qu’EME peut utiliser et mettez à jour le paramètre EME « Events page » en conséquence."
 
@@ -12721,8 +12721,8 @@ msgstr "Sélectionner l’(les) évènement(s)"
 #: includes/eme-mailer.php:2708
 #: includes/eme-mailer.php:2879
 #: includes/eme-members.php:7399
-#: includes/eme-rsvp.php:6956
-#: includes/eme-rsvp.php:6972
+#: includes/eme-rsvp.php:6960
+#: includes/eme-rsvp.php:6976
 msgid "The mail has been sent."
 msgstr "L&rsquo;e-mail a été envoyé."
 
@@ -12732,11 +12732,11 @@ msgid "Please enter both subject and message for the mail to be sent."
 msgstr "Veuillez saisir le sujet et le message pour que le courrier soit envoyé."
 
 #. translators: %d is the payment ID of the booking
-#: includes/eme-rsvp.php:6356
+#: includes/eme-rsvp.php:6360
 msgid "This is based on the payment ID of the booking: %d"
 msgstr "Ceci est basé sur l’ ID de paiement de la réservation : %d"
 
-#: includes/eme-rsvp.php:6160
+#: includes/eme-rsvp.php:6164
 msgid "Click the name of the booker in order to see and/or edit the details of the booker."
 msgstr "Cliquez sur le nom du réservataire dans le but de voir et/ou modifier les détails du réservataire."
 
@@ -12749,8 +12749,8 @@ msgstr "Cliquez sur le nom du réservataire dans le but de voir et/ou modifier l
 #: includes/eme-events.php:10504
 #: includes/eme-events.php:10568
 #: includes/eme-events.php:10570
-#: includes/eme-rsvp.php:6215
-#: includes/eme-rsvp.php:6305
+#: includes/eme-rsvp.php:6219
+#: includes/eme-rsvp.php:6309
 msgid "Approved:"
 msgstr "Approuvé :"
 
@@ -12762,7 +12762,7 @@ msgstr "Prix de l’évènement"
 msgid "Booker"
 msgstr "Client"
 
-#: includes/eme-rsvp.php:5620
+#: includes/eme-rsvp.php:5624
 msgid "Send emails to attendees upon changes being made?"
 msgstr "Envoyer des courriers aux participants lorsque des modifications sont apportées ?"
 
@@ -12773,23 +12773,23 @@ msgstr "Envoyer des courriers aux participants lorsque des modifications sont ap
 msgid "Event"
 msgstr "Évènement"
 
-#: includes/eme-rsvp.php:5271
+#: includes/eme-rsvp.php:5275
 msgid "Booking updated"
 msgstr "Réservation mise à jour"
 
 #: includes/eme-events.php:1596
 #: includes/eme-events.php:1699
-#: includes/eme-rsvp.php:3910
-#: includes/eme-rsvp.php:3936
+#: includes/eme-rsvp.php:3914
+#: includes/eme-rsvp.php:3940
 msgid "Cancel booking"
 msgstr "Annuler la réservation"
 
-#: includes/eme-rsvp.php:3497
+#: includes/eme-rsvp.php:3501
 msgid "No bookings found."
 msgstr "Aucune réservation trouvée."
 
-#: includes/eme-rsvp.php:3399
-#: includes/eme-rsvp.php:3450
+#: includes/eme-rsvp.php:3403
+#: includes/eme-rsvp.php:3454
 msgid "No responses yet!"
 msgstr "Pas encore de réponses !"
 
@@ -14433,7 +14433,7 @@ msgstr "En utilisant Mollie, vous pouvez payer en utilisant l’une des méthode
 #: includes/eme-events.php:10005
 #: includes/eme-functions.php:2126
 #: includes/eme-import.php:94
-#: includes/eme-install.php:2011
+#: includes/eme-install.php:2015
 #: includes/eme-options.php:130
 #: includes/eme-options.php:159
 #: includes/eme-options.php:160
@@ -14543,7 +14543,7 @@ msgstr "Votre rue/avenue"
 #: includes/eme-events.php:10056
 #: includes/eme-locations.php:2659
 #: includes/eme-mailer.php:2022
-#: includes/eme-rsvp.php:6202
+#: includes/eme-rsvp.php:6206
 msgid "Edit"
 msgstr "Modifier"
 
@@ -15369,7 +15369,7 @@ msgstr "Considérez les réservations en attente comme des places disponibles po
 #: includes/eme-events.php:10007
 #: includes/eme-events.php:10629
 #: includes/eme-options.php:1433
-#: includes/eme-rsvp.php:6277
+#: includes/eme-rsvp.php:6281
 msgid "RSVP"
 msgstr "Réservations"
 
@@ -15525,7 +15525,7 @@ msgstr "Journalier"
 
 #: includes/eme-attendances.php:250
 #: includes/eme-events.php:10659
-#: includes/eme-rsvp.php:6319
+#: includes/eme-rsvp.php:6323
 msgid "All day"
 msgstr "Toute la journée"
 
@@ -15543,14 +15543,14 @@ msgstr "Aperçu de l’évènement"
 
 #: includes/eme-events.php:6925
 #: includes/eme-events.php:10540
-#: includes/eme-rsvp.php:6267
+#: includes/eme-rsvp.php:6271
 #: includes/eme-tasks.php:2211
 msgid "CSV export"
 msgstr "Export CSV"
 
 #: includes/eme-events.php:6924
 #: includes/eme-events.php:10539
-#: includes/eme-rsvp.php:6266
+#: includes/eme-rsvp.php:6270
 msgid "Printable view"
 msgstr "Version à imprimer"
 
@@ -15560,7 +15560,7 @@ msgstr "Places libres:"
 
 #: includes/eme-events.php:6865
 #: includes/eme-events.php:10471
-#: includes/eme-rsvp.php:6212
+#: includes/eme-rsvp.php:6216
 msgid "RSVP Info: "
 msgstr "Info de réservation : "
 
@@ -15578,7 +15578,7 @@ msgid "Category"
 msgstr "Catégorie"
 
 #: includes/eme-events.php:10455
-#: includes/eme-rsvp.php:6205
+#: includes/eme-rsvp.php:6209
 #: includes/eme-tasks.php:2209
 msgid "Edit event"
 msgstr "Modifier l’évènement"
@@ -15652,7 +15652,7 @@ msgstr "Supprimer les évènements sélectionnés"
 #: includes/eme-people.php:2011
 #: includes/eme-people.php:2378
 #: includes/eme-people.php:2411
-#: includes/eme-rsvp.php:5567
+#: includes/eme-rsvp.php:5571
 #: includes/eme-tasks.php:664
 #: includes/eme-templates.php:182
 msgid "Bulk Actions"
@@ -15665,7 +15665,7 @@ msgid "Filter"
 msgstr "Filter"
 
 #: includes/eme-events.php:6284
-#: includes/eme-rsvp.php:5528
+#: includes/eme-rsvp.php:5532
 msgid "All categories"
 msgstr "Toutes catégories"
 
@@ -15678,20 +15678,20 @@ msgid "Event Status"
 msgstr "Satus évènement"
 
 #: includes/eme-events.php:6208
-#: includes/eme-rsvp.php:5438
+#: includes/eme-rsvp.php:5442
 #: includes/eme-tasks.php:629
 msgid "Future events"
 msgstr "Évènements à venir"
 
 #: events-manager.php:362
 #: includes/eme-events.php:6207
-#: includes/eme-rsvp.php:5437
+#: includes/eme-rsvp.php:5441
 #: includes/eme-tasks.php:628
 msgid "All events"
 msgstr "Tous les évènements"
 
 #: includes/eme-events.php:6206
-#: includes/eme-rsvp.php:5436
+#: includes/eme-rsvp.php:5440
 #: includes/eme-tasks.php:627
 msgid "Past events"
 msgstr "Évènements passés"
@@ -15875,7 +15875,7 @@ msgstr "Insérer un nouvel évènement"
 #: includes/eme-people.php:2058
 #: includes/eme-people.php:2382
 #: includes/eme-people.php:2416
-#: includes/eme-rsvp.php:5659
+#: includes/eme-rsvp.php:5663
 #: includes/eme-tasks.php:676
 #: includes/eme-templates.php:185
 msgid "Apply"
@@ -16056,8 +16056,8 @@ msgstr "Ajouter des attributs ici"
 #: includes/eme-people.php:5485
 #: includes/eme-people.php:5486
 #: includes/eme-people.php:5549
-#: includes/eme-rsvp.php:3982
-#: includes/eme-rsvp.php:6357
+#: includes/eme-rsvp.php:3986
+#: includes/eme-rsvp.php:6361
 #: includes/eme-ui-helpers.php:152
 #: includes/eme-ui-helpers.php:269
 msgid "No"
@@ -16096,8 +16096,8 @@ msgstr "Non"
 #: includes/eme-people.php:5485
 #: includes/eme-people.php:5486
 #: includes/eme-people.php:5549
-#: includes/eme-rsvp.php:3982
-#: includes/eme-rsvp.php:6357
+#: includes/eme-rsvp.php:3986
+#: includes/eme-rsvp.php:6361
 #: includes/eme-ui-helpers.php:151
 #: includes/eme-ui-helpers.php:270
 msgid "Yes"

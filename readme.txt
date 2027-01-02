@@ -4,7 +4,7 @@ Donate link: https://www.e-dynamics.be/wordpress
 Tags: events, memberships, bookings, maps, payment gateways
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 3.4.7
+Stable tag: 3.4.8
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -103,7 +103,7 @@ To prevent user-provided text from being executed as a shortcode or EME placehol
 4. Recurrence editing of an event
 
 == Changelog ==
-= 3.4.8 (2027/01/) =
+= 3.4.8 (2027/01/02) =
 * Security: neutralize user-controlled placeholder output to prevent shortcode injection from booking, member and task data, and from event/location/category/membership names. Security issue reported by bali0531, via Patchstack
 * Unpaid cleanup action could trash bookings that just left the waiting list
 

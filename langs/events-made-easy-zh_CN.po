@@ -44,7 +44,7 @@ msgstr "代表 %s"
 #: includes/eme-formfields.php:3885
 #: includes/eme-formfields.php:3904
 #: includes/eme-functions.php:2511
-#: includes/eme-functions.php:3678
+#: includes/eme-functions.php:3687
 #: includes/eme-holidays.php:405
 #: includes/eme-holidays.php:436
 #: includes/eme-locations.php:3370
@@ -96,19 +96,19 @@ msgstr "代表 %s"
 #: includes/eme-recurrence.php:835
 #: includes/eme-rsvp.php:1181
 #: includes/eme-rsvp.php:1269
-#: includes/eme-rsvp.php:4988
-#: includes/eme-rsvp.php:4995
-#: includes/eme-rsvp.php:5026
-#: includes/eme-rsvp.php:5033
-#: includes/eme-rsvp.php:5087
-#: includes/eme-rsvp.php:5902
-#: includes/eme-rsvp.php:5939
-#: includes/eme-rsvp.php:5944
-#: includes/eme-rsvp.php:5950
-#: includes/eme-rsvp.php:6409
-#: includes/eme-rsvp.php:6423
-#: includes/eme-rsvp.php:6429
-#: includes/eme-rsvp.php:6456
+#: includes/eme-rsvp.php:4992
+#: includes/eme-rsvp.php:4999
+#: includes/eme-rsvp.php:5030
+#: includes/eme-rsvp.php:5037
+#: includes/eme-rsvp.php:5091
+#: includes/eme-rsvp.php:5906
+#: includes/eme-rsvp.php:5943
+#: includes/eme-rsvp.php:5948
+#: includes/eme-rsvp.php:5954
+#: includes/eme-rsvp.php:6413
+#: includes/eme-rsvp.php:6427
+#: includes/eme-rsvp.php:6433
+#: includes/eme-rsvp.php:6460
 #: includes/eme-tasks.php:2095
 #: includes/eme-tasks.php:2243
 #: includes/eme-tasks.php:2250
@@ -200,7 +200,7 @@ msgstr "任何"
 #: includes/eme-events.php:10005
 #: includes/eme-functions.php:2126
 #: includes/eme-import.php:94
-#: includes/eme-install.php:2011
+#: includes/eme-install.php:2015
 #: includes/eme-options.php:130
 #: includes/eme-options.php:159
 #: includes/eme-options.php:160
@@ -257,7 +257,7 @@ msgstr "如果 RSVP 或会员 QRCODE 被有足够权限的人扫描，出席记�
 #: includes/eme-events.php:6293
 #: includes/eme-events.php:6369
 #: includes/eme-events.php:6406
-#: includes/eme-rsvp.php:5537
+#: includes/eme-rsvp.php:5541
 #: includes/eme-tasks.php:648
 msgid "Filter on start date"
 msgstr "过滤开始日期"
@@ -266,7 +266,7 @@ msgstr "过滤开始日期"
 #: includes/eme-events.php:6294
 #: includes/eme-events.php:6370
 #: includes/eme-events.php:6407
-#: includes/eme-rsvp.php:5538
+#: includes/eme-rsvp.php:5542
 #: includes/eme-tasks.php:649
 msgid "Filter on end date"
 msgstr "按结束日期过滤"
@@ -275,7 +275,7 @@ msgstr "按结束日期过滤"
 msgid "Filter attendances"
 msgstr "出席者的筛选"
 
-#: includes/eme-functions.php:4619
+#: includes/eme-functions.php:4628
 msgid "Hint: right-click on the column headers to show/hide columns"
 msgstr "提示：右键单击列标题以显示或隐藏列"
 
@@ -303,7 +303,7 @@ msgstr "编辑人员"
 
 #: includes/eme-attendances.php:250
 #: includes/eme-events.php:10659
-#: includes/eme-rsvp.php:6319
+#: includes/eme-rsvp.php:6323
 msgid "All day"
 msgstr "全天"
 
@@ -575,7 +575,7 @@ msgstr "月"
 #: includes/eme-people.php:2058
 #: includes/eme-people.php:2382
 #: includes/eme-people.php:2416
-#: includes/eme-rsvp.php:5659
+#: includes/eme-rsvp.php:5663
 #: includes/eme-tasks.php:676
 #: includes/eme-templates.php:185
 msgid "Apply"
@@ -644,7 +644,7 @@ msgstr "您无权管理折扣!"
 #: includes/eme-members.php:6460
 #: includes/eme-members.php:6682
 #: includes/eme-people.php:847
-#: includes/eme-rsvp.php:5316
+#: includes/eme-rsvp.php:5320
 msgid "Problem accessing the uploaded the file, maybe some security issue?"
 msgstr "在访问上传的文件时出现问题，也许是一些安保问题？"
 
@@ -657,7 +657,7 @@ msgstr "在访问上传的文件时出现问题，也许是一些安保问题？
 #: includes/eme-members.php:6489
 #: includes/eme-members.php:6711
 #: includes/eme-people.php:877
-#: includes/eme-rsvp.php:5346
+#: includes/eme-rsvp.php:5350
 msgid "Not all required fields present."
 msgstr "不是所有的必填字段都存在。"
 
@@ -689,7 +689,7 @@ msgstr "导入完成：%1$d 条插入，%2$d 个错误"
 #: includes/eme-members.php:6451
 #: includes/eme-members.php:6674
 #: includes/eme-people.php:837
-#: includes/eme-rsvp.php:5306
+#: includes/eme-rsvp.php:5310
 msgid "Problem detected while uploading the file"
 msgstr "上传文件时发现问题"
 
@@ -840,7 +840,7 @@ msgstr "语言应对应您要支持的WordPress语言之一，或留空作为默
 #: includes/eme-people.php:2011
 #: includes/eme-people.php:2378
 #: includes/eme-people.php:2411
-#: includes/eme-rsvp.php:5567
+#: includes/eme-rsvp.php:5571
 #: includes/eme-tasks.php:664
 #: includes/eme-templates.php:182
 msgid "Bulk Actions"
@@ -1199,8 +1199,8 @@ msgstr "更改 \"有效期至\" 的日期"
 #: includes/eme-discounts.php:266
 #: includes/eme-people.php:2043
 #: includes/eme-people.php:2046
-#: includes/eme-rsvp.php:5654
-#: includes/eme-rsvp.php:5657
+#: includes/eme-rsvp.php:5658
+#: includes/eme-rsvp.php:5661
 msgid "Select a group"
 msgstr "选择一个群组"
 
@@ -1481,8 +1481,8 @@ msgstr "每个座位固定"
 #: includes/eme-people.php:5485
 #: includes/eme-people.php:5486
 #: includes/eme-people.php:5549
-#: includes/eme-rsvp.php:3982
-#: includes/eme-rsvp.php:6357
+#: includes/eme-rsvp.php:3986
+#: includes/eme-rsvp.php:6361
 #: includes/eme-ui-helpers.php:151
 #: includes/eme-ui-helpers.php:270
 msgid "Yes"
@@ -1521,8 +1521,8 @@ msgstr "是的"
 #: includes/eme-people.php:5485
 #: includes/eme-people.php:5486
 #: includes/eme-people.php:5549
-#: includes/eme-rsvp.php:3982
-#: includes/eme-rsvp.php:6357
+#: includes/eme-rsvp.php:3986
+#: includes/eme-rsvp.php:6361
 #: includes/eme-ui-helpers.php:152
 #: includes/eme-ui-helpers.php:269
 msgid "No"
@@ -1565,7 +1565,7 @@ msgstr "按浏览器的后退按钮，返回到前一个屏幕并纠正您的错
 #: includes/eme-mailer.php:2404
 #: includes/eme-mailer.php:2457
 #: includes/eme-payments.php:167
-#: includes/eme-rsvp.php:5467
+#: includes/eme-rsvp.php:5471
 msgid "No such event"
 msgstr "没有此活动"
 
@@ -1843,8 +1843,8 @@ msgstr "取消订阅邮件"
 
 #: includes/eme-events.php:1596
 #: includes/eme-events.php:1699
-#: includes/eme-rsvp.php:3910
-#: includes/eme-rsvp.php:3936
+#: includes/eme-rsvp.php:3914
+#: includes/eme-rsvp.php:3940
 msgid "Cancel booking"
 msgstr "取消预订"
 
@@ -1884,7 +1884,7 @@ msgstr "Events Made Easy 的插件页面"
 #: includes/eme-events.php:10056
 #: includes/eme-locations.php:2659
 #: includes/eme-mailer.php:2022
-#: includes/eme-rsvp.php:6202
+#: includes/eme-rsvp.php:6206
 msgid "Edit"
 msgstr "编辑"
 
@@ -2039,20 +2039,20 @@ msgid "Import finished: %1$d inserts, %2$d updates, %3$d errors"
 msgstr "导入完成：%1$d 条插入，%2$d 条更新，%3$d 个错误"
 
 #: includes/eme-events.php:6206
-#: includes/eme-rsvp.php:5436
+#: includes/eme-rsvp.php:5440
 #: includes/eme-tasks.php:627
 msgid "Past events"
 msgstr "过去的活动"
 
 #: events-manager.php:362
 #: includes/eme-events.php:6207
-#: includes/eme-rsvp.php:5437
+#: includes/eme-rsvp.php:5441
 #: includes/eme-tasks.php:628
 msgid "All events"
 msgstr "所有活动"
 
 #: includes/eme-events.php:6208
-#: includes/eme-rsvp.php:5438
+#: includes/eme-rsvp.php:5442
 #: includes/eme-tasks.php:629
 msgid "Future events"
 msgstr "未来的活动"
@@ -2067,21 +2067,21 @@ msgstr "添加一个新的活动"
 msgid "Add event"
 msgstr "添加活动"
 
-#: includes/eme-rsvp.php:5499
+#: includes/eme-rsvp.php:5503
 msgid "Show regular content"
 msgstr "显示常规内容"
 
-#: includes/eme-rsvp.php:5501
+#: includes/eme-rsvp.php:5505
 msgid "Show trash content"
 msgstr "显示回收站内容"
 
 #: includes/eme-events.php:6284
-#: includes/eme-rsvp.php:5528
+#: includes/eme-rsvp.php:5532
 msgid "All categories"
 msgstr "所有分类"
 
 #: includes/eme-events.php:6285
-#: includes/eme-rsvp.php:5529
+#: includes/eme-rsvp.php:5533
 msgid "Events without category"
 msgstr "无分类的活动"
 
@@ -2223,7 +2223,7 @@ msgstr "如果您改变这个活动，它将成为一个独立的活动，并从
 #: includes/eme-events.php:10007
 #: includes/eme-events.php:10629
 #: includes/eme-options.php:1433
-#: includes/eme-rsvp.php:6277
+#: includes/eme-rsvp.php:6281
 msgid "RSVP"
 msgstr "RSVP"
 
@@ -4443,8 +4443,8 @@ msgid "Mark paid and approve"
 msgstr "标记已支付并已批准"
 
 #: includes/eme-events.php:10173
-#: includes/eme-rsvp.php:5581
-#: includes/eme-rsvp.php:5599
+#: includes/eme-rsvp.php:5585
+#: includes/eme-rsvp.php:5603
 msgid "Mark paid"
 msgstr "标记为已支付"
 
@@ -4501,14 +4501,14 @@ msgid "Select one or more events"
 msgstr "选择一个或多个活动"
 
 #: includes/eme-events.php:10455
-#: includes/eme-rsvp.php:6205
+#: includes/eme-rsvp.php:6209
 #: includes/eme-tasks.php:2209
 msgid "Edit event"
 msgstr "编辑活动"
 
 #: includes/eme-events.php:6865
 #: includes/eme-events.php:10471
-#: includes/eme-rsvp.php:6212
+#: includes/eme-rsvp.php:6216
 msgid "RSVP Info: "
 msgstr "RSVP 的信息："
 
@@ -4521,8 +4521,8 @@ msgstr "RSVP 的信息："
 #: includes/eme-events.php:10504
 #: includes/eme-events.php:10568
 #: includes/eme-events.php:10570
-#: includes/eme-rsvp.php:6215
-#: includes/eme-rsvp.php:6305
+#: includes/eme-rsvp.php:6219
+#: includes/eme-rsvp.php:6309
 msgid "Approved:"
 msgstr "已批准："
 
@@ -4532,34 +4532,34 @@ msgstr "已批准："
 #: includes/eme-events.php:10512
 #: includes/eme-events.php:10562
 #: includes/eme-events.php:10564
-#: includes/eme-rsvp.php:6242
-#: includes/eme-rsvp.php:6303
+#: includes/eme-rsvp.php:6246
+#: includes/eme-rsvp.php:6307
 msgid "Pending:"
 msgstr "待订："
 
 #: includes/eme-events.php:6906
 #: includes/eme-events.php:10519
 #: includes/eme-events.php:10521
-#: includes/eme-rsvp.php:6247
+#: includes/eme-rsvp.php:6251
 msgid "Absent:"
 msgstr "缺席："
 
 #. translators: %d is the number of waiting list seats
 #: includes/eme-events.php:6919
 #: includes/eme-events.php:10534
-#: includes/eme-rsvp.php:6260
+#: includes/eme-rsvp.php:6264
 msgid "(%d waiting list seats included)"
 msgstr "(包括 %d 个等待名单的席位)"
 
 #: includes/eme-events.php:6924
 #: includes/eme-events.php:10539
-#: includes/eme-rsvp.php:6266
+#: includes/eme-rsvp.php:6270
 msgid "Printable view"
 msgstr "可打印的视图"
 
 #: includes/eme-events.php:6925
 #: includes/eme-events.php:10540
-#: includes/eme-rsvp.php:6267
+#: includes/eme-rsvp.php:6271
 #: includes/eme-tasks.php:2211
 msgid "CSV export"
 msgstr "CSV 导出"
@@ -4567,7 +4567,7 @@ msgstr "CSV 导出"
 #. translators: %d is the number of tasks
 #: includes/eme-events.php:6947
 #: includes/eme-events.php:10559
-#: includes/eme-rsvp.php:6301
+#: includes/eme-rsvp.php:6305
 msgid "Task Info: %d tasks"
 msgstr "任务信息：%d 个任务"
 
@@ -4596,12 +4596,12 @@ msgid "Duplicate this event"
 msgstr "复制此活动"
 
 #: includes/eme-events.php:10629
-#: includes/eme-rsvp.php:6277
+#: includes/eme-rsvp.php:6281
 msgid "Add booking for this event"
 msgstr "为该活动添加预订"
 
 #: includes/eme-events.php:10631
-#: includes/eme-rsvp.php:6279
+#: includes/eme-rsvp.php:6283
 msgid "Password protected"
 msgstr "被密码保护"
 
@@ -5251,7 +5251,7 @@ msgstr "应用的折扣群组 %d 已不存在"
 #: includes/eme-members.php:5637
 #: includes/eme-people.php:1380
 #: includes/eme-people.php:1700
-#: includes/eme-rsvp.php:3674
+#: includes/eme-rsvp.php:3678
 msgid "Applied discount %d no longer exists"
 msgstr "已应用的折扣 %d 不复存在"
 
@@ -5407,7 +5407,7 @@ msgstr "使用占位符 #_DYNAMICDATA 来显示您表格中的动态表格。"
 
 #: includes/eme-formfields.php:3894
 #: includes/eme-formfields.php:3901
-#: includes/eme-functions.php:3676
+#: includes/eme-functions.php:3685
 msgid "Records deleted!"
 msgstr "记录已被删除!"
 
@@ -5643,73 +5643,73 @@ msgstr "额外信息"
 msgid "Group"
 msgstr "群组"
 
-#: includes/eme-functions.php:3278
+#: includes/eme-functions.php:3287
 msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini"
 msgstr "上传的文件超过php.ini中的upload_max_filesize指令"
 
-#: includes/eme-functions.php:3279
+#: includes/eme-functions.php:3288
 msgid "The uploaded file exceeds the MAX_FILE_SIZE directive that was specified in the HTML form"
 msgstr "上传的文件超过HTML表单中指定的MAX_FILE_SIZE指令"
 
-#: includes/eme-functions.php:3280
+#: includes/eme-functions.php:3289
 msgid "The uploaded file was only partially uploaded"
 msgstr "上传的文件仅部分上传"
 
-#: includes/eme-functions.php:3281
+#: includes/eme-functions.php:3290
 msgid "No file was uploaded"
 msgstr "未上传任何文件"
 
-#: includes/eme-functions.php:3282
+#: includes/eme-functions.php:3291
 msgid "Missing a temporary folder"
 msgstr "缺少临时文件夹"
 
-#: includes/eme-functions.php:3283
+#: includes/eme-functions.php:3292
 msgid "Failed to write file to disk"
 msgstr "写入文件到磁盘失败"
 
-#: includes/eme-functions.php:3284
+#: includes/eme-functions.php:3293
 msgid "File upload stopped by extension"
 msgstr "文件上传被扩展程序阻止"
 
-#: includes/eme-functions.php:3285
+#: includes/eme-functions.php:3294
 msgid "Unknown upload error"
 msgstr "未知上传错误"
 
-#: includes/eme-functions.php:3325
+#: includes/eme-functions.php:3334
 msgid "Failure creating upload dir, please check your permissions."
 msgstr "创建上传目录失败，请检查您的权限。"
 
-#: includes/eme-functions.php:3360
-#: includes/eme-functions.php:3422
+#: includes/eme-functions.php:3369
+#: includes/eme-functions.php:3431
 msgid "File upload is required."
 msgstr "需要上传文件。"
 
-#: includes/eme-functions.php:3368
-#: includes/eme-functions.php:3430
+#: includes/eme-functions.php:3377
+#: includes/eme-functions.php:3439
 msgid "Illegal filename."
 msgstr "文件名不合法。"
 
-#: includes/eme-functions.php:3374
-#: includes/eme-functions.php:3436
+#: includes/eme-functions.php:3383
+#: includes/eme-functions.php:3445
 msgid "File already exists."
 msgstr "文件已经存在。"
 
-#: includes/eme-functions.php:3380
-#: includes/eme-functions.php:3442
+#: includes/eme-functions.php:3389
+#: includes/eme-functions.php:3451
 msgid "File too large."
 msgstr "文件太大。"
 
-#: includes/eme-functions.php:3396
-#: includes/eme-functions.php:3458
+#: includes/eme-functions.php:3405
+#: includes/eme-functions.php:3467
 msgid "Incorrect file type."
 msgstr "文件类型不正确。"
 
-#: includes/eme-functions.php:3402
-#: includes/eme-functions.php:3464
+#: includes/eme-functions.php:3411
+#: includes/eme-functions.php:3473
 msgid "Upload failed."
 msgstr "上传失败。"
 
-#: includes/eme-functions.php:3471
+#: includes/eme-functions.php:3480
 msgid "Errors encountered while uploading files"
 msgstr "上传文件时遇到的错误"
 
@@ -5915,7 +5915,7 @@ msgstr "基本格式：YYYY-MM-DD，每行一个"
 msgid "For more information about holidays, see "
 msgstr "关于假期的更多信息，请参见"
 
-#: includes/eme-install.php:2012
+#: includes/eme-install.php:2016
 msgid "This page is used by Events Made Easy. Don't change it, don't use it in your menu's, don't delete it. Just make sure the EME setting called 'Events page' points to this page. EME uses this page to render any and all events, locations, bookings, maps, ... anything. If you do want to delete this page, create a new one EME can use and update the EME setting 'Events page' accordingly."
 msgstr "本页由 Events Made Easy 使用。不要改变它，不要在您的菜单中使用它，不要删除它。只要确保 EME 的设置称为 \"活动页面\"，指向这个页面。EME 使用这个页面来呈现任何和所有的事件、地点、预订、地图、......任何东西。如果您确实想删除这个页面，创建一个 EME 可以使用的新页面，并相应地更新 EME 设置中的 \"活动页面\"。"
 
@@ -6128,9 +6128,9 @@ msgstr "复制这个地点"
 #: includes/eme-members.php:7469
 #: includes/eme-members.php:7621
 #: includes/eme-rsvp.php:1147
-#: includes/eme-rsvp.php:5282
-#: includes/eme-rsvp.php:6958
-#: includes/eme-rsvp.php:6974
+#: includes/eme-rsvp.php:5286
+#: includes/eme-rsvp.php:6962
+#: includes/eme-rsvp.php:6978
 msgid "There were some problems while sending mail."
 msgstr "在发送邮件时出现了一些问题。"
 
@@ -6232,8 +6232,8 @@ msgstr "请输入有效的电子邮件地址"
 #: includes/eme-mailer.php:2708
 #: includes/eme-mailer.php:2879
 #: includes/eme-members.php:7399
-#: includes/eme-rsvp.php:6956
-#: includes/eme-rsvp.php:6972
+#: includes/eme-rsvp.php:6960
+#: includes/eme-rsvp.php:6976
 msgid "The mail has been sent."
 msgstr "邮件已经发送。"
 
@@ -6330,7 +6330,7 @@ msgid "Send event related emails"
 msgstr "发送与活动相关的电子邮件"
 
 #: includes/eme-mailer.php:3492
-#: includes/eme-rsvp.php:5054
+#: includes/eme-rsvp.php:5058
 msgid "Check this box to search through all events and not just future ones."
 msgstr "勾选此框可搜索所有活动，而不仅仅是未来的活动。"
 
@@ -6841,7 +6841,7 @@ msgid "Edit member"
 msgstr "编辑会员"
 
 #: includes/eme-members.php:1743
-#: includes/eme-rsvp.php:5041
+#: includes/eme-rsvp.php:5045
 msgid "Click on this link to edit the corresponding person info"
 msgstr "点击此链接以编辑相应的人员信息"
 
@@ -7048,15 +7048,15 @@ msgstr "基于结束日期的有效会员的续期"
 msgid "Allow active members to pay for a renewal only if the membership end date is less than the mentioned number of days away. This prevents people from payment many times in a row. Enter 0 or nothing to disable this (the default)."
 msgstr "只有当会员资格结束日期少于所提到的天数时，才允许有效的会员支付续约费用。这可以防止人员连续多次付款。输入 \"0\" 或 \"无\" 来禁用它（默认）。"
 
-#: includes/eme-functions.php:4556
+#: includes/eme-functions.php:4565
 msgid "Google reCAPTCHA"
 msgstr "谷歌 reCAPTCHA"
 
-#: includes/eme-functions.php:4558
+#: includes/eme-functions.php:4567
 msgid "hCaptcha"
 msgstr "hCaptcha"
 
-#: includes/eme-functions.php:4560
+#: includes/eme-functions.php:4569
 msgid "Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile"
 
@@ -7116,8 +7116,8 @@ msgstr "会员表格："
 #: includes/eme-members.php:3401
 #: includes/eme-people.php:2050
 #: includes/eme-people.php:2055
-#: includes/eme-rsvp.php:5645
-#: includes/eme-rsvp.php:5650
+#: includes/eme-rsvp.php:5649
+#: includes/eme-rsvp.php:5654
 msgid "Please select a template"
 msgstr "请选择一个模板"
 
@@ -7658,9 +7658,9 @@ msgstr "重新发送过期提醒邮件"
 #: includes/eme-mailer.php:3967
 #: includes/eme-members.php:3372
 #: includes/eme-people.php:2012
-#: includes/eme-rsvp.php:5573
-#: includes/eme-rsvp.php:5586
-#: includes/eme-rsvp.php:5604
+#: includes/eme-rsvp.php:5577
+#: includes/eme-rsvp.php:5590
+#: includes/eme-rsvp.php:5608
 #: includes/eme-tasks.php:665
 msgid "Send generic email to selected persons"
 msgstr "向选定的人们发送通用的电子邮件"
@@ -7671,15 +7671,15 @@ msgstr "向选定的会员发送会员相关的电子邮件"
 
 #: includes/eme-members.php:3375
 #: includes/eme-people.php:2028
-#: includes/eme-rsvp.php:5590
-#: includes/eme-rsvp.php:5608
+#: includes/eme-rsvp.php:5594
+#: includes/eme-rsvp.php:5612
 msgid "PDF output"
 msgstr "PDF 输出"
 
 #: includes/eme-members.php:3376
 #: includes/eme-people.php:2029
-#: includes/eme-rsvp.php:5591
-#: includes/eme-rsvp.php:5609
+#: includes/eme-rsvp.php:5595
+#: includes/eme-rsvp.php:5613
 msgid "HTML output"
 msgstr "HTML 输出"
 
@@ -7692,12 +7692,12 @@ msgid "Move corresponding persons to the trash bin?"
 msgstr "把相应的人员移到回收站里？"
 
 #: includes/eme-members.php:3391
-#: includes/eme-rsvp.php:5640
+#: includes/eme-rsvp.php:5644
 msgid "Select a subject template"
 msgstr "选择一个主题模板"
 
 #: includes/eme-members.php:3392
-#: includes/eme-rsvp.php:5641
+#: includes/eme-rsvp.php:5645
 msgid "Please select a body template"
 msgstr "请选择一个主体模板"
 
@@ -7705,8 +7705,8 @@ msgstr "请选择一个主体模板"
 #: includes/eme-members.php:3400
 #: includes/eme-people.php:2049
 #: includes/eme-people.php:2054
-#: includes/eme-rsvp.php:5644
-#: includes/eme-rsvp.php:5649
+#: includes/eme-rsvp.php:5648
+#: includes/eme-rsvp.php:5653
 msgid "Select an optional header template"
 msgstr "选择一个可选的页头模板"
 
@@ -7714,8 +7714,8 @@ msgstr "选择一个可选的页头模板"
 #: includes/eme-members.php:3402
 #: includes/eme-people.php:2051
 #: includes/eme-people.php:2056
-#: includes/eme-rsvp.php:5646
-#: includes/eme-rsvp.php:5651
+#: includes/eme-rsvp.php:5650
+#: includes/eme-rsvp.php:5655
 msgid "Select an optional footer template"
 msgstr "选择一个可选的页脚模板"
 
@@ -7734,7 +7734,7 @@ msgstr "选择会员状态"
 #: includes/eme-people.php:2105
 #: includes/eme-people.php:2112
 #: includes/eme-people.php:2370
-#: includes/eme-rsvp.php:5540
+#: includes/eme-rsvp.php:5544
 msgid "Filter on person"
 msgstr "过滤人员"
 
@@ -7744,12 +7744,12 @@ msgid "Filter on member ID"
 msgstr "过滤会员 ID"
 
 #: includes/eme-members.php:3499
-#: includes/eme-rsvp.php:5552
+#: includes/eme-rsvp.php:5556
 msgid "Filter on payment id"
 msgstr "筛选支付 ID"
 
 #: includes/eme-members.php:3500
-#: includes/eme-rsvp.php:5553
+#: includes/eme-rsvp.php:5557
 msgid "Filter on payment GW id"
 msgstr "筛选支付 GW ID"
 
@@ -7817,7 +7817,7 @@ msgstr "您没有输入有效的折扣代码"
 
 #: includes/eme-members.php:5686
 #: includes/eme-people.php:463
-#: includes/eme-rsvp.php:6348
+#: includes/eme-rsvp.php:6352
 msgid "Never"
 msgstr "从未"
 
@@ -7940,17 +7940,17 @@ msgstr "已删除会员。"
 #: includes/eme-members.php:7596
 #: includes/eme-members.php:7619
 #: includes/eme-members.php:7632
-#: includes/eme-rsvp.php:6604
-#: includes/eme-rsvp.php:6636
-#: includes/eme-rsvp.php:6677
-#: includes/eme-rsvp.php:6721
-#: includes/eme-rsvp.php:6741
-#: includes/eme-rsvp.php:6778
-#: includes/eme-rsvp.php:6843
-#: includes/eme-rsvp.php:6883
-#: includes/eme-rsvp.php:6929
-#: includes/eme-rsvp.php:6980
-#: includes/eme-rsvp.php:7024
+#: includes/eme-rsvp.php:6608
+#: includes/eme-rsvp.php:6640
+#: includes/eme-rsvp.php:6681
+#: includes/eme-rsvp.php:6725
+#: includes/eme-rsvp.php:6745
+#: includes/eme-rsvp.php:6782
+#: includes/eme-rsvp.php:6847
+#: includes/eme-rsvp.php:6887
+#: includes/eme-rsvp.php:6933
+#: includes/eme-rsvp.php:6984
+#: includes/eme-rsvp.php:7033
 #: includes/eme-tasks.php:2282
 #: includes/eme-tasks.php:2304
 #: includes/eme-tasks.php:2324
@@ -7959,30 +7959,30 @@ msgstr "该行动已成功执行。"
 
 #: includes/eme-members.php:7446
 #: includes/eme-members.php:7599
-#: includes/eme-rsvp.php:6607
-#: includes/eme-rsvp.php:6639
-#: includes/eme-rsvp.php:6680
-#: includes/eme-rsvp.php:6724
-#: includes/eme-rsvp.php:6781
-#: includes/eme-rsvp.php:6846
-#: includes/eme-rsvp.php:6886
-#: includes/eme-rsvp.php:6927
-#: includes/eme-rsvp.php:7027
+#: includes/eme-rsvp.php:6611
+#: includes/eme-rsvp.php:6643
+#: includes/eme-rsvp.php:6684
+#: includes/eme-rsvp.php:6728
+#: includes/eme-rsvp.php:6785
+#: includes/eme-rsvp.php:6850
+#: includes/eme-rsvp.php:6890
+#: includes/eme-rsvp.php:6931
+#: includes/eme-rsvp.php:7036
 msgid "The action has been executed successfully but there were some problems while sending mail."
 msgstr "该行动已成功执行，但在发送邮件时出现了一些问题。"
 
 #: includes/eme-members.php:7450
 #: includes/eme-members.php:7603
-#: includes/eme-rsvp.php:6611
-#: includes/eme-rsvp.php:6643
-#: includes/eme-rsvp.php:6675
-#: includes/eme-rsvp.php:6728
-#: includes/eme-rsvp.php:6743
-#: includes/eme-rsvp.php:6776
-#: includes/eme-rsvp.php:6850
-#: includes/eme-rsvp.php:6890
-#: includes/eme-rsvp.php:6923
-#: includes/eme-rsvp.php:7022
+#: includes/eme-rsvp.php:6615
+#: includes/eme-rsvp.php:6647
+#: includes/eme-rsvp.php:6679
+#: includes/eme-rsvp.php:6732
+#: includes/eme-rsvp.php:6747
+#: includes/eme-rsvp.php:6780
+#: includes/eme-rsvp.php:6854
+#: includes/eme-rsvp.php:6894
+#: includes/eme-rsvp.php:6927
+#: includes/eme-rsvp.php:7031
 #: includes/eme-tasks.php:2284
 #: includes/eme-tasks.php:2306
 #: includes/eme-tasks.php:2326
@@ -12423,235 +12423,235 @@ msgstr "该地点不允许同时有这么多人在场。"
 msgid "Warning: there was a problem sending you the booking mail, please contact the site administrator to sort this out."
 msgstr "警告：向您发送预订邮件时出现了问题，请联系网站管理员解决。"
 
-#: includes/eme-rsvp.php:3399
-#: includes/eme-rsvp.php:3450
+#: includes/eme-rsvp.php:3403
+#: includes/eme-rsvp.php:3454
 msgid "No responses yet!"
 msgstr "还没有回应！"
 
-#: includes/eme-rsvp.php:3497
+#: includes/eme-rsvp.php:3501
 msgid "No bookings found."
 msgstr "找不到预订。"
 
-#: includes/eme-rsvp.php:5001
+#: includes/eme-rsvp.php:5005
 msgid "Add booking"
 msgstr "添加预订"
 
-#: includes/eme-rsvp.php:5003
+#: includes/eme-rsvp.php:5007
 msgid "Be aware: the overbooking option is set."
 msgstr "请注意：超额订票选项已被设定。"
 
-#: includes/eme-rsvp.php:5007
+#: includes/eme-rsvp.php:5011
 msgid "Send emails for new booking?"
 msgstr "为新的预订发送邮件？"
 
-#: includes/eme-rsvp.php:5040
+#: includes/eme-rsvp.php:5044
 msgid "Edit booking"
 msgstr "编辑预订"
 
-#: includes/eme-rsvp.php:5049
+#: includes/eme-rsvp.php:5053
 msgid "Send emails for changed booking?"
 msgstr "为已改变的预订而发送邮件？"
 
-#: includes/eme-rsvp.php:5061
+#: includes/eme-rsvp.php:5065
 msgid "Has the booking been paid?"
 msgstr "预定的费用是否已经支付？"
 
-#: includes/eme-rsvp.php:5064
+#: includes/eme-rsvp.php:5068
 msgid "Warning: the event related to this booking has been removed, editing is no longer allowed!"
 msgstr "警告：与此预订有关的活动已被删除，不再允许编辑！"
 
-#: includes/eme-rsvp.php:5066
+#: includes/eme-rsvp.php:5070
 msgid "Warning: the price of the event has changed compared to this booking, the new price will be taken into account for changes!"
 msgstr "警告：与本次预订相比，活动的价格发生了变化，新的价格将被纳入考虑范围内的变化"
 
-#: includes/eme-rsvp.php:5271
+#: includes/eme-rsvp.php:5275
 msgid "Booking updated"
 msgstr "预订已更新"
 
-#: includes/eme-rsvp.php:5286
+#: includes/eme-rsvp.php:5290
 msgid "During the time of your change, some free seats were taken leaving not enough free seats available anymore"
 msgstr "在您更换的时候，一些免费座位被占用了，已经没有足够的免费座位了。"
 
 #. translators: %s is the CSV row data
-#: includes/eme-rsvp.php:5393
+#: includes/eme-rsvp.php:5397
 msgid "No linked payment found: %s"
 msgstr "未找到关联的支付：%s"
 
 #. translators: %1$s is the field name, %2$s is the CSV row data
-#: includes/eme-rsvp.php:5397
 #: includes/eme-rsvp.php:5401
+#: includes/eme-rsvp.php:5405
 msgid "Field %1$s not valid: %2$s"
 msgstr "字段 %1$s 无效：%2$s"
 
 #. translators: %s is the CSV row data
-#: includes/eme-rsvp.php:5407
+#: includes/eme-rsvp.php:5411
 msgid "Already paid in full: %s"
 msgstr "已全额支付：%s"
 
 #. translators: %1$s is the amount paid, %2$s is the expected amount, %3$s is the CSV row data
-#: includes/eme-rsvp.php:5414
+#: includes/eme-rsvp.php:5418
 msgid "Amount paid (%1$s) is not equal to the expected amount (%2$s): %3$s"
 msgstr "已付金额（%1$s）与预期金额（%2$s）不相等：%3$s"
 
 #. translators: %1$d is the number of entries marked as paid, %2$d is the number ignored, %3$d is the number of errors
-#: includes/eme-rsvp.php:5419
+#: includes/eme-rsvp.php:5423
 msgid "Import finished: %1$d entries marked as paid, %2$d ignored, %3$d errors"
 msgstr "导入完成：%1$d 条记录标记为已付款，%2$d 条已忽略，%3$d 个错误"
 
-#: includes/eme-rsvp.php:5421
+#: includes/eme-rsvp.php:5425
 msgid "Ignored entries"
 msgstr "已忽略的条目"
 
-#: includes/eme-rsvp.php:5424
+#: includes/eme-rsvp.php:5428
 msgid "Erronous entries"
 msgstr "有错误的条目"
 
 #. translators: %s is the event name
-#: includes/eme-rsvp.php:5473
+#: includes/eme-rsvp.php:5477
 msgid "Manage pending bookings for %s"
 msgstr "管理 %s 待订"
 
 #. translators: %s is the event name
-#: includes/eme-rsvp.php:5476
+#: includes/eme-rsvp.php:5480
 msgid "Manage approved bookings for %s"
 msgstr "管理 %s 已批准的预订"
 
-#: includes/eme-rsvp.php:5483
+#: includes/eme-rsvp.php:5487
 msgid "Manage trashed bookings"
 msgstr "管理已删除的预订"
 
-#: includes/eme-rsvp.php:5485
+#: includes/eme-rsvp.php:5489
 msgid "Manage pending bookings"
 msgstr "管理待订"
 
-#: includes/eme-rsvp.php:5487
+#: includes/eme-rsvp.php:5491
 msgid "Manage approved bookings"
 msgstr "管理已批准的预订"
 
-#: includes/eme-rsvp.php:5551
+#: includes/eme-rsvp.php:5555
 msgid "Filter on unique nbr"
 msgstr "过滤特殊 nbr"
 
-#: includes/eme-rsvp.php:5561
+#: includes/eme-rsvp.php:5565
 msgid "Filter bookings"
 msgstr "筛选预订"
 
-#: includes/eme-rsvp.php:5569
+#: includes/eme-rsvp.php:5573
 msgid "Permanently delete booking"
 msgstr "永久性地删除预订"
 
-#: includes/eme-rsvp.php:5570
+#: includes/eme-rsvp.php:5574
 msgid "Restore booking and mark pending and awaiting user confirmation"
 msgstr "恢复预订并标记为待订和等待用户的确认中"
 
-#: includes/eme-rsvp.php:5571
+#: includes/eme-rsvp.php:5575
 msgid "Restore booking and mark pending"
 msgstr "恢复预订并标记为待订"
 
-#: includes/eme-rsvp.php:5572
+#: includes/eme-rsvp.php:5576
 msgid "Restore booking and mark approved"
 msgstr "恢复预订并标记为已批准"
 
-#: includes/eme-rsvp.php:5575
+#: includes/eme-rsvp.php:5579
 msgid "Approve booking"
 msgstr "批准预订"
 
-#: includes/eme-rsvp.php:5576
-#: includes/eme-rsvp.php:5594
+#: includes/eme-rsvp.php:5580
+#: includes/eme-rsvp.php:5598
 msgid "Delete booking (move to trash)"
 msgstr "删除预订（移至回收站）"
 
-#: includes/eme-rsvp.php:5582
-#: includes/eme-rsvp.php:5600
+#: includes/eme-rsvp.php:5586
+#: includes/eme-rsvp.php:5604
 msgid "Mark unpaid"
 msgstr "标记为未支付"
 
-#: includes/eme-rsvp.php:5583
-#: includes/eme-rsvp.php:5601
+#: includes/eme-rsvp.php:5587
+#: includes/eme-rsvp.php:5605
 msgid "Partial payment"
 msgstr "部分付款"
 
-#: includes/eme-rsvp.php:5584
+#: includes/eme-rsvp.php:5588
 msgid "Move booking off the waitinglist"
 msgstr "将预订从等候名单中移出"
 
-#: includes/eme-rsvp.php:5585
-#: includes/eme-rsvp.php:5603
+#: includes/eme-rsvp.php:5589
+#: includes/eme-rsvp.php:5607
 msgid "Put booking on the waitinglist"
 msgstr "将预订列入等待名单"
 
-#: includes/eme-rsvp.php:5587
-#: includes/eme-rsvp.php:5605
+#: includes/eme-rsvp.php:5591
+#: includes/eme-rsvp.php:5609
 msgid "Send booking related email to selected bookings"
 msgstr "向选定的预订发送预订相关的电子邮件"
 
-#: includes/eme-rsvp.php:5593
+#: includes/eme-rsvp.php:5597
 msgid "Make booking pending"
 msgstr "使预订待订"
 
-#: includes/eme-rsvp.php:5614
+#: includes/eme-rsvp.php:5618
 #, fuzzy
 msgid "Send emails to contact person too?"
 msgstr "默认联系人"
 
-#: includes/eme-rsvp.php:5620
+#: includes/eme-rsvp.php:5624
 msgid "Send emails to attendees upon changes being made?"
 msgstr "在进行修改时向出席者发送邮件？"
 
-#: includes/eme-rsvp.php:5627
+#: includes/eme-rsvp.php:5631
 msgid "Refund if possible?"
 msgstr "如果可能的话，可以退款吗？"
 
-#: includes/eme-rsvp.php:5634
-#: includes/eme-rsvp.php:5635
+#: includes/eme-rsvp.php:5638
+#: includes/eme-rsvp.php:5639
 msgid "Partial payment amount"
 msgstr "部分付款金额"
 
 #: includes/eme-events.php:6230
-#: includes/eme-rsvp.php:5683
+#: includes/eme-rsvp.php:5687
 #, fuzzy
 msgid "Event fields"
 msgstr "活动字段"
 
-#: includes/eme-rsvp.php:6160
+#: includes/eme-rsvp.php:6164
 msgid "Click the name of the booker in order to see and/or edit the details of the booker."
 msgstr "点击预订者的名字，以查看和/或编辑预订者的详细信息。"
 
-#: includes/eme-rsvp.php:6163
+#: includes/eme-rsvp.php:6167
 msgid "Anonymous"
 msgstr "匿名"
 
-#: includes/eme-rsvp.php:6340
+#: includes/eme-rsvp.php:6344
 msgid "(On waitinglist)"
 msgstr "(在等待名单上)"
 
-#: includes/eme-rsvp.php:6343
+#: includes/eme-rsvp.php:6347
 msgid "(Awaiting user confirmation)"
 msgstr "(等待用户的确认中)"
 
 #. translators: %d is the payment ID of the booking
-#: includes/eme-rsvp.php:6356
+#: includes/eme-rsvp.php:6360
 msgid "This is based on the payment ID of the booking: %d"
 msgstr "这是基于预订的付款 ID：%d"
 
-#: includes/eme-rsvp.php:6611
-#: includes/eme-rsvp.php:6728
+#: includes/eme-rsvp.php:6615
+#: includes/eme-rsvp.php:6732
 msgid "Hint: for a booking on the waiting list, the only allowed action is to move it off the waiting list."
 msgstr "提示：对于等待名单上的预订，唯一允许的行动是将其移出等待名单。"
 
-#: includes/eme-rsvp.php:6685
-#: includes/eme-rsvp.php:6786
-#: includes/eme-rsvp.php:7032
+#: includes/eme-rsvp.php:6689
+#: includes/eme-rsvp.php:6790
+#: includes/eme-rsvp.php:7041
 msgid "The action has been executed successfully but there were some problems refunding the payment."
 msgstr "该行动已成功执行，但在退还款项时出现了一些问题。"
 
-#: includes/eme-rsvp.php:6690
-#: includes/eme-rsvp.php:6791
-#: includes/eme-rsvp.php:7037
+#: includes/eme-rsvp.php:6694
+#: includes/eme-rsvp.php:6795
+#: includes/eme-rsvp.php:7046
 msgid "The action has been executed successfully but there were some problems sending mail and refunding the payment."
 msgstr "该行动已成功执行，但在发送邮件和退还款项方面出现了一些问题。"
 
-#: includes/eme-rsvp.php:6921
+#: includes/eme-rsvp.php:6925
 msgid "There was a problem refunding the payment, please check your logs."
 msgstr "退款时出现了问题，请检查您的日志。"
 
@@ -13422,7 +13422,7 @@ msgstr "选择要使用的验证码"
 msgid "Frontend Draft (unpaid)"
 msgstr "前端草稿（未付款）"
 
-#: includes/eme-functions.php:4564
+#: includes/eme-functions.php:4573
 msgid "Basic EME Captcha"
 msgstr "基本 EME 验证码"
 
@@ -13641,11 +13641,11 @@ msgstr "当访问 #_ATTENDANCEPROOF_URL 生成的URL时，选定的PDF模板将�
 msgid "Choose from a template: "
 msgstr "从模板中选择："
 
-#: includes/eme-rsvp.php:5602
+#: includes/eme-rsvp.php:5606
 msgid "Mark person as present (attendance record)"
 msgstr "将人员标记为出席（出勤记录）"
 
-#: includes/eme-rsvp.php:6992
+#: includes/eme-rsvp.php:6996
 msgid "Attendance noted."
 msgstr "已记录出席。"
 
@@ -13728,7 +13728,7 @@ msgid "Select the event(s)"
 msgstr "选择活动"
 
 #: includes/eme-members.php:7170
-#: includes/eme-rsvp.php:6371
+#: includes/eme-rsvp.php:6375
 msgid "Get IBAN"
 msgstr "获取IBAN"
 
@@ -13910,7 +13910,7 @@ msgstr "同时删除已定义的类别、模板、假日、折扣、状态、国
 msgid "Please check the Friendly Captcha box"
 msgstr "请勾选Friendly Captcha复选框"
 
-#: includes/eme-functions.php:4562
+#: includes/eme-functions.php:4571
 msgid "Friendly Captcha"
 msgstr "Friendly Captcha"
 
@@ -13952,14 +13952,14 @@ msgstr "免费："
 #: includes/eme-events.php:10529
 #: includes/eme-members.php:7139
 #: includes/eme-recurrence.php:769
-#: includes/eme-rsvp.php:6251
-#: includes/eme-rsvp.php:6254
+#: includes/eme-rsvp.php:6255
+#: includes/eme-rsvp.php:6258
 msgid "Max:"
 msgstr "最大："
 
 #: includes/eme-events.php:6912
 #: includes/eme-events.php:10527
-#: includes/eme-rsvp.php:6252
+#: includes/eme-rsvp.php:6256
 msgid "Max (from location):"
 msgstr "最大（来自地点）："
 
@@ -13973,7 +13973,7 @@ msgid "%d person already signed up for this task"
 msgid_plural "%d persons already signed up for this task"
 msgstr[0] ""
 
-#: includes/eme-functions.php:4623
+#: includes/eme-functions.php:4632
 msgid "Use Ctrl-click to sort on multiple columns"
 msgstr "使用Ctrl+点击对多列排序"
 
@@ -14052,7 +14052,7 @@ msgstr "可以进行退款。"
 msgid "Refunding is possible if funds are available on the account."
 msgstr "如果账户中有可用资金，则可以进行退款。"
 
-#: includes/eme-functions.php:4625
+#: includes/eme-functions.php:4634
 msgid "All selected columns are used for sorting"
 msgstr "所有选定的列都用于排序"
 
@@ -14308,13 +14308,13 @@ msgstr "网址"
 msgid "Datalist"
 msgstr "数据列表"
 
-#: includes/eme-rsvp.php:5588
-#: includes/eme-rsvp.php:5606
+#: includes/eme-rsvp.php:5592
+#: includes/eme-rsvp.php:5610
 msgid "Add selected persons to group"
 msgstr "将选定的人员添加到分组"
 
-#: includes/eme-rsvp.php:5589
-#: includes/eme-rsvp.php:5607
+#: includes/eme-rsvp.php:5593
+#: includes/eme-rsvp.php:5611
 msgid "Remove selected persons from group"
 msgstr "从分组中移除选定的人员"
 
@@ -14386,9 +14386,9 @@ msgstr "未创建 Webhook：不允许 localhost。"
 msgid "Small remark: the preview mail will not replace booking or attendee related placeholders."
 msgstr "小提示：预览邮件不会替换与预订或出席者相关的占位符。"
 
-#: includes/eme-rsvp.php:6525
-#: includes/eme-rsvp.php:6535
-#: includes/eme-rsvp.php:6545
+#: includes/eme-rsvp.php:6529
+#: includes/eme-rsvp.php:6539
+#: includes/eme-rsvp.php:6549
 msgid "Nothing done."
 msgstr "未执行任何操作。"
 
@@ -14465,7 +14465,7 @@ msgstr "选择州/省"
 #: includes/eme-members.php:1806
 #: includes/eme-people.php:2038
 #: includes/eme-people.php:2567
-#: includes/eme-rsvp.php:5058
+#: includes/eme-rsvp.php:5062
 msgid "Select a person"
 msgstr "选择一个人员"
 
@@ -14474,7 +14474,7 @@ msgid "In case online payment is possible, the payment redirect message will als
 msgstr "如果可以进行在线支付，支付重定向消息也将显示。如果您想更改该消息，请参阅支付选项。"
 
 #: includes/eme-events.php:10205
-#: includes/eme-rsvp.php:5053
+#: includes/eme-rsvp.php:5057
 msgid "Select an event"
 msgstr "选择一个活动"
 
@@ -14590,19 +14590,19 @@ msgstr "以下 %d 个人员不再被任何预订、会员资格或分组引用�
 msgid "Confirm: Move all to trash"
 msgstr "确认：将全部移至回收站"
 
-#: includes/eme-rsvp.php:5578
+#: includes/eme-rsvp.php:5582
 msgid "Resend the mail for pending bookings"
 msgstr "重新发送待处理预订的邮件"
 
-#: includes/eme-rsvp.php:5579
+#: includes/eme-rsvp.php:5583
 msgid "Send the configured reminder mail for pending bookings"
 msgstr "发送已配置的待处理预订提醒邮件"
 
-#: includes/eme-rsvp.php:5596
+#: includes/eme-rsvp.php:5600
 msgid "Resend the mail for approved bookings"
 msgstr "重新发送已批准预订的邮件"
 
-#: includes/eme-rsvp.php:5597
+#: includes/eme-rsvp.php:5601
 msgid "Send the configured reminder mail for approved bookings"
 msgstr "发送已配置的已批准预订提醒邮件"
 
@@ -14693,7 +14693,7 @@ msgstr "选择一个 WP 用户"
 msgid "Manage and display events and memberships. Also includes recurring events; locations; widgets; maps; RSVP; ICAL and RSS feeds; Paypal, Stripe, Mollie and others."
 msgstr "管理和显示活动及会员资格。还包括重复活动、地点、小工具、地图、RSVP、ICAL 和 RSS 订阅源；PayPal、Stripe、Mollie 等。"
 
-#: includes/eme-functions.php:3659
+#: includes/eme-functions.php:3668
 msgid "Invalid column name!"
 msgstr "无效的列名！"
 
@@ -14713,7 +14713,7 @@ msgstr "成员字段"
 msgid "Membership fields"
 msgstr "会员资格字段"
 
-#: includes/eme-rsvp.php:5670
+#: includes/eme-rsvp.php:5674
 msgid "RSVP and generic fields"
 msgstr "RSVP 和通用字段"
 
@@ -15011,7 +15011,7 @@ msgid "Trash"
 msgstr ""
 
 #: includes/eme-events.php:6295
-#: includes/eme-rsvp.php:5542
+#: includes/eme-rsvp.php:5546
 msgid "Extra filters"
 msgstr ""
 
@@ -15235,7 +15235,7 @@ msgstr "如果选择了这个选项，新注册的人如果有非空的生日，
 #: includes/eme-members.php:6448
 #: includes/eme-members.php:6671
 #: includes/eme-people.php:834
-#: includes/eme-rsvp.php:5303
+#: includes/eme-rsvp.php:5307
 msgid "Invalid file type. Please upload a CSV file."
 msgstr ""
 
@@ -15332,19 +15332,19 @@ msgstr ""
 msgid "The following settings are only used if wordpress has permalinks set to anything but \"Plain\"."
 msgstr ""
 
-#: includes/eme-rsvp.php:5050
+#: includes/eme-rsvp.php:5054
 msgid "Transfer booking to event"
 msgstr ""
 
-#: includes/eme-rsvp.php:5055
+#: includes/eme-rsvp.php:5059
 msgid "Transfer this booking to this event"
 msgstr ""
 
-#: includes/eme-rsvp.php:5057
+#: includes/eme-rsvp.php:5061
 msgid "Transfer booking to person"
 msgstr ""
 
-#: includes/eme-rsvp.php:5059
+#: includes/eme-rsvp.php:5063
 msgid "Transfer this booking to this person"
 msgstr ""
 
@@ -15755,11 +15755,11 @@ msgstr ""
 msgid "Seat selection is not available when booking multiple events at once."
 msgstr ""
 
-#: includes/eme-rsvp.php:5106
+#: includes/eme-rsvp.php:5110
 msgid "A booking with selected seats cannot be transferred to another event."
 msgstr ""
 
-#: includes/eme-rsvp.php:5254
+#: includes/eme-rsvp.php:5258
 msgid "The seats could not be updated, please try again."
 msgstr ""
 
